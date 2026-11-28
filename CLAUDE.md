@@ -257,3 +257,13 @@ non trouvée (« plus de 200° sans butée »). Deux causes : servo resté en bo
 impossibles à nouer et tendre sur le petit tambour. **Poulie redessinée avec un chapeau et 2 vis M2,5 de 5,3 mm qui serrent les
 fils** (`main/generer_banc_doigt.py`, `banc_doigt_poulie.stl` à réimprimer, prototype) ; plan `plan_montage_doigt.pdf` refait.
 Fil de Nicolas : **tresse de pêche de 0,28 mm** (dit le 28/11/2026) ; fentes de 1,4 mm ; tresse glissante : 2 tours sous la tête de vis.
+
+**Main HACKberry (exiii / Mission ARM Japan), fichiers lus le 28/11/2026 à la demande de Nicolas** (dépôt `mission-arm/HACKberry`,
+dernière mise à jour 2018 ; rien copié dans ce dépôt). Faits : main prothétique taille adulte, mains droite et gauche, mécanisme à
+BIELLETTES (pas de fils) ; **3 servos de modélisme (PWM)** : 2 Emax ES08MD (pouce, et les 3 doigts majeur-annulaire-auriculaire
+couplés) et 1 Power HD 3001HB, taille standard (index) ; carte Arduino Micro d'origine (un ESP32 peut la remplacer) ; paume
+111 × 84 × 53 mm, phalanges ≈ 59 et 42-55 mm ; ≈ 250 cm³ de plastique pour paume + doigts + pouce (≈ 190 à 310 g selon le
+remplissage, calcul sur les STL) ; visserie spéciale : ≈ 70 vis à tôle M2, 17 axes acier Ø 2, 6 entretoises, 8 ressorts, 2 billes.
+**Licence : pièces 3D en CC BY-NC-SA 4.0 (usage NON commercial), programme en GPL v3 ; usage commercial = accord d'exiii à
+demander (info@exiii.jp).** Pour le club de Nicolas (entreprise), la question de la licence est à régler AVANT de la monter.
+Poids au poignet à calculer (le coude STS3215 est déjà à ≈ 80 % avec une canette). Rien de décidé.
