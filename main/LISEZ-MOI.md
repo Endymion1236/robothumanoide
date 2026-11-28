@@ -83,6 +83,14 @@ environ 18 N en usage, 54 N au blocage (couple de la fiche revendeur, 2,3 kg·cm
 Ils sont remplacés par deux **fentes ouvertes** de 1,4 mm, une par gorge, de part et d'autre du tambour : le fil s'y glisse par le
 côté et se noue sur le dessus du tambour. Réimprimer `banc_doigt_poulie.stl`.
 
+**Poulie à chapeau de serrage (28/11/2026)** : premier essai réel de Nicolas, nouer et tendre les fils sur le tambour était trop
+difficile (« j'ai beaucoup de mal à coincer les fils »), et la course n'a pas été trouvée (fil détendu). Le tambour porte maintenant
+un **chapeau évasé avec 2 vis M2,5 des servos** (5,3 mm, avant-trous de 2,1 mm dans le plastique) : chaque fil remonte par sa fente,
+fait un tour sous la tête de sa vis, on tire et on serre. Plus de nœud ni de colle ; la tension se reprend en desserrant d'un quart
+de tour. Deux encoches laissent passer le tournevis vers les vis du palonnier. Poulie de 19 mm de haut, 4 g ; tourne toujours sur
+360° sans rien toucher (calcul). Aperçu : `sortie/apercu_poulie_chapeau.png`. **Prototype, à réimprimer : `banc_doigt_poulie.stl`.**
+Autre cause de l'échec : le servo était resté en bout de course (position 1002) au lieu du milieu : commande `m` AVANT de monter les fils.
+
 **À vérifier par Nicolas AVANT d'imprimer** :
 1. une vis fournie (Ø 1,3) se visse-t-elle dans un des deux trous les plus écartés du palonnier rond (trous de 0,7) ? Sinon, les
    agrandir avec une aiguille chauffée ou un foret de 1 mm ;

@@ -251,3 +251,9 @@ USB que Nicolas a coupée : dedans, **deux fils NOIRS, l'un marqué de traits bl
 Nicolas). Mesuré : 12 V au bloc, **5,10 V** en sortie du convertisseur puis **5,10 V entre V et G de la 2e carte**, sans servo.
 Raccords par Wago à leviers (difficiles à mesurer : poser les pointes sur le cuivre). Multimètre VC830L : cordon rouge dans la
 prise de DROITE (VΩmA) et bouton sur V continu 20 ; il l'avait d'abord sur la prise 10 A et sur mA (court-circuit évité de peu).
+
+**28/11/2026, premier essai réel du doigt motorisé** : carte de la main sur COM6, servo vu (n° 1, position 1002, 4,9 V) ; course
+non trouvée (« plus de 200° sans butée »). Deux causes : servo resté en bout de course (faire `m` AVANT de monter les fils) et fils
+impossibles à nouer et tendre sur le petit tambour. **Poulie redessinée avec un chapeau et 2 vis M2,5 de 5,3 mm qui serrent les
+fils** (`main/generer_banc_doigt.py`, `banc_doigt_poulie.stl` à réimprimer, prototype) ; plan `plan_montage_doigt.pdf` refait.
+Non mesuré : le diamètre du fil de Nicolas (une bobine de tresse de pêche vue sur une photo) ; fentes de 1,4 mm.

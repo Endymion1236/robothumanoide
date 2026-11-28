@@ -64,6 +64,14 @@ GORGES = [(H_P1 + 1.0, H_P1 + 2.5), (H_P1 + 3.5, H_P1 + 5.0)]     # gorge « fer
 H_P2 = H_P1 + 6.0                        # dessus du tambour
 H_FILS = (GORGES[0][1] + GORGES[1][0]) / 2                        # plan médian des deux gorges : il doit tomber dans le plan du doigt
 LARGEUR_FENTE = 1.4
+# Chapeau de serrage (28/11/2026) : nouer et tendre les fils sur un tambour de Ø 11 était trop difficile (Nicolas : « j'ai beaucoup
+# de mal à coincer les fils et même à comprendre comment faire »). Au-dessus du tambour, un chapeau évasé porte 2 vis M2,5 (celles
+# des servos, 5,3 mm sous tête) vissées directement dans le plastique : chaque fil remonte par sa fente, fait un tour sous la tête
+# de SA vis, on tire pour tendre et on serre. Plus de nœud : la tension se règle en desserrant la vis d'un quart de tour.
+R_CHAPEAU, H_CONE, H_PLAT = 9.5, 4.0, 3.0          # évasé à 45° (s'imprime sans support), puis 3 mm à plat pour les vis
+H_P3 = H_P2 + H_CONE + H_PLAT                      # dessus du chapeau
+R_VIS_FIL, D_AVANT_TROU, P_AVANT_TROU = 6.3, 2.1, 6.0     # vis M2,5 des servos : avant-trou de 2,1 mm, 6 mm de profondeur
+DECAL_VIS_FIL = 50.0                               # chaque vis est à 50° de la fente de son fil
 ANCRES = [(90.0, 0), (270.0, 1)]         # (angle, gorge) : un petit trou par fil, du fond de sa gorge jusqu'au dessus du tambour
 
 def poulie():
@@ -74,11 +82,17 @@ def poulie():
     for a in (0.0, 180.0):                                              # 2 trous pour les vis fournies (une suffit), face aux 2 trous écartés
         x, y = R_TROU_PAL * math.cos(math.radians(a)), R_TROU_PAL * math.sin(math.radians(a))
         p -= mf.Manifold.cylinder(H_P1 - H_P0 + 1, 0.75, 0.75, 16).translate((x, y, H_P0 - 0.5))
+    p += mf.Manifold.cylinder(H_CONE, R_JOUE, R_CHAPEAU, 64).translate((0, 0, H_P2 - 0.01)) + cyl_axe(R_CHAPEAU, H_P2 + H_CONE - 0.02, H_P3)
+    for a in (0.0, 180.0):                                              # passage du tournevis vers les 2 vis du palonnier, à travers le chapeau
+        p -= mf.Manifold.cylinder(H_P3 - H_P2 + 1, 2.3, 2.3, 24).translate((R_TROU_PAL * math.cos(math.radians(a)), R_TROU_PAL * math.sin(math.radians(a)), H_P2 - 0.5))
+    for a, g in ANCRES:                                                 # avant-trou de la vis qui serre ce fil
+        t = math.radians(a + DECAL_VIS_FIL)
+        p -= mf.Manifold.cylinder(P_AVANT_TROU + 0.1, D_AVANT_TROU / 2, D_AVANT_TROU / 2, 20).translate((R_VIS_FIL * math.cos(t), R_VIS_FIL * math.sin(t), H_P3 - P_AVANT_TROU))
     for a, g in ANCRES:
         # Ancrage du fil : une FENTE ouverte vers l'extérieur, large de 1,4 mm, du fond de sa gorge jusqu'au dessus du tambour.
         # Avant : un trou fermé de Ø 1,2, qui ne s'est pas formé à l'impression (Nicolas, 26/11/2026 : « impossible de faire passer
         # le fil »). Le fil se glisse dans la fente par le côté ; son nœud, sur le dessus du tambour, est plus gros qu'elle.
-        fente = mf.Manifold.cube((R_JOUE + 1 - (R_FOND - 0.6), LARGEUR_FENTE, H_P2 - GORGES[g][0] + 1)).translate((R_FOND - 0.6, -LARGEUR_FENTE / 2, GORGES[g][0]))
+        fente = mf.Manifold.cube((R_CHAPEAU + 1 - (R_FOND - 0.6), LARGEUR_FENTE, H_P3 - GORGES[g][0] + 1)).translate((R_FOND - 0.6, -LARGEUR_FENTE / 2, GORGES[g][0]))      # jusqu'en haut du chapeau
         p -= fente.rotate((0, 0, a))
     return p
 
