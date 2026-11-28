@@ -108,5 +108,7 @@ Montage des fils et programme d'essai : à venir (le servo parle le protocole SC
 
 La deuxième carte Waveshare reçoit le **6 V de l'UBEC** (cavalier enlevé, mesuré au multimètre avant tout servo) ; pour un premier
 essai d'un seul doigt, le petit boîtier 12 V → 5 V 3 A convient (servo moins fort à 5 V). Le servo est alimenté PAR la carte, par son
-câble. **À vérifier** : la tension d'entrée minimale imprimée sur la carte Waveshare (si elle demande 9 V ou plus, il faudra un autre
-montage) et la prise au bout du câble de sortie du boîtier 5 V.
+câble. **Vérifié le 28/11/2026** : la carte de Nicolas est une Waveshare « Bus Servo Adapter (A) V1.1 », marquée « DC 9~12.6V »,
+avec prise ronde ET bornier à vis (DC+, DC−), USB-C, cavaliers A (UART) / B (USB). D'après la documentation Waveshare, ce marquage
+vaut pour les servos ST : la tension d'entrée doit être celle des servos, et 5 à 8,4 V conviennent pour les servos SC. Les servos
+reçoivent donc la tension d'entrée telle quelle. Cavaliers sur B (USB – SERVO). Reste à voir : la prise de sortie du boîtier 5 V.

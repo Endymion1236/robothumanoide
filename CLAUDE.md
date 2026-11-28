@@ -240,3 +240,9 @@ carte Waveshare avec du fil de 1 mm² au moins. LED et micro-servos en 5 V par u
 montage illustré fait : `epaule/sortie/plan_montage_epaule_3095.pdf` (`epaule/plan_montage_3095.py`, 8 étapes). Sans bride ni
 bâti : montage à blanc sur la table et essais À LA MAIN seulement. Avant tout mouvement au moteur : bride, bâti, bloc 12 V 10 A,
 numéro du servo changé (neuf = n° 1 sans doute), butées et limite de couple. Servo à 2048 = haut du bras à l'horizontale.
+
+**28/11/2026, essai du premier doigt** : la 2e carte de Nicolas est une **Waveshare Bus Servo Adapter (A) V1.1** (photo) : marquée
+« DC 9~12.6V », prise ronde + bornier à vis DC+ / DC−, USB-C, cavaliers jaunes A (UART – SERVO) / B (USB – SERVO). Documentation
+Waveshare (lue le 28/11/2026) : ce marquage vaut pour les servos ST, l'entrée doit être à la tension des servos, et 5 à 8,4 V sont
+admis pour les servos SC → les servos reçoivent la tension d'entrée telle quelle. Nicolas a un **multimètre** et un convertisseur
+« 15 W » (12 V → 5 V 3 A en principe : étiquette et fils PAS encore vus). Avant tout servo : mesurer la sortie du convertisseur.
