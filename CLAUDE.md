@@ -246,3 +246,8 @@ numéro du servo changé (neuf = n° 1 sans doute), butées et limite de couple.
 Waveshare (lue le 28/11/2026) : ce marquage vaut pour les servos ST, l'entrée doit être à la tension des servos, et 5 à 8,4 V sont
 admis pour les servos SC → les servos reçoivent la tension d'entrée telle quelle. Nicolas a un **multimètre** et un convertisseur
 « 15 W » (12 V → 5 V 3 A en principe : étiquette et fils PAS encore vus). Avant tout servo : mesurer la sortie du convertisseur.
+Suite (28/11/2026) : convertisseur **GRELUMA U1205-03, entrée 8-22 V, sortie 5 V 3 A** ; son câble de sortie finissait par une fiche
+USB que Nicolas a coupée : dedans, **deux fils NOIRS, l'un marqué de traits blancs** (polarité à repérer au multimètre, marquée par
+Nicolas). Mesuré : 12 V au bloc, **5,10 V** en sortie du convertisseur puis **5,10 V entre V et G de la 2e carte**, sans servo.
+Raccords par Wago à leviers (difficiles à mesurer : poser les pointes sur le cuivre). Multimètre VC830L : cordon rouge dans la
+prise de DROITE (VΩmA) et bouton sur V continu 20 ; il l'avait d'abord sur la prise 10 A et sur mA (court-circuit évité de peu).
