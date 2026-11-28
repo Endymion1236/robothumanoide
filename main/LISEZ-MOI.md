@@ -86,7 +86,7 @@ côté et se noue sur le dessus du tambour. Réimprimer `banc_doigt_poulie.stl`.
 **Poulie à chapeau de serrage (28/11/2026)** : premier essai réel de Nicolas, nouer et tendre les fils sur le tambour était trop
 difficile (« j'ai beaucoup de mal à coincer les fils »), et la course n'a pas été trouvée (fil détendu). Le tambour porte maintenant
 un **chapeau évasé avec 2 vis M2,5 des servos** (5,3 mm, avant-trous de 2,1 mm dans le plastique) : chaque fil remonte par sa fente,
-fait un tour sous la tête de sa vis, on tire et on serre. Plus de nœud ni de colle ; la tension se reprend en desserrant d'un quart
+fait DEUX tours sous la tête de sa vis (tresse de 0,28 mm, glissante), on tire et on serre. Plus de nœud ni de colle ; la tension se reprend en desserrant d'un quart
 de tour. Deux encoches laissent passer le tournevis vers les vis du palonnier. Poulie de 19 mm de haut, 4 g ; tourne toujours sur
 360° sans rien toucher (calcul). Aperçu : `sortie/apercu_poulie_chapeau.png`. **Prototype, à réimprimer : `banc_doigt_poulie.stl`.**
 Autre cause de l'échec : le servo était resté en bout de course (position 1002) au lieu du milieu : commande `m` AVANT de monter les fils.
