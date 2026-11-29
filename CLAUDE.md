@@ -267,3 +267,8 @@ remplissage, calcul sur les STL) ; visserie spéciale : ≈ 70 vis à tôle M2, 
 **Licence : pièces 3D en CC BY-NC-SA 4.0 (usage NON commercial), programme en GPL v3 ; usage commercial = accord d'exiii à
 demander (info@exiii.jp).** Pour le club de Nicolas (entreprise), la question de la licence est à régler AVANT de la monter.
 Poids au poignet à calculer (le coude STS3215 est déjà à ≈ 80 % avec une canette). Rien de décidé.
+
+**29/11/2026 : il reste 4 roulements 6807 à Nicolas** : 2 pour le socle du deuxième bras, 2 pour la rotation de la tête (le compte y
+est, sans rechange). Deuxième bras : socle identique avec PLATEAU EN MIROIR à générer, décalage du bras gardé en miroir
+(`DECALAGE_BRAS` de signe opposé) ; à revoir au dessin du buste. Toujours sans réponse : a-t-il des vis M2,5 plus longues que
+5,3 mm ? Aperçu de la main à 5 doigts fait (`main/apercu_main.py`, maquette, rien de dessiné) : il doit dire taille, allure, couleurs.
