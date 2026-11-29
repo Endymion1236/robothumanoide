@@ -63,8 +63,13 @@ class Essai:
     def milieu(self):
         pos, etat = self.m.aller(self.id, 512); self.dire(f'   milieu : position {pos} ({etat}). Monte les fils doigt à MOITIÉ plié (environ 45° par charnière).')
 
-    def apprendre(self):
+    def apprendre(self, force=None):
         """Tourne par petits pas d'un côté jusqu'à la butée du doigt (la force monte ou le servo n'avance plus), puis de l'autre."""
+        # force : seuil de la butée en % (35 par défaut). Premier essai réel (Nicolas, 29/11/2026) : en 5 V, le frottement des fils
+        # dépassait déjà 35 % avant la fin du pli, et la course « plié » s'arrêtait trop tôt (« pas assez enroulé »). « c 50 » ou
+        # « c 60 » laissent le servo pousser davantage avant de conclure à une butée ; jamais plus de 80 %.
+        seuil = CHARGE_CONTACT if force is None else int(10 * max(20.0, min(80.0, force)))
+        self.dire(f'   Recherche des butées : je m\'arrête quand la force dépasse {seuil / 10:.0f} %.')
         if not self.demander('   Les deux fils sont montés et tendus, le doigt dans le vide ? (o/n) ').strip().lower().startswith('o'): return
         p0 = self.m.position(self.id); bouts = []
         for sens in (1, -1):
@@ -75,7 +80,7 @@ class Essai:
                     self.dire('   Bout de course du servo atteint sans trouver la butée du doigt : un fil est sans doute détendu.'); break
                 if abs(degres(cible - p0)) > 200:
                     self.dire('   Plus de 200° sans butée : je m\'arrête (fil détendu ou glissé ?).'); break
-                pos, etat = self.m.aller(self.id, cible, vitesse=120, arret_charge=CHARGE_CONTACT)
+                pos, etat = self.m.aller(self.id, cible, vitesse=120, arret_charge=seuil)
                 if etat != 'arrivé': trouve = True; break
             self.m.aller(self.id, p0)
             if not trouve: raise ErreurDoigt('butée du doigt pas trouvée de ce côté : le servo est revenu au départ. Retends les fils, puis recommence « c ».')
@@ -101,7 +106,7 @@ class Essai:
 
     def boucle(self):
         self.choisir(); self.pct = 0.0
-        self.dire('Commandes : i · n 22 · v · m · c · t · p · a 50 · + · - · r · q')
+        self.dire('Commandes : i · n 22 · v · m · c (ou c 50 : butées cherchées plus fort) · t · p · a 50 · + · - · r · q')
         while True:
             mots = self.demander('> ').strip().lower().replace(',', '.').split()
             if not mots: continue
@@ -115,7 +120,7 @@ class Essai:
                     self.dire(f'   Le servo porte maintenant le n° {self.id}. Note-le sur une étiquette.')
                 elif c == 'v': self.petit_essai()
                 elif c == 'm': self.milieu()
-                elif c == 'c': self.apprendre()
+                elif c == 'c': self.apprendre(float(mots[1]) if len(mots) == 2 else None)
                 elif c == 't': self.aller_pct(0)
                 elif c == 'p': self.aller_pct(100)
                 elif c == 'a' and len(mots) == 2: self.aller_pct(float(mots[1]))

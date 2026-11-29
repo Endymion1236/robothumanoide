@@ -285,3 +285,9 @@ d'une carte de servos.** Il regardait la « Waveshare ESP32 Servo Driver Expansi
 déconseillée, l'USB y parle à l'ESP32 et non directement aux servos, il faudrait un programme passerelle ; lui faire prendre la
 même « Bus Servo Adapter (A) » que ses deux cartes, qui marche telle quelle avec nos programmes. À rappeler : les 4 servos neufs
 portent le n° 1 → les numéroter UN PAR UN, seuls sur la carte (11 à 16 pour le bras 2) ; version 12 V (STS3215 « C001 / 12V »).
+
+**29/11/2026 : le doigt motorisé BOUGE** (nouvelle poulie à vis, servo n° 22 recentré avec `m` courant branché). 1er essai : course de
+113° (plié arrêté à 38°) ; en relâchant un peu le fil du dessus : **200°** (tendu 990, plié 306 ; 221 prévus). Restes : la butée
+« tendu » est à 1000, tout près de la fin de course du servo (recentrer les fils) ; Nicolas : « pas assez enroulé en p ». Le seuil
+de butée de l'apprentissage (35 %) est sans doute dépassé par le frottement en 5 V : commande **`c 50`** ajoutée (seuil réglable,
+20 à 80 %), essayée sur le servo simulé seulement.
