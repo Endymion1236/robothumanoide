@@ -320,3 +320,8 @@ Essayé en simulation seulement : à confirmer sur le bras ; si ça ne suffit pa
 apprise (`emplacements`, `bras/jouer_morpion.py`) ; après le nouvel apprentissage, les ronds extérieurs étaient tombés sur les
 marqueurs du bas (c'était la vraie cause du « hors de vue »). Règles ajoutées : rond à 90 mm au moins du centre d'un marqueur,
 dans la vue de la caméra, à 110 mm au moins d'un autre rond. Par le calcul : extérieurs vers X ±266, Y 257. Vérifié par le calcul seulement.
+
+**Suivi des essais : `SUIVI_ESSAIS.md` à la racine (accepté par Nicolas le 29/11/2026, suite au contre-audit
+`AUDIT_CHATGPT_2026-11-29.md`).** Tableau observation / hypothèse / correctif / essai réel / résultat. À tenir à jour à chaque
+retour de Nicolas ; ne pas empiler un nouveau correctif sur une ligne encore « à essayer » du même sujet. Désaccord avec l'audit :
+la hauteur de l'axe de l'épaule est bien 179 mm par le calcul (78 + 6 de pied + 95), pas 173 ; jamais mesurée en vrai.

@@ -1,0 +1,66 @@
+# Suivi des essais de Câlin
+
+Un tableau pour ne pas confondre **ce qui est vu sur le vrai robot** et **ce qui n'est qu'une idée ou un calcul**
+(demandé par le contre-audit du 29/11/2026, accepté par Nicolas).
+
+Comment le lire :
+
+- **Observation** : ce que Nicolas a vu ou mesuré, avec sa date. C'est un fait.
+- **Hypothèse** : la cause supposée. Tant qu'elle n'est pas confirmée par un essai, ce n'est PAS un fait.
+- **Correctif** : ce qui a été changé (programme ou pièce).
+- **Essai réel** : ce qu'il faut faire sur le vrai robot pour savoir.
+- **Résultat** : `à essayer`, `confirmé`, `raté` ou `en partie`, avec la date.
+
+Règle : une ligne reste `à essayer` tant que Nicolas n'a pas dit ce qu'il a vu. On n'empile pas un nouveau correctif sur une
+ligne `à essayer` du même sujet.
+
+## Morpion et visée
+
+| N° | Observation | Hypothèse | Correctif | Essai réel | Résultat |
+|---|---|---|---|---|---|
+| M1 | 29/11 : apprentissage (A) arrêté, « plus d'objet sur la table » après une pose à gauche | Rond bleu extérieur posé sur un marqueur : la caméra n'y voit pas le pion | Reprise à l'aveugle : le bras retourne prendre le pion là où il l'a posé et continue | Refaire A | **Confirmé** le 29/11 (journal : point 5 repris, point 6 enchaîné) |
+| M2 | 29/11 (capture) : les 2 ronds bleus extérieurs sont sur les marqueurs du bas | La distance des ronds est recalculée d'après la visée apprise et s'est raccourcie | Rond à 9 cm au moins d'un marqueur, dans la vue de la caméra, à 11 cm d'un autre rond | Regarder l'écran au lancement : 4 ronds à côté des marqueurs | à essayer |
+| M3 | 29/11 : apprentissage arrêté, « les 3 points restants ne sont pas atteignables d'ici » | Pince à la verticale, points du fond à 60° : plus de 15° d'écart | Passage par un point déjà appris (« relais ») | Refaire A jusqu'au bout : 13 points visités | à essayer |
+| M4 | 29/11 : pions posés 20 à 35 mm à GAUCHE ; « il s'écarte, rebascule un peu à gauche et repose le pion vers la gauche ». Socle sans jeu | Le bras appuyé sur le pion se détend de côté quand la pince s'ouvre | Appui relâché de 4 mm avant d'ouvrir | 20 poses, noter « Visé → arrivé » | à essayer |
+| M5 | 29/11 (journal) : aucune ligne « Pince décalée de 6 mm » après un appui | La garde de table refusait ce décalage sans le dire | Garde ignorée pour ce mouvement (la pince ne fait que monter) | La ligne « Pince décalée de 6 mm vers la droite » apparaît à chaque pose | à essayer |
+| M6 | 29/11 : « case trop entourée » alors qu'elle était libre | Les 2 pions de réserve du même côté se gênaient (9 cm d'écart) | Ronds écartés, message séparé « je n'arrive pas à attraper mon pion » | Une partie complète | à essayer |
+| M7 | 28/11 : pion de la case 7 posé 2 cm trop près | Inconnue | Aucun | À revoir après M4 | ouvert |
+| M8 | 27/11 : tous les objets posés 4 à 6 cm de côté, d'un coup | Jeu du socle : 4 vis M2,5 du moyeu desserrées | Vis resserrées par Nicolas | — | **Confirmé** le 27/11 |
+| M9 | 27/11 : la mâchoire de droite accroche, pions poussés | Pince V4 : mâchoire FIXE à droite, à 32 mm de l'axe | Visée de prise et de pose décalées (`MACHOIRE_FIXE = 32`) | — | **Confirmé** (photo et mesure de Nicolas, 27/11) |
+
+Objectif proposé pour M4 : 10 mm d'écart au plus sur 20 poses, puis 3 parties sans aide.
+Si M4 rate : essayer `APPUI 6`, puis `APPUI 0`, dans `mes_reglages.txt`, une valeur à la fois.
+
+## Socle
+
+| N° | Observation | Hypothèse | Correctif | Essai réel | Résultat |
+|---|---|---|---|---|---|
+| S1 | 27/11 : les vis du moyeu (5,3 mm sous tête) se desserrent | Vis trop courtes, vibrations | Aucun pour l'instant | Contrôler le serrage avant chaque séance ; frein-filet sur le métal du palonnier, pas sur le plastique | ouvert (Nicolas a-t-il des M2,5 plus longues ?) |
+| S2 | 24/11 : au niveau, 1,8° d'écart à l'épaule, 1,2° à la rotation du poignet | Ancien berceau à parois basses ; manchon désaxé sur la fourche | Aucun | Remesurer au niveau, deux fois, pour voir si la mesure se répète | ouvert |
+| S3 | Jamais mesuré : hauteur réelle de l'axe de l'épaule au-dessus de la table (179 mm par le calcul) | — | — | Mesurer au réglet, bras monté | à mesurer |
+
+## Doigt
+
+| N° | Observation | Hypothèse | Correctif | Essai réel | Résultat |
+|---|---|---|---|---|---|
+| D1 | 29/11 : fils détachés, le doigt plie à 90° à la main mais à 45° en tirant le fil du bas | Le tunnel du fil du bas inversait le bras de levier au-delà de 20° | 3 phalanges et poulie redessinées (18,9 mm de fil, levier 3,1 à 4,7 mm) | Réimprimer ; fils détachés, tirer le fil du bas : le doigt doit se fermer à fond | à essayer |
+| D2 | 29/11 : au moteur, 200° de course au lieu de 221 ; « pas assez enroulé » | Frottement en 5 V, conséquence de D1 | Commande `c 50` (seuil réglable) | Après D1 : commande `c` sans réglage | à essayer |
+| D3 | — | Usure du fil tressé sur les axes en plastique | — | Après D1 et D2 : 100 allers-retours à faible effort, regarder le fil | à essayer |
+
+Un seul doigt validé (D1, D2, D3) avant d'imprimer les quatre autres.
+
+## Épaule STS3095 (deuxième bras)
+
+| N° | Observation | Hypothèse | Correctif | Essai réel | Résultat |
+|---|---|---|---|---|---|
+| E1 | 28-29/11 : berceau, deux moitiés du bras et bâti imprimés ; bride pas dite | — | — | Montage à blanc, à la main, contrôle au niveau à chaque étape ; photo après l'étape 7 du plan | à essayer |
+| E2 | Par le calcul : pointe des vis de 9 mm à 1,2 mm sous le disque, 3 mm de vide | — | — | Vérifier des DEUX côtés, à la main, avant toute rotation | à essayer |
+| E3 | Fiches : 9,8 A au blocage par servo | Le bloc de 10 A ne couvre pas un blocage | Limite de couple dans le programme (pas encore écrite) | Mesurer courant et tension en mouvement lent, à vide | à faire avant tout moteur |
+
+## Alimentation et sécurité
+
+| N° | Observation | Hypothèse | Correctif | Essai réel | Résultat |
+|---|---|---|---|---|---|
+| A1 | 21/11 : creux à 11,4 V avec 5 servos sur le bloc de 5 A | Bloc trop juste | Bloc 12 V 10 A commandé | À réception : 12 V et polarité au multimètre avant de câbler | en attente du colis |
+| A2 | 28/11 : 5,10 V mesurés sur la carte de la main | — | — | — | **Confirmé** |
+| A3 | Pas d'arrêt d'urgence physique | — | — | À prévoir avant de faire travailler deux bras ensemble | ouvert |
