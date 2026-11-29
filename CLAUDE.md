@@ -316,3 +316,7 @@ pas de jeu (« il bouge mais ça résiste »), et Nicolas voit : « il s'écarte
 gauche ». Cause supposée : le bras appuyé sur le pion se détend à l'ouverture ; et le décalage de 6 mm à droite était refusé en
 silence après un appui (garde de table). Corrigé : appui relâché de 4 mm avant d'ouvrir (`RELACHE_APPUI`), décalage rétabli.
 Essayé en simulation seulement : à confirmer sur le bras ; si ça ne suffit pas, essayer APPUI 6 puis 0 dans `mes_reglages.txt`.
+**29/11/2026, ronds bleus sur les marqueurs** (capture de Nicolas) : la distance des ronds au socle est recalculée d'après la visée
+apprise (`emplacements`, `bras/jouer_morpion.py`) ; après le nouvel apprentissage, les ronds extérieurs étaient tombés sur les
+marqueurs du bas (c'était la vraie cause du « hors de vue »). Règles ajoutées : rond à 90 mm au moins du centre d'un marqueur,
+dans la vue de la caméra, à 110 mm au moins d'un autre rond. Par le calcul : extérieurs vers X ±266, Y 257. Vérifié par le calcul seulement.

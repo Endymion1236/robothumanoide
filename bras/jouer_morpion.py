@@ -165,7 +165,10 @@ class Joueur(TR.Trieur):
     def spots(self):
         """Les deux emplacements de la réserve (calculés une fois) : de chaque côté du plateau, à la distance d'où un pion peut
         aller dans le plus de cases possible, correction de visée comprise."""
-        if getattr(self, '_spots', None) is None: self._spots = emplacements(self.p.c.hauteur, self.corrections, self.hauteur)
+        if getattr(self, '_spots', None) is None:
+            r = self.reglage; m = O.MARGE
+            self._spots = emplacements(self.p.c.hauteur, self.corrections, self.hauteur, list(T.coins_table(r).values()),
+                                       (r['x0'] - m, r['x0'] + r['largeur'] + m, r['y0'] - m, r['y0'] + r['profondeur'] + m))
         return self._spots
 
     def plan_du_coup(self, reserve, objets, cible):
@@ -271,12 +274,24 @@ def cases_servies(pt, h_epaule, corrections, hauteur_pion=O.HAUTEUR_OBJETS):
                 except G.HorsDePortee: pass
     return cases
 
-def emplacements(h_epaule, corrections, hauteur_pion=O.HAUTEUR_OBJETS):
-    """Où poser les pions de Câlin : pour chaque côté, la distance au socle d'où un pion atteint le plus de cases."""
+LOIN_MARQUEUR_RESERVE = 90.0                  # mm entre un rond bleu et le CENTRE d'un marqueur (la feuille fait ≈ 8 × 10 cm, plus le pion)
+ECART_RESERVE = 110.0                         # mm au moins entre deux ronds bleus (pince ouverte en allant chercher l'un, sans toucher l'autre)
+def emplacements(h_epaule, corrections, hauteur_pion=O.HAUTEUR_OBJETS, marqueurs=(), vue=None):
+    """Où poser les pions de Câlin : pour chaque rond, la distance au socle d'où un pion atteint le plus de cases, MAIS jamais sur
+    un marqueur, jamais hors de la vue de la caméra, jamais collé à un autre rond. Sans ces trois règles, la distance « idéale »
+    changeait avec la visée apprise et les ronds extérieurs se sont retrouvés sur les marqueurs (capture de Nicolas, 29/11/2026) :
+    la caméra n'y voit pas un pion, et l'apprentissage ne pouvait rien y mesurer.
+    marqueurs : centres des marqueurs (mm) ; vue : (x mini, x maxi, y mini, y maxi) de ce que la caméra regarde."""
     out = []
     for a, pref in RESERVE:
-        notes = [(len(cases_servies(G.point_dans_direction(a, R), h_epaule, corrections, hauteur_pion)), -abs(R - pref), R) for R in range(260, 451, 10)]
-        out.append(G.point_dans_direction(a, max(notes)[2]))
+        notes = []
+        for R in range(260, 451, 10):
+            pt = G.point_dans_direction(a, R)
+            libre = min((math.hypot(pt[0] - x, pt[1] - y) for x, y in marqueurs), default=999.0)
+            ok = (libre >= LOIN_MARQUEUR_RESERVE and all(math.hypot(pt[0] - x, pt[1] - y) >= ECART_RESERVE for x, y in out)
+                  and (vue is None or (vue[0] + 25 <= pt[0] <= vue[1] - 25 and vue[2] + 25 <= pt[1] <= vue[3] - 25)))
+            notes.append((ok, len(cases_servies(pt, h_epaule, corrections, hauteur_pion)) if ok else min(libre, 200.0), -abs(R - pref), R))
+        out.append(G.point_dans_direction(a, max(notes)[3]))      # aucune distance permise : la plus éloignée des marqueurs
     return out
 
 def verifier_plateau(h_epaule, corrections):
