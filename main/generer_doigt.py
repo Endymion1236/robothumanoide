@@ -121,7 +121,14 @@ if __name__ == '__main__':
     for i in range(len(pcs)):
         for j in range(i + 2, len(pcs)): assert (pcs[i] ^ pcs[j]).volume() < 0.05, f'doigt plié : les pièces {i} et {j} se touchent'
     r['doigt_plie'] = f'plié de {plis} : aucune pièce ne touche une pièce non voisine'
-    r['fil_a_tirer_mm'] = {'pour plier à fond': round(Z_FIL * math.radians(sum(plis)), 1), 'bras de levier du fil': Z_FIL}
+    # Fil du bas : corde droite de la bouche du canal d'avant (7,6 mm derrière l'axe) à celle du canal suivant (A_BAS devant l'axe).
+    # Le rapport donnait encore l'ancien calcul (16 mm, levier constant de 3,6 mm), faux depuis la correction du 29/11/2026.
+    def corde(th):
+        t = math.radians(-th); x, z = A_BAS, -Z_FIL
+        return math.hypot(-7.6 - (x * math.cos(t) - z * math.sin(t)), -Z_FIL - (x * math.sin(t) + z * math.cos(t)))
+    leviers = [(corde(a_) - corde(a_ + 1)) / math.radians(1) for a_ in range(0, int(max(plis)))]
+    r['fil_a_tirer_mm'] = {'pour plier à fond (fil du bas)': round(sum(corde(0) - corde(p_) for p_ in plis), 1),
+                           'bras de levier du fil du bas, de tendu à plié (mm)': [round(min(leviers), 1), round(max(leviers), 1)]}
     r['longueur_du_doigt_mm'] = sum(LONGUEURS) + R * 0.4
     r['masse_g'] = round(sum(m.volume() for m in [BASE] + PHALANGES) * 1.25e-3, 1)
     r['il_faut'] = ['3 morceaux de filament de 1,75 mm, de 14 mm de long (les axes)', 'du fil de pêche tressé (un seul brin, environ 40 cm)', '2 vis à bois ou M3 pour fixer la base sur une planchette']

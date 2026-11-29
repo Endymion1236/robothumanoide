@@ -16,8 +16,11 @@
  ],
  "doigt_plie": "plié de [85.0, 85.0, 85.0] : aucune pièce ne touche une pièce non voisine",
  "fil_a_tirer_mm": {
-  "pour plier à fond": 16.0,
-  "bras de levier du fil": 3.6
+  "pour plier à fond (fil du bas)": 18.9,
+  "bras de levier du fil du bas, de tendu à plié (mm)": [
+   3.1,
+   4.7
+  ]
  },
  "longueur_du_doigt_mm": 72.8,
  "masse_g": 23.0,
