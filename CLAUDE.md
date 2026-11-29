@@ -272,3 +272,6 @@ Poids au poignet à calculer (le coude STS3215 est déjà à ≈ 80 % avec une c
 est, sans rechange). Deuxième bras : socle identique avec PLATEAU EN MIROIR à générer, décalage du bras gardé en miroir
 (`DECALAGE_BRAS` de signe opposé) ; à revoir au dessin du buste. Toujours sans réponse : a-t-il des vis M2,5 plus longues que
 5,3 mm ? Aperçu de la main à 5 doigts fait (`main/apercu_main.py`, maquette, rien de dessiné) : il doit dire taille, allure, couleurs.
+**29/11/2026 : le bâti de l'épaule STS3095 est imprimé** (Nicolas). Bride : pas dit. Conseil donné : essai à blanc sur la table (berceau
+sur le mur du bâti, servo, bras) SANS démonter le bras actuel, qui sert au morpion ; le remplacement se fera quand le bloc 12 V
+de 10 A sera là, et il imposera `DECALAGE_BRAS` = −61,5 puis une nouvelle visée.
