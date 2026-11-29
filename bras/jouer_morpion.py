@@ -25,7 +25,11 @@ from servos import ErreurServo
 from viser_camera import sans_accents, FLECHES
 
 NIVEAUX = {'1': 'facile', '2': 'normal', '3': 'imbattable'}
-ANGLES_RESERVE = (32.0, 46.0, -32.0, -46.0)   # les 4 ronds bleus : 2 à droite et 2 à gauche. À 28° et 42°, le rond intérieur était trop près du plateau : une grosse pièce de Nicolas dans la colonne voisine empêchait la pince d'y descendre (calcul sur sa partie du 28/11/2026)
+# Les 4 ronds bleus : (angle depuis le socle, distance préférée). Deux à droite, deux à gauche. Avant le 29/11/2026 ils étaient à 32° et
+# 46°, à 9 cm l'un de l'autre : deux pions posés un peu de travers se retrouvaient à 6 cm et la pince ouverte, en allant chercher
+# l'un, aurait touché l'autre (partie de Nicolas : « trop entourée » alors que la case était libre). À 28° et 46° ils sont à
+# 11,5 cm : chacun reste prenable même si l'autre est posé 15 mm de travers, colonne voisine du plateau pleine (calcul).
+RESERVE = ((28.0, 370), (46.0, 360), (-28.0, 370), (-46.0, 360))
 LARGEUR_PION = 28.0                           # diamètre des pions de Câlin
 OUV_LARGE = 85.0                              # ouverture préférée pour prendre un pion (comme au tri) quand aucun voisin ne gêne
 OUV_PION = 68.0                               # ouverture de la pince pour prendre un pion de Ø 28 (40 mm de marge)
@@ -123,7 +127,7 @@ class Joueur(TR.Trieur):
                 # Pas de pion sur un rond bleu, ou la case est entourée de pièces que la pince toucherait (plateau presque
                 # plein, gros objets : partie de Nicolas du 28/11/2026, « il me dit qu'il n'a plus de pion » alors qu'il en
                 # restait deux). Dans ce cas Câlin demande de l'aide au lieu de prétendre que sa réserve est vide.
-                self.parler_et_dire(M.phrase('aide' if reserve else 'plus_de_pion', c=M.nom_case(case)))
+                self.parler_et_dire(M.phrase('plus_de_pion' if not reserve else 'aide_prise' if self.blocage == 'prise' else 'aide', c=M.nom_case(case)))
                 self.dire('Quand c\'est fait, appuie sur J.'); return
             o, visee, ip, q, iq, leve, ouv = plan
             pr = p.preparer(*visee, ip)
@@ -172,6 +176,7 @@ class Joueur(TR.Trieur):
         def possible(pt, incl, leve=0.0):
             try: return G.prise_et_approche(*pt, h, incl, leve)
             except G.HorsDePortee: return None
+        self.blocage = 'prise'                                                   # ce qui manque quand aucun coup n'est possible : attraper un pion, ou le poser
         for o in reserve:
             visee = TR.a_droite(C.corriger(o['X'], o['Y'], self.corrections), getattr(self, 'decale_prise', 0.0) + TR.cote_prise(OUV_LARGE)); obs = self.obstacles(objets, o)
             for ip in inclinaisons_de_prise(self.hauteur):
@@ -180,6 +185,7 @@ class Joueur(TR.Trieur):
                 socle = G.angles_pour(*visee, None, h, ip)['socle']
                 ouv = next((w for w in (OUV_LARGE, OUV_PION) if not OB.geste_libre(socle, [TR.REPOS, pr[1], pr[0]], obs, h, w)), None)   # la plus large qui ne touche aucun voisin
                 if ouv is None: continue
+                self.blocage = 'pose'                                            # au moins un pion est attrapable
                 for iq, leve in ((ip, 0.0), (ip - TR.ECART_INCL, TR.LEVE_PENCHE), (ip + TR.ECART_INCL, TR.LEVE_PENCHE)):
                     if not -90.0 <= iq <= 0.0: continue
                     po = possible(q, iq, leve)
@@ -268,8 +274,8 @@ def cases_servies(pt, h_epaule, corrections, hauteur_pion=O.HAUTEUR_OBJETS):
 def emplacements(h_epaule, corrections, hauteur_pion=O.HAUTEUR_OBJETS):
     """Où poser les pions de Câlin : pour chaque côté, la distance au socle d'où un pion atteint le plus de cases."""
     out = []
-    for a in ANGLES_RESERVE:
-        notes = [(len(cases_servies(G.point_dans_direction(a, R), h_epaule, corrections, hauteur_pion)), -abs(R - 380), R) for R in range(260, 451, 10)]
+    for a, pref in RESERVE:
+        notes = [(len(cases_servies(G.point_dans_direction(a, R), h_epaule, corrections, hauteur_pion)), -abs(R - pref), R) for R in range(260, 451, 10)]
         out.append(G.point_dans_direction(a, max(notes)[2]))
     return out
 

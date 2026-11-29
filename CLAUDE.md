@@ -299,3 +299,8 @@ canal du bas 3 mm DEVANT l'axe, gorge de rayon 4,2 pour le fil du haut : 6,31 / 
 poulie du servo à fond Ø 9,5 (222°). **À réimprimer : les 3 phalanges et la poulie** ; base et banc inchangés. Leçon : vérifier
 le bras de levier d'un fil sur TOUTE la course, des deux côtés, avant de proposer un doigt (le premier calcul supposait 3,6 mm
 constants sans le vérifier). La commande `c 50` reste disponible mais ne devrait plus être nécessaire.
+
+**29/11/2026, morpion : « case trop entourée » alors qu'elle était libre** (capture de Nicolas). Par le calcul sur son plateau : les
+deux pions de réserve du même côté (ronds à 32° et 46°, 9 cm d'écart, posés un peu de travers → 6 cm) s'empêchaient d'être
+attrapés ; le message accusait la case à tort. Ronds bleus déplacés à **28° / 370 et 46° / 360** (11,5 cm d'écart, robuste à
+15 mm de travers) ; Câlin distingue maintenant « je n'arrive pas à attraper mon pion » de « case trop entourée ».

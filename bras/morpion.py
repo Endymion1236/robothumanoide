@@ -113,6 +113,7 @@ PHRASES = {
     'a_toi': ['À toi.', 'À ton tour.', 'C\'est à toi de jouer.'],
     'rate': ['Oups, je l\'ai mal posé. Tu peux remettre mon pion en case {c} ?', 'Raté ! Mon pion devrait être en case {c} : un coup de main ?'],
     'aide': ['Je n\'arrive pas à poser en case {c} sans bousculer un voisin. Tu peux y mettre un de mes pions pour moi ?', 'La case {c} est trop entourée pour ma pince. Un coup de main ? Pose-y un de mes pions, s\'il te plaît.', 'Case {c} : trop serré pour moi, je ne suis qu\'un bras ! Tu poses mon pion ?'],
+    'aide_prise': ['Je n\'arrive pas à attraper mon pion : il est trop près d\'un autre. Remets mes pions bien au centre des ronds bleus, ou pose-en un pour moi en case {c}.', 'Mes pions de réserve se gênent, ma pince ne passe pas. Recentre-les sur les ronds bleus, ou joue pour moi en case {c}.'],
     'merci_aide': ['Merci ! Mon pion est en case {c}.', 'Merci pour le coup de main, case {c} !'],
     'plus_de_pion': ['Je n\'ai pas de pion à prendre : pose-m\'en un petit sur un rond bleu.', 'Ma réserve est vide ! Un petit pion sur un rond bleu, et je joue.'],
     'triche': ['Hé ! {raison}.', 'Minute : {raison}.'],
