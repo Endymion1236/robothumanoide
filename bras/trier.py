@@ -417,15 +417,20 @@ class Trieur(Poste):
         if self.visee_reprise: reste = list(self.visee_reste); self.dire(f'Je reprends l\'apprentissage où il s\'était arrêté : {len(reste)} point(s) restants.')
         self.dire(f'J\'apprends la visée sur {len(reste)} points, avec cet objet. ESPACE pour arrêter.')
         arret, en_cours = None, None
+        tenu_en_main = None      # (point où le pion a été repris sans être vu, inclinaison, largeur) : voir « hors de vue » plus bas
+        hors_vue = []; vu_avant = None
         try:
             while reste:
                 # Pour PRENDRE, on se sert tout de suite de ce qui vient d'être appris : le pion est exactement là où la pince l'a posé,
                 # et le point appris à cet endroit y ramène la pince. Sans cela, sur les côtés (ronds bleus du morpion, hors de la
                 # zone apprise par le tri), la pince visait avec une correction devinée et se refermait à vide (Nicolas, 27/11/2026).
                 actuelles = nouvelles + [a for a in self.corrections if all(math.hypot(a['X'] - n['X'], a['Y'] - n['Y']) > 60 for n in nouvelles)]
-                visee = a_droite(C.corriger(o['X'], o['Y'], actuelles), getattr(self, 'decale_prise', 0.0) + cote_prise(ouverture_prise(o)))
-                try: incl_o = G.choisir_inclinaison(*visee, h)[0]
-                except G.HorsDePortee: raise ErreurServo('l\'objet est hors de portée : mets-le vers le milieu de la table, puis A')
+                if tenu_en_main: depuis, incl_o = tenu_en_main[0], tenu_en_main[1]
+                else:
+                    depuis = vu_avant = (o['X'], o['Y'])
+                    visee = a_droite(C.corriger(o['X'], o['Y'], actuelles), getattr(self, 'decale_prise', 0.0) + cote_prise(ouverture_prise(o)))
+                    try: incl_o = G.choisir_inclinaison(*visee, h)[0]
+                    except G.HorsDePortee: raise ErreurServo('l\'objet est hors de portée : mets-le vers le milieu de la table, puis A')
                 cands = []
                 for pt in reste:                                  # où le poser : même inclinaison si possible, sinon 15° d'écart, au plus près
                     q = C.corriger(*pt, self.corrections)
@@ -435,25 +440,56 @@ class Trieur(Poste):
                             G.prise_et_approche(*q, h, incl_o, 0.0); ip = incl_o; rang = 2
                         else:
                             rang = int(ip != incl_o); G.prise_et_approche(*q, h, ip, 0.0 if ip == incl_o else LEVE_PENCHE)
-                        cands.append((rang, abs(math.hypot(*pt) - math.hypot(o['X'], o['Y'])), pt, q, ip))
+                        cands.append((rang, abs(math.hypot(*pt) - math.hypot(*depuis)), pt, q, ip))
                     except G.HorsDePortee: continue
-                if not cands: self.dire(f'   Les {len(reste)} points restants ne sont pas atteignables d\'ici : je m\'arrête là.'); break
+                if not cands:
+                    if tenu_en_main:
+                        # Pion en main, mais aucun point restant n'est atteignable avec cette inclinaison de pince : on le ramène là où
+                        # la caméra l'a vu pour la dernière fois (d'où il vient, donc atteignable), et on repart de là en le voyant.
+                        retour = p.preparer(*a_droite(C.corriger(*tenu_en_main[3], actuelles), cote_pose(max(tenu_en_main[2], 20.0))), tenu_en_main[1], 0.0) if tenu_en_main[3] else None
+                        if retour: self.dire('   Je le ramène là où je le voyais, pour continuer.')
+                        p.aller(*(retour or plan2)); self.etape(p.descendre(), 'la pose'); self.lacher_doucement(max(tenu_en_main[2], 20.0), 50); time.sleep(0.3); self.etape(p.monter(), 'la remontée'); p.repos()
+                        if retour: tenu_en_main = None; o = seul(); continue
+                    self.dire(f'   Les {len(reste)} points restants ne sont pas atteignables d\'ici : je m\'arrête là.'); break
                 _, _, pt, q, ip = min(cands); reste.remove(pt); k += 1; en_cours = pt
-                self.dire(f'Point {k} : je prends l\'objet en X {o["X"]:+.0f}, Y {o["Y"]:.0f} pour le poser en X {pt[0]:+.0f}, Y {pt[1]:.0f}.')
-                plan = p.preparer(*visee)
-                if not plan: raise ErreurServo('prise impossible')
-                self.au_repos = False; incl_prise = p.incl
-                self.ouvrir_a(ouverture_prise(o)); p.aller(*plan); self.etape(p.prise is plan[0], 'l\'approche'); self.etape(p.descendre(), 'la descente')
-                tenu, largeur = self.serrer(); self.etape(p.monter(), 'la remontée')
-                if not tenu:
-                    self.ouvrir_a(ouverture_prise(o)); p.repos(); rates += 1; reste.append(pt)
-                    if rates >= 3: raise ErreurServo('3 prises ratées à cet endroit. Pose le pion AU MILIEU de la table (là où la visée est déjà apprise) et refais A : j\'irai vers les côtés de proche en proche. Si ça rate aussi au milieu, fais UN point à la main dans viser_camera (flèches puis C)')
-                    self.dire('   Prise ratée : je regarde à nouveau.'); o = seul(); continue
+                if tenu_en_main:
+                    self.dire(f'Point {k} : j\'ai l\'objet en main, je vais le poser en X {pt[0]:+.0f}, Y {pt[1]:.0f}.')
+                    incl_prise, largeur, tenu_en_main = tenu_en_main[1], tenu_en_main[2], None
+                else:
+                    self.dire(f'Point {k} : je prends l\'objet en X {o["X"]:+.0f}, Y {o["Y"]:.0f} pour le poser en X {pt[0]:+.0f}, Y {pt[1]:.0f}.')
+                    plan = p.preparer(*visee)
+                    if not plan: raise ErreurServo('prise impossible')
+                    self.au_repos = False; incl_prise = p.incl
+                    self.ouvrir_a(ouverture_prise(o)); p.aller(*plan); self.etape(p.prise is plan[0], 'l\'approche'); self.etape(p.descendre(), 'la descente')
+                    tenu, largeur = self.serrer(); self.etape(p.monter(), 'la remontée')
+                    if not tenu:
+                        self.ouvrir_a(ouverture_prise(o)); p.repos(); rates += 1; reste.append(pt)
+                        if rates >= 3: raise ErreurServo('3 prises ratées à cet endroit. Pose le pion AU MILIEU de la table (là où la visée est déjà apprise) et refais A : j\'irai vers les côtés de proche en proche. Si ça rate aussi au milieu, fais UN point à la main dans viser_camera (flèches puis C)')
+                        self.dire('   Prise ratée : je regarde à nouveau.'); o = seul(); continue
                 plan2 = p.preparer(*a_droite(q, cote_pose(max(largeur, 20.0))), ip, 0.0 if ip == incl_prise else LEVE_PENCHE)       # l'objet tenu est contre la mâchoire fixe
                 if not plan2: raise ErreurServo('pose impossible (objet en main : O pour ouvrir, bras tenu)')
                 p.aller(*plan2); self.etape(p.prise is plan2[0], 'le transport'); self.etape(p.descendre(), 'la pose')
                 self.lacher_doucement(max(largeur, 20.0), 50, appuyer=(ip == incl_prise)); time.sleep(0.3); self.etape(p.monter(), 'la remontée'); p.repos()    # seul sur la table : ouverture large, rien à côté
-                o = seul(); arrive = (o['X'], o['Y']); e = math.hypot(arrive[0] - pt[0], arrive[1] - pt[1])
+                objs = self.regarder()
+                if not objs: time.sleep(1.0); objs = self.regarder()
+                if not objs:
+                    # HORS DE VUE : le pion vient d'être posé mais la caméra ne le voit pas (rond bleu du bord, hors de son champ ;
+                    # Nicolas, 29/11/2026 : « il le pose à gauche et il me dit qu'il n'y a plus d'objet »). Il est là où la pince
+                    # l'a laissé : elle y retourne, le reprend sans le voir, et continue avec le point suivant. Ce point-là
+                    # n'est pas appris (rien à mesurer), il est seulement signalé.
+                    hors_vue.append(pt); en_cours = None
+                    self.dire(f'   Je ne vois pas l\'objet posé en X {pt[0]:+.0f}, Y {pt[1]:.0f} : cet endroit est hors de la vue de la caméra. Je retourne le chercher là où je l\'ai laissé.')
+                    self.au_repos = False; self.ouvrir_a(min(OUVERTURE_MAX, max(largeur, 20.0) + 50))
+                    p.aller(*plan2); self.etape(p.prise is plan2[0], 'l\'approche'); self.etape(p.descendre(), 'la descente')
+                    tenu, larg2 = self.serrer(); self.etape(p.monter(), 'la remontée')
+                    if not tenu:
+                        self.ouvrir_a(OUVERTURE_MAX); p.repos()
+                        raise ErreurServo(f'je ne vois plus l\'objet et je ne l\'ai pas retrouvé là où je l\'ai posé (X {pt[0]:+.0f}, Y {pt[1]:.0f}) : il a dû tomber ou rouler')
+                    if not reste:                                 # c'était le dernier point : on le repose au même endroit
+                        p.aller(*plan2); self.etape(p.descendre(), 'la pose'); self.lacher_doucement(max(larg2, 20.0), 50); time.sleep(0.3); self.etape(p.monter(), 'la remontée'); p.repos(); break
+                    tenu_en_main = (pt, ip, larg2, vu_avant); continue
+                if len(objs) != 1: raise ErreurServo(f'pour apprendre la visée, il faut UN SEUL objet sur la table, j\'en vois {len(objs)}')
+                o = objs[0]; arrive = (o['X'], o['Y']); e = math.hypot(arrive[0] - pt[0], arrive[1] - pt[1])
                 if e > 90: raise ErreurServo(f'l\'objet est à {e:.0f} mm du point visé : il a roulé ou il est tombé. Rien n\'est enregistré pour ce point ; remets-le debout puis A.')
                 nouvelles = C.apprendre(nouvelles, arrive, q); erreurs.append(e); en_cours = None; rates = 0
                 # On n'apprend que la DISTANCE (plus près / plus loin). L'écart de côté n'est pas fiable : les mâchoires s'ouvrent
@@ -465,6 +501,7 @@ class Trieur(Poste):
                 self.dire(f'   Visé X {pt[0]:+.0f}, Y {pt[1]:.0f} → arrivé en X {arrive[0]:+.0f}, Y {arrive[1]:.0f} : {e:.0f} mm d\'écart ({C.en_clair(pt, arrive)}).')
         except ErreurServo as err: arret = str(err)
         self.visee_reste = list(reste) + ([en_cours] if en_cours and en_cours not in reste else [])
+        if hors_vue: self.dire('Endroit(s) que la caméra ne voit pas, donc non appris : ' + ', '.join(f'X {x:+.0f} Y {y:.0f}' for x, y in hors_vue) + '. Le bras y va avec la correction des points voisins.')
         # Arrêt en route (pion tombé, reflet, prise ratée, ESPACE) : ce qui est appris est GARDÉ, et le prochain A reprend aux points
         # restants (Nicolas, 27/11/2026 : « dès qu'il y a la moindre erreur ça s'arrête et il faut tout recommencer »).
         if not nouvelles:

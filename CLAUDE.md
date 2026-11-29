@@ -304,3 +304,8 @@ constants sans le vérifier). La commande `c 50` reste disponible mais ne devrai
 deux pions de réserve du même côté (ronds à 32° et 46°, 9 cm d'écart, posés un peu de travers → 6 cm) s'empêchaient d'être
 attrapés ; le message accusait la case à tort. Ronds bleus déplacés à **28° / 370 et 46° / 360** (11,5 cm d'écart, robuste à
 15 mm de travers) ; Câlin distingue maintenant « je n'arrive pas à attraper mon pion » de « case trop entourée ».
+
+**29/11/2026, apprentissage de la visée du morpion (touche A) : « il le pose à gauche et dit qu'il n'y a plus d'objet ».** Cause
+supposée (non vérifiée sur place) : le rond bleu du bord gauche est à la limite de ce que voit la caméra. `apprendre_visee`
+ne s'arrête plus : si le pion posé n'est pas vu, la pince retourne le prendre là où elle l'a laissé, signale l'endroit comme
+« hors de vue, non appris » et continue (essayé en simulation seulement). À demander si ça persiste : capture de l'écran à ce moment.
