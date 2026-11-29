@@ -280,3 +280,8 @@ premier restant tel quel. Points soulevés, sans réponse encore : les pièces i
 côté que le bras 1, pas en miroir → décider si le bras 2 est identique (deux bras « du même côté ») ou symétrique (tout réimprimer
 en miroir) ; servos : 9 STS3215 en tout, 6 sur le bras 1 → il en manque pour un bras 2 complet (5 + le STS3095) si on garde 2 pour
 le cou ; une carte de servos de plus (la 2e sert à la main) ; numéros 11 à 16 proposés ; programmes à adapter (un seul bras prévu).
+**Décisions de Nicolas (29/11/2026) : bras 2 IDENTIQUE au bras 1 pour l'instant (pièces déjà imprimées), commande de 4 STS3215 et
+d'une carte de servos.** Il regardait la « Waveshare ESP32 Servo Driver Expansion Board » (ESP32 + écran à bord, DC 6-12 V) :
+déconseillée, l'USB y parle à l'ESP32 et non directement aux servos, il faudrait un programme passerelle ; lui faire prendre la
+même « Bus Servo Adapter (A) » que ses deux cartes, qui marche telle quelle avec nos programmes. À rappeler : les 4 servos neufs
+portent le n° 1 → les numéroter UN PAR UN, seuls sur la carte (11 à 16 pour le bras 2) ; version 12 V (STS3215 « C001 / 12V »).
