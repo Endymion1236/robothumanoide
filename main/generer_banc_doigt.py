@@ -59,7 +59,7 @@ R_BASE = R_DISQUE + 0.15 + 1.3           # la poulie coiffe le disque du palonni
 SOUS_TETE = VIS_PAL - EP_DISQUE          # 4,9 : épaisseur de plastique sous la tête de la vis, pour que sa pointe s'arrête au ras du disque
 H_P0 = H_AXE - EP_DISQUE                 # dessous de la poulie = dessous du disque du palonnier
 H_P1 = H_AXE + SOUS_TETE                 # dessus de la base
-R_FOND, R_JOUE = 4.0, 5.5                # fond des gorges (Ø 8, comme conseillé le 25/11) et joues du tambour
+R_FOND, R_JOUE = 4.75, 6.25              # fond des gorges Ø 9,5 (Ø 8 avant le 29/11/2026) : le doigt corrigé demande 18,9 mm de fil au lieu de 16 ; à Ø 8 il aurait fallu 261° sur les 300 du servo
 GORGES = [(H_P1 + 1.0, H_P1 + 2.5), (H_P1 + 3.5, H_P1 + 5.0)]     # gorge « ferme » (côté servo), gorge « ouvre »
 H_P2 = H_P1 + 6.0                        # dessus du tambour
 H_FILS = (GORGES[0][1] + GORGES[1][0]) / 2                        # plan médian des deux gorges : il doit tomber dans le plan du doigt
@@ -68,7 +68,7 @@ LARGEUR_FENTE = 1.4
 # de mal à coincer les fils et même à comprendre comment faire »). Au-dessus du tambour, un chapeau évasé porte 2 vis M2,5 (celles
 # des servos, 5,3 mm sous tête) vissées directement dans le plastique : chaque fil remonte par sa fente, fait un tour sous la tête
 # de SA vis, on tire pour tendre et on serre. Plus de nœud : la tension se règle en desserrant la vis d'un quart de tour.
-R_CHAPEAU, H_CONE, H_PLAT = 9.5, 4.0, 3.0          # évasé à 45° (s'imprime sans support), puis 3 mm à plat pour les vis
+R_CHAPEAU, H_CONE, H_PLAT = 9.5, 3.25, 3.0          # évasé à 45° (s'imprime sans support), puis 3 mm à plat pour les vis
 H_P3 = H_P2 + H_CONE + H_PLAT                      # dessus du chapeau
 R_VIS_FIL, D_AVANT_TROU, P_AVANT_TROU = 6.3, 2.1, 6.0     # vis M2,5 des servos : avant-trou de 2,1 mm, 6 mm de profondeur
 DECAL_VIS_FIL = 50.0                               # chaque vis est à 50° de la fente de son fil
@@ -218,7 +218,13 @@ if __name__ == '__main__':
     r['fils'] = {'longueur libre (mm)': round(float(np.linalg.norm(fils()[0][1] - fils()[0][0])), 1),
                  'écart d\'angle à l\'entrée des canaux (°)': angles_fils, 'rayon d\'enroulement (mm)': R_FOND + 0.15}
     # 6. course et force
-    tirer = 16.0                                       # mm de fil à tirer pour plier le doigt à fond (generer_doigt.py)
+    # mm de fil à tirer pour plier le doigt à fond : le fil du bas va en ligne droite de la bouche du canal d'avant (7,6 mm derrière
+    # l'axe) à celle du canal suivant (A_BAS devant l'axe) ; on additionne le raccourcissement de cette corde aux 3 charnières.
+    def corde(th):
+        t = math.radians(-th); x, z = D.A_BAS, -D.Z_FIL
+        return math.hypot(-7.6 - (x * math.cos(t) - z * math.sin(t)), -D.Z_FIL - (x * math.sin(t) + z * math.cos(t)))
+    tirer = 3 * (corde(0) - corde(D.PLI_MAX))
+    r['fil_a_tirer_mm'] = round(tirer, 1)
     tour = math.degrees(tirer / (R_FOND + 0.15))
     assert tour < 270, f'il faudrait tourner le servo de {tour:.0f}° (le SCS0009 en fait environ 300)'
     r['course_servo_deg'] = f'{tour:.0f}° pour plier le doigt à fond (le SCS0009 tourne d\'environ 300°)'

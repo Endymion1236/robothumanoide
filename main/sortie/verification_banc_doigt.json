@@ -7,15 +7,16 @@
  "fils": {
   "longueur libre (mm)": 34.2,
   "écart d'angle à l'entrée des canaux (°)": [
-   2.3,
-   2.3
+   3.0,
+   3.0
   ],
-  "rayon d'enroulement (mm)": 4.15
+  "rayon d'enroulement (mm)": 4.9
  },
- "course_servo_deg": "221° pour plier le doigt à fond (le SCS0009 tourne d'environ 300°)",
+ "fil_a_tirer_mm": 18.9,
+ "course_servo_deg": "222° pour plier le doigt à fond (le SCS0009 tourne d'environ 300°)",
  "force_dans_le_fil_N": {
-  "au blocage (fiche revendeur)": 54.0,
-  "en usage (un tiers)": 18.0
+  "au blocage (fiche revendeur)": 46.0,
+  "en usage (un tiers)": 15.0
  },
  "visserie": {
   "base du doigt sur la console": "2 vis M3 × 10 + 2 rondelles imprimées de 2 mm + 2 inserts M3",
@@ -28,7 +29,7 @@
   "banc": 25.1,
   "console": 7.3,
   "étrier": 2.9,
-  "poulie": 4.2
+  "poulie": 4.3
  },
  "stl": [
   "banc_doigt_platine.stl",

@@ -19,7 +19,7 @@ from doigt_servo import ErreurDoigt, pas, degres
 REGLAGES = Path(__file__).with_name('doigts.json')
 RECUL = 3.0                                # degrés : on s'arrête un peu avant chaque butée trouvée
 CHARGE_CONTACT = 350                       # sur 1000 : en apprenant la course, au-delà c'est la butée du doigt
-COURSE_ATTENDUE = 221.0                    # degrés, par le calcul (generer_banc_doigt.py) ; jamais plus de 260 accepté
+COURSE_ATTENDUE = 221.0                    # degrés, par le calcul (generer_banc_doigt.py, doigt et poulie du 29/11/2026) ; jamais plus de 260 accepté
 
 def lire_reglages():
     try: return {int(k): v for k, v in json.loads(REGLAGES.read_text(encoding='utf-8')).items()}

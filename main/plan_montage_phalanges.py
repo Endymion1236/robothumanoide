@@ -133,7 +133,7 @@ def e6(fig):
         'Coupe ce qui dépasse à 3 mm du nœud.', 'Tire doucement les deux fils côté base, ensemble : le nœud rentre dans le puits et s\'y arrête (les canaux sont trop fins pour lui).',
         'Doigt tendu, les deux fils légèrement tendus : dépose UNE petite goutte de colle sur le nœud, par la bouche du puits. Laisse sécher 5 minutes sans bouger.',
         'Essai : tire le fil du DESSOUS, le doigt se ferme. Tire le fil du DESSUS (marqué), il se rouvre jusqu\'aux butées.',
-        'Il faut tirer environ 16 mm de fil pour fermer à fond. Dis-moi dans quel ordre plient les phalanges et s\'il faut forcer.'],
+        'Il faut tirer environ 19 mm de fil pour fermer à fond (phalanges du 29/11/2026 : le fil du dessous passe à l\'air libre SOUS chaque charnière, celui du dessus dans une gorge sur le dos). Dis-moi dans quel ordre plient les phalanges et s\'il faut forcer.'],
        'Très peu de colle : si elle coule dans un canal, le fil y reste collé et le doigt est bloqué. Sans colle, le nœud se promène de 7 mm dans le puits : le doigt aurait du jeu.',
        [(C['ferme'], 'fil du dessous : FERME'), (C['ouvre'], 'fil du dessus : OUVRE'), (C['noeud'], 'le nœud')])
 def e7(fig):

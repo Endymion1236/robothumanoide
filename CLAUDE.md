@@ -291,3 +291,11 @@ portent le n° 1 → les numéroter UN PAR UN, seuls sur la carte (11 à 16 pour
 « tendu » est à 1000, tout près de la fin de course du servo (recentrer les fils) ; Nicolas : « pas assez enroulé en p ». Le seuil
 de butée de l'apprentissage (35 %) est sans doute dépassé par le frottement en 5 V : commande **`c 50`** ajoutée (seuil réglable,
 20 à 80 %), essayée sur le servo simulé seulement.
+
+**29/11/2026, doigt : défaut de dessin trouvé et corrigé.** Nicolas : fils détachés, le doigt plie à 90° à la main mais à 45° en
+tirant le fil du bas ; « la deuxième phalange se redresse un petit peu ». Cause (calcul) : le tunnel droit du fil du bas dans la
+languette inversait le bras de levier au-delà de 20° ; et les deux fils ne bougeaient pas d'autant. Phalanges refaites (bouche du
+canal du bas 3 mm DEVANT l'axe, gorge de rayon 4,2 pour le fil du haut : 6,31 / 6,33 mm par charnière) ; il faut 18,9 mm de fil →
+poulie du servo à fond Ø 9,5 (222°). **À réimprimer : les 3 phalanges et la poulie** ; base et banc inchangés. Leçon : vérifier
+le bras de levier d'un fil sur TOUTE la course, des deux côtés, avant de proposer un doigt (le premier calcul supposait 3,6 mm
+constants sans le vérifier). La commande `c 50` reste disponible mais ne devrait plus être nécessaire.

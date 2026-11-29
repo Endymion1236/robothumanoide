@@ -91,6 +91,19 @@ de tour. Deux encoches laissent passer le tournevis vers les vis du palonnier. P
 360° sans rien toucher (calcul). Aperçu : `sortie/apercu_poulie_chapeau.png`. **Prototype, à réimprimer : `banc_doigt_poulie.stl`.**
 Autre cause de l'échec : le servo était resté en bout de course (position 1002) au lieu du milieu : commande `m` AVANT de monter les fils.
 
+**Passage des fils refait dans les 3 phalanges (29/11/2026)** : premier doigt monté par Nicolas, il plie à 90° à la main mais à 45°
+seulement en tirant le fil du dessous, fils détachés de la poulie, et « la deuxième phalange se redresse un petit peu ». Cause, trouvée
+par le calcul : le fil du dessous traversait la languette dans un tunnel droit dont l'entrée remonte derrière l'axe quand le doigt
+plie ; son bras de levier tombait à zéro vers 20° puis s'inversait (−4,9 mm à 85°). Et les deux fils ne bougeaient pas d'autant
+(2 à 5 mm pris en bas, 7,5 mm à rendre en haut par charnière) : celui du dessus retenait le doigt.
+Correction (`generer_doigt.py`) : sous l'axe, la languette est dégagée dans le plan des fils et le canal du dessous ne commence
+que **3 mm devant l'axe** (le fil saute en ligne droite d'un canal à l'autre) ; le fil du dessus s'enroule dans une **gorge de
+rayon 4,2** sur le dos de la languette. Résultat du calcul : 6,31 mm pris et 6,33 mm rendus par charnière de 85°, écart de 0,14 mm
+au plus sur toute la course, bras de levier du fil du dessous de 3,1 à 4,7 mm ; aucun fil ne traverse de plastique de 0 à 85°.
+Il faut maintenant **18,9 mm de fil** (16 avant) : la poulie du servo passe à un fond de **Ø 9,5** (Ø 8), soit 222° de servo.
+Aperçu en coupe : `sortie/apercu_charniere_fils.png`. **À réimprimer : `doigt_phalange_1/2/3.stl` et `banc_doigt_poulie.stl`**
+(la base du doigt et le banc ne changent pas). Prototype : vérifié par le calcul, jamais monté.
+
 **À vérifier par Nicolas AVANT d'imprimer** :
 1. une vis fournie (Ø 1,3) se visse-t-elle dans un des deux trous les plus écartés du palonnier rond (trous de 0,7) ? Sinon, les
    agrandir avec une aiguille chauffée ou un foret de 1 mm ;

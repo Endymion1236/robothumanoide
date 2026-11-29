@@ -34,10 +34,26 @@ def plier(m, angle, x_axe): return m.translate((-x_axe, 0, 0)).rotate((0, angle,
 
 R_L = R - BAISSE                          # rayon de la languette autour de l'axe : elle tourne SOUS le pont de butée
 
+# ---- Passage des fils dans la languette (refait le 29/11/2026 après le premier essai réel) ----
+# Avant, chaque fil traversait la languette dans un tunnel droit. Pour le fil du BAS c'était faux : en pliant, l'entrée de ce tunnel
+# remonte derrière l'axe, le bras de levier tombe à zéro vers 20° puis s'inverse (−4,9 mm à 85°). Chez Nicolas : les phalanges ne
+# pliaient qu'à 45° en tirant le fil (90° à la main), « la deuxième se redresse un petit peu », et le fil du haut, qui devait
+# rendre 7,5 mm par charnière quand celui du bas n'en prenait que 2 à 5, retenait le doigt.
+# Maintenant : le fil du bas saute en ligne droite de la bouche du canal de la phalange d'avant (7,6 mm derrière l'axe) à la bouche
+# du canal de celle-ci, placée DEVANT l'axe (A_BAS) ; le fil du haut s'enroule sur le dos de la languette dans une gorge (R_GORGE).
+# Ces deux cotes sont choisies pour que les deux fils bougent d'autant : 6,31 et 6,33 mm par charnière de 85°, écart de 0,14 mm au
+# plus sur toute la course ; bras de levier du fil du bas : 3,1 à 4,7 mm, toujours dans le bon sens.
+A_BAS = 3.0                               # bouche du canal du bas : 3 mm DEVANT l'axe
+R_GORGE = 4.2                             # fond de la gorge du fil du haut, autour de l'axe
+L_GORGE, Z_DEGAGE = 1.8, 2.7              # largeur des gorges (fil de 0,28) ; sous l'axe, tout est dégagé en dessous de z = −2,7
 def languette():
-    """Bout arrière d'une phalange : une languette arrondie autour de l'axe (x = 0), dont le dessus est plat et abaissé."""
-    e = EP_LANGUETTE / 2
+    """Bout arrière d'une phalange : une languette arrondie autour de l'axe (x = 0), dont le dessus est plat et abaissé, avec dans
+    le plan des fils (au milieu, 1,8 mm de large) le dégagement du fil du bas et la gorge du fil du haut."""
+    e, g = EP_LANGUETTE / 2, L_GORGE / 2
     m = cyl_y(0, 0, -e, e, 2 * R_L, 64) + box(0, -e, -R, R + 1.0, e, R_L)
+    m -= box(-R_L - 1.5, -g, -R - 1, A_BAS, g, -Z_DEGAGE)                                            # fil du bas : libre sous l'axe, jusqu'à sa bouche
+    m -= box(A_BAS - 0.1, -g, -R - 1, A_BAS + 1.0, g, -Z_FIL - D_FIL / 2 + 0.2)                      # lèvre du bas de la bouche adoucie : doigt plié, le fil y arrive par-dessous
+    m -= box(-R_L - 1.5, -g, -Z_DEGAGE, -1.9, g, R + 1) - cyl_y(0, 0, -e, e, 2 * R_GORGE, 64)         # fil du haut : gorge sur le dos, derrière l'axe
     return m - cyl_y(0, 0, -e - 1, e + 1, D_AXE_LIBRE, 32)
 
 def fourche(x):
@@ -50,19 +66,21 @@ def fourche(x):
     fente -= box(x + 0.5, -e - 1, R_L + 0.15, x + 3.5, e + 1, R + 1)               # le pont de butée
     return m - fente - cyl_y(x, 0, -LARGEUR / 2 - 1, LARGEUR / 2 + 1, D_AXE_SERRE, 32)
 
-def canaux(m, x0, x1):
-    for s in (1, -1): m -= cyl_x(x0 - 1, x1 + 1, 0, s * Z_FIL, D_FIL)
-    return m
+def canaux(m, x0, x1, bas_depuis=None):
+    """Les deux canaux des fils. bas_depuis : le canal du BAS ne commence qu'à cette abscisse (dans une phalange : A_BAS, devant
+    l'axe ; le tunnel droit d'avant est supprimé)."""
+    m -= cyl_x(x0 - 1, x1 + 1, 0, Z_FIL, D_FIL)
+    return m - cyl_x((x0 if bas_depuis is None else bas_depuis) - 1, x1 + 1, 0, -Z_FIL, D_FIL)
 
 def phalange(L, dernier=False):
     corps0, corps1 = R + 1.0, (L - R * 0.6 if dernier else L - R - 3)
     m = languette() + box(corps0, -LARGEUR / 2, -R, corps1, LARGEUR / 2, R)
     if dernier:
         m += cyl_y(L - R * 0.6, 0, -LARGEUR / 2, LARGEUR / 2, 2 * R, 64) ^ box(corps1, -LARGEUR / 2, -R, L + R, LARGEUR / 2, R)   # bout arrondi
-        m = canaux(m, -R - 1, L - 9.0)
+        m = canaux(m, -R - 1, L - 9.0, bas_depuis=A_BAS + 1)
         m -= cyl_z(L - 9.0, 0, -R - 1, R + 1, 2.6)                                 # puits vertical : les deux fils s'y rejoignent et s'y nouent
     else:
-        m = canaux(m + fourche(L), -R - 1, L + R + 2)
+        m = canaux(m + fourche(L), -R - 1, L + R + 2, bas_depuis=A_BAS + 1)
     return m
 
 def base():
