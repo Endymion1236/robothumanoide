@@ -275,3 +275,8 @@ est, sans rechange). Deuxième bras : socle identique avec PLATEAU EN MIROIR à 
 **29/11/2026 : le bâti de l'épaule STS3095 est imprimé** (Nicolas). Bride : pas dit. Conseil donné : essai à blanc sur la table (berceau
 sur le mur du bâti, servo, bras) SANS démonter le bras actuel, qui sert au morpion ; le remplacement se fera quand le bloc 12 V
 de 10 A sera là, et il imposera `DECALAGE_BRAS` = −61,5 puis une nouvelle visée.
+**Précision de Nicolas (29/11/2026) : l'épaule STS3095 imprimée est pour le DEUXIÈME bras ; il veut les deux bras en parallèle**, le
+premier restant tel quel. Points soulevés, sans réponse encore : les pièces imprimées (bâti, berceau, deux moitiés) sont du MÊME
+côté que le bras 1, pas en miroir → décider si le bras 2 est identique (deux bras « du même côté ») ou symétrique (tout réimprimer
+en miroir) ; servos : 9 STS3215 en tout, 6 sur le bras 1 → il en manque pour un bras 2 complet (5 + le STS3095) si on garde 2 pour
+le cou ; une carte de servos de plus (la 2e sert à la main) ; numéros 11 à 16 proposés ; programmes à adapter (un seul bras prévu).
