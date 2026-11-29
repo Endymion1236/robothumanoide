@@ -309,3 +309,10 @@ attrapés ; le message accusait la case à tort. Ronds bleus déplacés à **28�
 supposée (non vérifiée sur place) : le rond bleu du bord gauche est à la limite de ce que voit la caméra. `apprendre_visee`
 ne s'arrête plus : si le pion posé n'est pas vu, la pince retourne le prendre là où elle l'a laissé, signale l'endroit comme
 « hors de vue, non appris » et continue (essayé en simulation seulement). À demander si ça persiste : capture de l'écran à ce moment.
+**Suite (journal de Nicolas, 29/11/2026)** : la reprise à l'aveugle a marché sur le vrai bras. Deux défauts vus : (1) arrêt avec
+« les 3 points restants ne sont pas atteignables d'ici » (pince à la verticale, points du fond à 60°) → `apprendre_visee` repasse
+par un point déjà appris qui rapproche de la bonne inclinaison (« relais ») ; (2) pions posés 20 à 35 mm à GAUCHE ; le socle n'a
+pas de jeu (« il bouge mais ça résiste »), et Nicolas voit : « il s'écarte, rebascule un peu à gauche et repose le pion vers la
+gauche ». Cause supposée : le bras appuyé sur le pion se détend à l'ouverture ; et le décalage de 6 mm à droite était refusé en
+silence après un appui (garde de table). Corrigé : appui relâché de 4 mm avant d'ouvrir (`RELACHE_APPUI`), décalage rétabli.
+Essayé en simulation seulement : à confirmer sur le bras ; si ça ne suffit pas, essayer APPUI 6 puis 0 dans `mes_reglages.txt`.

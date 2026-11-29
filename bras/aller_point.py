@@ -134,7 +134,7 @@ class Pointeur:
         try: return self.descendre_au_contact(x, y, pas_mm=3.0, plancher=22.0 - mm, d_un_trait=22.0 - min(mm, 6.0), rester=True)[0]      # mm : descente totale au plus (--appui)
         except ErreurServo: return False
 
-    def monter_droit(self, hauteur=40.0, marche=20.0, decale=0.0):
+    def monter_droit(self, hauteur=40.0, marche=20.0, decale=0.0, relache=0.0):
         """Après avoir lâché un objet : la pince monte À LA VERTICALE de `hauteur` mm, sans changer d'inclinaison, avant la remontée
         habituelle. Celle-ci n'est pas verticale (épaule, coude et poignet tournent chacun vers leur angle d'arrivée, et quand le
         bras a fléchi l'épaule se relève d'abord SEULE de 15° : la pince avance alors de 3 cm en penchant) : une mâchoire
@@ -147,11 +147,20 @@ class Pointeur:
         if not self.prise: return False
         x, y, z, incl = G.ou_est_la_pince(**{k: self.prise[k] for k in ('socle', 'epaule', 'coude', 'flexion')}, hauteur_epaule=c.hauteur)
         def poser(a, nom, avec_socle=False):
+            # La garde de la table ne compte pas ici : on part d'où la pince EST déjà et on ne fait que monter. Après l'appui du pion
+            # (pince à 10 mm de la table par le calcul), cette garde refusait le décalage de côté sans le dire : la mâchoire fixe
+            # restait contre le pion (journal de Nicolas du 29/11/2026 : aucune ligne « Pince décalée » après un appui).
             try: c._verifier(a['epaule'], a['coude'], a['flexion'])
-            except ErreurServo: return False
+            except ErreurServo as err:
+                if 'table' not in str(err): return False
             ordres = [(c.epaule, E.position(a['epaule'], c.haut)), (c.coude, MILIEU + c.sc * pas(a['coude'])), (c.flexion, MILIEU + c.sf * pas(a['flexion']))]
             return c._bouger(([(c.socle, MILIEU + pas(a['socle']))] if avec_socle else []) + ordres, nom)
         fait, socle = False, self.prise['socle']
+        if relache >= 0.5:                                                            # on ne fait que relâcher l'appui : la pince reste là, pour s'ouvrir
+            try: a = G.angles_pour(x, y, z + relache, c.hauteur, incl)
+            except G.HorsDePortee: return False
+            if abs(a['socle'] - socle) > 1.0 or not poser(a, f'Appui relâché de {relache:.0f} mm'): return False
+            self.prise = dict(a, socle=socle); self.vider(); return True
         if abs(decale) >= 0.5 and abs(c._roulis()) <= 15:
             R = math.hypot(x, y); xd, yd = x + decale * y / R, y - decale * x / R        # vers la droite de la pince, vue de derrière
             try:

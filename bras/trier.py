@@ -41,6 +41,7 @@ ECART_DEPOT = 50.0                                                # mm entre deu
 # retombe droit tout seul (il ne bascule qu'au-delà de 23° pour la barre, 25° pour le petit rond, par le calcul).
 ECART_INCL = 15.0
 DECALE_LACHER = 6.0                                               # mm : après un lâcher, la pince se décale vers sa droite avant de monter (--decale ; 0 = non)
+RELACHE_APPUI = 4.0             # mm : après avoir appuyé le pion sur la table, la pince remonte d'autant avant de s'ouvrir (bras détendu)
 LEVE_PENCHE = 13.0                                                # mm : 32 (demi-longueur de la barre) × sin 15° + 5 de marge
 # Points où le bras pose l'objet pour apprendre sa visée (touche A) : devant le socle, entre les marqueurs.
 POINTS_VISEE = [(float(x), float(y)) for y in (250, 290, 330, 370, 410, 445) for x in (-110, 0, 110)]
@@ -419,6 +420,7 @@ class Trieur(Poste):
         arret, en_cours = None, None
         tenu_en_main = None      # (point où le pion a été repris sans être vu, inclinaison, largeur) : voir « hors de vue » plus bas
         hors_vue = []; vu_avant = None
+        faits, relais_pris = [], []     # points déjà appris ; ceux qui ont servi d'étape (voir « relais » plus bas)
         try:
             while reste:
                 # Pour PRENDRE, on se sert tout de suite de ce qui vient d'être appris : le pion est exactement là où la pince l'a posé,
@@ -450,6 +452,21 @@ class Trieur(Poste):
                         if retour: self.dire('   Je le ramène là où je le voyais, pour continuer.')
                         p.aller(*(retour or plan2)); self.etape(p.descendre(), 'la pose'); self.lacher_doucement(max(tenu_en_main[2], 20.0), 50); time.sleep(0.3); self.etape(p.monter(), 'la remontée'); p.repos()
                         if retour: tenu_en_main = None; o = seul(); continue
+                    else:
+                        # RELAIS. Les points restants demandent une pince bien plus (ou bien moins) inclinée qu'ici : on ne peut pas y
+                        # aller d'un coup (15° d'écart au plus, objet en main). Au lieu d'abandonner (Nicolas, 29/11/2026 : « les 3
+                        # points restants ne sont pas atteignables d'ici »), on repasse par un point déjà appris dont l'inclinaison
+                        # rapproche de celle des points restants, et on repart de là.
+                        def incl_de(pt_):
+                            try: return G.choisir_inclinaison(*C.corriger(*pt_, self.corrections), h)[0]
+                            except G.HorsDePortee: return None
+                        cibles = [i for i in map(incl_de, reste) if i is not None]
+                        etapes = [(min(abs(incl_de(m) - i) for i in cibles), m) for m in faits if m not in relais_pris and incl_de(m) is not None
+                                  and abs(incl_de(m) - incl_o) <= ECART_INCL] if cibles else []
+                        etapes = [e_ for e_ in etapes if e_[0] < min(abs(incl_o - i) for i in cibles)]
+                        if etapes:
+                            m = min(etapes)[1]; relais_pris.append(m); reste.append(m)
+                            self.dire(f'   Les points restants demandent une autre inclinaison de pince : je repasse d\'abord par X {m[0]:+.0f}, Y {m[1]:.0f}.'); continue
                     self.dire(f'   Les {len(reste)} points restants ne sont pas atteignables d\'ici : je m\'arrête là.'); break
                 _, _, pt, q, ip = min(cands); reste.remove(pt); k += 1; en_cours = pt
                 if tenu_en_main:
@@ -491,7 +508,7 @@ class Trieur(Poste):
                 if len(objs) != 1: raise ErreurServo(f'pour apprendre la visée, il faut UN SEUL objet sur la table, j\'en vois {len(objs)}')
                 o = objs[0]; arrive = (o['X'], o['Y']); e = math.hypot(arrive[0] - pt[0], arrive[1] - pt[1])
                 if e > 90: raise ErreurServo(f'l\'objet est à {e:.0f} mm du point visé : il a roulé ou il est tombé. Rien n\'est enregistré pour ce point ; remets-le debout puis A.')
-                nouvelles = C.apprendre(nouvelles, arrive, q); erreurs.append(e); en_cours = None; rates = 0
+                nouvelles = C.apprendre(nouvelles, arrive, q); erreurs.append(e); en_cours = None; rates = 0; faits.append(pt)
                 # On n'apprend que la DISTANCE (plus près / plus loin). L'écart de côté n'est pas fiable : les mâchoires s'ouvrent
                 # justement de côté, et un pion léger qui suit une mâchoire de 2 cm au lâcher était appris comme une erreur de
                 # visée de 2 cm ; la pince visait ensuite à gauche et sa mâchoire de droite frôlait le pion (fichier de
@@ -696,7 +713,13 @@ class Trieur(Poste):
         monte tout droit. L'ouverture lente en deux temps, essayée le 27/11/2026, était pire : le pion, léger, restait collé au
         tapis de la mâchoire de droite et la suivait (apprentissage de Nicolas : tous les pions posés 4 à 6 cm trop à droite,
         puis couchés). Ouverte vite, la mâchoire se décolle du pion avant qu'il ait bougé."""
-        if appuyer: self.p.appuyer(getattr(self, 'appui', 12.0))                                # l'objet appuyé sur la table ne suit pas la mâchoire qui s'ouvre
+        if appuyer:
+            self.p.appuyer(getattr(self, 'appui', 12.0))                                        # l'objet appuyé sur la table ne suit pas la mâchoire qui s'ouvre
+            # Puis on relâche l'appui de 4 mm AVANT d'ouvrir : le bras, appuyé sur le pion, est bandé comme un ressort (il est
+            # décalé de 5 cm de l'axe du socle : appuyer le tord de côté). À l'ouverture il se détendait vers la gauche et sa
+            # mâchoire fixe poussait le pion (Nicolas, 29/11/2026 : « il s'écarte, rebascule un peu à gauche et repose le pion
+            # vers la gauche » ; 20 à 35 mm d'écart à gauche dans son journal). Le pion, lui, reste posé : il a glissé entre les mâchoires.
+            self.p.monter_droit(relache=RELACHE_APPUI)
         self.ouvrir_a(largeur + marge)
         time.sleep(0.2); self.p.monter_droit(decale=getattr(self, 'decale_lacher', DECALE_LACHER) if decale is None else decale)                    # puis tout droit vers le haut, avant la remontée habituelle (qui part en biais)
 
