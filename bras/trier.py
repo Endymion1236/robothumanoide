@@ -438,10 +438,17 @@ class Trieur(Poste):
                     q = C.corriger(*pt, self.corrections)
                     try:
                         ip = G.choisir_inclinaison(*q, h)[0]
-                        if abs(ip - incl_o) > ECART_INCL:           # trop d'écart : on le pose là-bas avec l'inclinaison de la prise, si elle y passe
-                            G.prise_et_approche(*q, h, incl_o, 0.0); ip = incl_o; rang = 2
+                        if ip == incl_o: rang = 0; G.prise_et_approche(*q, h, ip, 0.0)
                         else:
-                            rang = int(ip != incl_o); G.prise_et_approche(*q, h, ip, 0.0 if ip == incl_o else LEVE_PENCHE)
+                            # Autre inclinaison là-bas. D'abord : le poser avec l'inclinaison de la PRISE, si elle y passe (le pion
+                            # reste droit). Sinon, à 15° d'écart au plus, pince à l'inclinaison de là-bas et lâcher un peu plus haut.
+                            # Avant le 30/11/2026 la première façon n'était essayée qu'au-delà de 15° d'écart : avec 15° pile et
+                            # un lâcher surélevé impossible, il ne restait aucun point (« les 10 points restants ne sont pas
+                            # atteignables d'ici », 2e apprentissage de Nicolas).
+                            try: G.prise_et_approche(*q, h, incl_o, 0.0); ip = incl_o; rang = 1
+                            except G.HorsDePortee:
+                                if abs(ip - incl_o) > ECART_INCL: raise
+                                G.prise_et_approche(*q, h, ip, LEVE_PENCHE); rang = 2
                         cands.append((rang, abs(math.hypot(*pt) - math.hypot(*depuis)), pt, q, ip))
                     except G.HorsDePortee: continue
                 if not cands:

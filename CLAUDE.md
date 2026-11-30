@@ -359,3 +359,9 @@ console.** Conséquences : le « 13,6 mm » (cloison → milieu du doigt) ne dit
 (épaisseur de la console) et plus près de la poulie que prévu, donc les fils partaient aussi en biais en hauteur : les essais au
 moteur du 28-29/11 (course de 113° puis 200°) sont à refaire avec la console avant d'en tirer quoi que ce soit. La mesure du
 tambour (21,6 mm) ne dépend pas du doigt : la correction de 5,1 mm et la nouvelle console restent valables.
+**30/11/2026, essai de Nicolas (morpion, touche A)** : 1re passe complète, 13 points, écart moyen 18 mm, surtout « plus près » (15 à
+26 mm) ; 2e passe, avec la visée tout juste apprise : **8, 7, 7 et 1 mm**, côté 2 à 6 mm : le lâcher (appui relâché de 4 mm +
+décalage de 6 mm) ne repousse plus le pion à gauche sur ces poses. Le rond extérieur gauche (X −266, Y 257) n'a pas été vu à la
+1re passe (pion sans doute posé hors champ avec l'ancienne visée : à revoir à la prochaine passe, ne rien changer avant).
+Défaut trouvé : la 2e passe s'est arrêtée après 4 points (« les 10 points restants ne sont pas atteignables ») → dans
+`apprendre_visee`, la pose à l'inclinaison de la prise est maintenant essayée d'abord pour tout point (simulation seulement).
