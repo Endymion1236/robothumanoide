@@ -433,3 +433,7 @@ position à `OB.geste_libre`, qui parcourt des segments → aucun contrôle, mar
 hautes » : `Joueur.obstacles` donne aux pièces de Nicolas la hauteur `HAUTEUR_ADVERSE` (réglage, 60 mm par défaut : hauteur réelle
 à faire mesurer). Idée de Nicolas : espacer les cases ; pas fait : la rangée du fond est en limite de portée, seul un élargissement
 de côté est envisageable, à calculer avec son `correction_point.json` (mon essai de calcul sans ce fichier n'était pas fiable).
+**Mesuré par Nicolas (30/11/2026) : ses pièces de morpion font 60 mm de haut** (les pions de Câlin : 40) → `HAUTEUR_ADVERSE = 60`,
+la valeur par défaut est la bonne. Impression des phalanges corrigées (capture PrusaSlicer) : couchées sur le flanc, avec un
+support sous la languette (elle est à 4,5 mm du plateau) ; `main/LISEZ-MOI.md` disait à tort « sans support », corrigé. La fente
+entre les oreilles s'imprime en pont, sans support avec le réglage « sur le plateau uniquement » : à contrôler à la main.

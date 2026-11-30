@@ -14,7 +14,7 @@ n'est pas encore reçu ni mesuré.
 | `doigt_base.stl` | base du doigt, 2 pattes pour la visser sur une planchette |
 | `doigt_phalange_1.stl`, `_2`, `_3` | les trois phalanges (30, 22 et 18 mm d'axe en axe) |
 
-Doigt de 73 mm, 14 × 14 mm de section, 23 g. Les phalanges s'impriment couchées sur le flanc, sans support.
+Doigt de 73 mm, 14 × 14 mm de section, 23 g. Les phalanges s'impriment couchées sur le flanc (trous des axes à la verticale). Il FAUT un support sous la languette, qui est à 4,5 mm au-dessus du plateau (« supports sur le plateau uniquement » suffit) ; la fente entre les deux oreilles (5,5 mm) s'imprime en pont : vérifier après impression que la languette voisine y glisse librement.
 
 ## Ce qu'il faut en plus
 
