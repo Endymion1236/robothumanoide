@@ -335,3 +335,7 @@ socle : 2,5 mm de plastique sous la tête au dessin, donc une M2,5 × 6 donnerai
 faut d'abord MESURER la profondeur de filet du palonnier du STS3215 (jamais mesurée : trous traversants ? épaisseur du disque ?)
 pour qu'une vis ne touche pas le boîtier du servo dessous. Vérifier aussi à réception la longueur réelle sous tête et que la
 tête entre dans le creux du moyeu.
+Suite (Nicolas, 30/11/2026, 2e photo) : **palonnier à fond, moyeu côté servo, servo plaqué contre la cloison** : le montage est
+conforme, l'écart vient d'une cote du dessin (les versions successives du générateur ont toutes la même hauteur de gorges : pas un
+mélange de versions). Les photos ne permettent pas de dire si c'est le doigt ou la poulie qui est mal placé. Demandé, au pied à
+coulisse, depuis la face de la cloison côté poulie : → milieu du doigt et → milieu du tambour à fils (15,3 mm au dessin pour les deux).
