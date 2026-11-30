@@ -373,3 +373,7 @@ socle bouge gauche droite mais ça résiste » : j'avais conclu à tort « pas d
 seulement). La vraie réparation est mécanique : à localiser (vis M2,5 du moyeu, trous ovalisés, jeu propre du servo) ; demander
 de combien de mm la pince bouge de côté à la main, courant branché. Les écarts en distance restent de 5 à 17 mm « plus près ».
 Leçon : analyser les écarts en ANGLE et selon le sens d'arrivée du socle, pas seulement en X/Y.
+**30/11/2026, Nicolas : « quand le bras part en avant, le bâti bouge un petit peu, il tremble un peu vers l'avant ».** Jeu en BASCULE
+(en plus du jeu en rotation) ; pas encore localisé : bâti de l'épaule sur le plateau (4 vis), plateau sur ses 2 roulements 6807,
+moyeu sur le palonnier, ou socle sur la table (serre-joint). Demandé : poser un doigt à cheval sur chaque jonction pendant que le
+bras avance. Ne rien redessiner avant de savoir laquelle bouge.

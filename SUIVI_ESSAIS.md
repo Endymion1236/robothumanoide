@@ -40,6 +40,7 @@ Si M4 rate : essayer `APPUI 6`, puis `APPUI 0`, dans `mes_reglages.txt`, une val
 | S1 | 27/11 : les vis du moyeu (5,3 mm sous tête) se desserrent | Vis trop courtes, vibrations | Aucun pour l'instant | Contrôler le serrage avant chaque séance ; frein-filet sur le métal du palonnier, pas sur le plastique | ouvert : coffret M2,5 × 4 à 25 commandé le 30/11 (pas reçu) ; avant de choisir la longueur, mesurer la profondeur de filet du palonnier (2,5 mm de plastique sous la tête au dessin) |
 | S2 | 24/11 : au niveau, 1,8° d'écart à l'épaule, 1,2° à la rotation du poignet | Ancien berceau à parois basses ; manchon désaxé sur la fourche | Aucun | Remesurer au niveau, deux fois, pour voir si la mesure se répète | ouvert |
 | S3 | Jamais mesuré : hauteur réelle de l'axe de l'épaule au-dessus de la table (179 mm par le calcul) | — | — | Mesurer au réglet, bras monté | à mesurer |
+| S4 | 30/11 : « quand le bras part en avant, le bâti bouge un petit peu, il tremble un peu vers l'avant » | Jeu en bascule : bâti sur le plateau, plateau sur ses roulements, ou socle sur la table | Aucun | Localiser : un doigt à cheval sur chaque jonction pendant que le bras avance ; dire laquelle bouge | à localiser |
 
 ## Doigt
 
