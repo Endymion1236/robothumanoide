@@ -346,3 +346,11 @@ cloison d'environ 11 mm jusqu'au disque blanc contre 6,2 au dessin**. Cause prob
 interprétation fausse. Demandé sur un servo de RECHANGE avec son palonnier rond monté à fond : dessous des pattes → face extérieure
 du disque (7,4 au dessin) ; dessous du boîtier → face extérieure du disque (24,4 au dessin). Correction prévue ensuite : cotes du
 servo dans `main/generer_banc_doigt.py`, creux de la poulie agrandi, et nouvelle console (doigt déplacé) plutôt qu'un nouveau banc.
+**Mesuré par Nicolas le 30/11/2026 sur le banc monté, depuis la face de la cloison (pied à coulisse, mâchoires tenues au-dessus des
+pièces : ± 1 mm) : milieu du doigt 13,6 mm ; milieu du tambour à fils 21,6 mm** (15,3 au dessin pour les deux). Déduit (pas une mesure
+directe) : face extérieure du disque du palonnier à 12,5 mm du dessous des pattes (7,4 au dessin), soit le disque à 29,5 mm du
+dessous du boîtier. **Corrigé dans `main/generer_banc_doigt.py`** (`PATTES_AU_DISQUE = 12.5`) : creux de la poulie Ø 18,3 (0,4 de jeu
+au rayon), plan du doigt déplacé de 5,1 mm (20,4 mm de la cloison) par une NOUVELLE CONSOLE à trous oblongs (réglage ± 3 mm, pour
+absorber l'incertitude des mesures) ; banc, étrier, rondelles et doigt inchangés (volumes identiques, vérifié). À réimprimer :
+`banc_doigt_poulie.stl` et `banc_doigt_console.stl`. Leçon : pour un servo, demander la cote TOTALE « appui → face du palonnier
+monté », pas une chaîne de petites cotes à additionner.

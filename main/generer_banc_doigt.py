@@ -39,7 +39,13 @@ LARG = 12.1
 H_PATTE0, EP_PATTE, L_PATTES = 17.0, 1.2, 32.4
 H_ROND, R_ROND = 20.6, 11.7 / 2          # dessus de la partie ronde, son rayon
 H_HAUT_BOITIER = 19.0                    # dessus du boîtier : NON mesuré (entre le dessus des pattes, 18,2, et celui de la partie ronde)
-R_AXE, H_AXE = 3.7 / 2, 20.6 + 3.8
+# H_AXE = face extérieure du disque du palonnier. Jusqu'au 30/11/2026 : 20,6 + 3,8 = 24,4, d'après une chaîne de petites mesures mal
+# interprétée. Mesuré par Nicolas sur le banc monté (30/11/2026) : de la face de la cloison (dessous des pattes) au milieu du
+# tambour à fils, 21,6 mm au lieu de 15,3 ; la poulie, qui devait coiffer le disque, était seulement posée dessus (+1,2). Donc le
+# disque est à 21,6 − 7,9 − 1,2 = 12,5 mm du dessous des pattes, et non 7,4 : la sortie du servo dépasse de 5,1 mm de plus.
+# Valeur DÉDUITE (pas une mesure directe sur le servo) : à confirmer par « dessous des pattes → face extérieure du disque ».
+PATTES_AU_DISQUE = 12.5
+R_AXE, H_AXE = 3.7 / 2, 17.0 + PATTES_AU_DISQUE
 R_DISQUE, EP_DISQUE = 17.5 / 2, 1.2
 R_TROU_PAL = 16.3 / 2                    # les deux trous les plus écartés du palonnier rond
 VIS_PAL = 6.1                            # vis fournies Ø 1,3 × 6,1 sous tête
@@ -55,7 +61,8 @@ def palonnier():
 
 # ---------------- La poulie (repère du servo) ----------------
 JEU_P = 0.2
-R_BASE = R_DISQUE + 0.15 + 1.3           # la poulie coiffe le disque du palonnier : creux de Ø 17,8, paroi de 1,3
+JEU_DISQUE = 0.4                         # jeu au rayon autour du disque : à 0,15 (creux Ø 17,8) la poulie imprimée n'avalait pas le disque (Nicolas, 30/11/2026)
+R_BASE = R_DISQUE + JEU_DISQUE + 1.3     # la poulie coiffe le disque du palonnier : creux de Ø 18,3, paroi de 1,3
 SOUS_TETE = VIS_PAL - EP_DISQUE          # 4,9 : épaisseur de plastique sous la tête de la vis, pour que sa pointe s'arrête au ras du disque
 H_P0 = H_AXE - EP_DISQUE                 # dessous de la poulie = dessous du disque du palonnier
 H_P1 = H_AXE + SOUS_TETE                 # dessus de la base
@@ -76,7 +83,7 @@ ANCRES = [(90.0, 0), (270.0, 1)]         # (angle, gorge) : un petit trou par fi
 
 def poulie():
     p = cyl_axe(R_BASE, H_P0, H_P1) + cyl_axe(R_JOUE, H_P1 - 0.01, H_P2, 64)
-    p -= cyl_axe(R_DISQUE + 0.15, H_P0 - 0.1, H_AXE + JEU_P)          # creux du disque du palonnier
+    p -= cyl_axe(R_DISQUE + JEU_DISQUE, H_P0 - 0.1, H_AXE + JEU_P)          # creux du disque du palonnier
     p -= cyl_axe(3.0, H_P0 - 0.1, H_AXE + 1.2, 32)                     # tête de la vis centrale du palonnier (posée AVANT la poulie)
     for h0, h1 in GORGES: p -= cyl_axe(R_JOUE + 1, h0, h1) - cyl_axe(R_FOND, h0 - 0.1, h1 + 0.1)
     for a in (0.0, 180.0):                                              # 2 trous pour les vis fournies (une suffit), face aux 2 trous écartés
@@ -98,17 +105,21 @@ def poulie():
 
 # ---------------- Placement dans le banc ----------------
 H = 16.0                                  # hauteur des axes du doigt et de l'axe du servo au-dessus de la platine
-Y_FILS = 0.0                              # plan du doigt
+# Le BANC est déjà imprimé : sa cloison reste où elle est (15,3 mm derrière le milieu du montant). C'est le plan du DOIGT qui se
+# déplace pour tomber en face du tambour à fils, 5,1 mm plus loin du servo que prévu : seule la console (qui porte le doigt) change.
+Y_CLOISON_BANC = -15.3                    # face avant de la cloison du banc imprimé
+REGLAGE_CONSOLE = 3.0                     # la console coulisse de ± 3 mm sur le montant (trous oblongs) : on aligne le doigt à l'œil
 ECART = 25.0                              # du bord de la poulie au bout arrière de la base du doigt
 X_DOIGT0 = -D.L_BASE                      # bout arrière de la base du doigt (repère du doigt = repère du banc, décalé en z)
-XP = X_DOIGT0 - ECART - R_BASE            # axe du servo
+XP = X_DOIGT0 - ECART - (R_DISQUE + 0.15 + 1.3)   # axe du servo (inchangé : le banc est imprimé)
+Y_FILS = Y_CLOISON_BANC + H_FILS - H_PATTE0       # plan du doigt = plan médian des deux gorges
 def du_servo(m):
     """Repère du servo → banc : u → X, w → Z (autour de H), h → Y (h = H_FILS tombe en Y_FILS). Le servo est couché sur le flanc."""
     return m.transform([[1, 0, 0, XP], [0, 0, 1, Y_FILS - H_FILS], [0, 1, 0, H]])
 def y_de_h(h): return Y_FILS - H_FILS + h
 
 EP_PLATINE, EP_CLOISON, JEU = 4.0, 7.0, 0.2
-Y_CLOISON = y_de_h(H_PATTE0)              # face avant de la cloison : le dessous des pattes s'y appuie
+Y_CLOISON = y_de_h(H_PATTE0)              # face avant de la cloison : le dessous des pattes s'y appuie (= Y_CLOISON_BANC)
 Y_FOND = y_de_h(0.0)                      # dessous du servo
 # Plié à fond, le doigt s'enroule et revient SOUS sa base, jusqu'à 40 mm en arrière de sa charnière et 13,4 mm sous ses axes
 # (calcul du 25/11/2026). Donc : la base est portée par une CONSOLE mince en porte-à-faux, et la platine s'arrête avant ; le banc se
@@ -125,7 +136,7 @@ X_ETRIER = (XP - 10.0, XP)                # l'étrier presse le milieu du dessou
 Z_JAMBES = [(0.3, H - LARG / 2 - JEU - 0.15), (H + LARG / 2 + JEU + 0.15, H + LARG / 2 + 7.2)]
 Z_VIS = [sum(z) / 2 for z in Z_JAMBES]
 H_CLOISON = Z_JAMBES[1][1] + 0.6
-PATTES_DOIGT = [(X_DOIGT0 + 6, s * (D.LARGEUR / 2 + 4.5)) for s in (1, -1)]
+PATTES_DOIGT = [(X_DOIGT0 + 6, Y_FILS + s * (D.LARGEUR / 2 + 4.5)) for s in (1, -1)]
 
 def banc():
     m = box(CLOISON_X[0] - 3, Y_FOND - 7, -EP_PLATINE, X_FIN_PLATINE, 20, 0)                                   # platine
@@ -141,9 +152,11 @@ def console():
     """Pièce à part (une console en porte-à-faux ne s'imprime pas sans supports) : vissée sur le montant, elle porte la base du
     doigt au-dessus du vide. 2 inserts M3 pour la base du doigt, 2 trous pour les vis qui la tiennent au montant."""
     yc = D.LARGEUR / 2 + 11
-    m = box(X_CONSOLE[0], -yc, H_MARCHE - EP_CONSOLE, X_CONSOLE[1], yc, H_MARCHE)
+    m = box(X_CONSOLE[0], -yc, H_MARCHE - EP_CONSOLE, X_CONSOLE[1], max(yc, Y_FILS + yc), H_MARCHE)           # élargie du côté où le doigt s'est déplacé
     for x, y in PATTES_DOIGT: m -= D.cyl_z(x, y, H_MARCHE - EP_CONSOLE - 0.1, H_MARCHE + 0.1, 4.0)             # inserts M3, traversants
-    for x, y in VIS_CONSOLE: m -= D.cyl_z(x, y, H_MARCHE - EP_CONSOLE - 0.1, H_MARCHE + 0.1, 3.4)
+    for x, y in VIS_CONSOLE:                                                                                   # trous OBLONGS : réglage de côté
+        m -= box(x - 1.7, y - REGLAGE_CONSOLE, H_MARCHE - EP_CONSOLE - 0.1, x + 1.7, y + REGLAGE_CONSOLE, H_MARCHE + 0.1)
+        for d in (-1, 1): m -= D.cyl_z(x, y + d * REGLAGE_CONSOLE, H_MARCHE - EP_CONSOLE - 0.1, H_MARCHE + 0.1, 3.4)
     return m
 
 def etrier():
@@ -158,7 +171,7 @@ def etrier():
 SERVO, PAL, POULIE = du_servo(servo()), du_servo(palonnier()), poulie()
 BANC, ETRIER, CONSOLE = banc(), etrier(), console()
 def poulie_a(angle): return du_servo(POULIE.rotate((0, 0, angle)))
-def doigt_a(angles): return [p.translate((0, 0, H)) for p in D.doigt(angles)]
+def doigt_a(angles): return [p.translate((0, Y_FILS, H)) for p in D.doigt(angles)]
 
 def fils(angle=0.0):
     """Les deux fils, en segments droits : du bas (fermer) et du haut (ouvrir) du tambour jusqu'aux canaux du doigt."""
@@ -179,7 +192,7 @@ def _rot(k, t):
     return [[*R[0], 0], [*R[1], 0], [*R[2], 0]]
 
 if __name__ == '__main__':
-    r = {'etat': 'PROTOTYPE, rien n\'est imprimé ni monté'}
+    r = {'etat': 'PROTOTYPE. Banc, étrier et rondelles : imprimés et montés par Nicolas, inchangés. Poulie et console : corrigées le 30/11/2026, à réimprimer'}
     v = lambda a, b: (a ^ b).volume()
     # 1. le servo entre dans la fenêtre et ses pattes s'appuient sur la cloison ; l'étrier le touche sans y entrer
     assert v(SERVO, BANC) < 0.05, f'le servo entre en collision avec le banc ({v(SERVO, BANC):.2f} mm3)'
@@ -235,6 +248,7 @@ if __name__ == '__main__':
     r['visserie'] = {'base du doigt sur la console': '2 vis M3 × 10 + 2 rondelles imprimées de 2 mm + 2 inserts M3',
                      'console sur le montant': '2 vis M3 × 10 + 2 inserts M3', 'étrier': '2 vis M3 × 10 par l\'avant de la cloison + 2 inserts M3 dans l\'étrier',
                      'poulie sur le palonnier': '1 vis fournie Ø 1,3 × 6,1 (2 trous prévus)', 'palonnier sur le servo': 'sa vis centrale, posée avant la poulie'}
+    r['alignement'] = {'face de la cloison → plan du doigt et milieu du tambour (mm)': round(Y_FILS - Y_CLOISON, 1), 'déplacement du doigt par rapport au premier banc (mm)': round(Y_FILS, 1), 'réglage de la console (mm)': f'± {REGLAGE_CONSOLE:.0f}'}
     r['masses_g'] = {n: round(m.volume() * 1.25e-3, 1) for n, m in (('banc', BANC), ('console', CONSOLE), ('étrier', ETRIER), ('poulie', POULIE))}
     # fichiers, posés pour l'impression
     poses = {'banc_doigt_platine': BANC.translate((0, 0, EP_PLATINE)),
