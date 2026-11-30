@@ -325,3 +325,7 @@ dans la vue de la caméra, à 110 mm au moins d'un autre rond. Par le calcul : e
 `AUDIT_CHATGPT_2026-11-29.md`).** Tableau observation / hypothèse / correctif / essai réel / résultat. À tenir à jour à chaque
 retour de Nicolas ; ne pas empiler un nouveau correctif sur une ligne encore « à essayer » du même sujet. Désaccord avec l'audit :
 la hauteur de l'axe de l'épaule est bien 179 mm par le calcul (78 + 6 de pied + 95), pas 173 ; jamais mesurée en vrai.
+**30/11/2026, banc du doigt : poulie déportée** (photo de dessus de Nicolas). Au dessin, les gorges sont à ±1,2 mm du plan du doigt ;
+sur la photo elles sont ≈ 8 mm trop loin du servo (lecture de photo, pas une mesure) et l'axe doré se voit entre servo et palonnier,
+alors que le dessin suppose le moyeu du palonnier côté servo, disque au ras du bout de l'axe (supposition jamais mesurée).
+Demandé : cloison → face extérieure du disque blanc (7,4 au dessin), pattes plaquées ou non, sens du palonnier. Rien de redessiné.

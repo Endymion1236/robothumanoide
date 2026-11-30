@@ -46,6 +46,7 @@ Si M4 rate : essayer `APPUI 6`, puis `APPUI 0`, dans `mes_reglages.txt`, une val
 | D1 | 29/11 : fils détachés, le doigt plie à 90° à la main mais à 45° en tirant le fil du bas | Le tunnel du fil du bas inversait le bras de levier au-delà de 20° | 3 phalanges et poulie redessinées (18,9 mm de fil, levier 3,1 à 4,7 mm) | Réimprimer ; fils détachés, tirer le fil du bas : le doigt doit se fermer à fond | à essayer |
 | D2 | 29/11 : au moteur, 200° de course au lieu de 221 ; « pas assez enroulé » | Frottement en 5 V, conséquence de D1 | Commande `c 50` (seuil réglable) | Après D1 : commande `c` sans réglage | à essayer |
 | D3 | — | Usure du fil tressé sur les axes en plastique | — | Après D1 et D2 : 100 allers-retours à faible effort, regarder le fil | à essayer |
+| D4 | 30/11 (photo de dessus) : la poulie est nettement décalée par rapport au doigt, du côté opposé au servo (≈ 8 mm lus sur la photo, 1,2 mm au dessin) ; l'axe doré du servo se voit entre le servo et le palonnier blanc | Palonnier pas enfoncé à fond ou monté à l'envers (moyeu supposé côté servo, jamais mesuré), ou servo pas plaqué contre la cloison | Aucun avant mesure | Mesurer : face avant de la cloison → face extérieure du disque blanc (7,4 mm au dessin) ; pattes du servo plaquées ? ; sens du palonnier | à mesurer |
 
 Un seul doigt validé (D1, D2, D3) avant d'imprimer les quatre autres.
 
