@@ -382,3 +382,8 @@ quand le bras s'allonge. Cause mécanique très probable des écarts à gauche (
 −3,9° à −28°) et d'une partie des écarts de distance. À faire avant tout autre réglage : tenir aussi le côté gauche (2e serre-joint,
 ou socle vissé sur une planche elle-même serrée), puis refaire A. `RATTRAPAGE_SOCLE` reste en place mais n'est peut-être plus
 utile : à juger sur la passe suivante (le mettre à 0 si les écarts gauche / droite sont devenus égaux sans lui).
+**30/11/2026 : il MANQUAIT des vis au moyeu du socle** (Nicolas en a remis pour revenir à 4 ; combien étaient parties : pas dit).
+Deuxième incident en trois jours sur ces vis M2,5 de 5,3 mm (2,8 mm de prise). Avec le socle tenu d'un seul côté sur la table, cela
+fait DEUX causes mécaniques pour les écarts de la soirée : les journaux du 29 et du 30/11 ont été pris avec un socle défectueux,
+ne plus rien en déduire sur le lâcher ni sur la visée. Prochaine passe = référence, une fois les 4 vis en place et le socle tenu
+des deux côtés. Chercher les vis tombées (dans la base, près du servo n° 1) avant de remettre sous tension.
