@@ -402,3 +402,10 @@ Hypothèse (à vérifier par la feuille de papier sous les mâchoires) : socle m
 frotte. Ajouté : réglage **`LEVER`** (mm, 0 à 15) dans `mes_reglages.txt` = garde de table `MARGE_TABLE` portée à 20 + LEVER pour la
 session (prise, pose, contrôles ; l'appui reste relatif à cette garde). Par le calcul, le plateau reste atteignable avec 5 et 8.
 Pas essayé sur le bras. Ne changer qu'UN réglage à la fois : remettre AVANCE à 0 avant d'essayer LEVER.
+**30/11/2026, passe avec AVANCE = 10 ET LEVER = 10 (deux réglages changés à la fois)** : poses à 60° très bonnes (2, 5, 10 et 1 mm,
+gauche et centre) ; les 3 poses du côté droit, prise et pose à 45°, arrivent 20 à 31 mm à gauche et ≈ 20 mm trop près, pion « pris
+de plus en plus en bout, puis il tombe ». Lecture (calcul, pas vérifié) : `hauteur_prise` garde le point le plus BAS de la pince à
+22 mm + LEVER de la table quelle que soit l'inclinaison ; sur un pion de 40 mm il ne reste que le haut du pion pour les mâchoires,
+et LEVER fait aussi choisir plus souvent 45° (la pince « à plat » devient possible plus près). **LEVER au-delà de 3 est donc à
+éviter avec les pions de 40 mm.** Le 45° reste indispensable : sans lui les cases 1, 2, 3 sont hors de portée (calcul). Le « ça
+touche la table » n'a pas été vérifié à la feuille de papier. À reprendre : LEVER = 0, AVANCE = 10, un seul réglage à la fois.
