@@ -339,3 +339,10 @@ Suite (Nicolas, 30/11/2026, 2e photo) : **palonnier à fond, moyeu côté servo,
 conforme, l'écart vient d'une cote du dessin (les versions successives du générateur ont toutes la même hauteur de gorges : pas un
 mélange de versions). Les photos ne permettent pas de dire si c'est le doigt ou la poulie qui est mal placé. Demandé, au pied à
 coulisse, depuis la face de la cloison côté poulie : → milieu du doigt et → milieu du tambour à fils (15,3 mm au dessin pour les deux).
+Suite (30/11/2026, photo avec pied à coulisse + « la poulie s'appuie sur le palonnier seulement ») : **la poulie ne coiffe pas le
+disque du palonnier** (creux Ø 17,8 trop juste : +1,2 mm) et, lu sur la photo (pas une mesure), **la sortie du servo dépasse la
+cloison d'environ 11 mm jusqu'au disque blanc contre 6,2 au dessin**. Cause probable : la chaîne de hauteurs du SCS0009 notée le
+25/11 (dessous des pattes 17,0 ; « 20,6 dessus de la partie ronde » ; axe dépassant de 3,8 → bout de l'axe à 24,4) contient une
+interprétation fausse. Demandé sur un servo de RECHANGE avec son palonnier rond monté à fond : dessous des pattes → face extérieure
+du disque (7,4 au dessin) ; dessous du boîtier → face extérieure du disque (24,4 au dessin). Correction prévue ensuite : cotes du
+servo dans `main/generer_banc_doigt.py`, creux de la poulie agrandi, et nouvelle console (doigt déplacé) plutôt qu'un nouveau banc.
