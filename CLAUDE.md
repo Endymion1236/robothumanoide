@@ -354,3 +354,8 @@ au rayon), plan du doigt déplacé de 5,1 mm (20,4 mm de la cloison) par une NOU
 absorber l'incertitude des mesures) ; banc, étrier, rondelles et doigt inchangés (volumes identiques, vérifié). À réimprimer :
 `banc_doigt_poulie.stl` et `banc_doigt_console.stl`. Leçon : pour un servo, demander la cote TOTALE « appui → face du palonnier
 monté », pas une chaîne de petites cotes à additionner.
+**Précision de Nicolas (30/11/2026) : jusqu'ici le doigt était vissé directement sur les trous du montant de la platine, SANS la
+console.** Conséquences : le « 13,6 mm » (cloison → milieu du doigt) ne dit rien de la console ; le doigt était 4 mm trop bas
+(épaisseur de la console) et plus près de la poulie que prévu, donc les fils partaient aussi en biais en hauteur : les essais au
+moteur du 28-29/11 (course de 113° puis 200°) sont à refaire avec la console avant d'en tirer quoi que ce soit. La mesure du
+tambour (21,6 mm) ne dépend pas du doigt : la correction de 5,1 mm et la nouvelle console restent valables.
