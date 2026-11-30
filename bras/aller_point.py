@@ -16,6 +16,8 @@ from servos import Bus, ErreurServo, degres, pas
 import test_epaule as E, test_pince as P, piloter_bras as B, geometrie as G
 from controle_bras import Controleur, MILIEU
 
+RATTRAPAGE_SOCLE = 6.0          # degrés de dépassement à gauche avant de revenir sur l'angle voulu (0 = désactivé)
+
 class Pointeur:
     def __init__(self, bus=None, port=None, demander=input, dire=print):
         self.c = Controleur.__new__(Controleur); c = self.c
@@ -69,6 +71,13 @@ class Pointeur:
         c = self.c; ae, ac, _ = self.angles()
         if (relever or ae < 55) and abs(degres(c.bus.etat(c.socle)['position'] - MILIEU) - prise['socle']) > 3:
             if not self.poser_bras({'epaule': E.REPOS, 'coude': 0, 'flexion': 0}, 'Bras relevé avant de tourner'): return     # on ne tourne pas bras baissé : il balaierait la table
+        # Le socle arrive TOUJOURS sur son angle en tournant vers la droite. Journal de Nicolas du 30/11/2026 (13 poses) : après un
+        # mouvement vers la gauche, le pion arrive 1,6 à 8° trop à gauche (10 à 50 mm) ; après un mouvement vers la droite, 0,4 à
+        # 1,3° seulement. Le bras a donc du jeu en rotation et s'arrête d'un côté ou de l'autre de ce jeu selon le sens d'arrivée.
+        # En dépassant de quelques degrés à gauche puis en revenant, il s'arrête toujours du même côté : l'écart devient constant.
+        ici = degres(c.bus.etat(c.socle)['position'] - MILIEU)
+        if RATTRAPAGE_SOCLE > 0 and prise['socle'] < ici - 1.0 and prise['socle'] - RATTRAPAGE_SOCLE >= -B.SOCLE_MAX:
+            if not c._bouger([(c.socle, MILIEU + pas(prise['socle'] - RATTRAPAGE_SOCLE))], f"Socle à {prise['socle'] - RATTRAPAGE_SOCLE:+.0f}° (un peu plus loin, pour revenir par la gauche)"): self.vider(); return
         if not c._bouger([(c.socle, MILIEU + pas(prise['socle']))], f"Socle à {prise['socle']:+.0f}°"): self.vider(); return
         self.vider()
         if self.poser_bras(haut, 'Pince au-dessus du point'): self.prise, self.haut = prise, haut

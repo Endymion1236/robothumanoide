@@ -365,3 +365,11 @@ décalage de 6 mm) ne repousse plus le pion à gauche sur ces poses. Le rond ext
 1re passe (pion sans doute posé hors champ avec l'ancienne visée : à revoir à la prochaine passe, ne rien changer avant).
 Défaut trouvé : la 2e passe s'est arrêtée après 4 points (« les 10 points restants ne sont pas atteignables ») → dans
 `apprendre_visee`, la pose à l'inclinaison de la prise est maintenant essayée d'abord pour tout point (simulation seulement).
+**30/11/2026 au soir, 3e passe de Nicolas (13 points d'une traite, APPUI = 6)** : écart moyen 17 mm, pire 53. Analyse en angle autour
+du socle : **après une rotation vers la gauche, le pion arrive 1,6 à 8° trop à gauche ; après une rotation vers la droite, +0,4 à
++1,3° seulement** (une exception sur 13). Ce n'est donc plus le lâcher : c'est du JEU EN ROTATION au socle (Nicolas, le 29/11 : « le
+socle bouge gauche droite mais ça résiste » : j'avais conclu à tort « pas de jeu »). Parade logicielle : `RATTRAPAGE_SOCLE = 6`
+(`bras/aller_point.py`), le socle dépasse de 6° à gauche puis revient, pour arriver toujours par le même côté (simulation
+seulement). La vraie réparation est mécanique : à localiser (vis M2,5 du moyeu, trous ovalisés, jeu propre du servo) ; demander
+de combien de mm la pince bouge de côté à la main, courant branché. Les écarts en distance restent de 5 à 17 mm « plus près ».
+Leçon : analyser les écarts en ANGLE et selon le sens d'arrivée du socle, pas seulement en X/Y.
