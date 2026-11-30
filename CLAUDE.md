@@ -329,3 +329,9 @@ la hauteur de l'axe de l'épaule est bien 179 mm par le calcul (78 + 6 de pied +
 sur la photo elles sont ≈ 8 mm trop loin du servo (lecture de photo, pas une mesure) et l'axe doré se voit entre servo et palonnier,
 alors que le dessin suppose le moyeu du palonnier côté servo, disque au ras du bout de l'axe (supposition jamais mesurée).
 Demandé : cloison → face extérieure du disque blanc (7,4 au dessin), pattes plaquées ou non, sens du palonnier. Rien de redessiné.
+**30/11/2026 : Nicolas a commandé un coffret de vis M2,5 inox « Okeno Select », 1020 pièces** (capture Amazon, pas reçu) : M2,5 × 4, 6,
+8, 10, 12, 16, 20, 25 en deux formes de tête (cylindrique à six pans creux et bombée), écrous et rondelles M2,5. Pour le moyeu du
+socle : 2,5 mm de plastique sous la tête au dessin, donc une M2,5 × 6 donnerait 3,5 mm de prise (2,8 aujourd'hui) ; au-delà, il
+faut d'abord MESURER la profondeur de filet du palonnier du STS3215 (jamais mesurée : trous traversants ? épaisseur du disque ?)
+pour qu'une vis ne touche pas le boîtier du servo dessous. Vérifier aussi à réception la longueur réelle sous tête et que la
+tête entre dans le creux du moyeu.
