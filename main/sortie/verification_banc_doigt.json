@@ -5,10 +5,10 @@
  "vis_poulie": "Ø 1,3 × 6.1 : 4.9 mm de plastique sous la tête, 1.2 mm dans le palonnier, pointe au ras du disque",
  "doigt": "54 positions essayées, de tendu à plié à fond : il ne touche ni le banc ni les vis de sa base",
  "fils": {
-  "longueur libre (mm)": 34.2,
+  "longueur libre (mm)": 34.3,
   "écart d'angle à l'entrée des canaux (°)": [
-   3.0,
-   3.0
+   3.3,
+   3.3
   ],
   "rayon d'enroulement (mm)": 4.9
  },

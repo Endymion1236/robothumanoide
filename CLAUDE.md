@@ -454,3 +454,9 @@ du milieu et du fond, 60° sur la rangée proche ; la rangée du fond se pose m�
 **30/11/2026 : Nicolas va jouer avec des pions CARRÉS de 36 × 36 × 40 mm** (son idée ; fichier `objets/sortie/pion_carre_36x40.stl`,
 `objets/generer_pions.py`, 5 à imprimer). Avec eux : `HAUTEUR_ADVERSE=40` dans `mes_reglages.txt`. Pas encore imprimés ni essayés :
 vérifier à l'écran qu'un pion posé en partie est marqué « toi ».
+**30/11/2026, poulie du doigt réimprimée (photo)** : le creux agrandi fonctionne, **la poulie coiffe maintenant le palonnier** (disque
+blanc caché) ; la nouvelle console est imprimée et montée. Mais gorges sales : leurs plafonds à plat (1,5 mm au-dessus du vide)
+s'effondraient. **Poulie redessinée : gorges à toit en pente de 45°**, chapeau évasé partant du fond de la 2e gorge
+(`main/generer_banc_doigt.py`) ; plan médian des fils inchangé, console et banc inchangés ; contrôle sur le STL : les seuls
+plafonds restants sont dans le creux du palonnier (support « sur le plateau uniquement »). Hauteur 19,1 mm. À réimprimer.
+Leçon : dans une pièce imprimée, pas de gorge à flancs droits perpendiculaire au sens d'impression ; toit à 45°.
