@@ -451,3 +451,6 @@ minimum à cause de la pièce de la case 5, côté mâchoire FIXE ; `marge_de_la
 fermée (calcul : marge 40 au lieu de 12). Non expliqué (ligne M23 du suivi) : dans la 1re partie, des pièces voisines « disparues »
 après les poses en 7 et en 6 ; ne rien changer avant de savoir à quel moment du geste elles bougent. Poses à 45° sur les rangées
 du milieu et du fond, 60° sur la rangée proche ; la rangée du fond se pose même à 30° (case 3).
+**30/11/2026 : Nicolas va jouer avec des pions CARRÉS de 36 × 36 × 40 mm** (son idée ; fichier `objets/sortie/pion_carre_36x40.stl`,
+`objets/generer_pions.py`, 5 à imprimer). Avec eux : `HAUTEUR_ADVERSE=40` dans `mes_reglages.txt`. Pas encore imprimés ni essayés :
+vérifier à l'écran qu'un pion posé en partie est marqué « toi ».
