@@ -377,3 +377,8 @@ Leçon : analyser les écarts en ANGLE et selon le sens d'arrivée du socle, pas
 (en plus du jeu en rotation) ; pas encore localisé : bâti de l'épaule sur le plateau (4 vis), plateau sur ses 2 roulements 6807,
 moyeu sur le palonnier, ou socle sur la table (serre-joint). Demandé : poser un doigt à cheval sur chaque jonction pendant que le
 bras avance. Ne rien redessiner avant de savoir laquelle bouge.
+**Localisé par Nicolas (30/11/2026) : le socle n'est tenu sur la table que par UN serre-joint, à DROITE ; il se décolle à GAUCHE**
+quand le bras s'allonge. Cause mécanique très probable des écarts à gauche (les pires poses sont du côté gauche : −8° à −46°,
+−3,9° à −28°) et d'une partie des écarts de distance. À faire avant tout autre réglage : tenir aussi le côté gauche (2e serre-joint,
+ou socle vissé sur une planche elle-même serrée), puis refaire A. `RATTRAPAGE_SOCLE` reste en place mais n'est peut-être plus
+utile : à juger sur la passe suivante (le mettre à 0 si les écarts gauche / droite sont devenus égaux sans lui).
