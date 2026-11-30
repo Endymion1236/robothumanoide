@@ -103,6 +103,10 @@ class Joueur(TR.Trieur):
     def lancer_coup(self):
         def geste():
             try: self.jouer_un_coup()
+            except G.HorsDePortee as err:
+                # Un calcul de geste hors de portée ne doit jamais arrêter la partie : Câlin demande de l'aide pour ce coup.
+                self.dire(f'   Je ne peux pas faire ce geste ({err}).'); case = getattr(self, 'coup_prevu', None)
+                if case is not None: self.parler_et_dire(M.phrase('aide', c=M.nom_case(case))); self.dire('Quand c\'est fait, appuie sur J.')
             finally: self.au_repos = True
         self._lancer('Câlin joue', geste)
 
@@ -185,7 +189,7 @@ class Joueur(TR.Trieur):
             for ip in inclinaisons_de_prise(self.hauteur):
                 pr = possible(visee, ip)
                 if not pr: continue
-                socle = G.angles_pour(*visee, None, h, ip)['socle']
+                socle = pr[0]['socle']
                 ouv = next((w for w in (OUV_LARGE, OUV_PION) if not OB.geste_libre(socle, [TR.REPOS, pr[1], pr[0]], obs, h, w)), None)   # la plus large qui ne touche aucun voisin
                 if ouv is None: continue
                 self.blocage = 'pose'                                            # au moins un pion est attrapable
@@ -193,7 +197,10 @@ class Joueur(TR.Trieur):
                     if not -90.0 <= iq <= 0.0: continue
                     po = possible(q, iq, leve)
                     if not po: continue
-                    socle2 = G.angles_pour(*q, None, h, iq)['socle']
+                    # L'angle du socle vient de la pose calculée juste au-dessus (avec sa levée). Avant le 30/11/2026 il était recalculé
+                    # SANS la levée : sur une case proche, posée 13 mm plus haut, ce second calcul sortait de la course du coude et
+                    # arrêtait la partie (« Erreur (HorsDePortee : coude à −91° ...) », capture de Nicolas, coup en case 7).
+                    socle2 = po[0]['socle']
                     tenu = (ip, G.hauteur_prise(ip), self.hauteur, 16.0)
                     if OB.geste_libre(socle2, [TR.REPOS, po[1], po[0]], obs, h, 0.0, tenu): continue              # le pion tenu toucherait un pion du plateau
                     meilleurs.append((leve > 0, abs(ip), math.hypot(o['X'] - cible[0], o['Y'] - cible[1]), id(o), (o, visee, ip, q, iq, leve, ouv)))

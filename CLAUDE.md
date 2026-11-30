@@ -420,3 +420,8 @@ d'environ 15 mm en hauteur et 30 mm en distance : à remesurer sur la pince V4 p
 **`VISEE_COTE`** (0 / 1) dans `mes_reglages.txt` → `trier.VISEE_COTE` : la touche A apprend aussi l'écart de côté, borné à 6° par
 point (`COTE_MAX`) ; en simulation (bras qui dévie de 2°), la 2e passe tombe à 2 mm. Connu : avec AVANCE = 30 un pion posé sur la
 rangée du fond ne peut plus être REPRIS (« hors de portée ») : sans effet en partie, il suffit de le remettre au milieu pour A.
+**30/11/2026, première partie depuis la réparation du socle** : les 4 pions de Câlin sont reconnus sur leurs ronds bleus (à côté des
+marqueurs), Nicolas joue en 5, Câlin choisit la case 7 et s'arrête : « Erreur (HorsDePortee : coude à −91° … 286 mm du socle) ».
+Défaut de `plan_du_coup` (`bras/jouer_morpion.py`) : `G.angles_pour(*q, None, h, iq)` recalculait le socle de la pose SANS la levée
+de 13 mm ; reproduit par le calcul sur les cases 7, 8, 9 (pince à 45° ou 60°, pose surélevée). Corrigé (socle repris de la pose
+calculée) ; en plus `lancer_coup` transforme toute `HorsDePortee` en demande d'aide. Calcul seulement, pas rejoué sur le bras.
