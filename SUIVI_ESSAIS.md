@@ -41,6 +41,7 @@ Si M4 rate : essayer `APPUI 6`, puis `APPUI 0`, dans `mes_reglages.txt`, une val
 | S2 | 24/11 : au niveau, 1,8° d'écart à l'épaule, 1,2° à la rotation du poignet | Ancien berceau à parois basses ; manchon désaxé sur la fourche | Aucun | Remesurer au niveau, deux fois, pour voir si la mesure se répète | ouvert |
 | S3 | Jamais mesuré : hauteur réelle de l'axe de l'épaule au-dessus de la table (179 mm par le calcul) | — | — | Mesurer au réglet, bras monté | à mesurer |
 | S4 | 30/11 : « quand le bras part en avant, le bâti bouge un petit peu ». Localisé par Nicolas : le socle n'est tenu sur la table que par UN serre-joint, à droite ; **il se décolle à gauche** | Le socle bascule autour du serre-joint quand le bras s'allonge ou va à gauche : cause probable des écarts à gauche (M11) et d'une partie des écarts de distance | Aucun dans le programme | Tenir aussi le côté gauche (2e serre-joint ou vis dans une planche), puis refaire A et comparer gauche / droite | à essayer |
+| S5 | 30/11, après la remise des 2 vis : la pince descend 5 à 6 cm à gauche du pion ; socle droit sur la table, bras au repos qui part à gauche | Le plateau s'est replacé d'environ 10° sur le servo | Aucun dans le programme : réétalonner le « en face » (`tester_socle.bat`, commande `e`) | Après l'étalonnage : au repos, le bras est parallèle aux traits bleus ; puis F et A | à essayer |
 
 ## Doigt
 

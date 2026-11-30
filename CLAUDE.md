@@ -387,3 +387,7 @@ Deuxième incident en trois jours sur ces vis M2,5 de 5,3 mm (2,8 mm de prise). 
 fait DEUX causes mécaniques pour les écarts de la soirée : les journaux du 29 et du 30/11 ont été pris avec un socle défectueux,
 ne plus rien en déduire sur le lâcher ni sur la visée. Prochaine passe = référence, une fois les 4 vis en place et le socle tenu
 des deux côtés. Chercher les vis tombées (dans la base, près du servo n° 1) avant de remettre sous tension.
+**30/11/2026, après la remise des 2 vis du moyeu : « ça ne vise plus du tout ».** Capture : la pince descend ≈ 5-6 cm à gauche du pion
+(≈ 10°), et Nicolas confirme : **socle droit sur la table, mais bras au repos qui part à gauche** → le plateau s'est replacé de
+≈ 10° sur le servo. Remède existant, pas de code nouveau : `bras\tester_socle.bat`, commande `e` (force coupée, plateau aligné à la
+main parallèle à la base, le servo prend cette position comme milieu 2048), puis F et A. À refaire après tout démontage du moyeu.
