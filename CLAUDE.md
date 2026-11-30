@@ -425,3 +425,11 @@ marqueurs), Nicolas joue en 5, Câlin choisit la case 7 et s'arrête : « Erreur
 Défaut de `plan_du_coup` (`bras/jouer_morpion.py`) : `G.angles_pour(*q, None, h, iq)` recalculait le socle de la pose SANS la levée
 de 13 mm ; reproduit par le calcul sur les cases 7, 8, 9 (pince à 45° ou 60°, pose surélevée). Corrigé (socle repris de la pose
 calculée) ; en plus `lancer_coup` transforme toute `HorsDePortee` en demande d'aide. Calcul seulement, pas rejoué sur le bras.
+**30/11/2026 au soir : PREMIÈRE PARTIE COMPLÈTE de morpion, match nul** (objectif de la soirée atteint ; réglages de Nicolas :
+AVANCE 30, LEVER 15 effectif ; Câlin a posé en 2, 6, 7 et 9). Deux remarques de Nicolas, deux défauts du programme corrigés
+(simulation seulement) : (1) « il ouvre trop grand sa mâchoire, il déplace les pièces voisines » : `marge_de_lacher` donnait UNE
+position à `OB.geste_libre`, qui parcourt des segments → aucun contrôle, marge toujours 50 ; réparé, avec la mâchoire fixe
+(`deport` dans `obstacles.points_du_bras` / `geste_libre`), marges 50 → 12 ; (2) « il ne prend pas en compte que mes pièces sont plus
+hautes » : `Joueur.obstacles` donne aux pièces de Nicolas la hauteur `HAUTEUR_ADVERSE` (réglage, 60 mm par défaut : hauteur réelle
+à faire mesurer). Idée de Nicolas : espacer les cases ; pas fait : la rangée du fond est en limite de portée, seul un élargissement
+de côté est envisageable, à calculer avec son `correction_point.json` (mon essai de calcul sans ce fichier n'était pas fiable).

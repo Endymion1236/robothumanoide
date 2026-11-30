@@ -66,6 +66,16 @@ class Joueur(TR.Trieur):
         if calin_commence: self.parler_et_dire(M.phrase('debut_calin')); self.tour = M.CALIN; self.lancer_coup()
         else: self.parler_et_dire(M.phrase('debut_nicolas')); self.tour = M.NICOLAS
 
+    def obstacles(self, objets, sauf=None):
+        """Comme au tri, mais les pièces de NICOLAS sont plus hautes que mes pions : le bras doit passer au-dessus d'elles, pas
+        au-dessus d'un pion de 40 mm (Nicolas, 30/11/2026 : « il ne prend pas en compte que mes pièces sont plus hautes »)."""
+        obs = super().obstacles(objets, sauf); haut = max(self.hauteur, getattr(self, 'hauteur_adverse', O.HAUTEUR_OBJETS)); i = 0
+        for o in objets:
+            if o is sauf: continue
+            if not M.est_petit(o): obs[i]['hauteur'] = haut
+            i += 1
+        return obs
+
     def surveiller(self, forcer=False):
         """Appelé à chaque image : quand c'est à Nicolas, on attend que le plateau ne bouge plus (1,2 s) puis on cherche son coup."""
         if not self.en_jeu or self.tour != M.NICOLAS or self.occupe or not self.au_repos or not self.vus: return
@@ -336,6 +346,7 @@ def main():
     except ErreurServo as err: print('Impossible de commencer :', err); cam.release(); return 1
     t = Joueur(p, reglage, a.hauteur, niveau=a.niveau)
     t.decale_lacher = a.decale; t.decale_prise = a.decale_prise; t.appui = a.appui; TR.MACHOIRE_FIXE = a.machoire_fixe
+    t.hauteur_adverse = float(getattr(a, 'hauteur_adverse', O.HAUTEUR_OBJETS) or O.HAUTEUR_OBJETS)
     servies = [len(cases_servies(sp, p.c.hauteur, t.corrections, a.hauteur)) for sp in t.spots()]
     t.dire(f'Pions de {a.hauteur:.0f} mm de haut' + (' (prise au contact, pince raide)' if a.hauteur < TR.OBJET_BAS else '') + f' ; depuis mes {len(servies)} ronds bleus, j\'atteins au moins {min(servies)} cases sur 9.')
     if not a.muet: t.parole = CV.Parole(a.voix_pc)

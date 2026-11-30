@@ -717,9 +717,14 @@ class Trieur(Poste):
         """De combien ouvrir la pince en plus de l'objet pour le lâcher : le plus large possible (jusqu'à 50 mm, 25 par côté)
         SANS toucher les pièces voisines, et jamais moins de 20 mm. Trop serrée, une mâchoire accrochait l'objet en remontant
         et le couchait ; trop large, elle pousserait les voisins (demande de Nicolas, 27/11/2026)."""
-        for marge in (50, 40, 34, 28, 24):
-            if not OB.geste_libre(socle, [prise], voisins, self.p.c.hauteur, largeur + marge): return marge
-        return 20
+        # Deux défauts corrigés le 30/11/2026 (partie de Nicolas : « il ouvre un peu trop grand sa mâchoire, il déplace les pièces
+        # des cases voisines ») : (1) le contrôle recevait UNE seule position, or geste_libre parcourt des segments : il ne
+        # vérifiait rien et la marge était toujours 50 ; (2) la pince a une mâchoire FIXE : tout l'écart s'ouvre du côté de la
+        # mâchoire mobile, pas moitié-moitié. deport = milieu des deux mâchoires par rapport à l'axe du bras.
+        for marge in (50, 40, 34, 28, 24, 20, 16):
+            ouv = largeur + marge; deport = math.copysign(abs(MACHOIRE_FIXE) - ouv / 2, MACHOIRE_FIXE) if MACHOIRE_FIXE else 0.0
+            if not OB.geste_libre(socle, [prise, prise], voisins, self.p.c.hauteur, ouv, deport=deport): return marge
+        return 12
 
     def lacher_doucement(self, largeur, marge, decale=None, appuyer=True):
         """Lâche un objet posé sans le bousculer : la pince s'ouvre LARGE et d'un coup (vitesse habituelle), puis se décale et

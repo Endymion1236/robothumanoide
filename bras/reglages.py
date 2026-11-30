@@ -10,6 +10,7 @@ ANCIEN = Path(__file__).with_name('mes_reglages.bat')
 # nom dans le fichier → (option du programme, valeur de départ, explication)
 REGLAGES = [
     ('HAUTEUR', 'hauteur', 40.0, ['Hauteur des pions, en mm (60 pour les objets d\'essai, 40 pour les pions raccourcis).']),
+    ('HAUTEUR_ADVERSE', 'hauteur_adverse', 60.0, ['Morpion : hauteur, en mm, de la PLUS HAUTE des pièces de Nicolas. Le bras passe au-dessus d\'elles.']),
     ('MACHOIRE_FIXE', 'machoire_fixe', 32.0, ['Distance, en mm, entre la mâchoire FIXE (celle de droite, tapis compris) et le milieu de l\'avant-bras.',
                                              'À la prise : la mâchoire de DROITE passe trop près du pion -> baisse de 3. Celle de GAUCHE trop près -> monte de 3.']),
     ('DECALE', 'decale', 6.0, ['Après avoir lâché un pion, la pince s\'écarte de ce nombre de mm vers la droite avant de remonter.',
