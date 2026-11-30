@@ -465,3 +465,8 @@ seule vis. Le fil part encore en biais (≈ 10°) : le doigt reste ≈ 5 mm trop
 20,4 mm (cloison → tambour) était donc trop courte de quelques mm (la mesure de 21,6 était prise à l'œil, mâchoire au-dessus de
 la poulie). Demandé : pousser la console à fond à l'opposé du servo (trous oblongs, 3 mm) et dire l'écart restant en mm ; si ça
 ne suffit pas, nouvelle console décalée de la valeur MESURÉE, avec des trous oblongs plus longs.
+**30/11/2026 au soir : la console du prémontage était l'ANCIENNE** (photo de Nicolas : 4 trous ronds, « pas du tout oblongs »). Le
+fichier du dépôt était bon (42 × 41,1 mm, 2 trous oblongs, vérifié sur le STL), mais il portait le même nom que l'ancien (42 × 36,
+trous ronds). Le biais de ≈ 5 mm vu au prémontage est donc le déplacement prévu de 5,1 mm, pas une erreur de la déduction : ne
+rien redessiner. Fichier renommé **`banc_doigt_console_reglable.stl`**. Leçon : une pièce corrigée change de NOM de fichier, et
+on dit à Nicolas à quoi la reconnaître (une cote, un détail visible).

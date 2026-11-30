@@ -261,7 +261,7 @@ if __name__ == '__main__':
     poses = {'banc_doigt_platine': BANC.translate((0, 0, EP_PLATINE)),
              'banc_doigt_etrier': ETRIER.transform([[1, 0, 0, 0], [0, 0, -1, 0], [0, 1, 0, -(Y_FOND - 3.0)]]),   # traverse sur le plateau, jambes en l'air
              'banc_doigt_poulie': POULIE.translate((0, 0, -H_P0)),
-             'banc_doigt_console': CONSOLE.translate((0, 0, -(H_MARCHE - EP_CONSOLE))),
+             'banc_doigt_console_reglable': CONSOLE.translate((0, 0, -(H_MARCHE - EP_CONSOLE))),
              'banc_doigt_rondelles': D.cyl_z(0, 0, 0, RONDELLE, 8.0) - D.cyl_z(0, 0, -1, RONDELLE + 1, 3.4) + (D.cyl_z(12, 0, 0, RONDELLE, 8.0) - D.cyl_z(12, 0, -1, RONDELLE + 1, 3.4))}                                            # creux du palonnier en dessous
     for nom, m in poses.items():
         bb = m.bounding_box(); assert abs(bb[2]) < 0.05, f'{nom} : mal posé ({bb[2]:.2f})'

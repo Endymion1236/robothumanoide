@@ -61,7 +61,7 @@ juste dans le plan des deux canaux du doigt : le fil du dessous (paume) ferme, c
 | Fichier (`sortie/`) | Pièce | Environ |
 |---|---|---|
 | `banc_doigt_platine.stl` | platine, montant, cloison à fenêtre pour le servo | 25 g |
-| `banc_doigt_console.stl` | console qui porte la base du doigt au-dessus du vide | 7 g |
+| `banc_doigt_console_reglable.stl` | console qui porte la base du doigt au-dessus du vide : 42 × 41 mm, 2 trous OBLONGS (l'ancienne, `banc_doigt_console.stl`, 42 × 36 à trous ronds, ne sert plus) | 7 g |
 | `banc_doigt_etrier.stl` | étrier qui plaque le servo contre la cloison | 3 g |
 | `banc_doigt_poulie.stl` | poulie, coiffe le palonnier ROND | 2,5 g |
 | `banc_doigt_rondelles.stl` | 2 rondelles de 2 mm | |
