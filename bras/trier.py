@@ -721,9 +721,19 @@ class Trieur(Poste):
         # des cases voisines ») : (1) le contrôle recevait UNE seule position, or geste_libre parcourt des segments : il ne
         # vérifiait rien et la marge était toujours 50 ; (2) la pince a une mâchoire FIXE : tout l'écart s'ouvre du côté de la
         # mâchoire mobile, pas moitié-moitié. deport = milieu des deux mâchoires par rapport à l'axe du bras.
+        libre = lambda marge, obs: not OB.geste_libre(socle, [prise, prise], obs, self.p.c.hauteur, largeur + marge,
+                    deport=math.copysign(abs(MACHOIRE_FIXE) - (largeur + marge) / 2, MACHOIRE_FIXE) if MACHOIRE_FIXE else 0.0)
+        # Les voisins que le calcul « touche » déjà pince FERMÉE sur le pion (pièce de la case d'à côté, du côté de la mâchoire
+        # fixe) ne dépendent pas de l'ouverture : on ne les compte pas, sinon la pince s'ouvrait au minimum pour rien et
+        # entraînait son pion en remontant (partie de Nicolas du 30/11/2026 : case 4, rien à gauche, ouverture de 42 mm, « Raté »).
+        voisins = list(voisins)
+        for _ in range(len(voisins)):
+            deja = OB.geste_libre(socle, [prise, prise], voisins, self.p.c.hauteur, largeur,
+                                  deport=math.copysign(abs(MACHOIRE_FIXE) - largeur / 2, MACHOIRE_FIXE) if MACHOIRE_FIXE else 0.0)
+            if not deja: break
+            voisins = [o for o in voisins if o is not deja]
         for marge in (50, 40, 34, 28, 24, 20, 16):
-            ouv = largeur + marge; deport = math.copysign(abs(MACHOIRE_FIXE) - ouv / 2, MACHOIRE_FIXE) if MACHOIRE_FIXE else 0.0
-            if not OB.geste_libre(socle, [prise, prise], voisins, self.p.c.hauteur, ouv, deport=deport): return marge
+            if libre(marge, voisins): return marge
         return 12
 
     def lacher_doucement(self, largeur, marge, decale=None, appuyer=True):

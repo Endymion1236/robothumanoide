@@ -444,3 +444,10 @@ bloque plus, ces cases gardent leurs pions dans la grille vue ; et `Joueur.obsta
 la pièce n'est plus vue seule. Cas de la capture rejoué par le calcul (coup en 3 reconnu), pas sur le bras. Reste vrai : une pièce
 plus large que `TAILLE_MAX` posée comme NOUVEAU coup n'est pas reconnue (le message le dit) : faire jouer Nicolas avec ses pièces
 habituelles (31 à 51 mm vus).
+**30/11/2026, journal de deux parties (réglages AVANCE 30, LEVER 15)** : la 2e est COMPLÈTE (match nul), 4 poses de Câlin sur 4,
+dont une « Raté ! Mon pion devrait être en case 4 » rattrapée par Nicolas. Ouvertures au lâcher : 79-81 mm sans voisin, 69, 45 et
+42 mm près d'une pièce → le contrôle des voisins fonctionne. Défaut trouvé : en case 4 (rien à gauche) l'ouverture tombait au
+minimum à cause de la pièce de la case 5, côté mâchoire FIXE ; `marge_de_lacher` écarte maintenant les voisins déjà touchés pince
+fermée (calcul : marge 40 au lieu de 12). Non expliqué (ligne M23 du suivi) : dans la 1re partie, des pièces voisines « disparues »
+après les poses en 7 et en 6 ; ne rien changer avant de savoir à quel moment du geste elles bougent. Poses à 45° sur les rangées
+du milieu et du fond, 60° sur la rangée proche ; la rangée du fond se pose même à 30° (case 3).
