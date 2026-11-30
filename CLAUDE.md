@@ -397,3 +397,8 @@ principe de l'apprentissage « poser puis regarder » : il ne voit PAS la profon
 le bout, il arrive pile). Ajouté : réglage **`AVANCE`** dans `mes_reglages.txt` (`correction.AVANCE`, mm plus loin à la prise ET à la
 pose ; retranché dans `apprendre` pour ne pas être appris deux fois). Calcul vérifié, pas essayé sur le bras. Piste pour plus
 tard : une butée au fond de la pince, ou mesurer la profondeur de prise à la caméra, pour ne plus dépendre d'un réglage à la main.
+**30/11/2026 : AVANCE = 10 n'a rien arrangé** ; Nicolas : « je pense que la mâchoire touche la table, donc il ne peut plus avancer ».
+Hypothèse (à vérifier par la feuille de papier sous les mâchoires) : socle maintenant à plat → bout des mâchoires plus bas, il
+frotte. Ajouté : réglage **`LEVER`** (mm, 0 à 15) dans `mes_reglages.txt` = garde de table `MARGE_TABLE` portée à 20 + LEVER pour la
+session (prise, pose, contrôles ; l'appui reste relatif à cette garde). Par le calcul, le plateau reste atteignable avec 5 et 8.
+Pas essayé sur le bras. Ne changer qu'UN réglage à la fois : remettre AVANCE à 0 avant d'essayer LEVER.

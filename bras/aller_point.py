@@ -140,7 +140,7 @@ class Pointeur:
         mâchoires (serrage à 20 %) : rien ne force."""
         if not self.prise or mm < 1: return False
         x, y, _, _ = G.ou_est_la_pince(**{k: self.prise[k] for k in ('socle', 'epaule', 'coude', 'flexion')}, hauteur_epaule=self.c.hauteur)
-        try: return self.descendre_au_contact(x, y, pas_mm=3.0, plancher=22.0 - mm, d_un_trait=22.0 - min(mm, 6.0), rester=True)[0]      # mm : descente totale au plus (--appui)
+        try: return self.descendre_au_contact(x, y, pas_mm=3.0, plancher=B.MARGE_TABLE + 2.0 - mm, d_un_trait=B.MARGE_TABLE + 2.0 - min(mm, 6.0), rester=True)[0]      # mm : descente totale au plus (--appui)
         except ErreurServo: return False
 
     def monter_droit(self, hauteur=40.0, marche=20.0, decale=0.0, relache=0.0):

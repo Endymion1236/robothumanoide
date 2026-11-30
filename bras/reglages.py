@@ -18,6 +18,8 @@ REGLAGES = [
                               'Le pion est posé trop près ou trop loin dans sa case, ou il est écrasé -> essaie 6, puis 0 (aucun appui).']),
     ('AVANCE', 'avance', 0.0, ['La pince va ce nombre de mm PLUS LOIN, à la prise comme à la pose (négatif = moins loin).',
                               'Le pion est pris du BOUT des mâchoires et finit par glisser -> mets 10, puis 15. Il bute au fond de la pince -> baisse de 5.']),
+    ('LEVER', 'lever', 0.0, ['La pince travaille ce nombre de mm PLUS HAUT au-dessus de la table (prise et pose).',
+                            'Le bout des mâchoires touche ou frotte la table quand la pince descend -> mets 5, puis 8. Le pion est pris trop haut -> reviens vers 0.']),
     ('DECALE_PRISE', 'decale_prise', 0.0, ['Retouche de la visée de prise, en mm vers la droite (négatif = vers la gauche). Laisse 0 en temps normal.']),
 ]
 
