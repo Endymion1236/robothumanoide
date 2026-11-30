@@ -460,3 +460,8 @@ s'effondraient. **Poulie redessinée : gorges à toit en pente de 45°**, chapea
 (`main/generer_banc_doigt.py`) ; plan médian des fils inchangé, console et banc inchangés ; contrôle sur le STL : les seuls
 plafonds restants sont dans le creux du palonnier (support « sur le plateau uniquement »). Hauteur 19,1 mm. À réimprimer.
 Leçon : dans une pièce imprimée, pas de gorge à flancs droits perpendiculaire au sens d'impression ; toit à 45°.
+**30/11/2026, prémontage du banc du doigt (photo de dessus)** : console et poulie neuves en place, base du doigt tenue par une
+seule vis. Le fil part encore en biais (≈ 10°) : le doigt reste ≈ 5 mm trop près du servo (lecture de photo). Ma déduction de
+20,4 mm (cloison → tambour) était donc trop courte de quelques mm (la mesure de 21,6 était prise à l'œil, mâchoire au-dessus de
+la poulie). Demandé : pousser la console à fond à l'opposé du servo (trous oblongs, 3 mm) et dire l'écart restant en mm ; si ça
+ne suffit pas, nouvelle console décalée de la valeur MESURÉE, avec des trous oblongs plus longs.
