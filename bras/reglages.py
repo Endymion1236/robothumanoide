@@ -16,6 +16,8 @@ REGLAGES = [
                                'Le pion accroche encore à droite en remontant -> monte à 10. Il est bousculé -> baisse à 3 ou 0.']),
     ('APPUI', 'appui', 12.0, ['Avant de lâcher un pion, la pince descend encore de ce nombre de mm au plus pour l\'appuyer sur la table.',
                               'Le pion est posé trop près ou trop loin dans sa case, ou il est écrasé -> essaie 6, puis 0 (aucun appui).']),
+    ('AVANCE', 'avance', 0.0, ['La pince va ce nombre de mm PLUS LOIN, à la prise comme à la pose (négatif = moins loin).',
+                              'Le pion est pris du BOUT des mâchoires et finit par glisser -> mets 10, puis 15. Il bute au fond de la pince -> baisse de 5.']),
     ('DECALE_PRISE', 'decale_prise', 0.0, ['Retouche de la visée de prise, en mm vers la droite (négatif = vers la gauche). Laisse 0 en temps normal.']),
 ]
 

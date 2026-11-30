@@ -954,6 +954,7 @@ def main():
         import reglages as RG
         opts, texte = RG.charger(); print(texte)
         for k, v in opts.items(): setattr(a, k, v)
+    C.AVANCE = float(getattr(a, 'avance', 0.0) or 0.0)                       # réglage AVANCE : voir correction.py
     reglage = T.charger()
     if not reglage: print('Réglage de la table introuvable : lance d\'abord camera\\regler_table.bat'); return 1
     cam = cv2.VideoCapture(a.camera, cv2.CAP_DSHOW) if sys.platform == 'win32' else cv2.VideoCapture(a.camera)

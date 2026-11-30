@@ -10,6 +10,11 @@ import json, math
 from pathlib import Path
 
 FICHIER = Path(__file__).with_name('correction_point.json')
+# AVANCE (mm, réglage de Nicolas dans mes_reglages.txt) : la pince va ce nombre de mm PLUS LOIN, à la prise comme à la pose.
+# Pourquoi un réglage à la main : l'apprentissage « poser puis regarder » ne voit pas si le pion est tenu au milieu des mâchoires
+# ou à leur bout. Tenu au bout, il est aussi posé depuis le bout : il arrive pile, et rien ne signale que la prise est trop
+# courte (Nicolas, 30/11/2026 : « elle prend le pion avec le haut des mâchoires, donc au bout d'un moment ça sort »).
+AVANCE = 0.0
 PORTEE = 60.0      # mm : en dessous de cette distance, un point appris compte presque seul ; plus loin, on fait la moyenne des voisins
 
 def polaire(X, Y): return math.hypot(X, Y), math.atan2(X, Y)                 # distance au socle, angle (0 = droit devant, + = à droite)
@@ -22,10 +27,12 @@ def ecart(cible, visee):
 
 def corriger(X, Y, points):
     """Où viser pour que la pince arrive en (X, Y). points : liste de {'X', 'Y', 'dr', 'da'} appris. Sans point : (X, Y) tel quel."""
-    if not points: return X, Y
+    if not points:
+        if not AVANCE: return X, Y
+        r, a = polaire(X, Y); return cartesien(r + AVANCE, a)
     poids = [1.0 / ((p['X'] - X) ** 2 + (p['Y'] - Y) ** 2 + PORTEE ** 2) for p in points]; total = sum(poids)
     dr = sum(w * p['dr'] for w, p in zip(poids, points)) / total; da = sum(w * p['da'] for w, p in zip(poids, points)) / total
-    r, a = polaire(X, Y); return cartesien(r + dr, a + da)
+    r, a = polaire(X, Y); return cartesien(r + dr + AVANCE, a + da)
 
 def charger():
     try: pts = json.loads(FICHIER.read_text(encoding='utf-8'))
@@ -36,7 +43,7 @@ def enregistrer(points): FICHIER.write_text(json.dumps(points, indent=1), encodi
 
 def apprendre(points, cible, visee, rayon=25.0):
     """Ajoute l'écart appris en `cible` (la pince y est quand on vise `visee`). Un point appris au même endroit (à `rayon` près) est remplacé."""
-    dr, da = ecart(cible, visee)
+    dr, da = ecart(cible, visee); dr -= AVANCE             # l'avance réglée à la main n'est pas un écart appris : corriger() la rajoute
     garde = [p for p in points if math.hypot(p['X'] - cible[0], p['Y'] - cible[1]) > rayon]
     return garde + [{'X': round(cible[0], 1), 'Y': round(cible[1], 1), 'dr': round(dr, 2), 'da': round(da, 5)}]
 

@@ -391,3 +391,9 @@ des deux côtés. Chercher les vis tombées (dans la base, près du servo n° 1)
 (≈ 10°), et Nicolas confirme : **socle droit sur la table, mais bras au repos qui part à gauche** → le plateau s'est replacé de
 ≈ 10° sur le servo. Remède existant, pas de code nouveau : `bras\tester_socle.bat`, commande `e` (force coupée, plateau aligné à la
 main parallèle à la base, le servo prend cette position comme milieu 2048), puis F et A. À refaire après tout démontage du moyeu.
+**30/11/2026, socle recentré (`tester_socle`, commande `e`) : la visée de côté est revenue** (3 points appris à 10 mm). Reste : « elle
+prend le pion avec le haut des mâchoires, donc au bout d'un moment ça sort » (capture : pion au bout des mâchoires). Limite de
+principe de l'apprentissage « poser puis regarder » : il ne voit PAS la profondeur de prise (un pion tenu au bout est posé depuis
+le bout, il arrive pile). Ajouté : réglage **`AVANCE`** dans `mes_reglages.txt` (`correction.AVANCE`, mm plus loin à la prise ET à la
+pose ; retranché dans `apprendre` pour ne pas être appris deux fois). Calcul vérifié, pas essayé sur le bras. Piste pour plus
+tard : une butée au fond de la pince, ou mesurer la profondeur de prise à la caméra, pour ne plus dépendre d'un réglage à la main.
