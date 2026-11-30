@@ -409,3 +409,8 @@ de plus en plus en bout, puis il tombe ». Lecture (calcul, pas vérifié) : `ha
 et LEVER fait aussi choisir plus souvent 45° (la pince « à plat » devient possible plus près). **LEVER au-delà de 3 est donc à
 éviter avec les pions de 40 mm.** Le 45° reste indispensable : sans lui les cases 1, 2, 3 sont hors de portée (calcul). Le « ça
 touche la table » n'a pas été vérifié à la feuille de papier. À reprendre : LEVER = 0, AVANCE = 10, un seul réglage à la fois.
+**30/11/2026, Nicolas : « LEVER 20, AVANCE 30, ça paraît pas mal »** (essai de son initiative). Attention : le programme plafonne LEVER
+à 15, donc l'essai tournait en réalité avec LEVER = 15 et AVANCE = 30. Cela CONTREDIT ma lecture précédente (« pas plus de 3 ») :
+ne plus l'affirmer ; c'est le bras qui a raison. Pas encore de chiffres (ligne « Visée apprise… » demandée). Si ces valeurs se
+confirment, elles disent que le modèle de la pince dans le programme (hauteur du bout des mâchoires, profondeur de prise) est faux
+d'environ 15 mm en hauteur et 30 mm en distance : à remesurer sur la pince V4 plutôt que de garder deux gros réglages.
