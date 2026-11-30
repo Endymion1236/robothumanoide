@@ -437,3 +437,10 @@ de côté est envisageable, à calculer avec son `correction_point.json` (mon es
 la valeur par défaut est la bonne. Impression des phalanges corrigées (capture PrusaSlicer) : couchées sur le flanc, avec un
 support sous la languette (elle est à 4,5 mm du plateau) ; `main/LISEZ-MOI.md` disait à tort « sans support », corrigé. La fente
 entre les oreilles s'imprime en pont, sans support avec le réglage « sur le plateau uniquement » : à contrôler à la main.
+**30/11/2026, deuxième partie : blocage sur « Quelque chose de grand couvre le plateau »** (capture : cases 4 et 5 jouées, grosse
+pièce sombre en 5 marquée « trop gros : pas un pion », coup de Nicolas en 3 jamais lu). `surveiller` attendait que tout « trop
+gros » disparaisse du plateau. Corrigé (`Joueur.taches_genantes`) : un « trop gros » qui ne couvre que des cases déjà jouées ne
+bloque plus, ces cases gardent leurs pions dans la grille vue ; et `Joueur.obstacles` ajoute comme obstacle toute case jouée dont
+la pièce n'est plus vue seule. Cas de la capture rejoué par le calcul (coup en 3 reconnu), pas sur le bras. Reste vrai : une pièce
+plus large que `TAILLE_MAX` posée comme NOUVEAU coup n'est pas reconnue (le message le dit) : faire jouer Nicolas avec ses pièces
+habituelles (31 à 51 mm vus).

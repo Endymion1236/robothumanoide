@@ -74,18 +74,24 @@ class Joueur(TR.Trieur):
             if o is sauf: continue
             if not M.est_petit(o): obs[i]['hauteur'] = haut
             i += 1
+        # Une case jouée dont la pièce n'est plus vue seule (collée à sa voisine, elle forme un « trop gros » que la caméra écarte)
+        # reste un obstacle : le bras ne doit pas passer dedans parce que la caméra ne la compte plus.
+        for k in range(9):
+            if not self.grille[k]: continue
+            x, y = C.corriger(*M.centre_case(k), self.corrections)
+            if all(math.hypot(o['X'] - x, o['Y'] - y) > 30 for o in obs):
+                obs.append({'X': x, 'Y': y, 'rayon': 26.0 if self.grille[k] == M.NICOLAS else 16.0, 'hauteur': haut if self.grille[k] == M.NICOLAS else self.hauteur, 'nom': f'case {M.nom_case(k)}'})
         return obs
 
     def surveiller(self, forcer=False):
         """Appelé à chaque image : quand c'est à Nicolas, on attend que le plateau ne bouge plus (1,2 s) puis on cherche son coup."""
         if not self.en_jeu or self.tour != M.NICOLAS or self.occupe or not self.au_repos or not self.vus: return
         vu, _ = M.lire_plateau(self.objets, connue=self.grille)
+        gene = self.taches_genantes(vu)
         if vu != self.stable: self.stable, self.depuis = vu, time.time(); return
         if not forcer and time.time() - self.depuis < 1.2: return
         # Une main ou une ombre SUR LE PLATEAU : on attend. Ailleurs sur la table (un pion couché près de la réserve, une tache de
         # soleil), ça ne doit pas empêcher de lire le coup : la partie restait bloquée sans rien dire (Nicolas, 28/11/2026).
-        d = 1.5 * M.CASE + 40
-        gene = [l for l in (getattr(O.trouver, 'lumiere', None) or []) if abs(l[0] - M.CENTRE[0]) < d and abs(l[1] - M.CENTRE[1]) < d]
         if gene:
             if time.time() - self.depuis > 4 and self.averti != 'ombre':
                 self.averti = 'ombre'; self.dire('Quelque chose de grand couvre le plateau (main, ombre, objet trop gros pour un pion) : je ne lis pas ton coup. Dégage le plateau.')
@@ -101,6 +107,20 @@ class Joueur(TR.Trieur):
         self.grille[case] = M.NICOLAS; self.dire(f'Tu as joué en case {M.nom_case(case)}.   {M.dessin(self.grille)}')
         if self.fin_de_partie(): return
         self.tour = M.CALIN; self.lancer_coup()
+
+    def taches_genantes(self, vu):
+        """Les « choses trop grosses pour un pion » qui couvrent le plateau et empêchent de lire le coup de Nicolas. Exception : deux
+        pièces DÉJÀ JOUÉES qui se touchent sont vues comme un seul gros objet ; cette tache-là ne gêne pas, et les cases qu'elle
+        couvre gardent leurs pions dans `vu` (modifié sur place). Sans cela la partie restait bloquée jusqu'à ce qu'on écarte
+        les pièces, sans que rien ne le dise (Nicolas, 30/11/2026 : « il était déjà bloqué, il ne fonctionnait plus »)."""
+        d = 1.5 * M.CASE + 40; gene = []
+        for l in (getattr(O.trouver, 'lumiere', None) or []):
+            if not (abs(l[0] - M.CENTRE[0]) < d and abs(l[1] - M.CENTRE[1]) < d): continue
+            couvertes = [k for k in range(9) if math.hypot(l[0] - M.centre_case(k)[0], l[1] - M.centre_case(k)[1]) <= l[2] / 2 + 15]
+            if couvertes and all(self.grille[k] for k in couvertes):
+                for k in couvertes: vu[k] = vu[k] or self.grille[k]
+            else: gene.append(l)
+        return gene
 
     def fin_de_partie(self):
         w = M.gagnant(self.grille)
