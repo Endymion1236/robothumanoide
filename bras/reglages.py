@@ -20,6 +20,8 @@ REGLAGES = [
                               'Le pion est pris du BOUT des mâchoires et finit par glisser -> mets 10, puis 15. Il bute au fond de la pince -> baisse de 5.']),
     ('LEVER', 'lever', 0.0, ['La pince travaille ce nombre de mm PLUS HAUT au-dessus de la table (prise et pose).',
                             'Le bout des mâchoires touche ou frotte la table quand la pince descend -> mets 5, puis 8. Le pion est pris trop haut -> reviens vers 0.']),
+    ('VISEE_COTE', 'visee_cote', 0.0, ['0 = l\'apprentissage (touche A) ne corrige que la distance. 1 = il corrige aussi le CÔTÉ (gauche / droite).',
+                                      'À mettre à 1 quand les pions arrivent toujours du même côté de leur case ; à remettre à 0 si la visée se dégrade.']),
     ('DECALE_PRISE', 'decale_prise', 0.0, ['Retouche de la visée de prise, en mm vers la droite (négatif = vers la gauche). Laisse 0 en temps normal.']),
 ]
 

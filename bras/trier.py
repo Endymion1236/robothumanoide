@@ -108,6 +108,8 @@ MARGE_OUVERTURE, OUVERTURE_MAX = 55.0, 115.0
 # l'avant-bras, il est plaqué contre la mâchoire fixe. Le programme croyait la pince symétrique, d'où toute la journée du
 # 27/11/2026 : mâchoire de droite trop près à la prise, pion posé 2 cm à droite du point visé, mâchoire qui accroche en
 # remontant, et un faux « écart de côté » de 17 à 33 mm appris par la touche A (moyenne 22 = 36 − 28/2).
+VISEE_COTE = False              # apprendre aussi l'écart de CÔTÉ de la visée (réglage VISEE_COTE de mes_reglages.txt, ou --visee-cote)
+COTE_MAX = math.radians(6.0)    # au plus 6° de correction de côté apprise par point
 MACHOIRE_FIXE = 32.0                                              # mm : face de la mâchoire fixe, à DROITE de l'axe du bras vu de derrière (négatif = à gauche, 0 = pince symétrique). Mesuré par Nicolas le 27/11/2026 : « on dirait 32 » (36 au dessin, tapis épais).
 def cote_prise(ouverture):
     """Pour SAISIR : de combien décaler la visée vers la droite pour que l'objet soit au MILIEU de la pince ouverte."""
@@ -161,7 +163,7 @@ class Trieur(Poste):
         G.PERMISES = G.inclinaisons_pour(hauteur)                    # objets bas : la pince ne les saisit pas à plat
         # Les corrections « de côté » enregistrées avant le 27/11/2026 au soir sont fausses (elles venaient de la mâchoire fixe,
         # pas de la visée) : on ne garde que la distance, sans rien demander à Nicolas ni toucher à son fichier.
-        if '--visee-cote' not in sys.argv:
+        if not VISEE_COTE:
             cote = [c for c in self.corrections if abs(c.get('da', 0.0)) > 1e-6]
             if cote:
                 for c in cote: c['da'] = 0.0
@@ -520,8 +522,12 @@ class Trieur(Poste):
                 # justement de côté, et un pion léger qui suit une mâchoire de 2 cm au lâcher était appris comme une erreur de
                 # visée de 2 cm ; la pince visait ensuite à gauche et sa mâchoire de droite frôlait le pion (fichier de
                 # corrections de Nicolas du 27/11/2026 : 15 à 33 mm de côté partout, 0 la veille). --visee-cote pour l'apprendre.
-                if not getattr(self, 'visee_cote', False):
+                # Depuis le 30/11/2026 (socle réparé, lâcher corrigé) l'écart de côté est redevenu régulier (0 à gauche, 12 à 24 mm
+                # à droite sur 12 poses de Nicolas) : le réglage VISEE_COTE = 1 permet de l'apprendre, borné à 6° par sécurité.
+                if not VISEE_COTE:
                     for n in nouvelles: n['da'] = 0.0
+                else:
+                    for n in nouvelles: n['da'] = max(-COTE_MAX, min(COTE_MAX, n['da']))
                 self.dire(f'   Visé X {pt[0]:+.0f}, Y {pt[1]:.0f} → arrivé en X {arrive[0]:+.0f}, Y {arrive[1]:.0f} : {e:.0f} mm d\'écart ({C.en_clair(pt, arrive)}).')
         except ErreurServo as err: arret = str(err)
         self.visee_reste = list(reste) + ([en_cours] if en_cours and en_cours not in reste else [])
@@ -955,6 +961,7 @@ def main():
         opts, texte = RG.charger(); print(texte)
         for k, v in opts.items(): setattr(a, k, v)
     C.AVANCE = float(getattr(a, 'avance', 0.0) or 0.0)                       # réglage AVANCE : voir correction.py
+    globals().update(VISEE_COTE=bool(getattr(a, 'visee_cote', 0)) or '--visee-cote' in sys.argv)
     A.B.MARGE_TABLE = 20.0 + max(0.0, min(15.0, float(getattr(a, 'lever', 0.0) or 0.0)))   # réglage LEVER : garde au-dessus de la table (20 mm + LEVER, 15 au plus)
     reglage = T.charger()
     if not reglage: print('Réglage de la table introuvable : lance d\'abord camera\\regler_table.bat'); return 1

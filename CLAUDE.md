@@ -414,3 +414,9 @@ touche la table » n'a pas été vérifié à la feuille de papier. À reprendre
 ne plus l'affirmer ; c'est le bras qui a raison. Pas encore de chiffres (ligne « Visée apprise… » demandée). Si ces valeurs se
 confirment, elles disent que le modèle de la pince dans le programme (hauteur du bout des mâchoires, profondeur de prise) est faux
 d'environ 15 mm en hauteur et 30 mm en distance : à remesurer sur la pince V4 plutôt que de garder deux gros réglages.
+**30/11/2026, passe de référence (socle réparé et recentré, LEVER = 15 effectif, AVANCE = 30)** : 12 points appris, aucun pion tombé,
+écart moyen 14 mm. Les écarts restants sont de CÔTÉ et réguliers : −2,6 à −4° (12 à 24 mm à gauche) sur les points de droite,
+−1 à −2° au centre, 0 à +1° à gauche ; en distance, 2 à 13 mm « plus loin » (23 au rond extérieur droit). Ajouté : réglage
+**`VISEE_COTE`** (0 / 1) dans `mes_reglages.txt` → `trier.VISEE_COTE` : la touche A apprend aussi l'écart de côté, borné à 6° par
+point (`COTE_MAX`) ; en simulation (bras qui dévie de 2°), la 2e passe tombe à 2 mm. Connu : avec AVANCE = 30 un pion posé sur la
+rangée du fond ne peut plus être REPRIS (« hors de portée ») : sans effet en partie, il suffit de le remettre au milieu pour A.
