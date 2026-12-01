@@ -23,6 +23,7 @@ SEUIL_FONCE, SEUIL_JAUNE, SEUIL_NOIR = 12.0, 0.06, 45.0  # objet gris : 12 plus 
 DEMI_MARQUEUR = 45.0                      # mm : carré ignoré autour du centre de chaque marqueur (papier et scotch compris). Nicolas,
                                           # 26/11/2026 : un faux objet de 57 mm sur le marqueur n° 3 (lumière changée depuis la photo du fond)
 TEXTE_MARQUEUR = 22.0                     # mm de plus côté socle : le texte imprimé sous chaque marqueur (capture du 26/11/2026)
+SEUIL_ROSE = 5.0                          # objet ROSE PÂLE sur le bois (pions carrés de Nicolas, 01/12/2026) : plus rouge ET moins jaune de 5 chacun
 TAILLE_MAX = 90.0                         # mm : plus large que ça, ce n'est pas un objet d'essai mais un changement de lumière (soleil)
 AIRE_MIN = 250.0                          # mm² : en dessous, c'est une poussière ou un reflet
 F_PAR_DEFAUT = 1537.0                     # points, pour une image de 1280 de large : C270 (55° en diagonale, fiche du fabricant)
@@ -72,7 +73,10 @@ def masque(vue, fond):
     jaune = lambda x: (x[..., 2] - 128) / np.maximum(x[..., 0], 20)
     gris = (clair < -SEUIL_FONCE) & (jaune(a) - jaune(b) < -SEUIL_JAUNE)
     noir = (clair < -SEUIL_NOIR) & (a[..., 0] < 50)
-    m = ((teinte > SEUIL_COULEUR) | (clair > SEUIL_CLAIR) | gris | noir).astype(np.uint8) * 255
+    # objets ROSE PÂLE (capture du 01/12/2026 : pion rose non vu, aussi clair que le bois, teinte à 15 pour un seuil de 18) : le
+    # rose est à la fois plus ROUGE et moins JAUNE que le bois ; une ombre ou un changement de lumière ne fait pas les deux.
+    rose = (a[..., 1] - b[..., 1] > SEUIL_ROSE) & (a[..., 2] - b[..., 2] < -SEUIL_ROSE)
+    m = ((teinte > SEUIL_COULEUR) | (clair > SEUIL_CLAIR) | gris | noir | rose).astype(np.uint8) * 255
     m[(vue.sum(axis=2) == 0) | (fond.sum(axis=2) == 0)] = 0                      # hors de l'image de la caméra
     m = cv2.morphologyEx(m, cv2.MORPH_OPEN, np.ones((5, 5), np.uint8))
     return cv2.morphologyEx(m, cv2.MORPH_CLOSE, np.ones((9, 9), np.uint8))

@@ -486,3 +486,8 @@ Dit par Nicolas (01/12/2026) : **il a un fer à souder ; les 4 STS3215 sont arri
 **pas d'adaptateur jack femelle**. Il propose de couper la fiche du bloc LEICKE : conseillé d'aller alors DIRECTEMENT sur le
 bornier DC+ / DC− de la carte Waveshare (pas par l'adaptateur mâle : une fiche jack n'est pas faite pour 10 A), bloc débranché du
 secteur pour couper, couleurs des fils intérieurs inconnues → polarité repérée au multimètre avant tout branchement.
+**01/12/2026, morpion : les pions carrés imprimés en ROSE ne sont pas reconnus** (capture : pion en case 5, sans étiquette). Lu sur
+la capture : le rose pâle a la même clarté que le bois et un écart de teinte de ≈ 15 pour un seuil de 18. Ajouté dans
+`camera/objets.py` une règle « rose » (`SEUIL_ROSE = 5` : plus rouge ET moins jaune que le fond) ; essayée sur la capture
+seulement (pion entier pris, rien de pris sous une ombre ou une lumière changée simulées). Si un pion rose reste mal vu sur la
+table réelle : demander une capture, ou imprimer les pions dans une couleur franche (bleu, vert, rouge, blanc).
