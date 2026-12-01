@@ -476,3 +476,9 @@ Webcam » 4K 30 i/s, mise au point automatique, 2 micros** (ce n'est donc pas la
 12 LED, livrés SANS fils** (pastilles à souder : Nicolas a-t-il un fer à souder ? pas demandé jusque-là) ; un adaptateur jack →
 bornier à vis **MÂLE** (repères + et − moulés). Problème signalé : le bloc sort lui aussi par une fiche mâle, il faut l'adaptateur
 FEMELLE (demandé à Nicolas s'il était dans le sachet). Pas encore vus : micro-servos MF90, ESP32, carte à borniers.
+Suite du colis (photos du 01/12/2026) : **cartes ESP32 à 38 broches, USB-C** (module ESP-32 WROOM, boutons RST et BOOT) ; **carte à
+borniers « FOR ESP32 / V4 Goouuu TERMINAL ADAPTER », 19 bornes par côté** (c'est bien le modèle 38 broches ; écartement des deux
+rangées à vérifier en présentant la carte, sans forcer) ; **coffret Okeno M2,5 reçu** (M2,5 × 4 à 25, écrous, rondelles).
+**Pas reçu : la carte de servos** (et rien dit des 4 STS3215 ni des micro-servos MF90). Demandé pour le moyeu du socle, sur un
+servo STS3215 de RECHANGE : visser à la main une M2,5 × 8 dans un trou du palonnier jusqu'à l'arrêt et mesurer ce qui dépasse
+sous la tête → profondeur de filet disponible, avant de choisir la longueur des nouvelles vis.
