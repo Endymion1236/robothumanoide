@@ -482,3 +482,7 @@ rangées à vérifier en présentant la carte, sans forcer) ; **coffret Okeno M2
 **Pas reçu : la carte de servos** (et rien dit des 4 STS3215 ni des micro-servos MF90). Demandé pour le moyeu du socle, sur un
 servo STS3215 de RECHANGE : visser à la main une M2,5 × 8 dans un trou du palonnier jusqu'à l'arrêt et mesurer ce qui dépasse
 sous la tête → profondeur de filet disponible, avant de choisir la longueur des nouvelles vis.
+Dit par Nicolas (01/12/2026) : **il a un fer à souder ; les 4 STS3215 sont arrivés** (à numéroter un par un, 11 à 16 pour le bras 2) ;
+**pas d'adaptateur jack femelle**. Il propose de couper la fiche du bloc LEICKE : conseillé d'aller alors DIRECTEMENT sur le
+bornier DC+ / DC− de la carte Waveshare (pas par l'adaptateur mâle : une fiche jack n'est pas faite pour 10 A), bloc débranché du
+secteur pour couper, couleurs des fils intérieurs inconnues → polarité repérée au multimètre avant tout branchement.
