@@ -470,3 +470,9 @@ fichier du dépôt était bon (42 × 41,1 mm, 2 trous oblongs, vérifié sur le 
 trous ronds). Le biais de ≈ 5 mm vu au prémontage est donc le déplacement prévu de 5,1 mm, pas une erreur de la déduction : ne
 rien redessiner. Fichier renommé **`banc_doigt_console_reglable.stl`**. Leçon : une pièce corrigée change de NOM de fichier, et
 on dit à Nicolas à quoi la reconnaître (une cote, un détail visible).
+**01/12/2026, reçu par Nicolas (photos, rien de mesuré ni branché)** : bloc **LEICKE 12,0 V 10,0 A 120 W** (modèle FJ-SW202712010000,
+PN NT03015 ; le pictogramme de l'étiquette annonce le + au centre : à confirmer au multimètre) ; webcam **UGREEN « USB Ultra HD
+Webcam » 4K 30 i/s, mise au point automatique, 2 micros** (ce n'est donc pas la FineCam Lite ni une 2e C270) ; anneaux **WS2812B
+12 LED, livrés SANS fils** (pastilles à souder : Nicolas a-t-il un fer à souder ? pas demandé jusque-là) ; un adaptateur jack →
+bornier à vis **MÂLE** (repères + et − moulés). Problème signalé : le bloc sort lui aussi par une fiche mâle, il faut l'adaptateur
+FEMELLE (demandé à Nicolas s'il était dans le sachet). Pas encore vus : micro-servos MF90, ESP32, carte à borniers.
