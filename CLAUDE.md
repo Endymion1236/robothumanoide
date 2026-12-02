@@ -541,3 +541,8 @@ seulement si les vis du moyeu du bras 2 se desserrent ou si le plateau prend du 
 du dessin : à confirmer sur la notice) ; entrée marquée « SW + − », fils rouge et noir des deux côtés. Avant tout servo : regarder
 s'il y a un cavalier monté d'origine, mesurer la sortie à vide au multimètre (6,0 V attendu), repérer ce qu'il y a au bout des fils.
 Il remplacera le convertisseur 5 V (GRELUMA) sur la carte de la main ; le doigt d'essai tourne aujourd'hui en 5,1 V.
+**Programme annoncé par Nicolas pour le 03/12/2026** : essai du doigt (poulie sans support, console réglable), fin de l'impression
+des pièces du socle du bras 2, montage socle + épaule STS3095, contrôle AVANT de monter le coude et le reste. UBEC remis à plus
+tard. À lui rappeler à ce moment : bride de l'épaule, contrôle au niveau à chaque étape (sa décision du 24/11), servos neufs à
+numéroter un par un, pas de carte de servos pour le bras 2 tant que la 3e n'est pas livrée, butées et limite de couple du STS3095
+avant tout mouvement au moteur.
