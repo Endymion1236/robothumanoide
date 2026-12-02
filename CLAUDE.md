@@ -536,3 +536,8 @@ la base). Demandé : les mêmes mesures sur le moyeu imprimé, et si les 4 trous
 Nicolas (02/12/2026) ne redémonte PAS le socle du bras 2 pour mesurer le moyeu. Répondu : par le calcul le cercle des trous est bon
 (13,45 dessiné, 13,6 mesuré) ; la cause du mauvais alignement reste inconnue. Ne pas redemander le démontage ; à reprendre
 seulement si les vis du moyeu du bras 2 se desserrent ou si le plateau prend du jeu.
+**02/12/2026 : le Hobbywing UBEC 10A 2-6S est arrivé** (photo, encore dans sa boîte, rien branché). Étiquette : tableau à 3 plots,
+**6,0 V = AUCUN cavalier** (3 points nus), 7,4 V = cavalier sur deux plots d'un côté, 8,4 V = sur les deux de l'autre côté (lecture
+du dessin : à confirmer sur la notice) ; entrée marquée « SW + − », fils rouge et noir des deux côtés. Avant tout servo : regarder
+s'il y a un cavalier monté d'origine, mesurer la sortie à vide au multimètre (6,0 V attendu), repérer ce qu'il y a au bout des fils.
+Il remplacera le convertisseur 5 V (GRELUMA) sur la carte de la main ; le doigt d'essai tourne aujourd'hui en 5,1 V.
