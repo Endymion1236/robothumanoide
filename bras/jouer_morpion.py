@@ -33,6 +33,8 @@ RESERVE = ((28.0, 370), (46.0, 360), (-28.0, 370), (-46.0, 360))
 LARGEUR_PION = 28.0                           # diamètre des pions de Câlin
 OUV_LARGE = 85.0                              # ouverture préférée pour prendre un pion (comme au tri) quand aucun voisin ne gêne
 OUV_PION = 68.0                               # ouverture de la pince pour prendre un pion de Ø 28 (40 mm de marge)
+FLECHE = 25.0                                 # mm : ce dont le bras allongé passe plus bas que par le calcul (il fléchit) ; marge ajoutée au-dessus des pièces à la pose
+LEVE_HAUT = 15.0                              # mm : pion lâché d'autant plus haut quand la pince passerait trop bas au-dessus d'une pièce
 AIDE = 'F = fond (table VIDE) | N = nouvelle partie | C = Calin commence | J = j ai joue | A = apprendre la visee (1 pion seul) | 1 2 3 = niveau | R repos | ESPACE = ARRET | Q quitter'
 
 class Joueur(TR.Trieur):
@@ -223,7 +225,7 @@ class Joueur(TR.Trieur):
                 ouv = next((w for w in (OUV_LARGE, OUV_PION) if not OB.geste_libre(socle, [TR.REPOS, pr[1], pr[0]], obs, h, w)), None)   # la plus large qui ne touche aucun voisin
                 if ouv is None: continue
                 self.blocage = 'pose'                                            # au moins un pion est attrapable
-                for iq, leve in ((ip, 0.0), (ip - TR.ECART_INCL, TR.LEVE_PENCHE), (ip + TR.ECART_INCL, TR.LEVE_PENCHE)):
+                for iq, leve in ((ip, 0.0), (ip, LEVE_HAUT), (ip - TR.ECART_INCL, TR.LEVE_PENCHE), (ip + TR.ECART_INCL, TR.LEVE_PENCHE)):
                     if not -90.0 <= iq <= 0.0: continue
                     po = possible(q, iq, leve)
                     if not po: continue
@@ -232,7 +234,10 @@ class Joueur(TR.Trieur):
                     # arrêtait la partie (« Erreur (HorsDePortee : coude à −91° ...) », capture de Nicolas, coup en case 7).
                     socle2 = po[0]['socle']
                     tenu = (ip, G.hauteur_prise(ip), self.hauteur, 16.0)
-                    if OB.geste_libre(socle2, [TR.REPOS, po[1], po[0]], obs, h, 0.0, tenu): continue              # le pion tenu toucherait un pion du plateau
+                    # Le bras allongé FLÉCHIT : en vrai la pince passe plus bas que par le calcul. Partie de Nicolas du 02/12/2026 : pose
+                    # en case 2, le dessous des mâchoires heurte la pièce de la case 5, que le calcul voyait 28 mm plus bas. On
+                    # demande donc FLECHE mm de plus au-dessus de chaque pièce ; si ça ne passe pas, le pion est lâché LEVE_HAUT plus haut.
+                    if OB.geste_libre(socle2, [TR.REPOS, po[1], po[0]], [dict(ob, hauteur=ob['hauteur'] + FLECHE) for ob in obs], h, 0.0, tenu): continue   # le bras ou le pion tenu toucherait une pièce du plateau
                     meilleurs.append((leve > 0, abs(ip), math.hypot(o['X'] - cible[0], o['Y'] - cible[1]), id(o), (o, visee, ip, q, iq, leve, ouv)))
         return min(meilleurs)[-1] if meilleurs else None
 

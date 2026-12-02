@@ -519,3 +519,12 @@ programme annonce « la case 3 est hors de portée » : à surveiller.
 **Deuxième bras (Nicolas, 02/12/2026) : il commence le montage ; « les trous du socle n'étaient pas bien alignés avec ceux du
 servo ».** Pas encore précisé lesquels (moyeu ↔ palonnier, ou base ↔ boîtier du servo) ni de combien : demandé, avec photo, avant
 toute réimpression.
+**02/12/2026, suite : c'est le DESSOUS DES MÂCHOIRES qui heurte la pièce du milieu** (Nicolas). Corrigé dans `bras/jouer_morpion.py`
+(`plan_du_coup`) : `FLECHE = 25` mm de marge en plus au-dessus de chaque pièce pour le contrôle de la pose (le bras allongé
+fléchit), et nouvelle variante de pose `LEVE_HAUT = 15` mm (pion lâché plus haut, sans appui) quand la pose normale est refusée.
+Calcul seulement. Si le pion lâché de plus haut se couche : baisser LEVE_HAUT ou revenir à « Câlin demande de l'aide ».
+**Deuxième bras, précisé par Nicolas : ce sont les 4 trous du MOYEU (vis M2,5 sur le disque du servo) qui tombent mal.** Au dessin :
+cercle de Ø 13,45 (`CERCLE_TROUS`, `socle/generer_socle.py`), déduit le 08/11 de « bords intérieurs 10,3, extérieurs 16,6 », ce
+qui donnerait des trous de Ø 3,15 : incohérent avec du M2,5 taraudé, donc cote douteuse. Piste : des vis forcées de travers
+expliqueraient aussi les desserrages répétés du socle du bras 1. Demandé : entraxe de deux trous OPPOSÉS du disque (bord à bord
++ diamètre d'un trou) sur un servo de rechange, et la même mesure sur le moyeu imprimé. Rien redessiné avant.
