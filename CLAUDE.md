@@ -495,3 +495,9 @@ table réelle : demander une capture, ou imprimer les pions dans une couleur fra
 précisé : essai à la main ou au servo, fermeture complète ou non, console réglable montée ou non. Question de Nicolas sur la
 poulie : le fil du bas remonte par sa fente à travers la gorge du haut ; réponse donnée : pas de coincement en marche (les deux
 fils sont fixes par rapport à la poulie à cet endroit), mais monter et tendre le fil du BAS en premier.
+**02/12/2026, poulie du doigt : supports impossibles à retirer du creux du palonnier** (Nicolas ; sans support, PrusaSlicer annonce
+« points d'ancrage de pont en l'air » : capture). Son imprimante : **Prusa Core One, PETG, buse 0,4, couches 0,2** (lu sur la capture).
+Poulie redessinée (`main/generer_banc_doigt.py`) : plafond du creux en ponts droits sur 3 couches (bande de 6 mm dans l'axe des
+3 trous, refermée en travers à la couche suivante, logement carré 6 × 6 pour la tête de la vis centrale), plafond à 0,6 mm
+au-dessus du disque. Fichier renommé **`banc_doigt_poulie_sans_support.stl`**, à imprimer SANS support. Contrôle couche par couche
+par le calcul ; pas encore imprimée. Leçon : un plafond percé de trous ne se ponte pas ; ouvrir une bande droite puis la refermer.

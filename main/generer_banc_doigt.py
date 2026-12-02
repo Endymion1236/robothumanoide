@@ -61,6 +61,7 @@ def palonnier():
 
 # ---------------- La poulie (repère du servo) ----------------
 JEU_P = 0.2
+JEU_PLAFOND, COUCHE = 0.6, 0.2          # plafond du creux : 0,6 au-dessus du disque (pont qui pend), soit 1,8 mm du plateau = 9 couches justes de 0,2 mm
 JEU_DISQUE = 0.4                         # jeu au rayon autour du disque : à 0,15 (creux Ø 17,8) la poulie imprimée n'avalait pas le disque (Nicolas, 30/11/2026)
 R_BASE = R_DISQUE + JEU_DISQUE + 1.3     # la poulie coiffe le disque du palonnier : creux de Ø 18,3, paroi de 1,3
 SOUS_TETE = VIS_PAL - EP_DISQUE          # 4,9 : épaisseur de plastique sous la tête de la vis, pour que sa pointe s'arrête au ras du disque
@@ -91,8 +92,20 @@ def poulie():
     p = cyl_axe(R_BASE, H_P0, H_P1) + cyl_axe(R_JOUE, H_P1 - 0.01, GORGES[0][0], 64)                    # base + petite lèvre sous le 1er fil
     p += cyl_axe(R_FOND, H_P1 - 0.01, H_P2 + 0.01, 64)                                                  # le fond des deux gorges
     p += cone(R_FOND, R_JOUE, GORGES[0][1], GORGES[1][0])                                               # toit en pente de la 1re gorge = plancher de la 2e
-    p -= cyl_axe(R_DISQUE + JEU_DISQUE, H_P0 - 0.1, H_AXE + JEU_P)          # creux du disque du palonnier
-    p -= cyl_axe(3.0, H_P0 - 0.1, H_AXE + 1.2, 32)                     # tête de la vis centrale du palonnier (posée AVANT la poulie)
+    # Creux du palonnier SANS SUPPORT (02/12/2026). Nicolas : avec des supports dans ce creux de 1,4 mm, impossible de les retirer ;
+    # sans, PrusaSlicer annonce « points d'ancrage de pont en l'air » : les contours des 3 trous du plafond s'imprimaient dans le
+    # vide. Le plafond se fait maintenant en ponts droits, en trois couches de 0,2 mm :
+    #   1. une bande de 6 mm reste ouverte d'un bord à l'autre, dans l'axe des 3 trous : de chaque côté, des ponts parallèles à la
+    #      bande, ancrés aux deux bouts sur la paroi ronde ;
+    #   2. la bande est refermée par des ponts en travers (6 mm), sauf un carré de 6 × 6 au centre et une lumière sur chaque petit trou ;
+    #   3. les petits trous deviennent ronds ; le logement de la tête de la vis centrale reste carré (6 × 6).
+    # Le plafond est remonté de 0,4 mm (0,6 au lieu de 0,2 au-dessus du disque ; 1,8 mm du plateau, 9 couches justes) : un pont de 18 mm pend toujours un peu.
+    zc = H_AXE + JEU_PLAFOND
+    p -= cyl_axe(R_DISQUE + JEU_DISQUE, H_P0 - 0.1, zc)                # creux du disque du palonnier
+    carre = lambda x0, x1, z0, z1: mf.Manifold.cube((x1 - x0, 6.0, z1 - z0)).translate((x0, -3.0, z0))
+    p -= carre(-R_DISQUE - JEU_DISQUE, R_DISQUE + JEU_DISQUE, zc - 0.01, zc + COUCHE) ^ cyl_axe(R_DISQUE + JEU_DISQUE, zc - 0.1, zc + 1)   # 1. la bande
+    p -= carre(-3.0, 3.0, zc - 0.01, H_AXE + 1.8)                      # 2. tête de la vis centrale du palonnier (posée AVANT la poulie) : logement carré
+    for sx in (-1, 1): p -= carre(sx * R_TROU_PAL - 0.75, sx * R_TROU_PAL + 0.75, zc - 0.01, zc + 2 * COUCHE)   # 2. lumières des 2 vis de la poulie
     for a in (0.0, 180.0):                                              # 2 trous pour les vis fournies (une suffit), face aux 2 trous écartés
         x, y = R_TROU_PAL * math.cos(math.radians(a)), R_TROU_PAL * math.sin(math.radians(a))
         p -= mf.Manifold.cylinder(H_P1 - H_P0 + 1, 0.75, 0.75, 16).translate((x, y, H_P0 - 0.5))
@@ -260,7 +273,7 @@ if __name__ == '__main__':
     # fichiers, posés pour l'impression
     poses = {'banc_doigt_platine': BANC.translate((0, 0, EP_PLATINE)),
              'banc_doigt_etrier': ETRIER.transform([[1, 0, 0, 0], [0, 0, -1, 0], [0, 1, 0, -(Y_FOND - 3.0)]]),   # traverse sur le plateau, jambes en l'air
-             'banc_doigt_poulie': POULIE.translate((0, 0, -H_P0)),
+             'banc_doigt_poulie_sans_support': POULIE.translate((0, 0, -H_P0)),
              'banc_doigt_console_reglable': CONSOLE.translate((0, 0, -(H_MARCHE - EP_CONSOLE))),
              'banc_doigt_rondelles': D.cyl_z(0, 0, 0, RONDELLE, 8.0) - D.cyl_z(0, 0, -1, RONDELLE + 1, 3.4) + (D.cyl_z(12, 0, 0, RONDELLE, 8.0) - D.cyl_z(12, 0, -1, RONDELLE + 1, 3.4))}                                            # creux du palonnier en dessous
     for nom, m in poses.items():
