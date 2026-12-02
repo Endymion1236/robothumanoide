@@ -546,3 +546,8 @@ des pièces du socle du bras 2, montage socle + épaule STS3095, contrôle AVANT
 tard. À lui rappeler à ce moment : bride de l'épaule, contrôle au niveau à chaque étape (sa décision du 24/11), servos neufs à
 numéroter un par un, pas de carte de servos pour le bras 2 tant que la 3e n'est pas livrée, butées et limite de couple du STS3095
 avant tout mouvement au moteur.
+**Tête : Nicolas veut la modéliser EN PARALLÈLE du bras 2 (02/12/2026).** Ordre déjà décidé le 27/11 : cou sur pied de table, puis
+crâne, puis yeux et oreilles, puis tissu. Compte des STS3215 : 13 en tout, 6 au bras 1, 5 au bras 2 (son épaule est un STS3095) →
+il en reste 2 pour le cou ; 2 roulements 6807 réservés à sa rotation. Proposé : étage « tourner » = le socle du bras tel quel (à
+imprimer une 3e fois), étage « hocher » à dessiner. Mesures demandées AVANT tout dessin : webcam UGREEN (corps, pied, câble,
+poids), anneaux de LED (Ø extérieur, Ø du trou, épaisseur), poids visé de la tête ; micro-servos MF90 : pas encore reçus.
