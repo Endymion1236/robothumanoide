@@ -533,3 +533,6 @@ trous de Ø 2,5** → cercle des 4 trous **Ø 13,6** (13,45 au dessin : 0,075 mm
 2,9). Le diamètre du cercle n'est donc PAS la cause du mauvais alignement du moyeu : ma piste était fausse. Restent : trous du
 moyeu imprimés trop petits ou déformés, ou moyeu (centré par les roulements) pas dans l'axe du servo (logement du servo dans
 la base). Demandé : les mêmes mesures sur le moyeu imprimé, et si les 4 trous sont décalés du MÊME côté. Rien redessiné.
+Nicolas (02/12/2026) ne redémonte PAS le socle du bras 2 pour mesurer le moyeu. Répondu : par le calcul le cercle des trous est bon
+(13,45 dessiné, 13,6 mesuré) ; la cause du mauvais alignement reste inconnue. Ne pas redemander le démontage ; à reprendre
+seulement si les vis du moyeu du bras 2 se desserrent ou si le plateau prend du jeu.
