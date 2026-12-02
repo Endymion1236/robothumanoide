@@ -528,3 +528,8 @@ cercle de Ø 13,45 (`CERCLE_TROUS`, `socle/generer_socle.py`), déduit le 08/11 
 qui donnerait des trous de Ø 3,15 : incohérent avec du M2,5 taraudé, donc cote douteuse. Piste : des vis forcées de travers
 expliqueraient aussi les desserrages répétés du socle du bras 1. Demandé : entraxe de deux trous OPPOSÉS du disque (bord à bord
 + diamètre d'un trou) sur un servo de rechange, et la même mesure sur le moyeu imprimé. Rien redessiné avant.
+**Mesuré par Nicolas (02/12/2026), disque du palonnier STS3215 : 16,1 mm d'un bord extérieur à l'autre de deux trous opposés,
+trous de Ø 2,5** → cercle des 4 trous **Ø 13,6** (13,45 au dessin : 0,075 mm d'écart au rayon, absorbé par les trous de passage de
+2,9). Le diamètre du cercle n'est donc PAS la cause du mauvais alignement du moyeu : ma piste était fausse. Restent : trous du
+moyeu imprimés trop petits ou déformés, ou moyeu (centré par les roulements) pas dans l'axe du servo (logement du servo dans
+la base). Demandé : les mêmes mesures sur le moyeu imprimé, et si les 4 trous sont décalés du MÊME côté. Rien redessiné.
