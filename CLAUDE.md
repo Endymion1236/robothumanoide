@@ -507,3 +507,15 @@ pas établie et le geste ne se rejoue pas par le calcul sans son `correction_poi
 rangée du fond sort de portée). Constaté dans le code : `plan_du_coup` contrôle l'ALLER avec le pion tenu, mais pas le RETOUR
 pince grande ouverte ; `monter_droit` abandonne sans rien dire quand la montée sort de portée (par le calcul, elle reste possible
 à 2-10 mm près de la limite de pose). Demandé : le moment où les pions tombent, ce qui les touche, et le journal d'un coup au fond.
+**02/12/2026, journal d'une partie complète (match nul ; réglages AVANCE 30, LEVER 15, VISEE_COTE 1, HAUTEUR_ADVERSE 40 ; pions
+carrés bleus de Nicolas bien reconnus « toi »).** (1) Pion gardé en case 9 : pince ouverte à 43 mm seulement (pièce en case 8) ; à
+51 mm et plus le pion est toujours lâché → un pion de 31 × 40 reste coincé en travers sous sa diagonale. Corrigé dans
+`trier.lacher_doucement` : ouverture en deux temps (décalage vers la mâchoire fixe jusqu'à `DECALE_MAX` = 12 mm, puis réouverture
+d'autant), vérifié sur un faux bras seulement. (2) Pose en case 2 qui heurte la pièce de la case 5 : rejoué par le calcul avec les
+angles du journal (il faut `B.regler_longueurs([1..6])` pour retrouver ses angles : sans cela le bras est compté 49 mm trop
+court) : 28 mm de marge sous les mâchoires au-dessus d'une pièce de 40 mm, à 45° ; le bras fléchit, donc contact réel plausible.
+Rien corrigé : choix à faire avec Nicolas (demander de l'aide, lâcher de plus haut, pièces plus basses). Au démarrage le
+programme annonce « la case 3 est hors de portée » : à surveiller.
+**Deuxième bras (Nicolas, 02/12/2026) : il commence le montage ; « les trous du socle n'étaient pas bien alignés avec ceux du
+servo ».** Pas encore précisé lesquels (moyeu ↔ palonnier, ou base ↔ boîtier du servo) ni de combien : demandé, avec photo, avant
+toute réimpression.

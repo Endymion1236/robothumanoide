@@ -42,6 +42,7 @@ ECART_DEPOT = 50.0                                                # mm entre deu
 ECART_INCL = 15.0
 DECALE_LACHER = 6.0                                               # mm : après un lâcher, la pince se décale vers sa droite avant de monter (--decale ; 0 = non)
 RELACHE_APPUI = 4.0             # mm : après avoir appuyé le pion sur la table, la pince remonte d'autant avant de s'ouvrir (bras détendu)
+DECALE_MAX = 12.0                                                 # mm : décalage de côté le plus grand au lâcher, quand une pièce voisine empêche d'ouvrir assez
 LEVE_PENCHE = 13.0                                                # mm : 32 (demi-longueur de la barre) × sin 15° + 5 de marge
 # Points où le bras pose l'objet pour apprendre sa visée (touche A) : devant le socle, entre les marqueurs.
 POINTS_VISEE = [(float(x), float(y)) for y in (250, 290, 330, 370, 410, 445) for x in (-110, 0, 110)]
@@ -749,7 +750,19 @@ class Trieur(Poste):
             # vers la gauche » ; 20 à 35 mm d'écart à gauche dans son journal). Le pion, lui, reste posé : il a glissé entre les mâchoires.
             self.p.monter_droit(relache=RELACHE_APPUI)
         self.ouvrir_a(largeur + marge)
-        time.sleep(0.2); self.p.monter_droit(decale=getattr(self, 'decale_lacher', DECALE_LACHER) if decale is None else decale)                    # puis tout droit vers le haut, avant la remontée habituelle (qui part en biais)
+        d = getattr(self, 'decale_lacher', DECALE_LACHER) if decale is None else decale
+        # Ouverture trop juste : le pion restait COINCÉ EN TRAVERS entre les mâchoires et repartait avec la pince (parties de Nicolas :
+        # « Raté » à 42 mm le 30/11/2026, pion gardé à 43 mm le 02/12/2026, alors qu'à 51 mm et plus il est toujours lâché). Un pion
+        # de 31 × 40 qui bascule tient en travers tant que l'ouverture est sous sa diagonale (51 mm). Quand une pièce voisine
+        # empêche d'ouvrir assez d'un coup, on gagne la place de l'AUTRE côté : la pince se décale vers la mâchoire fixe (qui
+        # quitte le pion), puis la mâchoire mobile s'ouvre d'autant : elle revient là où elle était déjà, sans approcher la voisine.
+        manque = math.hypot(largeur, getattr(self, 'hauteur', 0.0)) + 2.0 - (largeur + marge)
+        if manque > 0 and MACHOIRE_FIXE:
+            d = math.copysign(min(max(abs(d), manque), DECALE_MAX), MACHOIRE_FIXE)
+            time.sleep(0.2)
+            if self.p.monter_droit(hauteur=0.0, decale=d): self.ouvrir_a(largeur + marge + abs(d))
+            d = 0.0
+        time.sleep(0.2); self.p.monter_droit(decale=d)                    # puis tout droit vers le haut, avant la remontée habituelle (qui part en biais)
 
     def transport_libre(self, haut, prise):
         """Le trajet objet en main, de la remontée jusqu'à la pose, ne heurte rien ? Renvoie l'obstacle touché ou None."""
