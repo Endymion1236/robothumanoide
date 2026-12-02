@@ -491,3 +491,7 @@ la capture : le rose pâle a la même clarté que le bois et un écart de teinte
 `camera/objets.py` une règle « rose » (`SEUIL_ROSE = 5` : plus rouge ET moins jaune que le fond) ; essayée sur la capture
 seulement (pion entier pris, rien de pris sous une ombre ou une lumière changée simulées). Si un pion rose reste mal vu sur la
 table réelle : demander une capture, ou imprimer les pions dans une couleur franche (bleu, vert, rouge, blanc).
+**02/12/2026, doigt : « les phalanges avec le fil réagissent bien »** (Nicolas, phalanges corrigées du 29/11 réimprimées). Pas encore
+précisé : essai à la main ou au servo, fermeture complète ou non, console réglable montée ou non. Question de Nicolas sur la
+poulie : le fil du bas remonte par sa fente à travers la gorge du haut ; réponse donnée : pas de coincement en marche (les deux
+fils sont fixes par rapport à la poulie à cet endroit), mais monter et tendre le fil du BAS en premier.
