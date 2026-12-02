@@ -501,3 +501,9 @@ Poulie redessinée (`main/generer_banc_doigt.py`) : plafond du creux en ponts dr
 3 trous, refermée en travers à la couche suivante, logement carré 6 × 6 pour la tête de la vis centrale), plafond à 0,6 mm
 au-dessus du disque. Fichier renommé **`banc_doigt_poulie_sans_support.stl`**, à imprimer SANS support. Contrôle couche par couche
 par le calcul ; pas encore imprimée. Leçon : un plafond percé de trous ne se ponte pas ; ouvrir une bande droite puis la refermer.
+**02/12/2026, morpion, « on y est presque » (Nicolas)** : (1) la pince a gardé un pion en remontant, « pas assez ouvert » ; (2) en
+posant sur la rangée du FOND (cases 1 à 3) elle renverse « systématiquement » les pions du milieu. Rien corrigé : la cause n'est
+pas établie et le geste ne se rejoue pas par le calcul sans son `correction_point.json` (avec AVANCE 30 et une visée vide, la
+rangée du fond sort de portée). Constaté dans le code : `plan_du_coup` contrôle l'ALLER avec le pion tenu, mais pas le RETOUR
+pince grande ouverte ; `monter_droit` abandonne sans rien dire quand la montée sort de portée (par le calcul, elle reste possible
+à 2-10 mm près de la limite de pose). Demandé : le moment où les pions tombent, ce qui les touche, et le journal d'un coup au fond.
