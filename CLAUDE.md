@@ -598,3 +598,8 @@ bout de course du servo (pas le doigt) ; course apprise 889 → 41 (248° pour 2
 ≈ 30° de mou sur le fil du bas (≈ 2,5 mm). Les fils tiennent sous leurs vis de ce côté-là : l'hypothèse « ça glisse » n'est pas
 confirmée, c'était surtout un manque de tension. Avec le plié appris à 41, la commande `p` envoie le servo presque en butée interne :
 à refaire après avoir retendu le fil du bas.
+Doigt, 4e essai du 03/12/2026 (fil du bas retendu) : butées à 1002 (+143°, bout de course du servo) et 435 (−23°), « le doigt ne se
+tend pas du tout ». Le fil du HAUT ne tire plus : la tresse de 0,28 a filé sous sa vis. Le glissement sous les têtes de vis du
+chapeau est donc RÉEL (je l'avais écarté trop vite au 3e essai). Remède demandé : nœud d'arrêt + rondelle M2,5 sous chaque tête,
+vis M2,5 × 6 du coffret à la place des 5,3 mm. Si ça glisse encore : redessiner l'ancrage (fil pris en chicane entre deux plots,
+ou vis qui écrase le fil dans une rainure), au lieu d'un simple serrage sous tête.
