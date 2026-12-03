@@ -589,3 +589,7 @@ dans l'autre sens. Lecture : départ vers la position 694, pas au milieu (511) ;
 servo (1023) ; de l'autre côté un fil est détendu ou glisse. Leçon pour mes consignes : après `m`, ne plus demander de tourner la
 poulie à la main (le servo relâché perd son milieu) ; refaire `m` juste avant `c`. Piste d'amélioration du programme, pas faite :
 refuser `c` si le départ est à plus de 30° du milieu, et ne pas compter comme butée du doigt un arrêt à moins de 10° du bout de course.
+Doigt, 2e essai du 03/12/2026 (servo bien parti du milieu) : butées à **978 et 22**, « course de 280° : trop ». Ce sont les bouts de
+course du servo, pas ceux du doigt : les fils ne retiennent pas la poulie. Hypothèse à vérifier (repère au feutre sur les fils) :
+la tresse de 0,28 glisse sous les têtes de vis M2,5 du chapeau. Si confirmé : nœud d'arrêt, ou rondelle M2,5 du coffret sous la
+tête ; ne pas modifier le programme pour ça.
