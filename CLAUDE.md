@@ -619,3 +619,10 @@ il reste en haut de la fente. Donc pendant les 5 essais du matin le fil du bas n
 rien conclure de ces essais sur le doigt lui-même. **Poulie refaite : fentes 2,4 mm, logements des fils 2,0 mm**, plan médian
 inchangé, fichier `banc_doigt_poulie_fentes_larges.stl` (sans support). Leçon : une fente où un fil doit passer à la main fait
 2,5 mm au moins une fois imprimée ; 1,4 mm dessiné se referme en partie en PETG.
+**03/12/2026, socle du bras 2, photo prise dans le creux du moyeu (plateau posé, sans vis)** : le fond du moyeu est couvert de fils
+de plastique (peau du pont) et ses 4 trous sont de petites ouvertures irrégulières, bien plus petites que les 2,9 mm dessinés ; on
+voit le métal du palonnier au travers, et la vis centrale par un 5e trou. C'est très probablement LA cause des « trous mal alignés »
+du 02/12 : des trous mal formés à l'impression, pas une erreur de cote (le cercle de 13,45 est bon). Remède : repercer les 4 trous
+au foret de 3 mm À LA MAIN, plateau sorti, par le bout du moyeu (le plan de montage le prévoyait déjà), ébavurer, reposer, tourner
+le plateau jusqu'à voir les 4 trous filetés bien au centre, puis M2,5 × 6. Leçon pour le dessin : ces 4 trous débouchent sur un
+pont ; les faire en trou de 3,2 avec un chanfrein, ou prévoir une couche sacrificielle à percer, annoncée dans le plan.
