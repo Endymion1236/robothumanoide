@@ -643,3 +643,11 @@ est parallèle à la base. Vis forcées dans des trous agrandis à la main : à 
 confirmer) ; **servo du socle : n° 11, butées réglées** ; **niveau : plateau 0°, épaule (bâti) 0°** (référence pour la suite du
 contrôle au niveau, étape par étape). Suite : épaule STS3095, plan `epaule/sortie/plan_montage_epaule_3095.pdf` ; numéro prévu
 pour ce servo : **12** (le plan, écrit pour le bras 1, dit « n° 9 » : ne pas le suivre sur ce point).
+**03/12/2026, épaule STS3095 du bras 2 : « les trous ne sont pas ouverts »** (photo de la face extérieure de la moitié haute) : les
+4 puits Ø 6,4 des vis M3 × 30 et le trou de l'insert du ressort sont bouchés par un disque ; les trous Ø 3,4 de la platine sont
+ouverts. Dans le STL les puits débouchent bien (vérifié). Cause très probable (pas confirmée par Nicolas) : pièce imprimée face
+extérieure sur le plateau AVEC supports → le trancheur a rempli chaque puits d'une colonne de support (le fond du puits, à
+12,9 mm, est un plafond). Remède donné : chasser les colonnes en poussant par le trou Ø 3,4 côté entretoise (clé Allen de 2,5 ou
+3), ou les vriller à la pince ; ne PAS percer plus profond que 12,9 mm (appui de la tête de vis). Leçon pour le dessin : un puits
+de tête de vis tourné vers le plateau reçoit des supports ; dire dans le plan « sans support » pour cette pièce, ou faire le
+fond du puits en cône à 45°.
