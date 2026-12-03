@@ -580,3 +580,7 @@ une bague clipsée, sans compter sur ces trous. Récapitulatif anneau : Ø 49,6 
 Nicolas a des **vis M2** (dit le 03/12/2026 ; longueurs et forme de tête pas encore dites) : les 3 trous Ø 2,2 des anneaux de LED
 peuvent donc servir à les fixer. À demander avant de dessiner : longueurs sous tête disponibles, diamètre de tête, et la position
 des 3 trous sur l'anneau (distance bord à bord de deux trous, ou du centre d'un trou au bord extérieur).
+**03/12/2026, banc du doigt monté avec les bonnes pièces (photo de dessus)** : console réglable, poulie sans support, base du doigt
+à 2 vis, fils posés (1 tour et demi par fil, convenu avec Nicolas : la gorge de 1,5 mm admet plusieurs tours de tresse de 0,28).
+Les fils partent presque droit. La console est en BOUT de fente, à l'opposé du servo : si une console est redessinée un jour,
+décaler le doigt de 2 à 3 mm de plus (≈ 23 mm de la cloison au lieu de 20,4) pour retrouver du réglage des deux côtés.
