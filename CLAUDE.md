@@ -559,3 +559,8 @@ d'avant en arrière (bosse arrière comprise), la valeur de la 4e photo, poids, 
 Webcam UGREEN, 4e mesure précisée par Nicolas : **14,5 mm** (sur la photo, les mâchoires serrent la pince de fixation repliée :
 c'est son épaisseur, à faire confirmer). Manquent toujours : épaisseur du corps d'avant en arrière, poids, câble, pince démontable ou non.
 Webcam UGREEN : **câble de 2 m** (Nicolas, 03/12/2026) ; il sort à l'arrière du corps (photo). Manquent : épaisseur du corps, poids, pince démontable ou non.
+Webcam UGREEN, suite (Nicolas, 03/12/2026, 2 photos) : **la pince ne se démonte PAS** (rotule fixe sous le corps) ; **épaisseur du
+corps 23,6 mm** ; l'**insert en laiton fileté est sous la pince, au milieu d'un patin carré antidérapant** (pas de pied photo 1/4"
+très probable, pas vérifié avec une vis) ; la pince a un volet articulé, le câble sort à l'arrière. Conséquence pour le dessin :
+la webcam se monte AVEC sa pince, tenue par une vis dans l'insert ; la rotule servira à régler la visée. Reste : poids, et
+hauteur totale corps + rotule + pince repliée (du dessus du corps au dessous du patin).
