@@ -659,3 +659,6 @@ long. Pour tout NOUVEAU dessin : demander lequel des deux types il utilise, et p
 4 M3 × 30 en place, vis des disques posées). Première fois que ce prototype est assemblé : les pièces s'emboîtent. Vu sur la
 photo : le socle n'est PAS serré sur la table. Pas encore dit : bride posée ou non, inserts longs ou courts au socle du berceau,
 course à la main, niveau du bras. Servo jamais alimenté : n° 12, butées et limite de couple à faire AVANT tout mouvement au moteur.
+Épaule du bras 2, contrôles de Nicolas (03/12/2026, servo débranché) : **aucun jeu senti ; niveau du haut du bras 0,6°** (plateau 0°,
+bâti 0° ; l'épaule du bras 1 faisait 1,8° avec l'ancien berceau). **Bride : en cours d'impression**, donc pas encore posée. Pas
+encore dit : course à la main (butées, frottements), câble, socle serré sur la table.
