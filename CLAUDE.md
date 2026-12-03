@@ -558,3 +558,4 @@ confirmer). 4e photo illisible (reflet sur l'afficheur, « 1?,5 » : épaisseur 
 d'avant en arrière (bosse arrière comprise), la valeur de la 4e photo, poids, longueur du câble, si la pince se démonte.
 Webcam UGREEN, 4e mesure précisée par Nicolas : **14,5 mm** (sur la photo, les mâchoires serrent la pince de fixation repliée :
 c'est son épaisseur, à faire confirmer). Manquent toujours : épaisseur du corps d'avant en arrière, poids, câble, pince démontable ou non.
+Webcam UGREEN : **câble de 2 m** (Nicolas, 03/12/2026) ; il sort à l'arrière du corps (photo). Manquent : épaisseur du corps, poids, pince démontable ou non.
