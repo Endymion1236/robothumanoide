@@ -593,3 +593,8 @@ Doigt, 2e essai du 03/12/2026 (servo bien parti du milieu) : butées à **978 et
 course du servo, pas ceux du doigt : les fils ne retiennent pas la poulie. Hypothèse à vérifier (repère au feutre sur les fils) :
 la tresse de 0,28 glisse sous les têtes de vis M2,5 du chapeau. Si confirmé : nœud d'arrêt, ou rondelle M2,5 du coffret sous la
 tête ; ne pas modifier le programme pour ça.
+Doigt, 3e essai du 03/12/2026, fils retendus : **côté tendu trouvé à 899 (+114°, conforme au calcul)** ; côté plié arrêté à 31, au
+bout de course du servo (pas le doigt) ; course apprise 889 → 41 (248° pour 221 prévus) ; à 0 % le doigt est tendu. Il reste donc
+≈ 30° de mou sur le fil du bas (≈ 2,5 mm). Les fils tiennent sous leurs vis de ce côté-là : l'hypothèse « ça glisse » n'est pas
+confirmée, c'était surtout un manque de tension. Avec le plié appris à 41, la commande `p` envoie le servo presque en butée interne :
+à refaire après avoir retendu le fil du bas.
