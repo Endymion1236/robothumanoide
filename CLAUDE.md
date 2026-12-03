@@ -556,3 +556,5 @@ haut** (façade à bouts arrondis, objectif au centre, un micro à chaque bout) 
 corps par une petite rotule, avec un **insert en laiton au milieu de la pince** (pas de vis de pied photo 1/4" probablement : à
 confirmer). 4e photo illisible (reflet sur l'afficheur, « 1?,5 » : épaisseur de la pince repliée ?). Manquent : épaisseur du corps
 d'avant en arrière (bosse arrière comprise), la valeur de la 4e photo, poids, longueur du câble, si la pince se démonte.
+Webcam UGREEN, 4e mesure précisée par Nicolas : **14,5 mm** (sur la photo, les mâchoires serrent la pince de fixation repliée :
+c'est son épaisseur, à faire confirmer). Manquent toujours : épaisseur du corps d'avant en arrière, poids, câble, pince démontable ou non.
