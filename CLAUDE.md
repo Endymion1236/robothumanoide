@@ -633,3 +633,9 @@ dessin ne garantit l'angle du palonnier sur sa cannelure. Remède proposé : ser
 ce que ses trous tombent sous ceux du plateau tenu parallèle à la base, visser, puis déclarer cette position comme milieu
 (`tester_socle`, commande `e`, comme sur le bras 1). À confirmer par Nicolas : en tournant le plateau, les 4 trous finissent-ils
 par tomber en face tous ensemble (rotation) ou jamais (cote fausse) ?
+**03/12/2026 : socle du bras 2 MONTÉ, bâti de l'épaule STS3095 vissé dessus** (Nicolas). Pour le moyeu : « en forçant et en
+agrandissant les trous, j'ai réussi, mais il faudra solutionner ce truc-là un de ces quatre ». **À faire au prochain redessin du
+plateau (demande de Nicolas)** : 4 trous du moyeu nets et plus larges (3,4 mm) ou en haricot de ± 15° pour rattraper l'angle du
+disque, fond du moyeu sans pont raté, et une étape du plan de montage qui dit de tourner le disque du servo pour amener ses trous
+en face. Non dit : quelles vis il a mises (M2,5 × 6 ?), si le servo a reçu son n° 11 et ses butées avant le montage, si le plateau
+est parallèle à la base. Vis forcées dans des trous agrandis à la main : à surveiller (desserrage), comme sur le bras 1.
