@@ -584,3 +584,8 @@ des 3 trous sur l'anneau (distance bord à bord de deux trous, ou du centre d'un
 à 2 vis, fils posés (1 tour et demi par fil, convenu avec Nicolas : la gorge de 1,5 mm admet plusieurs tours de tresse de 0,28).
 Les fils partent presque droit. La console est en BOUT de fente, à l'opposé du servo : si une console est redessinée un jour,
 décaler le doigt de 2 à 3 mm de plus (≈ 23 mm de la cloison au lieu de 20,4) pour retrouver du réglage des deux côtés.
+**03/12/2026, 1er essai au moteur du doigt remonté** : `c` → butée à 1001 (+90° depuis le départ), puis « plus de 200° sans butée »
+dans l'autre sens. Lecture : départ vers la position 694, pas au milieu (511) ; la butée à 1001 est collée au bout de course du
+servo (1023) ; de l'autre côté un fil est détendu ou glisse. Leçon pour mes consignes : après `m`, ne plus demander de tourner la
+poulie à la main (le servo relâché perd son milieu) ; refaire `m` juste avant `c`. Piste d'amélioration du programme, pas faite :
+refuser `c` si le départ est à plus de 30° du milieu, et ne pas compter comme butée du doigt un arrêt à moins de 10° du bout de course.
