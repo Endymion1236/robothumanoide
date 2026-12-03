@@ -655,3 +655,7 @@ fond du puits en cône à 45°.
 anciens (Ø 4,7 × 3,8). Épaule STS3095 : logements Ø 4,0 × 6,0 de profondeur → ils entrent (0,3 mm de reste au fond), et la vis
 M3 × 30 prend 5 mm de filet au lieu de 3,8. Socle du berceau : trou traversant, voir son épaisseur avant d'y mettre un insert
 long. Pour tout NOUVEAU dessin : demander lequel des deux types il utilise, et prévoir 6,5 mm de profondeur.
+**03/12/2026 au soir : épaule STS3095 du bras 2 MONTÉE** (photo : socle, bâti, berceau, servo, haut du bras à l'horizontale, les
+4 M3 × 30 en place, vis des disques posées). Première fois que ce prototype est assemblé : les pièces s'emboîtent. Vu sur la
+photo : le socle n'est PAS serré sur la table. Pas encore dit : bride posée ou non, inserts longs ou courts au socle du berceau,
+course à la main, niveau du bras. Servo jamais alimenté : n° 12, butées et limite de couple à faire AVANT tout mouvement au moteur.
