@@ -603,3 +603,8 @@ tend pas du tout ». Le fil du HAUT ne tire plus : la tresse de 0,28 a filé sou
 chapeau est donc RÉEL (je l'avais écarté trop vite au 3e essai). Remède demandé : nœud d'arrêt + rondelle M2,5 sous chaque tête,
 vis M2,5 × 6 du coffret à la place des 5,3 mm. Si ça glisse encore : redessiner l'ancrage (fil pris en chicane entre deux plots,
 ou vis qui écrase le fil dans une rainure), au lieu d'un simple serrage sous tête.
+Doigt, 5e essai du 03/12/2026, fils remontés pas à pas (nœud + rondelle M2,5, fentes en diagonale servo au milieu, ≥ 1 tour par
+fil) : **butées à 854 et 202, loin des bouts de course : les fils tiennent.** Course 191° (221 prévus). Photo à la position « tendu » :
+doigt encore plié (≈ 30°, 35°, 45° aux trois charnières). Vérifié par le calcul (`generer_doigt`) : fil du haut et fil du bas
+bougent d'autant à 0,3 mm près par charnière sur toute la course, donc pas de tension antagoniste par construction. À départager
+avec Nicolas : sens p / t inversé depuis le remontage, ou frottement pris pour la butée (`c 50`).
