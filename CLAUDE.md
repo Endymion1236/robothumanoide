@@ -662,3 +662,6 @@ course à la main, niveau du bras. Servo jamais alimenté : n° 12, butées et l
 Épaule du bras 2, contrôles de Nicolas (03/12/2026, servo débranché) : **aucun jeu senti ; niveau du haut du bras 0,6°** (plateau 0°,
 bâti 0° ; l'épaule du bras 1 faisait 1,8° avec l'ancien berceau). **Bride : en cours d'impression**, donc pas encore posée. Pas
 encore dit : course à la main (butées, frottements), câble, socle serré sur la table.
+Épaule du bras 2, course à la main (Nicolas, 03/12/2026) : le STS3095 est **plus dur à tourner à la main** que les STS3215 (normal :
+réducteur plus gros) ; le bras va **jusqu'au bas du bâti et jusqu'en haut du bâti**, sans autre point dur : ce sont les pièces qui
+arrêtent le bras, pas le servo → butées logicielles à régler quelques degrés AVANT ces deux contacts (angles pas encore relevés).
