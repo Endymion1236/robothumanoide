@@ -551,3 +551,8 @@ crâne, puis yeux et oreilles, puis tissu. Compte des STS3215 : 13 en tout, 6 au
 il en reste 2 pour le cou ; 2 roulements 6807 réservés à sa rotation. Proposé : étage « tourner » = le socle du bras tel quel (à
 imprimer une 3e fois), étage « hocher » à dessiner. Mesures demandées AVANT tout dessin : webcam UGREEN (corps, pied, câble,
 poids), anneaux de LED (Ø extérieur, Ø du trou, épaisseur), poids visé de la tête ; micro-servos MF90 : pas encore reçus.
+**Webcam UGREEN de la tête, mesurée par Nicolas (03/12/2026, photos au pied à coulisse)** : corps **81,5 mm de long, 25,8 mm de
+haut** (façade à bouts arrondis, objectif au centre, un micro à chaque bout) ; pince de fixation **42,4 mm de large**, reliée au
+corps par une petite rotule, avec un **insert en laiton au milieu de la pince** (pas de vis de pied photo 1/4" probablement : à
+confirmer). 4e photo illisible (reflet sur l'afficheur, « 1?,5 » : épaisseur de la pince repliée ?). Manquent : épaisseur du corps
+d'avant en arrière (bosse arrière comprise), la valeur de la 4e photo, poids, longueur du câble, si la pince se démonte.
