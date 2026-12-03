@@ -568,3 +568,8 @@ Webcam UGREEN, fin des mesures (Nicolas, 03/12/2026) : **45,8 mm de hauteur tota
 repliée (photo au pied à coulisse) ; **insert en laiton : Ø ≈ 6,2 à l'entrée** (« a priori ») → pas de pied photo 1/4"-20 (6,35) très
 probable plutôt que M6 (6,0), NON vérifié avec une vis : ne pas dessiner la fixation sur une vis M6 sans essai. Reste : le poids.
 Encombrement à loger derrière le front : 81,5 × 45,8 de haut × ≈ 42 de profondeur (pince de 42,4), câble à l'arrière.
+**Anneaux de LED mesurés par Nicolas (03/12/2026) : Ø extérieur 49,6, Ø du trou 35,9** (couronne de 6,85 mm). Photo du dos : marqué
+« CQMCU WS2812-12 », **4 grosses pastilles oblongues DI · 5V · GND · DO** côte à côte, **3 petits trous de fixation** dans la couronne
+(diamètre et position non mesurés). Manquent : épaisseur avec les LED, Ø des 3 trous. Nicolas : « je suis nul en soudure » →
+prévoir le câblage le plus simple : 3 fils par anneau (DI, 5V, GND), un anneau par broche de l'ESP32 (pas de chaînage DO → DI),
+le 3e anneau sert de pièce d'entraînement / de rechange. Lui proposer la méthode pas à pas avant qu'il soude.
