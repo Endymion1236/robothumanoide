@@ -564,3 +564,7 @@ corps 23,6 mm** ; l'**insert en laiton fileté est sous la pince, au milieu d'un
 très probable, pas vérifié avec une vis) ; la pince a un volet articulé, le câble sort à l'arrière. Conséquence pour le dessin :
 la webcam se monte AVEC sa pince, tenue par une vis dans l'insert ; la rotule servira à régler la visée. Reste : poids, et
 hauteur totale corps + rotule + pince repliée (du dessus du corps au dessous du patin).
+Webcam UGREEN, fin des mesures (Nicolas, 03/12/2026) : **45,8 mm de hauteur totale**, du dessus du corps au dessous de la pince
+repliée (photo au pied à coulisse) ; **insert en laiton : Ø ≈ 6,2 à l'entrée** (« a priori ») → pas de pied photo 1/4"-20 (6,35) très
+probable plutôt que M6 (6,0), NON vérifié avec une vis : ne pas dessiner la fixation sur une vis M6 sans essai. Reste : le poids.
+Encombrement à loger derrière le front : 81,5 × 45,8 de haut × ≈ 42 de profondeur (pince de 42,4), câble à l'arrière.
