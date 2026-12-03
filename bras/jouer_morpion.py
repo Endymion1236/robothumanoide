@@ -361,6 +361,7 @@ def main():
         for k, v in opts.items(): setattr(a, k, v)
     C.AVANCE = float(getattr(a, 'avance', 0.0) or 0.0)                       # réglage AVANCE : voir correction.py
     TR.VISEE_COTE = bool(getattr(a, 'visee_cote', 0)) or '--visee-cote' in sys.argv
+    globals()['LEVE_HAUT'] = max(0.0, min(30.0, float(getattr(a, 'pose_haute', LEVE_HAUT))))   # réglage POSE_HAUTE : lâcher plus haut derrière une pièce (30 mm au plus)
     A.B.MARGE_TABLE = 20.0 + max(0.0, min(15.0, float(getattr(a, 'lever', 0.0) or 0.0)))   # réglage LEVER : garde au-dessus de la table (20 mm + LEVER, 15 au plus)
     reglage = T.charger()
     if not reglage: print('Réglage de la table introuvable : lance d\'abord camera\\regler_table.bat'); return 1

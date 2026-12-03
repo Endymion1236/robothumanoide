@@ -23,6 +23,8 @@ REGLAGES = [
                             'Le bout des mâchoires touche ou frotte la table quand la pince descend -> mets 5, puis 8. Le pion est pris trop haut -> reviens vers 0.']),
     ('VISEE_COTE', 'visee_cote', 0.0, ['0 = l\'apprentissage (touche A) ne corrige que la distance. 1 = il corrige aussi le CÔTÉ (gauche / droite).',
                                       'À mettre à 1 quand les pions arrivent toujours du même côté de leur case ; à remettre à 0 si la visée se dégrade.']),
+    ('POSE_HAUTE', 'pose_haute', 15.0, ['Morpion : quand la pince passerait trop bas au-dessus d\'une de tes pièces, le pion est lâché ce nombre de mm PLUS HAUT.',
+                                       'Le dessous des mâchoires touche encore ta pièce en posant derrière elle -> mets 25. Le pion lâché se couche -> baisse de 5.']),
     ('DECALE_PRISE', 'decale_prise', 0.0, ['Retouche de la visée de prise, en mm vers la droite (négatif = vers la gauche). Laisse 0 en temps normal.']),
 ]
 

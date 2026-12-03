@@ -671,3 +671,9 @@ côté d'une pièce → ouverture 45 mm, décalage de 9 mm, ouverture 54 mm, pio
 appui (variante levée), pièce du milieu encore vue à sa place (M25 : Nicolas n'a pas dit si elle a été touchée). La case 3 est
 annoncée « hors de portée » au démarrage alors qu'elle a été jouée (pince à 30°) : message faux à corriger, pas fait. Nicolas n'a
 fait aucun commentaire avec ce journal.
+**Précisé par Nicolas (03/12/2026) sur cette partie** : en posant en case 2, la pince **a encore touché la pièce du milieu, qui a
+juste bougé un peu** (elle n'est plus renversée) ; **le pion lâché de 15 mm plus haut est resté debout**. Ajouté : réglage
+**`POSE_HAUTE`** dans `mes_reglages.txt` (= `LEVE_HAUT` de `jouer_morpion.py`, 15 par défaut, 30 au plus) ; Nicolas doit essayer 25.
+Lecture du réglage vérifiée, geste PAS rejoué par le calcul (il faudrait son `correction_point.json`). Si 25 ne suffit pas : la
+flèche réelle du bras allongé dépasse ce que le calcul suppose → piste suivante : pièces de Nicolas plus basses, ou demander
+QUAND ça touche (à la descente, au lâcher ou à la remontée) avant d'aller plus loin.
