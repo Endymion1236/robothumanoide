@@ -626,3 +626,10 @@ du 02/12 : des trous mal formés à l'impression, pas une erreur de cote (le cer
 au foret de 3 mm À LA MAIN, plateau sorti, par le bout du moyeu (le plan de montage le prévoyait déjà), ébavurer, reposer, tourner
 le plateau jusqu'à voir les 4 trous filetés bien au centre, puis M2,5 × 6. Leçon pour le dessin : ces 4 trous débouchent sur un
 pont ; les faire en trou de 3,2 avec un chanfrein, ou prévoir une couche sacrificielle à percer, annoncée dans le plan.
+Nicolas (03/12/2026) maintient : « non, les trous ne sont pas en face ». Relecture de sa photo : on voit du métal BRILLANT (le plat
+du disque) dans les 4 trous, pas les trous filetés → décalage en ROTATION probable : servo à 2048, les 4 trous du disque ne sont
+pas forcément à 45° des côtés de la base, alors que le plateau, lui, les veut là quand il est parallèle à la base. Rien dans le
+dessin ne garantit l'angle du palonnier sur sa cannelure. Remède proposé : servo NON alimenté, tourner le disque à la main jusqu'à
+ce que ses trous tombent sous ceux du plateau tenu parallèle à la base, visser, puis déclarer cette position comme milieu
+(`tester_socle`, commande `e`, comme sur le bras 1). À confirmer par Nicolas : en tournant le plateau, les 4 trous finissent-ils
+par tomber en face tous ensemble (rotation) ou jamais (cote fausse) ?
