@@ -665,3 +665,9 @@ encore dit : course à la main (butées, frottements), câble, socle serré sur 
 Épaule du bras 2, course à la main (Nicolas, 03/12/2026) : le STS3095 est **plus dur à tourner à la main** que les STS3215 (normal :
 réducteur plus gros) ; le bras va **jusqu'au bas du bâti et jusqu'en haut du bâti**, sans autre point dur : ce sont les pièces qui
 arrêtent le bras, pas le servo → butées logicielles à régler quelques degrés AVANT ces deux contacts (angles pas encore relevés).
+**03/12/2026 au soir, journal d'une partie complète de morpion (match nul ; mêmes réglages : AVANCE 30, LEVER 15, VISEE_COTE 1)** :
+4 poses sur 4 (cases 3, 2, 9, 4), aucune demande d'aide, aucun « Raté ». Premier essai réel des correctifs du 02/12 : case 9 à
+côté d'une pièce → ouverture 45 mm, décalage de 9 mm, ouverture 54 mm, pion lâché (M26) ; case 2 avec une pièce en 5 → pose sans
+appui (variante levée), pièce du milieu encore vue à sa place (M25 : Nicolas n'a pas dit si elle a été touchée). La case 3 est
+annoncée « hors de portée » au démarrage alors qu'elle a été jouée (pince à 30°) : message faux à corriger, pas fait. Nicolas n'a
+fait aucun commentaire avec ce journal.
