@@ -651,3 +651,7 @@ extérieure sur le plateau AVEC supports → le trancheur a rempli chaque puits 
 3), ou les vriller à la pince ; ne PAS percer plus profond que 12,9 mm (appui de la tête de vis). Leçon pour le dessin : un puits
 de tête de vis tourné vers le plateau reçoit des supports ; dire dans le plan « sans support » pour cette pièce, ou faire le
 fond du puits en cône à 45°.
+**Nouveaux inserts M3 de Nicolas (03/12/2026) : « 5,7 × 4,6 »** (compris : 5,7 de long, Ø 4,6 ; à confirmer), plus longs que les
+anciens (Ø 4,7 × 3,8). Épaule STS3095 : logements Ø 4,0 × 6,0 de profondeur → ils entrent (0,3 mm de reste au fond), et la vis
+M3 × 30 prend 5 mm de filet au lieu de 3,8. Socle du berceau : trou traversant, voir son épaisseur avant d'y mettre un insert
+long. Pour tout NOUVEAU dessin : demander lequel des deux types il utilise, et prévoir 6,5 mm de profondeur.
