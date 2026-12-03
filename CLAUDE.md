@@ -577,3 +577,6 @@ Anneaux de LED, fin des mesures (Nicolas, 03/12/2026) : **épaisseur 2,8 mm LED 
 sur la couronne non mesurée). Les vis M2,5 du coffret n'y passent pas ; les petites vis Ø 2,1 × 4,3 fournies avec les STS3095
 (6 par servo) y passeraient, mais leur prise dans le plastique serait courte : au dessin, tenir plutôt l'anneau par un logement et
 une bague clipsée, sans compter sur ces trous. Récapitulatif anneau : Ø 49,6 / 35,9 × 2,8, pastilles DI · 5V · GND · DO au dos.
+Nicolas a des **vis M2** (dit le 03/12/2026 ; longueurs et forme de tête pas encore dites) : les 3 trous Ø 2,2 des anneaux de LED
+peuvent donc servir à les fixer. À demander avant de dessiner : longueurs sous tête disponibles, diamètre de tête, et la position
+des 3 trous sur l'anneau (distance bord à bord de deux trous, ou du centre d'un trou au bord extérieur).
