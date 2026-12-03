@@ -639,3 +639,7 @@ plateau (demande de Nicolas)** : 4 trous du moyeu nets et plus larges (3,4 mm) o
 disque, fond du moyeu sans pont raté, et une étape du plan de montage qui dit de tourner le disque du servo pour amener ses trous
 en face. Non dit : quelles vis il a mises (M2,5 × 6 ?), si le servo a reçu son n° 11 et ses butées avant le montage, si le plateau
 est parallèle à la base. Vis forcées dans des trous agrandis à la main : à surveiller (desserrage), comme sur le bras 1.
+**Bras 2, contrôles du socle (Nicolas, 03/12/2026)** : vis du moyeu = celles « du coffret » (M2,5 du coffret Okeno, longueur 6 à
+confirmer) ; **servo du socle : n° 11, butées réglées** ; **niveau : plateau 0°, épaule (bâti) 0°** (référence pour la suite du
+contrôle au niveau, étape par étape). Suite : épaule STS3095, plan `epaule/sortie/plan_montage_epaule_3095.pdf` ; numéro prévu
+pour ce servo : **12** (le plan, écrit pour le bras 1, dit « n° 9 » : ne pas le suivre sur ce point).
