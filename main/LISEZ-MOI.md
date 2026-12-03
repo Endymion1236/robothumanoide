@@ -63,7 +63,7 @@ juste dans le plan des deux canaux du doigt : le fil du dessous (paume) ferme, c
 | `banc_doigt_platine.stl` | platine, montant, cloison à fenêtre pour le servo | 25 g |
 | `banc_doigt_console_reglable.stl` | console qui porte la base du doigt au-dessus du vide : 42 × 41 mm, 2 trous OBLONGS (l'ancienne, `banc_doigt_console.stl`, 42 × 36 à trous ronds, ne sert plus) | 7 g |
 | `banc_doigt_etrier.stl` | étrier qui plaque le servo contre la cloison | 3 g |
-| `banc_doigt_poulie_sans_support.stl` | poulie, coiffe le palonnier ROND ; s'imprime SANS support, creux en dessous (on la reconnaît à la fente de 6 mm et au trou carré au fond du creux) | 2,5 g |
+| `banc_doigt_poulie_fentes_larges.stl` | poulie, coiffe le palonnier ROND ; s'imprime SANS support, creux en dessous (on la reconnaît à la fente de 6 mm et au trou carré au fond du creux) | 2,5 g |
 | `banc_doigt_rondelles.stl` | 2 rondelles de 2 mm | |
 
 Impression : PETG, 4 périmètres, 40 %, sans supports, pièces déjà posées (poulie creux en dessous : le plafond du creux se fait en pont).
@@ -137,6 +137,12 @@ reçoivent donc la tension d'entrée telle quelle. Cavaliers sur B (USB – SERV
 **Poulie sans support (02/12/2026)** : avec des supports dans le creux du palonnier (1,4 mm de profondeur), Nicolas n'arrivait pas à
 les retirer ; sans, PrusaSlicer annonçait « points d'ancrage de pont en l'air ». Le plafond du creux se construit maintenant en
 trois couches de ponts droits (une bande de 6 mm d'abord ouverte, puis refermée en travers, trou carré au centre). Fichier :
-`banc_doigt_poulie_sans_support.stl`, à imprimer **sans aucun support**, couches de 0,2 mm, creux vers le plateau. Le plafond est à
+`banc_doigt_poulie_fentes_larges.stl`, à imprimer **sans aucun support**, couches de 0,2 mm, creux vers le plateau. Le plafond est à
 0,6 mm au-dessus du disque du palonnier au dessin, pour laisser pendre le pont. Contrôle par le calcul, couche par couche : tout
 ce qui s'imprime au-dessus du vide est un pont appuyé des deux côtés (17 mm au plus). Prototype, pas encore imprimé.
+
+**Poulie à fentes larges (03/12/2026)** : après une matinée d'essais, Nicolas : « l'encoche est trop fine et le fil ne rentre pas
+dans la gorge de bas en haut, il ressort juste par la fente du haut ». Les fentes passent de 1,4 à **2,4 mm** et les logements des
+fils de 1,5 à **2,0 mm** ; le plan médian des deux fils ne bouge pas (console et banc inchangés). Hauteur 19,6 mm. Fichier :
+`banc_doigt_poulie_fentes_larges.stl`, toujours SANS support, couches de 0,2 mm. Les fils se bloquent par un nœud + une rondelle
+M2,5 sous une vis M2,5 × 6 (un simple serrage sous la tête laisse filer la tresse). Prototype, pas encore imprimée.

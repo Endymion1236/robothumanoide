@@ -72,10 +72,14 @@ R_FOND, R_JOUE = 4.75, 6.25              # fond des gorges Ø 9,5 (Ø 8 avant le
 # vide, sur 1,5 mm, et le plastique y retombait en paquets (photo de Nicolas : « ma poulie ne s'est pas imprimée très proprement »).
 # Chaque gorge garde un fond plat et une paroi droite de 1,5 mm (le logement du fil), puis s'évase à 45° : plus aucun plafond,
 # la pièce s'imprime sans support hors du creux du palonnier. Le plan médian des deux fils ne change pas (H_P1 + 3).
-GORGES = [(H_P1 + 0.75, H_P1 + 2.25), (H_P1 + 3.75, H_P1 + 5.25)]   # logement du fil : gorge « ferme » (côté servo), gorge « ouvre »
+GORGES = [(H_P1 + 0.25, H_P1 + 2.25), (H_P1 + 3.75, H_P1 + 5.75)]   # logement du fil : gorge « ferme » (côté servo), gorge « ouvre »
 H_P2 = GORGES[1][1]                      # haut du logement du 2e fil : le chapeau évasé part de là, à 45°, depuis le FOND de la gorge
 H_FILS = (GORGES[0][1] + GORGES[1][0]) / 2                        # plan médian des deux gorges : il doit tomber dans le plan du doigt
-LARGEUR_FENTE = 1.4
+# Fentes et gorges ÉLARGIES (03/12/2026). Nicolas, après une matinée d'essais : « l'encoche est trop fine et le fil ne rentre pas
+# dans la gorge de bas en haut, il ressort juste par la fente du haut ». La fente de 1,4 mm, imprimée, se refermait en partie : le
+# fil du bas ne descendait pas jusqu'à sa gorge. Fentes de 2,4 mm ; logements des fils de 2,0 mm au lieu de 1,5 (le plan médian
+# des deux fils ne bouge pas : H_P1 + 3, la console et le banc restent bons).
+LARGEUR_FENTE = 2.4
 # Chapeau de serrage (28/11/2026) : nouer et tendre les fils sur un tambour de Ø 11 était trop difficile (Nicolas : « j'ai beaucoup
 # de mal à coincer les fils et même à comprendre comment faire »). Au-dessus du tambour, un chapeau évasé porte 2 vis M2,5 (celles
 # des servos, 5,3 mm sous tête) vissées directement dans le plastique : chaque fil remonte par sa fente, fait un tour sous la tête
@@ -273,7 +277,7 @@ if __name__ == '__main__':
     # fichiers, posés pour l'impression
     poses = {'banc_doigt_platine': BANC.translate((0, 0, EP_PLATINE)),
              'banc_doigt_etrier': ETRIER.transform([[1, 0, 0, 0], [0, 0, -1, 0], [0, 1, 0, -(Y_FOND - 3.0)]]),   # traverse sur le plateau, jambes en l'air
-             'banc_doigt_poulie_sans_support': POULIE.translate((0, 0, -H_P0)),
+             'banc_doigt_poulie_fentes_larges': POULIE.translate((0, 0, -H_P0)),
              'banc_doigt_console_reglable': CONSOLE.translate((0, 0, -(H_MARCHE - EP_CONSOLE))),
              'banc_doigt_rondelles': D.cyl_z(0, 0, 0, RONDELLE, 8.0) - D.cyl_z(0, 0, -1, RONDELLE + 1, 3.4) + (D.cyl_z(12, 0, 0, RONDELLE, 8.0) - D.cyl_z(12, 0, -1, RONDELLE + 1, 3.4))}                                            # creux du palonnier en dessous
     for nom, m in poses.items():

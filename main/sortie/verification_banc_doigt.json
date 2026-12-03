@@ -7,8 +7,8 @@
  "fils": {
   "longueur libre (mm)": 34.3,
   "écart d'angle à l'entrée des canaux (°)": [
-   3.3,
-   3.3
+   3.6,
+   3.6
   ],
   "rayon d'enroulement (mm)": 4.9
  },
@@ -34,12 +34,12 @@
   "banc": 25.1,
   "console": 8.2,
   "étrier": 2.9,
-  "poulie": 4.2
+  "poulie": 4.1
  },
  "stl": [
   "banc_doigt_platine.stl",
   "banc_doigt_etrier.stl",
-  "banc_doigt_poulie_sans_support.stl",
+  "banc_doigt_poulie_fentes_larges.stl",
   "banc_doigt_console_reglable.stl",
   "banc_doigt_rondelles.stl"
  ]

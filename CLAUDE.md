@@ -614,3 +614,8 @@ actuelle est TROP DIFFICILE À CÂBLER (gorges de 1,5 mm, sens d'enroulement à 
 pas un manque d'adresse. Ne plus lui faire refaire ce montage tel quel. Prochaine poulie : gorges larges et ouvertes, un fil =
 une demi-poulie bien séparée et repérée, ancrage par la forme (nœud dans un logement), réglage de tension sans tout démonter.
 À demander avant de dessiner : de quelles gorges il parle (poulie ou dos des phalanges) et ce qui bloque exactement.
+**Précisé par Nicolas (03/12/2026) : c'est la fente de la POULIE qui est trop fine** ; le fil du bas ne descend pas jusqu'à sa gorge,
+il reste en haut de la fente. Donc pendant les 5 essais du matin le fil du bas ne travaillait sans doute pas au bon diamètre : ne
+rien conclure de ces essais sur le doigt lui-même. **Poulie refaite : fentes 2,4 mm, logements des fils 2,0 mm**, plan médian
+inchangé, fichier `banc_doigt_poulie_fentes_larges.stl` (sans support). Leçon : une fente où un fil doit passer à la main fait
+2,5 mm au moins une fois imprimée ; 1,4 mm dessiné se referme en partie en PETG.
