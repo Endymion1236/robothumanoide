@@ -608,3 +608,9 @@ fil) : **butées à 854 et 202, loin des bouts de course : les fils tiennent.** 
 doigt encore plié (≈ 30°, 35°, 45° aux trois charnières). Vérifié par le calcul (`generer_doigt`) : fil du haut et fil du bas
 bougent d'autant à 0,3 mm près par charnière sur toute la course, donc pas de tension antagoniste par construction. À départager
 avec Nicolas : sens p / t inversé depuis le remontage, ou frottement pris pour la butée (`c 50`).
+**03/12/2026, doigt : Nicolas abandonne pour aujourd'hui** (« je n'y arrive pas, et je ne parviens pas non plus à faire passer les
+fils dans les gorges »). Cinq essais au moteur dans la matinée, chacun avec un remontage des fils. Conclusion à retenir : la poulie
+actuelle est TROP DIFFICILE À CÂBLER (gorges de 1,5 mm, sens d'enroulement à respecter, tresse qui file sous les vis) ; ce n'est
+pas un manque d'adresse. Ne plus lui faire refaire ce montage tel quel. Prochaine poulie : gorges larges et ouvertes, un fil =
+une demi-poulie bien séparée et repérée, ancrage par la forme (nœud dans un logement), réglage de tension sans tout démonter.
+À demander avant de dessiner : de quelles gorges il parle (poulie ou dos des phalanges) et ce qui bloque exactement.
