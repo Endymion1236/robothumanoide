@@ -1,0 +1,74 @@
+{
+ "etat": "PROTOTYPE, jamais imprimé. Berceau à inserts et bride : pièces existantes (epaule/sortie).",
+ "pieces": {
+  "cou_bati": {
+   "fermee": true,
+   "blocs": 1,
+   "encombrement_mm": [
+    129.0,
+    110.0,
+    103.0
+   ],
+   "masse_g_environ": 98,
+   "surface_sur_le_plateau_mm2": 14030,
+   "plafonds_en_pont_mm2": 72
+  },
+  "cou_fourche_bas": {
+   "fermee": true,
+   "blocs": 1,
+   "encombrement_mm": [
+    78.0,
+    36.0,
+    22.5
+   ],
+   "masse_g_environ": 13,
+   "surface_sur_le_plateau_mm2": 1880,
+   "plafonds_en_pont_mm2": 114
+  },
+  "cou_fourche_haut": {
+   "fermee": true,
+   "blocs": 1,
+   "encombrement_mm": [
+    78.0,
+    36.0,
+    25.4
+   ],
+   "masse_g_environ": 17,
+   "surface_sur_le_plateau_mm2": 1820,
+   "plafonds_en_pont_mm2": 156
+  },
+  "cou_plateau_tete": {
+   "fermee": true,
+   "blocs": 1,
+   "encombrement_mm": [
+    60.0,
+    70.0,
+    6.0
+   ],
+   "masse_g_environ": 18,
+   "surface_sur_le_plateau_mm2": 3946,
+   "plafonds_en_pont_mm2": 0
+  }
+ },
+ "hocher": "de −40 à +40° : la fourche, le plateau et un crâne de 160 × 120 × 150 ne touchent ni le bâti, ni le berceau, ni la bride, ni le servo",
+ "jeu_plateau_mur_mm": 4.3,
+ "visserie": {
+  "bâti sur le plateau du socle": "4 vis M3 × 12 (pied de 6 mm : 6 mm dans l'insert)",
+  "berceau sur le mur": "4 vis M3 × 10 par-derrière + 4 inserts M3 dans le berceau",
+  "fourche sur les disques du servo": "8 vis M2,5 (4 par disque), comme au coude",
+  "les deux moitiés de la fourche": "2 vis M3 × 30 + 2 inserts M3",
+  "plateau de tête sur la fourche": "4 vis M3 × 10 à tête noyée + 4 inserts M3 en bout de fourche (7.2 mm dans la fourche)",
+  "crâne sur le plateau": "4 inserts M3 dans le plateau (rectangle de 48 × 58 mm)"
+ },
+ "couple": {
+  "hypothèse": "tête de 500 g, centre de gravité 20 mm au-dessus du plateau et 40 mm en avant, penchée de 35° (NON mesuré)",
+  "bras de levier (mm)": 86,
+  "couple (kg·cm)": 4.3,
+  "part du couple de blocage du STS3215 (30 kg·cm)": "14 %"
+ },
+ "cotes": {
+  "axe « hocher » au-dessus du plateau du socle (mm)": 76.0,
+  "dessus du plateau de tête au-dessus de l'axe (mm)": 72.0,
+  "dessus du plateau de tête au-dessus de la table (mm)": 226.0
+ }
+}

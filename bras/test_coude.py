@@ -11,7 +11,8 @@ from servos import Bus, ErreurServo, degres, pas
 
 MILIEU = 2048
 ID_COUDE = 1                   # passera à 3 quand le bras complet sera assemblé
-BUTEES_COUDE = (908, 3188)     # ± 100° : la fourche touche les colonnes du bras V1 à ± 109°
+BUTEES_COUDE = (908, 3188)     # ± 100° : la fourche touche les colonnes du bras V1 à ± 109° (--course change cette valeur)
+ALIGNE = ''
 
 def afficher_etat(e):
     print(f"   position {e['position']} ({degres(e['position'] - MILIEU):+.0f}°) · butées {e['butee_min']}–{e['butee_max']}"
@@ -23,21 +24,28 @@ def etalonner(bus, i):
     04/12/2026 : avant-bras plié d'environ 50° à 2048, il butait d'un côté). On l'aligne à la main, le servo prend cette
     position comme milieu, et les butées se retrouvent à ± 100° de l'axe."""
     bus.relacher(i)
-    print('\nÉtalonnage du coude. La force est coupée : mets l\'avant-bras À LA MAIN bien DANS L\'AXE du haut du bras')
-    print('(les deux pièces en ligne droite, comme un bras tendu), et tiens-le.')
+    print(f'\nÉtalonnage. La force est coupée : mets À LA MAIN {ALIGNE}, et tiens.')
     if not input('C\'est aligné ? Taper o puis Entrée (autre chose pour annuler) : ').strip().lower().startswith('o'):
         print('   annulé, rien n\'a changé'); return False
     pos = bus.etalonner_milieu(i)
     if abs(pos - MILIEU) > 10: print(f'   ⚠️  le servo lit {pos} au lieu de {MILIEU} : rien d\'autre n\'a été changé'); return False
     bus.regler_butees(i, *BUTEES_COUDE)
-    print(f'   fait : cette position est le milieu ({MILIEU}), butées {BUTEES_COUDE[0]}–{BUTEES_COUDE[1]} = 100° de chaque côté.')
+    print(f'   fait : cette position est le milieu ({MILIEU}), butées {BUTEES_COUDE[0]}–{BUTEES_COUDE[1]} = {degres(BUTEES_COUDE[1] - MILIEU):.0f}° de chaque côté.')
     return True
 
 def main():
     ap = argparse.ArgumentParser(description='Essai du coude')
     ap.add_argument('--port', help='port COM (trouvé tout seul sinon)')
     ap.add_argument('--id', type=int, help='numéro du servo (cherché tout seul sinon)')
+    ap.add_argument('--course', type=float, default=100.0, help='butées à ± tant de degrés du milieu (100 pour le coude, 35 pour le cou)')
+    ap.add_argument('--aligne', default="l'avant-bras bien DANS L'AXE du haut du bras (les deux pièces en ligne droite, comme un bras tendu)",
+                    help='ce qu\'il faut aligner à la main pour la commande e')
     a = ap.parse_args()
+    global BUTEES_COUDE, ALIGNE
+    if not 10 <= a.course <= 100: sys.exit('--course : entre 10 et 100 degrés')
+    if a.course != 100: BUTEES_COUDE = (MILIEU - pas(a.course), MILIEU + pas(a.course))
+    ALIGNE = a.aligne
+    petit, grand = (30, 90) if a.course >= 100 else (round(a.course * 0.4), round(a.course * 0.85))
     try:
         bus = Bus(a.port)
     except ErreurServo as e:
@@ -56,7 +64,7 @@ def main():
                 sys.exit(f'Servo du coude (n° {ID_COUDE}) introuvable : brancher le coude seul, ou préciser --id N.')
         e = bus.etat(ident); print(f'Servo n° {ident} :'); afficher_etat(e)
         if not bus.butees_reglees(e) or (e['butee_min'], e['butee_max']) != BUTEES_COUDE:
-            print(f"\nLes butées du servo sont {e['butee_min']}–{e['butee_max']}. Pour le coude, il faut {BUTEES_COUDE[0]}–{BUTEES_COUDE[1]}.")
+            print(f"\nLes butées du servo sont {e['butee_min']}–{e['butee_max']}. Ici, il faut {BUTEES_COUDE[0]}–{BUTEES_COUDE[1]}.")
             if input('Les régler maintenant ? (o/n) ').strip().lower().startswith('o'):
                 bus.regler_butees(ident, *BUTEES_COUDE); e = bus.etat(ident); afficher_etat(e)
         if not bus.butees_reglees(e):
@@ -64,9 +72,9 @@ def main():
         if not e['butee_min'] <= e['position'] <= e['butee_max']:
             print('\n⚠️  Le coude est HORS de ses butées. Couper le 12 V, le ramener à la main vers le milieu, relancer.')
             sys.exit()
-        menu = {'c': ('centre (avant-bras dans l\'axe)', MILIEU), 'g': ('30° d\'un côté', MILIEU + pas(30)),
-                'd': ('30° de l\'autre côté', MILIEU - pas(30)), 'G': ('90° d\'un côté', MILIEU + pas(90)),
-                'D': ('90° de l\'autre côté', MILIEU - pas(90))}
+        menu = {'c': ('centre', MILIEU), 'g': (f'{petit}° d\'un côté', MILIEU + pas(petit)),
+                'd': (f'{petit}° de l\'autre côté', MILIEU - pas(petit)), 'G': (f'{grand}° d\'un côté', MILIEU + pas(grand)),
+                'D': (f'{grand}° de l\'autre côté', MILIEU - pas(grand))}
         print('\nCommandes :', ' · '.join(f'{k} = {v[0]}' for k, v in menu.items()), '· l = libre · i = infos · e = étalonner le milieu · q = quitter')
         print('Plusieurs commandes d\'un coup : séparées par des espaces, par exemple « c g d c » (« et » est ignoré).')
         quitter = False

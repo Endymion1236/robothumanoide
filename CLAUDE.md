@@ -726,3 +726,12 @@ l'avant-bras est plié d'environ 50° vers le bas** (lecture de photo) et « plu
 dans l'axe (palonnier monté par crans, comme au socle). Ajouté : commande **`e`** dans `bras/test_coude.py` (force coupée, avant-bras
 aligné à la main dans l'axe du haut du bras, `etalonner_milieu`, butées 908–3188 remises) ; servo simulé seulement. Pas encore dit :
 niveau de l'avant-bras, bride du coude posée ou non. Leçon : tout plan de montage d'une articulation finit par « aligner à la main puis `e` ».
+**04/12/2026 : coude du bras 2 étalonné avec `e`, « les 90° passent des deux côtés »** (Nicolas) ; rien d'autre à faire sur le bras 2 en
+attendant le poignet. Niveau de l'avant-bras et bride du coude : pas dits.
+**Cou dessiné à sa demande (`cou/`, prototype jamais imprimé)** : « tourner » = socle du bras tel quel (servo n° 7) ; « hocher » = STS3215
+n° 8 dans le berceau à inserts du coude, vissé sur le mur d'un bâti (`cou_bati.stl`, mêmes 4 trous que le bâti de l'épaule), corps du
+servo vers le bas, fourche courte vers le haut (`cou_fourche_bas/haut.stl`) et plateau de tête 60 × 70 × 6 (`cou_plateau_tete.stl`, 4 inserts
+M3 sur 48 × 58 pour le crâne). Calcul : libre de −40 à +40° avec un crâne de 160 × 120 × 150, butées prévues ± 35°, plateau à 226 mm de la
+table, 14 % du couple pour une tête de 500 g (poids NON mesuré). `test_coude.py` a gagné `--course` et `--aligne` ; lanceurs
+`tester_cou_tourner.bat` et `tester_cou_hocher.bat` (servo simulé seulement). Pas demandé avant de dessiner : poids réel de la tête.
+Reste à dire à Nicolas le moment venu : les 2 derniers roulements 6807 vont au socle du cou ; une carte de servos pour le cou.
