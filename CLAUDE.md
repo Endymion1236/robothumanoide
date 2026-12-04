@@ -746,3 +746,6 @@ lui, car rien à tendre ni à régler une fois monté, et le servo pousse ET tir
 petites pièces et d'axes, un peu de jeu qui s'additionne, les phalanges déjà imprimées (faites pour des fils) ne servent plus,
 le servo doit être près du doigt (dans la paume). Rien de dessiné. À demander AVANT de dessiner : vis M2 qu'il a (longueurs sous
 tête, Ø de tête), axes acier Ø 2 ou tige de 2 mm, écrous M2 ; couple du SCS0009 à lire sur sa fiche (jamais vérifié).
+**Décision de Nicolas (04/12/2026) : il essaie d'abord la poulie à trous traversants** (`banc_doigt_poulie_trous_traversants.stl`,
+avec la console à tendeur si imprimée). Biellettes : prix du modélisme donnés (10 à 20 € le lot de rotules M2), conseil de ne RIEN
+acheter avant le dessin ; piste gardée seulement si la poulie échoue. Ne pas redessiner avant son retour d'essai (lignes D9, D10).
