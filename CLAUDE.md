@@ -753,3 +753,8 @@ acheter avant le dessin ; piste gardée seulement si la poulie échoue. Ne pas r
 mâchoires fines ou souples (« fin ray », en TPU s'il en a) sur la pince V4 ; électroaimant + rondelle collée sous chaque pièce (le
 plus tolérant aux 5-15 mm d'erreur de visée actuels) ; ventouse + mini-pompe (pièces à dessus plat, cartes à jouer). Point dur dit :
 la précision du bras (≈ 1 cm) compte plus que la pince pour un objet de 1-2 cm. À demander : jeu visé, taille et matière des pièces.
+**Décision de Nicolas (04/12/2026) : la main sera une main d'ALLURE (gestes), pas de travail** : coucou, montrer du doigt, doigt
+d'honneur (et autres gestes possibles : pouce levé, V, compter). Proposé, rien de dessiné : 5 doigts indépendants (ses 5 SCS0009),
+UN fil par doigt pour plier + élastique de rappel (gestes tout ou rien : la tension n'a plus besoin d'être précise), main légère.
+Rappel fait avec tact : robot dans un club avec des enfants → doigt d'honneur derrière une commande à part. À demander avant de
+dessiner : taille (main adulte ?), droite ou gauche, quel bras, élastiques qu'il a (Ø, longueur), servos dans la paume ou l'avant-bras.
