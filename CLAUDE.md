@@ -735,3 +735,9 @@ M3 sur 48 × 58 pour le crâne). Calcul : libre de −40 à +40° avec un crâne
 table, 14 % du couple pour une tête de 500 g (poids NON mesuré). `test_coude.py` a gagné `--course` et `--aligne` ; lanceurs
 `tester_cou_tourner.bat` et `tester_cou_hocher.bat` (servo simulé seulement). Pas demandé avant de dessiner : poids réel de la tête.
 Reste à dire à Nicolas le moment venu : les 2 derniers roulements 6807 vont au socle du cou ; une carte de servos pour le cou.
+**04/12/2026 au soir, Nicolas : « ça a vraiment l'air compliqué ce doigt à régler »** (après avoir demandé si la poulie marcherait
+« pour 5 fois »). Répondu : oui, deux fils antagonistes par doigt = 10 fils à équilibrer, c'est le montage le plus délicat. Proposé,
+rien de dessiné ni de décidé : **un seul fil par doigt (il plie) + un élastique au dos (il rouvre)** : plus d'équilibre entre deux
+fils, tension peu critique ; contrepartie : le servo force contre l'élastique (prise un peu moins forte), à calculer pour le
+SCS0009. À vérifier au dessin : l'élastique peut-il passer dans le canal du fil du haut des phalanges déjà imprimées. Autre voie
+dite : laisser la main de côté (la pince fait le travail) et avancer bras 2, cou, tête. Attendre son choix avant de dessiner.
