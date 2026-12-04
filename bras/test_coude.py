@@ -3,7 +3,7 @@
 1. Trouve la carte et le servo, affiche son état (position, butées, tension, température).
 2. Si ses butées ne sont pas réglées, propose de les régler (908 et 3188 = ± 100° autour du milieu)
    et REFUSE tout mouvement tant que ce n'est pas fait.
-3. Menu : centre, ± 30°, ± 90°, libre, infos. Chaque mouvement est lent et surveillé.
+3. Menu : centre, ± 30°, ± 90°, libre, infos, e = étalonner le milieu (avant-bras aligné à la main). Chaque mouvement est lent et surveillé.
 En quittant, la force est coupée (le coude devient libre)."""
 import argparse, sys
 from servos import numero_coude
@@ -17,6 +17,21 @@ def afficher_etat(e):
     print(f"   position {e['position']} ({degres(e['position'] - MILIEU):+.0f}°) · butées {e['butee_min']}–{e['butee_max']}"
           f" · {e['tension']:.1f} V · {e['temperature']} °C · charge {e['charge']:+.0f} % · {e['courant_mA']} mA"
           f" · force {'oui' if e['force'] else 'non'}")
+
+def etalonner(bus, i):
+    """Le palonnier se monte par crans : servo à 2048, l'avant-bras n'est pas forcément dans l'axe du haut du bras (bras 2,
+    04/12/2026 : avant-bras plié d'environ 50° à 2048, il butait d'un côté). On l'aligne à la main, le servo prend cette
+    position comme milieu, et les butées se retrouvent à ± 100° de l'axe."""
+    bus.relacher(i)
+    print('\nÉtalonnage du coude. La force est coupée : mets l\'avant-bras À LA MAIN bien DANS L\'AXE du haut du bras')
+    print('(les deux pièces en ligne droite, comme un bras tendu), et tiens-le.')
+    if not input('C\'est aligné ? Taper o puis Entrée (autre chose pour annuler) : ').strip().lower().startswith('o'):
+        print('   annulé, rien n\'a changé'); return False
+    pos = bus.etalonner_milieu(i)
+    if abs(pos - MILIEU) > 10: print(f'   ⚠️  le servo lit {pos} au lieu de {MILIEU} : rien d\'autre n\'a été changé'); return False
+    bus.regler_butees(i, *BUTEES_COUDE)
+    print(f'   fait : cette position est le milieu ({MILIEU}), butées {BUTEES_COUDE[0]}–{BUTEES_COUDE[1]} = 100° de chaque côté.')
+    return True
 
 def main():
     ap = argparse.ArgumentParser(description='Essai du coude')
@@ -52,14 +67,14 @@ def main():
         menu = {'c': ('centre (avant-bras dans l\'axe)', MILIEU), 'g': ('30° d\'un côté', MILIEU + pas(30)),
                 'd': ('30° de l\'autre côté', MILIEU - pas(30)), 'G': ('90° d\'un côté', MILIEU + pas(90)),
                 'D': ('90° de l\'autre côté', MILIEU - pas(90))}
-        print('\nCommandes :', ' · '.join(f'{k} = {v[0]}' for k, v in menu.items()), '· l = libre · i = infos · q = quitter')
+        print('\nCommandes :', ' · '.join(f'{k} = {v[0]}' for k, v in menu.items()), '· l = libre · i = infos · e = étalonner le milieu · q = quitter')
         print('Plusieurs commandes d\'un coup : séparées par des espaces, par exemple « c g d c » (« et » est ignoré).')
         quitter = False
         while not quitter:
             mots = [m for m in input('> ').replace(',', ' ').split() if m.lower() != 'et']
             if not mots:
                 continue
-            inconnus = [m for m in mots if m not in menu and m not in ('q', 'l', 'i')]
+            inconnus = [m for m in mots if m not in menu and m not in ('q', 'l', 'i', 'e')]
             if inconnus:
                 print('   commande inconnue :', ' '.join(inconnus), '(rien n\'a bougé)'); continue
             for choix in mots:
@@ -67,6 +82,8 @@ def main():
                     quitter = True; break
                 if choix == 'l':
                     bus.relacher(ident); print('   force coupée : le coude est libre'); continue
+                if choix == 'e':
+                    etalonner(bus, ident); afficher_etat(bus.etat(ident)); continue
                 if choix == 'i':
                     afficher_etat(bus.etat(ident)); continue
                 nom, cible = menu[choix]

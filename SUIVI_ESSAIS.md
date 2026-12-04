@@ -82,6 +82,7 @@ Un seul doigt validé (D1, D2, D3) avant d'imprimer les quatre autres.
 | E1 | 28-29/11 : berceau, deux moitiés du bras et bâti imprimés ; bride pas dite | — | — | Montage à blanc, à la main, contrôle au niveau à chaque étape ; photo après l'étape 7 du plan | à essayer |
 | E2 | Par le calcul : pointe des vis de 9 mm à 1,2 mm sous le disque, 3 mm de vide | — | — | Vérifier des DEUX côtés, à la main, avant toute rotation | à essayer |
 | E3 | Fiches : 9,8 A au blocage par servo | Le bloc de 10 A ne couvre pas un blocage | Limite de couple dans le programme (pas encore écrite) | Mesurer courant et tension en mouvement lent, à vide | à faire avant tout moteur |
+| E4 | 04/12, coude du bras 2 monté (photo) : servo n° 13 à 2048, l'avant-bras est plié d'environ 50° vers le bas au lieu d'être dans l'axe ; « quand je vais plus bas ça bloque » | Le palonnier se monte par crans : le milieu du servo ne tombe pas sur l'avant-bras aligné ; d'un côté la fourche touche les pièces avant la butée du programme | `test_coude.py` : commande `e` (force coupée, avant-bras aligné à la main, le servo prend cette position comme milieu, butées ± 100° remises) | servo simulé : parti de 2600, lit 2048 après `e`, butées 908–3188, mouvements g et c corrects | à essayer |
 
 ## Alimentation et sécurité
 

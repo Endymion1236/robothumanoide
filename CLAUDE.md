@@ -721,3 +721,8 @@ s'ancre pas plus haut que sa gorge ; il doit ENTRER dans la poulie à la hauteur
 une vis M2,5 × 20 dans un écrou prisonnier (talon sous la console) pousse sur le montant ; visser = les deux fils se tendent ensemble.
 Doigt figé 3 mm plus loin du servo (position où il avait poussé la console réglable), plus de réglage de côté. Écrou M2,5 du coffret
 NON mesuré (logement 5,4 × 2,6). Calcul seulement, pas imprimée. Pour la future MAIN (pas de console) : prévoir un tendeur par doigt.
+**04/12/2026 au soir : coude du bras 2 MONTÉ** (photo : servo n° 13 dans son berceau, fourche vissée, carte Waveshare branchée). **À 2048
+l'avant-bras est plié d'environ 50° vers le bas** (lecture de photo) et « plus bas ça bloque » : le milieu du servo n'est pas l'avant-bras
+dans l'axe (palonnier monté par crans, comme au socle). Ajouté : commande **`e`** dans `bras/test_coude.py` (force coupée, avant-bras
+aligné à la main dans l'axe du haut du bras, `etalonner_milieu`, butées 908–3188 remises) ; servo simulé seulement. Pas encore dit :
+niveau de l'avant-bras, bride du coude posée ou non. Leçon : tout plan de montage d'une articulation finit par « aligner à la main puis `e` ».
