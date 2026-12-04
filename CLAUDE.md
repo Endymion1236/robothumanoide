@@ -695,3 +695,6 @@ est à refaire après. Ne vaut que pour le tri et le morpion (`piloter_bras` et 
 (40 % pour le STS3095). Lanceurs : `bras\tester_socle_bras2.bat`, `bras\tester_epaule_bras2.bat`. Le reste des programmes
 (`controle_bras`, tri, morpion) ne connaît toujours qu'UN bras (n° 1 à 6). Pas encore dit : sur quelle carte et quel bloc 12 V
 il branche le bras 2, si le STS3095 a reçu son n° 12, si la bride de l'épaule est posée.
+**04/12/2026 : socle (n° 11) et épaule STS3095 (n° 12) du bras 2 étalonnés, « ça marche nickel »** (Nicolas), avec l'ANCIEN bloc 12 V
+de 5 A et la force de l'épaule limitée à 40 % : premier essai réel de `tester_socle_bras2.bat` et `tester_epaule_bras2.bat`.
+Pas de chiffres donnés (charge, tension). Il passe au coude : servo n° 13, lanceur `bras\tester_coude_bras2.bat` (`test_coude.py --id 13`).
