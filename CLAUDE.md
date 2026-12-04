@@ -684,3 +684,8 @@ les axes des deux socles**, socles dans le même sens, 4 vis à bois Ø 4 × 20 
 programme ne l'empêche : un seul bras sous tension à la fois tant que ce n'est pas codé. La planche rehausse les bras de 20 mm :
 le plan de travail (78 mm au-dessus de la table) devra monter d'autant quand le bras 1 y passera. Non dit : vis à bois qu'il a,
 table et serre-joints utilisés.
+**Réglage `REHAUSSE` (04/12/2026, demande de Nicolas : garder le plateau du morpion sur la table quand le bras sera sur la planche)** :
+dans `mes_reglages.txt`, mm dont le socle est plus haut que la table des pions (0 par défaut, 40 au plus) ; ajouté à
+`p.c.hauteur` (179) dans `trier.py` et `jouer_morpion.py`. Par le calcul, avec 20 : les 9 cases restent atteignables (LEVER 0 et 15,
+AVANCE 0 et 30, visée vide) et la portée ne change presque pas (470 mm au lieu de 474). Jamais essayé sur le bras ; la visée (touche A)
+est à refaire après. Ne vaut que pour le tri et le morpion (`piloter_bras` et `aller_point` gardent leur option `--hauteur`).

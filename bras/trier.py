@@ -998,6 +998,7 @@ def main():
     cam.set(cv2.CAP_PROP_FRAME_WIDTH, 1280); cam.set(cv2.CAP_PROP_FRAME_HEIGHT, 960)
     try: p = A.Pointeur()
     except ErreurServo as err: print('Impossible de commencer :', err); cam.release(); return 1
+    p.c.hauteur += max(0.0, min(40.0, float(getattr(a, 'rehausse', 0.0) or 0.0)))   # réglage REHAUSSE : socle posé plus haut que la table des pions (planche), 40 mm au plus
     try: verifier_zones(p.c.hauteur)
     except G.HorsDePortee as e: print('Une zone de dépôt est hors de portée :', e); cam.release(); return A.terminer(p)
     t = Trieur(p, reglage, a.hauteur); t.decale_lacher = a.decale; t.decale_prise = a.decale_prise; t.appui = a.appui; globals().update(MACHOIRE_FIXE=a.machoire_fixe); t.visee_cote = a.visee_cote; ech = {'v': 1.0}

@@ -25,6 +25,8 @@ REGLAGES = [
                                       'À mettre à 1 quand les pions arrivent toujours du même côté de leur case ; à remettre à 0 si la visée se dégrade.']),
     ('POSE_HAUTE', 'pose_haute', 15.0, ['Morpion : quand la pince passerait trop bas au-dessus d\'une de tes pièces, le pion est lâché ce nombre de mm PLUS HAUT.',
                                        'Le dessous des mâchoires touche encore ta pièce en posant derrière elle -> mets 25. Le pion lâché se couche -> baisse de 5.']),
+    ('REHAUSSE', 'rehausse', 0.0, ['Le SOCLE du bras est posé ce nombre de mm PLUS HAUT que la table où sont les pions (0 = socle posé sur la table).',
+                                  'Socle vissé sur une planche de 20 mm posée sur la table, plateau resté sur la table -> mets 20. Puis refais la visée (touche A).']),
     ('DECALE_PRISE', 'decale_prise', 0.0, ['Retouche de la visée de prise, en mm vers la droite (négatif = vers la gauche). Laisse 0 en temps normal.']),
 ]
 
