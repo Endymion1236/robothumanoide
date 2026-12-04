@@ -30,16 +30,19 @@ def etat(bus, i):
     print(f"   position {e['position']} ({degres(e['position'] - MILIEU):+.0f}°) · butées {e['butee_min']}–{e['butee_max']} · {e['tension']:.1f} V · {e['temperature']} °C · charge {e['charge']:+.0f} %")
 
 def main():
-    ap = argparse.ArgumentParser(description='Essai du socle tournant'); ap.add_argument('--port'); a = ap.parse_args()
+    ap = argparse.ArgumentParser(description='Essai du socle tournant'); ap.add_argument('--port'); ap.add_argument('--id', type=int, default=1, help='numéro du servo du socle (1 ; 11 pour le bras 2)'); a = ap.parse_args()
     try: bus = Bus(a.port)
     except ErreurServo as e: sys.exit(str(e))
-    i = 1
+    i = a.id
+    global FAIT
+    if i != 1: FAIT = FAIT.with_name(f'socle_etalonne_{i}.json')          # un autre bras garde son propre étalonnage
     try:
         trouves = bus.chercher(); print('Servos trouvés :', trouves or 'aucun')
-        if 1 not in trouves: sys.exit('Servo n° 1 (socle) introuvable.')
-        if numero_socle(trouves) is None and len(trouves) > 1:
+        if i not in trouves: sys.exit(f'Servo n° {i} (socle) introuvable.')
+        if 1 in trouves and i != 1: print('⚠️  Un servo n° 1 répond aussi : le socle du bras 1, ou un servo neuf pas encore numéroté. Il ne sera pas commandé.')
+        if i == 1 and numero_socle(trouves) is None and len(trouves) > 1:
             sys.exit('Le n° 1 est encore le COUDE (pas de servo n° 3) : passe d\'abord le coude au n° 3 dans FD, puis branche le socle.')
-        if len(trouves) == 1 and not input('Un seul servo, le n° 1 : est-ce bien celui du SOCLE ? (o/n) ').strip().lower().startswith('o'): sys.exit('Arrêt.')
+        if i == 1 and len(trouves) == 1 and not input('Un seul servo, le n° 1 : est-ce bien celui du SOCLE ? (o/n) ').strip().lower().startswith('o'): sys.exit('Arrêt.')
         e = bus.etat(i); etat(bus, i)
         if (e['butee_min'], e['butee_max']) != BUTEES:
             print(f"Butées {e['butee_min']}–{e['butee_max']} : pour le socle il faut {BUTEES[0]}–{BUTEES[1]}.")

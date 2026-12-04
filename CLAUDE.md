@@ -689,3 +689,9 @@ dans `mes_reglages.txt`, mm dont le socle est plus haut que la table des pions (
 `p.c.hauteur` (179) dans `trier.py` et `jouer_morpion.py`. Par le calcul, avec 20 : les 9 cases restent atteignables (LEVER 0 et 15,
 AVANCE 0 et 30, visée vide) et la portée ne change presque pas (470 mm au lieu de 474). Jamais essayé sur le bras ; la visée (touche A)
 est à refaire après. Ne vaut que pour le tri et le morpion (`piloter_bras` et `aller_point` gardent leur option `--hauteur`).
+**04/12/2026 : socle du bras 2 vissé sur la planche ; Nicolas veut étalonner socle et épaule du bras 2.** Programmes adaptés
+(servos simulés seulement) : `test_socle.py --id 11` et `test_epaule.py --id 12 --force 40` gardent leurs propres fichiers
+(`socle_etalonne_11.json`, `sens_epaule_12.json`) : ceux du bras 1 ne sont pas touchés. `--force` = limite de force du servo
+(40 % pour le STS3095). Lanceurs : `bras\tester_socle_bras2.bat`, `bras\tester_epaule_bras2.bat`. Le reste des programmes
+(`controle_bras`, tri, morpion) ne connaît toujours qu'UN bras (n° 1 à 6). Pas encore dit : sur quelle carte et quel bloc 12 V
+il branche le bras 2, si le STS3095 a reçu son n° 12, si la bride de l'épaule est posée.

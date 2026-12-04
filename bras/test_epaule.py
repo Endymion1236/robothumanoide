@@ -24,6 +24,7 @@ REPOS = 80                     # position de repos : 80° et non 90°. Avec le r
 SENS = Path(__file__).with_name('sens_epaule.json')
 POSES = {'b': ('un peu sous l\'horizontale (−20°)', -20), 'h': ('à l\'horizontale (0°)', 0), '3': ('à 30°', 30), '6': ('à 60°', 60), 'v': ('à la verticale (90°)', 90)}
 
+FORCE = 100         # % : force maximale laissée au servo (--force). 100 pour un STS3215 ; 40 pour le STS3095 du bras 2, trois fois plus fort
 TOLERANCE = 70      # pas (≈ 6°) : le bras qui pèse fait fléchir le servo sous la position demandée, ce n'est pas un blocage
 
 def butees(haut): return (MILIEU + pas(BAS), MILIEU + pas(HAUT)) if haut > 0 else (MILIEU - pas(HAUT), MILIEU - pas(BAS))
@@ -62,7 +63,7 @@ def etalonner(bus, ident):
     e = bus.etat(ident)
     if not b[0] <= e['position'] <= b[1]:
         raise ErreurServo('le bras est hors de ses butées : ramène-le entre −30° et 90° et relance')
-    bus.limiter_force(ident, 100); bus.retenir(ident)
+    bus.limiter_force(ident, FORCE); bus.retenir(ident)
     print('   le servo tient le bras : tu peux le lâcher DOUCEMENT (s\'il descend, reprends-le et tape q).')
     return haut
 
@@ -78,8 +79,8 @@ def mesurer(bus, ident, haut):
     print('   mesure de l\'effort (bras immobile 1,5 s à chaque hauteur). Positif = le servo retient le bras qui veut descendre.')
     lignes = []
     for a in (-20, 0, 20, 40, 60, 80):
-        bus.limiter_force(ident, 100)
-        r = bus.aller(ident, position(a, haut), delai_max=10, si_arret='retenir', tolerance=TOLERANCE)
+        bus.limiter_force(ident, FORCE)
+        r = bus.aller(ident, position(a, haut), delai_max=10, si_arret='retenir', tolerance=TOLERANCE, charge_max=min(70, FORCE * 0.8))
         if r.startswith('ARRÊT'):
             print('  ', r); return
         time.sleep(1.5)
@@ -97,7 +98,11 @@ def main():
     ap.add_argument('--port', help='port COM (trouvé tout seul sinon)')
     ap.add_argument('--id', type=int, default=2, help='numéro du servo d\'épaule (2 par défaut)')
     ap.add_argument('--coude', type=int, help='numéro du servo du coude, s\'il est monté : il est tenu raide pendant l\'essai')
+    ap.add_argument('--force', type=float, default=100, help='force maximale du servo, en %% (100 par défaut ; 40 conseillé pour le STS3095)')
     a = ap.parse_args()
+    global SENS, FORCE
+    FORCE = max(10.0, min(100.0, a.force))
+    if a.id != 2: SENS = SENS.with_name(f'sens_epaule_{a.id}.json')        # un autre bras garde son propre sens : celui du bras 1 n'est pas touché
     try:
         bus = Bus(a.port)
     except ErreurServo as e:
@@ -111,7 +116,7 @@ def main():
             if a.coude == ident or not bus.present(a.coude):
                 sys.exit(f'Servo du coude n° {a.coude} introuvable (ou même numéro que l\'épaule).')
             bus.retenir(a.coude); print(f'Coude (servo n° {a.coude}) tenu raide dans sa position actuelle.')
-        e = bus.etat(ident); print(f'Servo d\'épaule n° {ident} :')
+        e = bus.etat(ident); print(f'Servo d\'épaule n° {ident} (force limitée à {FORCE:.0f} %) :')
         haut = json.loads(SENS.read_text(encoding='utf-8'))['haut'] if SENS.exists() else None
         afficher_etat(e, haut)
         if e['temperature'] >= 50:
@@ -122,7 +127,7 @@ def main():
         else:
             if not e['butee_min'] <= e['position'] <= e['butee_max']:
                 sys.exit('Le bras est HORS de ses butées. Coupe le 12 V, ramène-le entre −30° et 90° à la main, relance.')
-            bus.limiter_force(ident, 100); bus.retenir(ident)
+            bus.limiter_force(ident, FORCE); bus.retenir(ident)
             print('Le servo tient le bras là où il est.')
         tenu = True
         print('\nCommandes :', ' · '.join(f'{k} = {v[0]}' for k, v in POSES.items()))
@@ -150,8 +155,8 @@ def main():
                     nom, vise = POSES[choix]
                 print(f'   vers {nom}...')
                 try:
-                    bus.limiter_force(ident, 100)
-                    texte = bus.aller(ident, position(vise, haut), delai_max=10, si_arret='retenir', tolerance=TOLERANCE)
+                    bus.limiter_force(ident, FORCE)
+                    texte = bus.aller(ident, position(vise, haut), delai_max=10, si_arret='retenir', tolerance=TOLERANCE, charge_max=min(70, FORCE * 0.8))
                 except ErreurServo as err:
                     print('   refusé :', err, '— la suite de la série est annulée'); break
                 print('  ', texte); afficher_etat(bus.etat(ident), haut)
@@ -164,7 +169,7 @@ def main():
     finally:
         try:
             if tenu:
-                bus.retenir(ident, 60)          # il tient encore le bras, avec une force modérée
+                bus.retenir(ident, min(60, FORCE))          # il tient encore le bras, avec une force modérée
                 lacher(bus, ident)
             if a.coude is not None:
                 input('Tiens aussi l\'avant-bras, puis Entrée : son servo va être libéré... '); bus.relacher(a.coude)
