@@ -758,3 +758,6 @@ d'honneur (et autres gestes possibles : pouce levé, V, compter). Proposé, rien
 UN fil par doigt pour plier + élastique de rappel (gestes tout ou rien : la tension n'a plus besoin d'être précise), main légère.
 Rappel fait avec tact : robot dans un club avec des enfants → doigt d'honneur derrière une commande à part. À demander avant de
 dessiner : taille (main adulte ?), droite ou gauche, quel bras, élastiques qu'il a (Ø, longueur), servos dans la paume ou l'avant-bras.
+**Décision de Nicolas (04/12/2026, remplace la précédente) : une main à PINCE et une main à DOIGTS, pour les gestes ET la
+manipulation ; on continue les essais avec DEUX fils par doigt** (poulie à trous traversants + console à tendeur). Supposé, à
+confirmer : pince sur le bras 1 (morpion), main à doigts sur le bras 2. Le principe « un fil + élastique » est mis de côté.
