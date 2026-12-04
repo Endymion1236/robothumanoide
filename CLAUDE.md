@@ -741,3 +741,8 @@ rien de dessiné ni de décidé : **un seul fil par doigt (il plie) + un élasti
 fils, tension peu critique ; contrepartie : le servo force contre l'élastique (prise un peu moins forte), à calculer pour le
 SCS0009. À vérifier au dessin : l'élastique peut-il passer dans le canal du fil du haut des phalanges déjà imprimées. Autre voie
 dite : laisser la main de côté (la pince fait le travail) et avancer bras 2, cou, tête. Attendre son choix avant de dessiner.
+**04/12/2026, Nicolas propose des BIELLETTES pour le doigt** (comme la main HACKberry), au lieu des fils. Répondu : bonne piste pour
+lui, car rien à tendre ni à régler une fois monté, et le servo pousse ET tire (pas d'élastique). Contreparties dites : plus de
+petites pièces et d'axes, un peu de jeu qui s'additionne, les phalanges déjà imprimées (faites pour des fils) ne servent plus,
+le servo doit être près du doigt (dans la paume). Rien de dessiné. À demander AVANT de dessiner : vis M2 qu'il a (longueurs sous
+tête, Ø de tête), axes acier Ø 2 ou tige de 2 mm, écrous M2 ; couple du SCS0009 à lire sur sa fiche (jamais vérifié).
