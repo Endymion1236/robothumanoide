@@ -677,3 +677,10 @@ juste bougé un peu** (elle n'est plus renversée) ; **le pion lâché de 15 mm 
 Lecture du réglage vérifiée, geste PAS rejoué par le calcul (il faudrait son `correction_point.json`). Si 25 ne suffit pas : la
 flèche réelle du bras allongé dépasse ce que le calcul suppose → piste suivante : pièces de Nicolas plus basses, ou demander
 QUAND ça touche (à la descente, au lâcher ou à la remontée) avant d'aller plus loin.
+**Planche commune aux deux bras (idée de Nicolas, 04/12/2026) : il a une planche de 90,5 × 19,5 × 2 cm.** Conseillé : oui, bras 2
+d'abord (il n'est pas tenu), bras 1 déplacé plus tard (visée à refaire). Proposé, provisoire, à confirmer par lui : **500 mm entre
+les axes des deux socles**, socles dans le même sens, 4 vis à bois Ø 4 × 20 par socle (semelle de 5 mm, trous Ø 4,6 espacés de
+94 × 88), planche serrée sur la table aux deux bouts. Deux bras à 500 mm PEUVENT se toucher (portée ≈ 450 chacun) et aucun
+programme ne l'empêche : un seul bras sous tension à la fois tant que ce n'est pas codé. La planche rehausse les bras de 20 mm :
+le plan de travail (78 mm au-dessus de la table) devra monter d'autant quand le bras 1 y passera. Non dit : vis à bois qu'il a,
+table et serre-joints utilisés.
