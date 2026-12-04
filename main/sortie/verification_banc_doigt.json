@@ -34,12 +34,12 @@
   "banc": 25.1,
   "console": 8.2,
   "étrier": 2.9,
-  "poulie": 4.1
+  "poulie": 4.0
  },
  "stl": [
   "banc_doigt_platine.stl",
   "banc_doigt_etrier.stl",
-  "banc_doigt_poulie_fentes_larges.stl",
+  "banc_doigt_poulie_trous_traversants.stl",
   "banc_doigt_console_reglable.stl",
   "banc_doigt_rondelles.stl"
  ]

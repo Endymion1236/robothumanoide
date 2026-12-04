@@ -88,8 +88,17 @@ R_CHAPEAU, H_PLAT = 9.5, 3.0                        # évasé à 45° (s'imprime
 H_CONE = R_CHAPEAU - R_FOND                         # 4,75 : du fond de la gorge au bord du chapeau, à 45°
 H_P3 = H_P2 + H_CONE + H_PLAT                      # dessus du chapeau
 R_VIS_FIL, D_AVANT_TROU, P_AVANT_TROU = 6.3, 2.1, 6.0     # vis M2,5 des servos : avant-trou de 2,1 mm, 6 mm de profondeur
-DECAL_VIS_FIL = 50.0                               # chaque vis est à 50° de la fente de son fil
-ANCRES = [(90.0, 0), (270.0, 1)]         # (angle, gorge) : un petit trou par fil, du fond de sa gorge jusqu'au dessus du tambour
+# TROUS TRAVERSANTS (04/12/2026). Nicolas, poulie à fentes larges montée : « le fil n'arrive pas à être bloqué dans la gorge, il
+# ressort systématiquement en diagonale » (photo : le fil part de sa vis, en haut, et file en biais sur le cône du chapeau jusqu'au
+# tambour, sans passer par la gorge). Défaut de principe : rien n'obligeait le fil, ancré en haut, à descendre à sa gorge.
+# Chaque fil TRAVERSE maintenant le tambour par un trou horizontal de Ø 2,4 percé à la hauteur de SA gorge : il sort du trou
+# dans sa gorge et ne peut partir que de là. L'autre bout ressort du côté de la fente et monte à sa vis, comme avant (nœud +
+# rondelle M2,5 + vis M2,5 × 6 : c'est ce qui tenait au 5e essai du 03/12) ; la tension se règle toujours par cette vis.
+# Servo au milieu, chaque fil doit faire un demi-tour entre sa sortie et son départ vers le doigt (± 111° de course : il en
+# reste toujours au moins 49°). Sortie du fil « ferme » à 90°, du fil « ouvre » à 250° : décalées pour que la sortie du 2e trou
+# ne tombe pas dans la fente du 1er fil.
+D_TROU_FIL = 2.4
+ANCRES = [(300.0, 0, 90.0, 250.0), (90.0, 1, 250.0, 140.0)]   # (angle de la fente, gorge, angle de SORTIE du fil dans sa gorge, angle de sa vis)
 
 def poulie():
     cone = lambda r0, r1, h0, h1: mf.Manifold.cylinder(h1 - h0, r0, r1, 64).translate((0, 0, h0))
@@ -116,15 +125,21 @@ def poulie():
     p += cone(R_FOND, R_CHAPEAU, H_P2 - 0.01, H_P2 + H_CONE) + cyl_axe(R_CHAPEAU, H_P2 + H_CONE - 0.02, H_P3)
     for a in (0.0, 180.0):                                              # passage du tournevis vers les 2 vis du palonnier, à travers le chapeau
         p -= mf.Manifold.cylinder(H_P3 - H_P2 + 1, 2.3, 2.3, 24).translate((R_TROU_PAL * math.cos(math.radians(a)), R_TROU_PAL * math.sin(math.radians(a)), H_P2 - 0.5))
-    for a, g in ANCRES:                                                 # avant-trou de la vis qui serre ce fil
-        t = math.radians(a + DECAL_VIS_FIL)
+    for a, g, sortie, a_vis in ANCRES:                                  # avant-trou de la vis qui serre ce fil
+        t = math.radians(a_vis)
         p -= mf.Manifold.cylinder(P_AVANT_TROU + 0.1, D_AVANT_TROU / 2, D_AVANT_TROU / 2, 20).translate((R_VIS_FIL * math.cos(t), R_VIS_FIL * math.sin(t), H_P3 - P_AVANT_TROU))
-    for a, g in ANCRES:
+    for a, g, sortie, a_vis in ANCRES:
         # Ancrage du fil : une FENTE ouverte vers l'extérieur, large de 1,4 mm, du fond de sa gorge jusqu'au dessus du tambour.
         # Avant : un trou fermé de Ø 1,2, qui ne s'est pas formé à l'impression (Nicolas, 26/11/2026 : « impossible de faire passer
         # le fil »). Le fil se glisse dans la fente par le côté ; son nœud, sur le dessus du tambour, est plus gros qu'elle.
         fente = mf.Manifold.cube((R_CHAPEAU + 1 - (R_FOND - 0.6), LARGEUR_FENTE, H_P3 - GORGES[g][0] + 1)).translate((R_FOND - 0.6, -LARGEUR_FENTE / 2, GORGES[g][0]))      # jusqu'en haut du chapeau
         p -= fente.rotate((0, 0, a))
+        # le trou traversant, à mi-hauteur du logement du fil : du fond de la fente jusqu'à la sortie, 2 mm de plus à chaque bout
+        zt = (GORGES[g][0] + GORGES[g][1]) / 2
+        pa, pb = [np.array([R_FOND * math.cos(math.radians(x)), R_FOND * math.sin(math.radians(x))]) for x in (a, sortie)]
+        u = (pb - pa) / np.linalg.norm(pb - pa); L = float(np.linalg.norm(pb - pa)) + 4.0
+        trou = mf.Manifold.cylinder(L, D_TROU_FIL / 2, D_TROU_FIL / 2, 24).rotate((0, 90, 0)).rotate((0, 0, math.degrees(math.atan2(u[1], u[0]))))
+        p -= trou.translate((*(pa - 2.0 * u), zt))
     return p
 
 # ---------------- Placement dans le banc ----------------
@@ -277,7 +292,7 @@ if __name__ == '__main__':
     # fichiers, posés pour l'impression
     poses = {'banc_doigt_platine': BANC.translate((0, 0, EP_PLATINE)),
              'banc_doigt_etrier': ETRIER.transform([[1, 0, 0, 0], [0, 0, -1, 0], [0, 1, 0, -(Y_FOND - 3.0)]]),   # traverse sur le plateau, jambes en l'air
-             'banc_doigt_poulie_fentes_larges': POULIE.translate((0, 0, -H_P0)),
+             'banc_doigt_poulie_trous_traversants': POULIE.translate((0, 0, -H_P0)),
              'banc_doigt_console_reglable': CONSOLE.translate((0, 0, -(H_MARCHE - EP_CONSOLE))),
              'banc_doigt_rondelles': D.cyl_z(0, 0, 0, RONDELLE, 8.0) - D.cyl_z(0, 0, -1, RONDELLE + 1, 3.4) + (D.cyl_z(12, 0, 0, RONDELLE, 8.0) - D.cyl_z(12, 0, -1, RONDELLE + 1, 3.4))}                                            # creux du palonnier en dessous
     for nom, m in poses.items():

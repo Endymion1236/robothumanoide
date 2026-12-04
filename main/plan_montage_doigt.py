@@ -94,13 +94,14 @@ def e5(fig):
     PM.etiquette(ax, (B.XP, 14 + B.y_de_h(B.H_AXE), B.H), 'palonnier rond', (-120, 60), taille=11)
     PM.etiquette(ax, (B.XP, 30 + B.y_de_h(B.H_P2), B.H + 5), 'poulie', (40, 70), taille=11)
 
-@etape('Les deux fils', ['les deux fils du doigt', '2 vis M2,5 des servos (5,3 mm) et un tournevis', 'une pince à épiler'],
-       ['Dans tester_doigt, tape m : le servo va au MILIEU de sa course. Puis coupe le courant. Visse les 2 petites vis sur le chapeau de la poulie, de 2 tours seulement.',
+@etape('Les deux fils', ['les deux fils du doigt', '2 vis M2,5 × 6 du coffret, 2 rondelles M2,5, un tournevis', 'une aiguille ou une pince à épiler'],
+       ['Dans tester_doigt, tape m : le servo va au MILIEU de sa course. Puis coupe le courant. Pose les 2 vis avec leur rondelle sur le chapeau de la poulie, de 2 tours seulement.',
         'Plie le doigt à MOITIÉ (environ 45° à chaque charnière) et tiens-le ainsi (un élastique aide).',
-        'Fil du DESSOUS (il ferme) : il passe SOUS la poulie, dans la gorge côté servo, fait un tour complet, puis se glisse PAR LE CÔTÉ dans sa fente et remonte jusqu\'au dessus du chapeau. Fais-lui faire un tour sous la tête de la vis voisine, tire pour tendre, serre la vis.',
-        'Fil du DESSUS (il ouvre) : PAR-DESSUS la poulie, dans l\'autre gorge, un tour dans l\'AUTRE sens, par SA fente (de l\'autre côté), un tour sous l\'autre vis, tire, serre.',
+        'Fil du DESSOUS (il ferme), en premier : il arrive SOUS la poulie, suit la gorge du bas sur un demi-tour, puis ENTRE dans le trou rond du bas (au ras de la base). Il traverse la poulie, ressort dans la fente d\'en face et remonte jusqu\'au chapeau.',
+        'Fais un nœud d\'arrêt, passe le fil sous la rondelle de la vis voisine, tire pour tendre, serre la vis.',
+        'Fil du DESSUS (il ouvre) : pareil PAR-DESSUS la poulie, par la gorge du haut et le trou rond du haut (sous le chapeau), puis sa fente et l\'autre vis.',
         'Les deux fils tendus comme une corde de guitare molle : sans mou, sans tirer le doigt. Trop mou ou trop tendu : desserre la vis d\'un quart de tour, reprends, resserre. Coupe le surplus à 1 cm.'],
-       'Les deux tours sont en sens INVERSE : quand la poulie tourne, l\'un s\'enroule, l\'autre se déroule. Si les deux s\'enroulent ensemble, le doigt se bloque : refais le fil du dessus dans l\'autre sens. Aucun nœud, aucune colle.',
+       'Chaque fil TRAVERSE la poulie par un trou à la hauteur de sa gorge : il ne peut plus sortir en biais. Les deux fils tournent en sens INVERSE autour de la poulie : l\'un s\'enroule quand l\'autre se déroule.',
        [(C['fil'], 'les fils'), (C['poulie'], 'poulie')])
 def e6(fig):
     a1, a2 = PM.panneaux(fig, 2, ['Les deux fils, doigt à moitié plié', 'De près : sous et par-dessus la poulie'])

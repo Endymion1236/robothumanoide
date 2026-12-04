@@ -710,3 +710,9 @@ le force à descendre à sa gorge (élargir la fente à 2,4 mm l'a facilité). R
 de sa gorge (nœud dans un logement, fil qui part à plat dans la gorge), plus de trajet vertical. Demandé avant de dessiner : quelle
 poulie est montée (fentes larges ?), une photo du fil qui ressort, et la grosseur de son nœud d'arrêt.
 Confirmé par Nicolas (04/12/2026) : la poulie montée est bien `banc_doigt_poulie_fentes_larges.stl` (donc imprimée et essayée : le fil ressort en biais). Photo et grosseur du nœud toujours attendues avant de dessiner.
+**04/12/2026, photo de Nicolas : le fil part de la vis du chapeau et file en biais sur le cône jusqu'au tambour** (confirme la lecture).
+**Poulie redessinée : un trou rond traversant de 2,4 mm à la hauteur de chaque gorge** (`main/generer_banc_doigt.py`, `ANCRES`) ; le fil
+fait un demi-tour dans sa gorge, traverse le tambour, ressort dans sa fente et monte à sa vis (nœud + rondelle + M2,5 × 6, inchangé).
+Fichier `banc_doigt_poulie_trous_traversants.stl` (sans support ; on la reconnaît aux deux trous ronds dans le tambour), l'ancien
+STL est retiré ; étape « Les deux fils » de `plan_montage_doigt.pdf` réécrite. Calcul seulement, pas imprimée. Leçon : un fil ne
+s'ancre pas plus haut que sa gorge ; il doit ENTRER dans la poulie à la hauteur où il travaille.

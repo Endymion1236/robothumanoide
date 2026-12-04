@@ -63,7 +63,7 @@ juste dans le plan des deux canaux du doigt : le fil du dessous (paume) ferme, c
 | `banc_doigt_platine.stl` | platine, montant, cloison à fenêtre pour le servo | 25 g |
 | `banc_doigt_console_reglable.stl` | console qui porte la base du doigt au-dessus du vide : 42 × 41 mm, 2 trous OBLONGS (l'ancienne, `banc_doigt_console.stl`, 42 × 36 à trous ronds, ne sert plus) | 7 g |
 | `banc_doigt_etrier.stl` | étrier qui plaque le servo contre la cloison | 3 g |
-| `banc_doigt_poulie_fentes_larges.stl` | poulie, coiffe le palonnier ROND ; s'imprime SANS support, creux en dessous (on la reconnaît à la fente de 6 mm et au trou carré au fond du creux) | 2,5 g |
+| `banc_doigt_poulie_trous_traversants.stl` | poulie, coiffe le palonnier ROND ; s'imprime SANS support, creux en dessous (on la reconnaît aux DEUX TROUS RONDS de 2,4 mm qui traversent le tambour, un par gorge) | 4 g |
 | `banc_doigt_rondelles.stl` | 2 rondelles de 2 mm | |
 
 Impression : PETG, 4 périmètres, 40 %, sans supports, pièces déjà posées (poulie creux en dessous : le plafond du creux se fait en pont).
@@ -145,4 +145,13 @@ ce qui s'imprime au-dessus du vide est un pont appuyé des deux côtés (17 mm a
 dans la gorge de bas en haut, il ressort juste par la fente du haut ». Les fentes passent de 1,4 à **2,4 mm** et les logements des
 fils de 1,5 à **2,0 mm** ; le plan médian des deux fils ne bouge pas (console et banc inchangés). Hauteur 19,6 mm. Fichier :
 `banc_doigt_poulie_fentes_larges.stl`, toujours SANS support, couches de 0,2 mm. Les fils se bloquent par un nœud + une rondelle
-M2,5 sous une vis M2,5 × 6 (un simple serrage sous la tête laisse filer la tresse). Prototype, pas encore imprimée.
+M2,5 sous une vis M2,5 × 6 (un simple serrage sous la tête laisse filer la tresse). Imprimée et essayée le 04/12/2026 : le fil ressort en biais (voir ci-dessous) ; fichier retiré.
+
+**Poulie à trous traversants (04/12/2026)** : Nicolas : « le fil n'arrive pas à être bloqué dans la gorge, il ressort systématiquement en
+diagonale » (photo : le fil part de la vis du chapeau et file en biais sur le cône jusqu'au tambour). Défaut de principe : ancré en
+haut, le fil tendu prend le plus court et rien ne l'oblige à descendre à sa gorge. Maintenant chaque fil **traverse le tambour par un
+trou rond de 2,4 mm à la hauteur de SA gorge** : il arrive du doigt, fait un demi-tour dans sa gorge (servo au milieu), entre dans le
+trou, ressort dans sa fente de l'autre côté et monte à sa vis (nœud + rondelle M2,5 + vis M2,5 × 6, inchangé). Plan des fils, console
+et banc inchangés. Par le calcul : une tige de 2 mm traverse chaque trou sans toucher, il reste toujours au moins 49° de fil enroulé
+sur toute la course, pièce d'un seul morceau, tourne sans rien toucher. Fichier : `banc_doigt_poulie_trous_traversants.stl`, SANS
+support, creux vers le plateau. Aperçu : `sortie/apercu_poulie_trous_traversants.png`. Prototype, pas encore imprimée.
