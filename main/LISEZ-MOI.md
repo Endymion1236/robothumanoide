@@ -62,6 +62,7 @@ juste dans le plan des deux canaux du doigt : le fil du dessous (paume) ferme, c
 |---|---|---|
 | `banc_doigt_platine.stl` | platine, montant, cloison à fenêtre pour le servo | 25 g |
 | `banc_doigt_console_reglable.stl` | console qui porte la base du doigt au-dessus du vide : 42 × 41 mm, 2 trous OBLONGS (l'ancienne, `banc_doigt_console.stl`, 42 × 36 à trous ronds, ne sert plus) | 7 g |
+| `banc_doigt_console_tendeur.stl` | console à TENDEUR (04/12/2026, remplace la console réglable) : coulisse de 8 mm dans le sens du doigt, une vis M2,5 × 20 tend les deux fils ; on la reconnaît au talon carré dessous et aux trous oblongs en long | 11 g |
 | `banc_doigt_etrier.stl` | étrier qui plaque le servo contre la cloison | 3 g |
 | `banc_doigt_poulie_trous_traversants.stl` | poulie, coiffe le palonnier ROND ; s'imprime SANS support, creux en dessous (on la reconnaît aux DEUX TROUS RONDS de 2,4 mm qui traversent le tambour, un par gorge) | 4 g |
 | `banc_doigt_rondelles.stl` | 2 rondelles de 2 mm | |
@@ -155,3 +156,14 @@ trou, ressort dans sa fente de l'autre côté et monte à sa vis (nœud + rondel
 et banc inchangés. Par le calcul : une tige de 2 mm traverse chaque trou sans toucher, il reste toujours au moins 49° de fil enroulé
 sur toute la course, pièce d'un seul morceau, tourne sans rien toucher. Fichier : `banc_doigt_poulie_trous_traversants.stl`, SANS
 support, creux vers le plateau. Aperçu : `sortie/apercu_poulie_trous_traversants.png`. Prototype, pas encore imprimée.
+
+**Console à tendeur (04/12/2026)** : Nicolas voulait « quelque chose de simple pour retendre ou desserrer le fil ». La console coulisse
+maintenant dans le sens du doigt (2 trous oblongs, 8 mm de course). Sous la console, un talon porte un écrou M2,5 prisonnier ; la vis
+M2,5 × 20 qui le traverse bute sur la face avant du montant. **Visser = le doigt s'éloigne de la poulie = les deux fils se tendent
+ensemble** (un tour = 0,45 mm) ; dévisser = ils se détendent. Pour régler : desserrer d'un quart de tour les 2 vis M3 de la console,
+tourner la vis du tendeur, resserrer les 2 vis M3. Le doigt est placé 3 mm plus loin du servo que sur la console réglable (là où
+Nicolas l'avait poussée) ; il n'y a plus de réglage de côté. L'écrou M2,5 n'a pas été mesuré (logement de 5,4 × 2,6 pour un écrou
+standard de 5,0 × 2,0). Impression : dessus de la console sur le plateau, talon en l'air, SANS support. Vérifié par le calcul sur
+toute la course (banc, poulie, doigt plié). Aperçu : `sortie/apercu_console_tendeur.png`. Prototype, pas encore imprimée.
+Le tendeur tend les DEUX fils à la fois : la différence entre les deux (un nœud fait plus loin que l'autre) ne fait que décaler le
+milieu du servo, que la commande `c` de `tester_doigt` apprend.

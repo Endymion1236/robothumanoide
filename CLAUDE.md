@@ -716,3 +716,8 @@ fait un demi-tour dans sa gorge, traverse le tambour, ressort dans sa fente et m
 Fichier `banc_doigt_poulie_trous_traversants.stl` (sans support ; on la reconnaît aux deux trous ronds dans le tambour), l'ancien
 STL est retiré ; étape « Les deux fils » de `plan_montage_doigt.pdf` réécrite. Calcul seulement, pas imprimée. Leçon : un fil ne
 s'ancre pas plus haut que sa gorge ; il doit ENTRER dans la poulie à la hauteur où il travaille.
+**04/12/2026, demande de Nicolas : « quelque chose de simple pour retendre ou desserrer le fil ».** Dessiné : **console à tendeur**
+(`banc_doigt_console_tendeur.stl`, `console_tendeur()` dans `main/generer_banc_doigt.py`) : elle coulisse de 8 mm dans le sens du doigt,
+une vis M2,5 × 20 dans un écrou prisonnier (talon sous la console) pousse sur le montant ; visser = les deux fils se tendent ensemble.
+Doigt figé 3 mm plus loin du servo (position où il avait poussé la console réglable), plus de réglage de côté. Écrou M2,5 du coffret
+NON mesuré (logement 5,4 × 2,6). Calcul seulement, pas imprimée. Pour la future MAIN (pas de console) : prévoir un tendeur par doigt.

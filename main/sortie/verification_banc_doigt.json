@@ -34,13 +34,21 @@
   "banc": 25.1,
   "console": 8.2,
   "étrier": 2.9,
-  "poulie": 4.0
+  "poulie": 4.0,
+  "console à tendeur": 11.1
+ },
+ "tendeur": {
+  "course (mm)": 8.0,
+  "vis": "M2,5 × 20 + 1 écrou M2,5 dans le talon ; un tour de vis = 0,45 mm",
+  "paroi qui retient l'écrou (mm)": 2.9,
+  "doigt décalé de côté (mm)": 3.0
  },
  "stl": [
   "banc_doigt_platine.stl",
   "banc_doigt_etrier.stl",
   "banc_doigt_poulie_trous_traversants.stl",
   "banc_doigt_console_reglable.stl",
+  "banc_doigt_console_tendeur.stl",
   "banc_doigt_rondelles.stl"
  ]
 }

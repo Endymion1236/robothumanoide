@@ -198,6 +198,30 @@ def console():
         for d in (-1, 1): m -= D.cyl_z(x, y + d * REGLAGE_CONSOLE, H_MARCHE - EP_CONSOLE - 0.1, H_MARCHE + 0.1, 3.4)
     return m
 
+# Console à TENDEUR (04/12/2026, demande de Nicolas : « quelque chose de simple pour retendre ou desserrer le fil »).
+# La console coulisse dans le sens du doigt (trous oblongs en X) ; un talon sous la console, devant le montant, porte un écrou M2,5
+# prisonnier : la vis M2,5 × 20 qui le traverse bute sur la face avant du montant. Visser = la console (et le doigt) s'éloigne de la
+# poulie = les DEUX fils se tendent ensemble. Écrou M2,5 NON mesuré (cotes standard : 5,0 sur plats, 2,0 d'épaisseur).
+COURSE_TENDEUR = 8.0                      # mm de réglage, à partir de la position actuelle du doigt (fils les plus mous)
+DECAL_Y_TENDEUR = 3.0                     # Nicolas avait poussé la console réglable à fond, à l'opposé du servo : on garde cette position
+Y_TENDEUR = -11.0; Z_TENDEUR = 0.5        # axe de la vis du tendeur : sur le côté du doigt (qui se replie sous sa base), face au montant
+X_TALON = (X_FIN_PLATINE + 1.0, X_FIN_PLATINE + 8.0)   # 1 mm de vide entre le talon et le montant, console au plus mou
+ECROU = (5.4, 2.6)                        # logement de l'écrou M2,5 : largeur (plats), épaisseur
+def console_tendeur():
+    yc = D.LARGEUR / 2 + 11; z0 = H_MARCHE - EP_CONSOLE; x_ar = VIS_CONSOLE[0][0] - COURSE_TENDEUR - 4.0
+    m = box(X_CONSOLE[0], -yc, z0, X_CONSOLE[1], Y_FILS + DECAL_Y_TENDEUR + yc, H_MARCHE)
+    m += box(x_ar, Y_CLOISON + 0.4, z0, X_CONSOLE[0] + 0.01, Y_FILS + DECAL_Y_TENDEUR + yc, H_MARCHE)        # rallonge arrière pour les trous oblongs ; elle évite la cloison
+    for x, y in PATTES_DOIGT: m -= D.cyl_z(x, y + DECAL_Y_TENDEUR, z0 - 0.1, H_MARCHE + 0.1, 4.0)            # inserts M3 de la base du doigt
+    for x, y in VIS_CONSOLE:                                                                                  # trous oblongs dans le sens du doigt
+        m -= box(x - COURSE_TENDEUR, y - 1.8, z0 - 0.1, x, y + 1.8, H_MARCHE + 0.1)
+        for xx in (x - COURSE_TENDEUR, x): m -= D.cyl_z(xx, y, z0 - 0.1, H_MARCHE + 0.1, 3.6)
+    t = box(X_TALON[0], Y_TENDEUR - 5.5, -EP_PLATINE, X_TALON[1], Y_TENDEUR + 5.5, z0 + 0.01)                 # talon
+    t -= cyl_x_(Y_TENDEUR, Z_TENDEUR, X_TALON[0] - 1, X_TALON[1] + 1, 3.0)                                    # passage de la vis M2,5
+    xe = X_TALON[0] + 1.5
+    t -= box(xe, Y_TENDEUR - ECROU[0] / 2, -EP_PLATINE - 0.1, xe + ECROU[1], Y_TENDEUR + ECROU[0] / 2, Z_TENDEUR + 3.1)   # l'écrou se glisse par le dessous du talon
+    return m + t
+def cyl_x_(y, z, x0, x1, d): return mf.Manifold.cylinder(x1 - x0, d / 2, d / 2, 48).rotate((0, 90, 0)).translate((x0, y, z))
+
 def etrier():
     """Plaque le servo contre la cloison. Deux jambes, au-dessus et au-dessous du servo, viennent contre l'arrière de la cloison ;
     un insert M3 au bout de chacune ; la traverse appuie sur le dessous du servo."""
@@ -209,6 +233,7 @@ def etrier():
 
 SERVO, PAL, POULIE = du_servo(servo()), du_servo(palonnier()), poulie()
 BANC, ETRIER, CONSOLE = banc(), etrier(), console()
+TENDEUR = console_tendeur()
 def poulie_a(angle): return du_servo(POULIE.rotate((0, 0, angle)))
 def doigt_a(angles): return [p.translate((0, Y_FILS, H)) for p in D.doigt(angles)]
 
@@ -289,11 +314,30 @@ if __name__ == '__main__':
                      'poulie sur le palonnier': '1 vis fournie Ø 1,3 × 6,1 (2 trous prévus)', 'palonnier sur le servo': 'sa vis centrale, posée avant la poulie'}
     r['alignement'] = {'face de la cloison → plan du doigt et milieu du tambour (mm)': round(Y_FILS - Y_CLOISON, 1), 'déplacement du doigt par rapport au premier banc (mm)': round(Y_FILS, 1), 'réglage de la console (mm)': f'± {REGLAGE_CONSOLE:.0f}'}
     r['masses_g'] = {n: round(m.volume() * 1.25e-3, 1) for n, m in (('banc', BANC), ('console', CONSOLE), ('étrier', ETRIER), ('poulie', POULIE))}
+    # 8. console à tendeur : sur toute sa course elle repose sur le montant sans rien toucher, la poulie tourne, le doigt plie
+    assert len(TENDEUR.decompose()) == 1
+    for d in (0.0, COURSE_TENDEUR / 2, COURSE_TENDEUR):
+        c = TENDEUR.translate((d, 0, 0))
+        assert v(c, BANC) < 0.05 and v(c.translate((0, 0, -0.05)), BANC) > 0, f'console à tendeur, course {d} : touche le banc ou ne repose pas dessus'
+        assert v(c, ETRIER) < 0.05 and v(c, SERVO) < 0.05
+        assert max(v(poulie_a(a), c) for a in range(0, 360, 15)) < 0.05, f'console à tendeur, course {d} : la poulie la touche'
+        for x, y in VIS_CONSOLE: assert v(D.cyl_z(x, y, 0, 30, 3.0), c) < 0.01, f'course {d} : une vis M3 du montant ne passe pas dans son trou oblong'
+    base0 = [p.translate((0, DECAL_Y_TENDEUR, 0)) for p in doigt_a([0, 0, 0])][0]
+    assert v(base0, TENDEUR) < 0.05 and v(base0.translate((0, 0, -0.05)), TENDEUR) > 0, 'la base du doigt ne repose pas sur la console à tendeur'
+    vis_t = cyl_x_(Y_TENDEUR, Z_TENDEUR, X_FIN_PLATINE, X_TALON[1] + 3, 2.5)
+    for angles in pliages:
+        for p in doigt_a(angles)[1:]:
+            q = p.translate((0, DECAL_Y_TENDEUR, 0)); assert v(q, TENDEUR) < 0.05 and v(q, vis_t) < 0.01, f'le doigt plié {angles} touche le tendeur'
+    assert v(cyl_x_(Y_TENDEUR, Z_TENDEUR, X_FIN_PLATINE - 0.5, X_FIN_PLATINE - 0.1, 2.5), BANC) > 1.5, 'la vis du tendeur ne bute pas sur le montant'
+    r['tendeur'] = {'course (mm)': COURSE_TENDEUR, 'vis': 'M2,5 × 20 + 1 écrou M2,5 dans le talon ; un tour de vis = 0,45 mm',
+                    'paroi qui retient l\'écrou (mm)': round(X_TALON[1] - X_TALON[0] - 1.5 - ECROU[1], 1), 'doigt décalé de côté (mm)': DECAL_Y_TENDEUR}
+    r['masses_g']['console à tendeur'] = round(TENDEUR.volume() * 1.25e-3, 1)
     # fichiers, posés pour l'impression
     poses = {'banc_doigt_platine': BANC.translate((0, 0, EP_PLATINE)),
              'banc_doigt_etrier': ETRIER.transform([[1, 0, 0, 0], [0, 0, -1, 0], [0, 1, 0, -(Y_FOND - 3.0)]]),   # traverse sur le plateau, jambes en l'air
              'banc_doigt_poulie_trous_traversants': POULIE.translate((0, 0, -H_P0)),
              'banc_doigt_console_reglable': CONSOLE.translate((0, 0, -(H_MARCHE - EP_CONSOLE))),
+             'banc_doigt_console_tendeur': TENDEUR.rotate((180, 0, 0)).translate((0, 0, H_MARCHE)),          # dessus de la console sur le plateau, talon en l'air
              'banc_doigt_rondelles': D.cyl_z(0, 0, 0, RONDELLE, 8.0) - D.cyl_z(0, 0, -1, RONDELLE + 1, 3.4) + (D.cyl_z(12, 0, 0, RONDELLE, 8.0) - D.cyl_z(12, 0, -1, RONDELLE + 1, 3.4))}                                            # creux du palonnier en dessous
     for nom, m in poses.items():
         bb = m.bounding_box(); assert abs(bb[2]) < 0.05, f'{nom} : mal posé ({bb[2]:.2f})'
