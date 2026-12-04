@@ -709,3 +709,4 @@ descend par une fente verticale ouverte vers l'extérieur ; sous tension il pren
 le force à descendre à sa gorge (élargir la fente à 2,4 mm l'a facilité). Remède prévu, pas dessiné : ancrer chaque fil À LA HAUTEUR
 de sa gorge (nœud dans un logement, fil qui part à plat dans la gorge), plus de trajet vertical. Demandé avant de dessiner : quelle
 poulie est montée (fentes larges ?), une photo du fil qui ressort, et la grosseur de son nœud d'arrêt.
+Confirmé par Nicolas (04/12/2026) : la poulie montée est bien `banc_doigt_poulie_fentes_larges.stl` (donc imprimée et essayée : le fil ressort en biais). Photo et grosseur du nœud toujours attendues avant de dessiner.
