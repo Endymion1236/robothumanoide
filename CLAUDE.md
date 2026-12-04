@@ -703,3 +703,9 @@ Pas de chiffres donnés (charge, tension). Il passe au coude : servo n° 13, lan
 SUR LA TABLE (moitié basse sur le disque libre, moitié haute sur le palonnier, 4 M3 × 30), PUIS le servo avec sa fourche descend
 dans le berceau ; servo en place, les 4 vis M2,5 de la moitié basse sont contre le socle (2 mm), inaccessibles. Câbles branchés
 avant de coucher le servo. Pas encore monté par Nicolas : niveau de l'avant-bras et premier essai au moteur à recueillir.
+**04/12/2026, poulie du doigt (Nicolas) : « le fil n'arrive pas à être bloqué dans la gorge, il ressort systématiquement en diagonale ».**
+Lecture (dessin relu, pas vérifié sur sa pièce) : défaut de PRINCIPE des poulies à fente : le fil est ancré EN HAUT du chapeau et
+descend par une fente verticale ouverte vers l'extérieur ; sous tension il prend le plus court et sort de la fente en biais, rien ne
+le force à descendre à sa gorge (élargir la fente à 2,4 mm l'a facilité). Remède prévu, pas dessiné : ancrer chaque fil À LA HAUTEUR
+de sa gorge (nœud dans un logement, fil qui part à plat dans la gorge), plus de trajet vertical. Demandé avant de dessiner : quelle
+poulie est montée (fentes larges ?), une photo du fil qui ressort, et la grosseur de son nœud d'arrêt.
