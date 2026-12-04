@@ -749,3 +749,7 @@ tête, Ø de tête), axes acier Ø 2 ou tige de 2 mm, écrous M2 ; couple du SCS
 **Décision de Nicolas (04/12/2026) : il essaie d'abord la poulie à trous traversants** (`banc_doigt_poulie_trous_traversants.stl`,
 avec la console à tendeur si imprimée). Biellettes : prix du modélisme donnés (10 à 20 € le lot de rotules M2), conseil de ne RIEN
 acheter avant le dessin ; piste gardée seulement si la poulie échoue. Ne pas redessiner avant son retour d'essai (lignes D9, D10).
+**04/12/2026, question de Nicolas : que pourrait manipuler de petits objets fins, type figurine ?** Pistes données, rien de décidé :
+mâchoires fines ou souples (« fin ray », en TPU s'il en a) sur la pince V4 ; électroaimant + rondelle collée sous chaque pièce (le
+plus tolérant aux 5-15 mm d'erreur de visée actuels) ; ventouse + mini-pompe (pièces à dessus plat, cartes à jouer). Point dur dit :
+la précision du bras (≈ 1 cm) compte plus que la pince pour un objet de 1-2 cm. À demander : jeu visé, taille et matière des pièces.
