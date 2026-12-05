@@ -12,7 +12,7 @@ Exemples de ce que cette règle aurait évité : vis M2,5 du servo trop courtes 
 socle (elles font 5,3 mm sous tête), inserts trop longs pour les doigts, câble de la pince trop court.
 
 Mesures déjà connues : voir « Repères sur le servo » et « Matériel » dans `README.md` ; vis M2,5 fournies avec les
-servos : 5,3 mm sous tête ; roulements 6807 : 47 × 35 × 6,8 ; 623 : 10 × 3 × 4 (cotes standard, non mesurées).
+servos : 5,3 mm sous tête ; roulements 6807 : 47 × 35 × 6,8 ; 623 : 10 × 3 × 4 (confirmées par Nicolas le 05/12/2026).
 Mesuré le 19/11/2026 : **inserts M3 de Nicolas : Ø 4,7 × 3,8 mm de haut** (pas d'inserts longs : ne pas compter sur plus de
 3,8 mm de filet) ; **câble de servo : 152 mm** d'une fiche à l'autre ; vis M3 : coffret jusqu'à M3 × 30 et M3 × 35 à vérifier,
 Nicolas dit n'avoir que des **M3 × 30** au plus long ; tapis antidérapant pour les mâchoires : **2 mm**.
@@ -839,3 +839,5 @@ engrenage, ouverture 36 mm (11 mm de marge de visée), 6 pièces tenues, 148 g, 
 Limite connue : le berceau du servo descend à 41 mm de l'axe → peut toucher une dame ou un roi voisin quand on saisit une
 pièce basse ; le programme devra orienter le poignet (berceau vers une case libre). AVANT D'IMPRIMER : 3 roulements 623
 disponibles, mesurés (Ø ext × Ø int × épaisseur) ; sinon logements à refaire.
+**Roulements 623 vérifiés par Nicolas (05/12/2026) : les cotes du catalogue sont justes (Ø 10 × 3 × 4).** Les logements de la
+pince « échecs » (Ø 10,1, serrés de 0,1) sont donc bons : elle peut être imprimée. Nombre de 623 restants : non dit (il en faut 3).

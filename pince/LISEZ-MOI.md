@@ -55,7 +55,7 @@ mâchoires à 94,7 mm du palonnier de rotation ; ≈ 148 g avec le servo.
 41 mm de l'axe : quand on saisit une pièce basse (pion, tour, cavalier) juste à côté d'une **dame ou d'un roi**, il peut
 toucher leur tête. Il faudra que le programme tourne le poignet pour que le berceau regarde une case libre ou basse.
 Non vérifié : la rigidité, le frottement réel des engrenages imprimés.
-**NON MESURÉ** : roulements 623 (Ø 10 × 4, trou de 3 : cotes du catalogue) et écrou frein. À mesurer avant d'imprimer.
+Roulements 623 : cotes du catalogue confirmées par Nicolas (05/12/2026). Écrou frein : non mesuré (logement large, sans risque).
 
 ## Pince V4, sans engrenages (19/11/2026) — prototype, pas encore imprimée
 
