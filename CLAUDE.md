@@ -840,4 +840,4 @@ Limite connue : le berceau du servo descend à 41 mm de l'axe → peut toucher u
 pièce basse ; le programme devra orienter le poignet (berceau vers une case libre). AVANT D'IMPRIMER : 3 roulements 623
 disponibles, mesurés (Ø ext × Ø int × épaisseur) ; sinon logements à refaire.
 **Roulements 623 vérifiés par Nicolas (05/12/2026) : les cotes du catalogue sont justes (Ø 10 × 3 × 4).** Les logements de la
-pince « échecs » (Ø 10,1, serrés de 0,1) sont donc bons : elle peut être imprimée. Nombre de 623 restants : non dit (il en faut 3).
+pince « échecs » (Ø 10,1, serrés de 0,1) sont donc bons : elle peut être imprimée. Nombre de 623 restants : **au moins 10** (dit par Nicolas le 05/12/2026 ; il en faut 3).
