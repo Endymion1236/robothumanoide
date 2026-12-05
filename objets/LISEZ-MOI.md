@@ -22,3 +22,22 @@ surtout quand elle est inclinée. **Pourquoi 26 à 40 mm de large** : le milieu 
 
 Rien n'a encore été saisi ni reconnu : ce sont des objets pour commencer les essais.
 `generer_objets.py` les refait ; `sortie/apercu_objets.png` les montre.
+
+## Jeu d'échecs « spécial Câlin » (05/12/2026) : prototype, pas encore imprimé
+
+Dessiné POUR la future petite pince à engrenages du bras 2 : `generer_echecs.py` → `sortie/echecs_*.stl`, aperçu
+`sortie/apercu_echecs.png`, contrôles `sortie/verification_echecs.json`.
+
+| Pièce | Hauteur | Pied | Milieu du col | Par camp |
+|---|---|---|---|---|
+| pion | 52 | Ø 28 | 35 | 8 |
+| tour | 55 | Ø 32 | 37 | 2 |
+| cavalier | 62 | Ø 32 | 37 | 2 |
+| fou | 72 | Ø 32 | 45,5 | 2 |
+| dame | 85 | Ø 36 | 63 | 1 |
+| roi | 95 | Ø 38 | 67 | 1 |
+
+Règles vérifiées sur chaque fichier : col de Ø 14 sur 8 mm (là où serre la pince), tête de Ø 22 au plus, rien ne dépasse le
+pied (cases de 50 mm : 12 mm entre deux rois), aucune pente vers le bas de plus de 45° → **debout, sans support**.
+Impression : PETG, un camp en BLANC, l'autre en GRIS ; 30 à 40 % de remplissage (pièces plus lourdes = plus stables).
+Commencer par UNE pièce de chaque sorte pour vérifier l'impression avant les 32.

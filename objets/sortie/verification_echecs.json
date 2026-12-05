@@ -1,0 +1,62 @@
+{
+ "pion": {
+  "hauteur": 52.0,
+  "pied": 28.0,
+  "col_milieu": 35.0,
+  "col_haut": 39.0,
+  "tete_au_dessus_du_col": 17.0,
+  "tete_rayon_max": 9.0,
+  "surplomb_plus_de_45_mm2": 0.0,
+  "volume_cm3": 12.4
+ },
+ "tour": {
+  "hauteur": 55.0,
+  "pied": 32.0,
+  "col_milieu": 37.0,
+  "col_haut": 41.0,
+  "tete_au_dessus_du_col": 18.0,
+  "tete_rayon_max": 11.0,
+  "surplomb_plus_de_45_mm2": 0.0,
+  "volume_cm3": 16.5
+ },
+ "cavalier": {
+  "hauteur": 62.0,
+  "pied": 32.0,
+  "col_milieu": 37.0,
+  "col_haut": 41.0,
+  "tete_au_dessus_du_col": 25.0,
+  "tete_rayon_max": 11.0,
+  "surplomb_plus_de_45_mm2": 0.0,
+  "volume_cm3": 15.9
+ },
+ "fou": {
+  "hauteur": 72.0,
+  "pied": 32.0,
+  "col_milieu": 45.5,
+  "col_haut": 49.5,
+  "tete_au_dessus_du_col": 26.5,
+  "tete_rayon_max": 10.0,
+  "surplomb_plus_de_45_mm2": 0.0,
+  "volume_cm3": 19.3
+ },
+ "dame": {
+  "hauteur": 85.0,
+  "pied": 36.0,
+  "col_milieu": 63.0,
+  "col_haut": 67.0,
+  "tete_au_dessus_du_col": 22.0,
+  "tete_rayon_max": 11.0,
+  "surplomb_plus_de_45_mm2": 0.0,
+  "volume_cm3": 25.1
+ },
+ "roi": {
+  "hauteur": 95.0,
+  "pied": 38.0,
+  "col_milieu": 67.0,
+  "col_haut": 71.0,
+  "tete_au_dessus_du_col": 28.0,
+  "tete_rayon_max": 10.5,
+  "surplomb_plus_de_45_mm2": 0.0,
+  "volume_cm3": 27.4
+ }
+}

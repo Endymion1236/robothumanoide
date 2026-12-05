@@ -815,3 +815,10 @@ Nicolas (05/12/2026) : **il n'a pas de jeu d'échecs sous la main pour essayer**
 confirmer). Proposé : imprimer un jeu d'échecs « pour robot » dessiné ici (mêmes tailles que les siennes, MÊME col et têtes de
 largeur limitée pour toutes les pièces, cavalier compris), comme les pions carrés du morpion ; la pince se dessine alors sur des cotes
 connues. Choix attendu avant tout dessin.
+**05/12/2026 : Nicolas choisit le jeu d'échecs imprimé « spécial Câlin », en PETG BLANC et GRIS.** Dessiné : `objets/generer_echecs.py`
+(6 STL `echecs_*`, aperçu, prototype jamais imprimé) : col Ø 14 × 8 pour toutes les pièces, têtes ≤ Ø 22, pentes ≤ 45° (sans
+support), hauteurs et pieds ci-dessus ; milieux des cols : pion 35, tour 37, cavalier 37, fou 45,5, dame 63, roi 67 (dictionnaire
+`PIECES`, à réutiliser par le programme). Exigences pour la pince qui en découlent : serrer Ø 14, s'ouvrir à ≥ 26 (tête 22 + jeu),
+doigts de ≥ 32 mm sous les engrenages (la tête du roi monte à 28 mm au-dessus du milieu du col). Gris sur l'échiquier : reconnaissance
+par la caméra à vérifier. Même jour, Nicolas : « je peux imprimer la rotation ? » → oui `poignet_support` + `poignet_barre` (versions
+corrigées des 21-25/11), PAS `poignet_base_pince` (faite pour la V4, la petite pince aura la sienne).
