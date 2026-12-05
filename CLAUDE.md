@@ -761,3 +761,9 @@ dessiner : taille (main adulte ?), droite ou gauche, quel bras, élastiques qu'i
 **Décision de Nicolas (04/12/2026, remplace la précédente) : une main à PINCE et une main à DOIGTS, pour les gestes ET la
 manipulation ; on continue les essais avec DEUX fils par doigt** (poulie à trous traversants + console à tendeur). Supposé, à
 confirmer : pince sur le bras 1 (morpion), main à doigts sur le bras 2. Le principe « un fil + élastique » est mis de côté.
+**05/12/2026, Nicolas : cou au MILIEU des deux bras sur la planche ?** Répondu oui (calcul sur les STL) : base du socle 110 × 104,
+plateau 129 × 110, planche de 195 de large → ça tient ; à 250 mm de chaque bras, 140 mm de place libre de chaque côté entre les
+bases. Mêmes 4 vis à bois que les socles des bras (trous espacés de 94 × 88). Point dur dit : chaque bras (portée ≈ 450) ATTEINT
+la tête ; aucun programme ne l'empêche → un seul bras sous tension à la fois, mouvements des bras gardés de leur côté, zone
+interdite autour de la tête à coder plus tard. Tête basse sur la planche : plateau à ≈ 246 mm de la table, épaules à ≈ 199.
+Conseil : reculer le cou de 3-4 cm vers l'arrière de la planche si la place le permet (moins dans la trajectoire des bras).
