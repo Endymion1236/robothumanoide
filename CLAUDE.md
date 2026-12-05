@@ -804,3 +804,7 @@ son petit roulement, bras libres qui sortaient → les deux engrenages pris ENTR
 grosses, pas de bras libres. Prise conseillée : par le dessus, pince verticale (flexion du poignet), au niveau du col des pièces.
 Demandé avant tout dessin : jeu d'échecs (hauteur et Ø de base du roi et du pion, Ø du col le plus fin et le plus gros, matière/poids),
 taille d'une case. Précision du bras (≈ 1 cm) à comparer à la case : à vérifier dès qu'on a la mesure.
+Échecs de Nicolas, mesuré le 05/12/2026 : **roi 95 mm de haut, pied Ø 38 ; case de 50 mm**. Conséquence (calcul) : deux rois voisins
+laissent 12 mm entre leurs pieds ; la pince descend par le dessus et doit tenir, mâchoires OUVERTES comprises, à moins d'environ
+25-30 mm de l'axe de la pièce visée (têtes voisines à ≈ 35 mm) ; une pièce transportée passe au-dessus des rois (≥ 95 + marge).
+Manquent : pion (hauteur, Ø du pied), col le plus fin / le plus gros, matière et poids, photo.
