@@ -32,6 +32,9 @@ On reconnaît A à ses 4 trous de vis autour du centre ; B n'a qu'un trou au cen
 **Visserie** : 8 × M2,5 × 8 (coffret Okeno) ; 1 × M3 × 10 (axe du haut de A) ; 1 × M3 × 25 + 1 écrou frein M3 (axe de B) ;
 4 × M3 × 10 (plaque du haut) ; 5 inserts M3 longs (5,7 × Ø 4,6 : 4 poteaux + centre du dessus de A) ; **3 roulements 623**.
 
+**Plan de montage illustré : `sortie/plan_montage_pince_echecs.pdf`** (pièces + 8 étapes, images `sortie/plan_montage_echecs_00.png`
+à `_08.png`), refait par `python plan_montage_echecs.py`. Résumé :
+
 **Montage (ordre)** :
 1. Inserts : 4 en tête des poteaux, 1 au centre du dessus de l'engrenage A.
 2. Servo de rotation du poignet (n° 15) au milieu ; base vissée sur son palonnier par 4 M2,5 × 8, **avant** de mettre le servo

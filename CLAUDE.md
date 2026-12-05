@@ -841,3 +841,6 @@ pièce basse ; le programme devra orienter le poignet (berceau vers une case lib
 disponibles, mesurés (Ø ext × Ø int × épaisseur) ; sinon logements à refaire.
 **Roulements 623 vérifiés par Nicolas (05/12/2026) : les cotes du catalogue sont justes (Ø 10 × 3 × 4).** Les logements de la
 pince « échecs » (Ø 10,1, serrés de 0,1) sont donc bons : elle peut être imprimée. Nombre de 623 restants : **au moins 10** (dit par Nicolas le 05/12/2026 ; il en faut 3).
+**Plan de montage illustré de la pince « échecs » (05/12/2026, à la demande de Nicolas)** : `pince/sortie/plan_montage_pince_echecs.pdf`
+(`pince/plan_montage_echecs.py`, page des pièces + 8 étapes, la dernière = contrôle à la main 12 V coupé, pas d'essai au moteur). Côté de
+la prise du servo n° 14 par rapport à la fente du câble : pas vérifié sur un vrai STS3215 dans ce berceau, Nicolas doit le dire.
