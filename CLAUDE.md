@@ -811,3 +811,7 @@ Manquent : pion (hauteur, Ø du pied), col le plus fin / le plus gros, matière 
 Échecs, suite (05/12/2026) : **pion 52 mm de haut, pied Ø 28, col Ø 12**. Pince prise par le dessus : la TÊTE (partie la plus large
 au-dessus du col) doit passer entre les mâchoires ouvertes → demandé pour chaque sorte de pièce : Ø de la tête, hauteur du col
 au-dessus de la table, Ø du col (le plus gros : roi/dame ?) ; le CAVALIER (tête large et pas ronde) est le cas le plus dur.
+Nicolas (05/12/2026) : **il n'a pas de jeu d'échecs sous la main pour essayer** (les mesures roi / pion / case viennent d'ailleurs, à
+confirmer). Proposé : imprimer un jeu d'échecs « pour robot » dessiné ici (mêmes tailles que les siennes, MÊME col et têtes de
+largeur limitée pour toutes les pièces, cavalier compris), comme les pions carrés du morpion ; la pince se dessine alors sur des cotes
+connues. Choix attendu avant tout dessin.
