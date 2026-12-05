@@ -775,3 +775,6 @@ tendeur ». Calcul ajouté : la vis M2,5 × 20 entière (tête comprise) ne touc
 toutes deux loin des bouts de course du servo (0 et 1023) → ce sont enfin les butées du DOIGT ; doigt vu tendu à 921 ; course apprise
 **tendu 911, plié 146, 224° (221 prévus)**. Pas encore dit : `p` plie-t-il à fond, `t` tend-il à fond, fils restés dans leurs gorges,
 console à tendeur montée ou non. Ne rien redessiner avant ce retour.
+Doigt, 2e `c` du 05/12/2026 : butées **977 et 213**, tendu 967, plié 223, **218°** : course stable (224 puis 218), mais les deux butées
+se sont décalées d'environ 20° dans le même sens → fils retendus entre les deux essais, ou un fil qui glisse (demandé). Le tendu est
+à ≈ 16° du bout de course (1023) : si ça continue de dériver, remonter les fils servo au milieu (`m`).
