@@ -793,3 +793,8 @@ sens que si le bras 2 porte une pince (main à doigts supposée : à confirmer a
 Question de Nicolas le même jour : « à quoi servirait un STS3095 au coude ? » → trois fois le couple : canettes et main plus lourde sans
 forcer (le coude STS3215 est à ≈ 80 % avec une canette, par le calcul) ; contreparties : deux servos à acheter, +140 g portés par
 l'épaule, berceau et fourche du coude à redessiner, plus de courant. Rien de décidé.
+**05/12/2026, Nicolas : « pour l'instant 2 pinces » (le bras 2 porte aussi une pince, `poignet_base_pince` utile), et demande si des
+mâchoires plus petites ont un sens.** Répondu : oui pour une pince SPÉCIALISÉE petits objets (pions, figurines) : la V4 est faite pour
+des objets de 72 à 90 mm (`W_PARALLELE`, `W_MAX`), milieu des mâchoires à 117 mm du fond du manchon ; plus courte = moins de levier
+(moins de flèche, coude moins chargé), moins de largeur balayée au lâcher (pièces voisines du morpion), plus de précision. Proposé :
+bras 1 garde la V4 (gobelets), bras 2 reçoit la petite. Rien de dessiné ; demandé : objets visés et leur taille maxi.
