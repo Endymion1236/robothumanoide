@@ -1,5 +1,62 @@
 # Pince à mâchoires parallèles (V3)
 
+## Petite pince à engrenages « échecs », bras 2 (05/12/2026) — PROTOTYPE, rien d'imprimé
+
+Pour le jeu d'échecs « spécial Câlin » (`objets/generer_echecs.py` : col Ø 14 commun à toutes les pièces, têtes Ø 22 au plus).
+Demande de Nicolas : **tout fixé, rien qui sort, ni les bras ni les engrenages**. Fichiers : `generer_pince_echecs.py`,
+`sortie/pince_echecs_*.stl`, `sortie/apercu_pince_echecs.png`, `sortie/verification_pince_echecs.json`.
+
+Ce qui change par rapport à la V3 :
+
+| Défaut de la V3 | Ici |
+|---|---|
+| engrenages qui montent / descendent, dents qui sautent | engrenages pris **entre deux plaques** (0,5 mm de jeu de chaque côté), entraxe tenu par les plaques |
+| B qui bascule sur son unique roulement | axe de B tenu **des deux côtés** : un 623 dans la plaque du bas, un dans celle du haut, vis M3 × 25 + écrou frein ; A tenu par le servo dessous et un 623 au-dessus |
+| bras libres qui sortent | **plus de bras libres** : chaque doigt est d'une seule pièce avec son engrenage |
+| petites dents | module 1,5, 16 dents, 10 mm de large |
+
+Les doigts pivotent (ils ne restent pas parallèles) : sur un col toujours de Ø 14 ce n'est pas gênant. Mâchoires à **rainure en V**
+(le col se centre des deux côtés) ; la collerette sous le col (Ø 18) empêche la pièce de glisser vers le bas.
+
+**À imprimer (PETG)** :
+
+| Fichier | Position | Support |
+|---|---|---|
+| `pince_echecs_base.stl` (≈ 48 g) | telle quelle, plancher sur le plateau | **oui, sur le plateau uniquement** : sous la plaque du bas (côté B) et sous le petit col arrière |
+| `pince_echecs_plaque_haut.stl` (≈ 17 g) | telle quelle (posée sur sa face du dessus) | non |
+| `pince_echecs_engrenage_a.stl` (≈ 8 g) | telle quelle (patin en l'air) | non |
+| `pince_echecs_engrenage_b.stl` (≈ 8 g) | telle quelle | non |
+
+On reconnaît A à ses 4 trous de vis autour du centre ; B n'a qu'un trou au centre.
+
+**Visserie** : 8 × M2,5 × 8 (coffret Okeno) ; 1 × M3 × 10 (axe du haut de A) ; 1 × M3 × 25 + 1 écrou frein M3 (axe de B) ;
+4 × M3 × 10 (plaque du haut) ; 5 inserts M3 longs (5,7 × Ø 4,6 : 4 poteaux + centre du dessus de A) ; **3 roulements 623**.
+
+**Montage (ordre)** :
+1. Inserts : 4 en tête des poteaux, 1 au centre du dessus de l'engrenage A.
+2. Servo de rotation du poignet (n° 15) au milieu ; base vissée sur son palonnier par 4 M2,5 × 8, **avant** de mettre le servo
+   de la pince (les têtes sont derrière lui).
+3. Un 623 enfoncé dans la plaque du bas (logement ouvert vers le haut), deux 623 dans la plaque du haut (par en dessous).
+4. Servo de la pince (STS3215, **n° 14, numéroté seul sur la carte, mis au milieu avant**) : câble branché côté poteaux
+   (+Y), il descend par le haut dans le berceau, le câble sort par la fente.
+5. Engrenage A sur son palonnier (4 M2,5 × 8), doigt dans l'axe ; engrenage B posé à côté, doigts symétriques, vis M3 × 25
+   passée par-dessous dans le roulement du bas.
+6. Plaque du haut : la vis de B traverse son roulement ; M3 × 10 dans l'insert de A ; écrou frein sur B (serré sans écraser :
+   B doit tourner librement) ; 4 M3 × 10 dans les poteaux.
+7. À la main, servo NON alimenté : les doigts s'ouvrent et se ferment sans point dur, aucun jeu en hauteur.
+
+**Vérifié par le calcul** (`python generer_pince_echecs.py`) : servo qui descend dans son berceau ; course de −7° à +14° par
+engrenage sans contact (0,5 mm des plaques, 1,1 mm du servo, 0,33 mm entre les dents) ; ouverture 36 mm au milieu des
+mâchoires, soit **11 mm de marge de visée** de chaque côté d'un col de 14 ; les 6 pièces tenues par les deux mâchoires
+et par rien d'autre (≥ 3,9 mm de la partie fixe), et elles entrent entre les mâchoires ouvertes même décalées de 5 mm ;
+mâchoires à 94,7 mm du palonnier de rotation ; ≈ 148 g avec le servo.
+
+**À savoir** : les doigts ne touchent jamais les pièces des cases voisines (≥ 10 mm). Mais le **berceau du servo** descend à
+41 mm de l'axe : quand on saisit une pièce basse (pion, tour, cavalier) juste à côté d'une **dame ou d'un roi**, il peut
+toucher leur tête. Il faudra que le programme tourne le poignet pour que le berceau regarde une case libre ou basse.
+Non vérifié : la rigidité, le frottement réel des engrenages imprimés.
+**NON MESURÉ** : roulements 623 (Ø 10 × 4, trou de 3 : cotes du catalogue) et écrou frein. À mesurer avant d'imprimer.
+
 ## Pince V4, sans engrenages (19/11/2026) — prototype, pas encore imprimée
 
 Les deux engrenages de la V3 se décalent en hauteur et sautent des dents ; l'engrenage B bascule sur son petit roulement ;

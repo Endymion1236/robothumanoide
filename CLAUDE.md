@@ -829,3 +829,13 @@ nylstop), mâchoires d'une seule pièce avec leur engrenage (plus de bras libres
 entraîne un engrenage par son palonnier, l'autre suit ; prise par le dessus au col Ø 14. Mesures demandées AVANT de dessiner :
 nombre de 623 restants et leurs cotes au pied à coulisse (jamais mesurés), vis M3 disponibles (longueurs), écrous M3 / nylstop,
 type d'inserts utilisé (Ø 4,7 × 3,8 ou 5,7 × 4,6), servo de la pince (STS3215 n° 14 supposé).
+Réponses de Nicolas (05/12/2026) : **nouveaux inserts (5,7 × Ø 4,6), toutes les longueurs de M3, des écrous frein ; le servo de la
+pince du bras 2 sera un STS3215** (n° 14, pas encore monté). Roulements : il « lui en reste », nombre et cotes NON dits.
+**Petite pince « échecs » dessinée le 05/12/2026** (`pince/generer_pince_echecs.py`, 4 STL `pince_echecs_*`, prototype jamais
+imprimé) : base sur le palonnier du servo de rotation (comme `poignet_base_pince`), servo de la pince couché dans un berceau,
+engrenages module 1,5 × 16 dents × 10 mm entre deux plaques, A tenu par le servo + un 623 au-dessus, B par deux 623 et une
+M3 × 25 + écrou frein, doigts d'une pièce avec leur engrenage, mâchoires à rainure en V au col. Calcul : course −7 / +14° par
+engrenage, ouverture 36 mm (11 mm de marge de visée), 6 pièces tenues, 148 g, mâchoires à 94,7 mm du palonnier de rotation.
+Limite connue : le berceau du servo descend à 41 mm de l'axe → peut toucher une dame ou un roi voisin quand on saisit une
+pièce basse ; le programme devra orienter le poignet (berceau vers une case libre). AVANT D'IMPRIMER : 3 roulements 623
+disponibles, mesurés (Ø ext × Ø int × épaisseur) ; sinon logements à refaire.

@@ -1,0 +1,125 @@
+{
+ "etat": "PROTOTYPE, rien d'imprimé ; roulements 623 et écrou frein : cotes du catalogue, non mesurées",
+ "servo_descend_par_le_haut": "oui (avant la plaque du haut et les engrenages)",
+ "jeu_mini_sur_la_course_mm": {
+  "A / base": 0.5,
+  "B / base": 0.5,
+  "A / plaque du haut": 0.5,
+  "B / plaque du haut": 0.5,
+  "A / servo (sans palonnier)": 1.1,
+  "B / servo (sans palonnier)": 1.2,
+  "A / B": 0.33
+ },
+ "jeu_entre_dents_mm": {
+  "mini": 0.33,
+  "maxi": 0.33
+ },
+ "entraxe_mm": 24.0,
+ "course_par_engrenage_deg": [
+  -7.0,
+  14.0
+ ],
+ "ouverture_aux_machoires_mm": 36.2,
+ "marge_de_visee_pour_un_col_de_14_mm": 11.1,
+ "pieces": {
+  "pion": {
+   "jeu_avec_la_partie_fixe": 10.0,
+   "serree_jeu_aux_machoires": 0.08,
+   "ouverte_jeu_mini_decalee_de_5mm": "≥ 3"
+  },
+  "tour": {
+   "jeu_avec_la_partie_fixe": 10.0,
+   "serree_jeu_aux_machoires": 0.08,
+   "ouverte_jeu_mini_decalee_de_5mm": "≥ 3"
+  },
+  "cavalier": {
+   "jeu_avec_la_partie_fixe": 4.7,
+   "serree_jeu_aux_machoires": 0.08,
+   "ouverte_jeu_mini_decalee_de_5mm": "≥ 3"
+  },
+  "fou": {
+   "jeu_avec_la_partie_fixe": 4.4,
+   "serree_jeu_aux_machoires": 0.08,
+   "ouverte_jeu_mini_decalee_de_5mm": "≥ 3"
+  },
+  "dame": {
+   "jeu_avec_la_partie_fixe": 8.4,
+   "serree_jeu_aux_machoires": 0.08,
+   "ouverte_jeu_mini_decalee_de_5mm": "≥ 3"
+  },
+  "roi": {
+   "jeu_avec_la_partie_fixe": 3.9,
+   "serree_jeu_aux_machoires": 0.08,
+   "ouverte_jeu_mini_decalee_de_5mm": "≥ 3"
+  }
+ },
+ "jeu_mini_avec_les_8_cases_voisines_occupees_mm (-1 = contact)": {
+  "pion saisi, 8 pions autour": {
+   "0 deg": 11.2,
+   "45 deg": 14.5,
+   "75 deg": 11.2,
+   "90 deg": 11.2
+  },
+  "roi saisi, 8 rois autour": {
+   "0 deg": 10.1,
+   "45 deg": 3.9,
+   "75 deg": 10.0,
+   "90 deg": 10.1
+  },
+  "pion saisi, 8 fous autour": {
+   "0 deg": 3.5,
+   "45 deg": -1.0,
+   "75 deg": 6.0,
+   "90 deg": 3.5
+  },
+  "pion saisi, 8 dames autour": {
+   "0 deg": -1.0,
+   "45 deg": -1.0,
+   "75 deg": 0.8,
+   "90 deg": -1.0
+  },
+  "pion saisi, 8 rois autour": {
+   "0 deg": -1.0,
+   "45 deg": -1.0,
+   "75 deg": 1.3,
+   "90 deg": -1.0
+  }
+ },
+ "a_savoir_voisins": "Les doigts passent partout (≥ 10 mm). Le BERCEAU du servo descend à 41 mm de l'axe : une dame ou un roi juste à côté d'une pièce basse (pion, tour, cavalier) peut le toucher. Le programme devra tourner le poignet pour que le berceau regarde une case libre ou basse (ψ ≈ 75° : 1,3 mm même avec 8 rois autour, trop juste pour viser à 1 cm près).",
+ "encombrement_mm": {
+  "X (longueur depuis le palonnier de rotation)": 97.7,
+  "Y": [
+   -35.0,
+   36.0
+  ],
+  "Z": [
+   -41.3,
+   10.5
+  ]
+ },
+ "du_palonnier_de_rotation_au_milieu_des_machoires_mm": 94.7,
+ "masses_g": {
+  "base": 48,
+  "plaque du haut": 17,
+  "engrenage A + doigt": 8,
+  "engrenage B + doigt": 8,
+  "servo": 55,
+  "roulements et vis (estimé)": 12
+ },
+ "masse_totale_g": 148,
+ "visserie": [
+  "4 × M2,5 × 8 : base sur le palonnier du servo de rotation (n° 15)",
+  "4 × M2,5 × 8 : engrenage A sur le palonnier du servo de la pince (n° 14)",
+  "1 × M3 × 10 : axe du haut de A, dans un insert de l'engrenage A",
+  "1 × M3 × 25 + 1 écrou frein M3 : axe de B (tête en dessous)",
+  "4 × M3 × 10 : plaque du haut sur les 4 poteaux",
+  "5 inserts M3 (5,7 × Ø 4,6) : 4 poteaux + engrenage A",
+  "3 roulements 623 : 1 au-dessus de A, 2 pour B (dessus et dessous)"
+ ],
+ "stl": [
+  "pince_echecs_base.stl",
+  "pince_echecs_plaque_haut.stl",
+  "pince_echecs_engrenage_a.stl",
+  "pince_echecs_engrenage_b.stl"
+ ]
+}
