@@ -767,3 +767,7 @@ bases. Mêmes 4 vis à bois que les socles des bras (trous espacés de 94 × 88)
 la tête ; aucun programme ne l'empêche → un seul bras sous tension à la fois, mouvements des bras gardés de leur côté, zone
 interdite autour de la tête à coder plus tard. Tête basse sur la planche : plateau à ≈ 246 mm de la table, épaules à ≈ 199.
 Conseil : reculer le cou de 3-4 cm vers l'arrière de la planche si la place le permet (moins dans la trajectoire des bras).
+**05/12/2026 : `main/plan_montage_doigt.pdf` mis à jour** (Nicolas : « on a encore l'ancien plan ») : 8 étapes, console À TENDEUR
+partout (inserts, écrou + vis M2,5 × 20, M3 laissées desserrées), poulie à trous traversants nommée, trajet réel des deux fils
+dessiné (doigt → demi-tour dans la gorge → trou → fente → vis ; rouge = ferme, bleu = ouvre), nouvelle étape 7 « Tendre avec le
+tendeur ». Calcul ajouté : la vis M2,5 × 20 entière (tête comprise) ne touche pas le doigt plié, sur toute la course du tendeur.
