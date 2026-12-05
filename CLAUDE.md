@@ -808,3 +808,6 @@ taille d'une case. Précision du bras (≈ 1 cm) à comparer à la case : à vé
 laissent 12 mm entre leurs pieds ; la pince descend par le dessus et doit tenir, mâchoires OUVERTES comprises, à moins d'environ
 25-30 mm de l'axe de la pièce visée (têtes voisines à ≈ 35 mm) ; une pièce transportée passe au-dessus des rois (≥ 95 + marge).
 Manquent : pion (hauteur, Ø du pied), col le plus fin / le plus gros, matière et poids, photo.
+Échecs, suite (05/12/2026) : **pion 52 mm de haut, pied Ø 28, col Ø 12**. Pince prise par le dessus : la TÊTE (partie la plus large
+au-dessus du col) doit passer entre les mâchoires ouvertes → demandé pour chaque sorte de pièce : Ø de la tête, hauteur du col
+au-dessus de la table, Ø du col (le plus gros : roi/dame ?) ; le CAVALIER (tête large et pas ronde) est le cas le plus dur.
