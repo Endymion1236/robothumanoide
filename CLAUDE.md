@@ -771,3 +771,7 @@ Conseil : reculer le cou de 3-4 cm vers l'arrière de la planche si la place le 
 partout (inserts, écrou + vis M2,5 × 20, M3 laissées desserrées), poulie à trous traversants nommée, trajet réel des deux fils
 dessiné (doigt → demi-tour dans la gorge → trou → fente → vis ; rouge = ferme, bleu = ouvre), nouvelle étape 7 « Tendre avec le
 tendeur ». Calcul ajouté : la vis M2,5 × 20 entière (tête comprise) ne touche pas le doigt plié, sur toute la course du tendeur.
+**05/12/2026, premier essai réussi de la poulie à trous traversants** (`c` dans `tester_doigt`) : butées à **921 (+120°) et 136 (−110°)**,
+toutes deux loin des bouts de course du servo (0 et 1023) → ce sont enfin les butées du DOIGT ; doigt vu tendu à 921 ; course apprise
+**tendu 911, plié 146, 224° (221 prévus)**. Pas encore dit : `p` plie-t-il à fond, `t` tend-il à fond, fils restés dans leurs gorges,
+console à tendeur montée ou non. Ne rien redessiner avant ce retour.
