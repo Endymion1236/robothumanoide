@@ -40,13 +40,16 @@ def etat(bus, haut, i=ID):
     print(f"   position {e['position']} ({degres(e['position'] - MILIEU) * haut:+.0f}° ; + = vers le haut) · butées {e['butee_min']}–{e['butee_max']} · {e['tension']:.1f} V · {e['temperature']} °C · charge {e['charge']:+.0f} %")
 
 def main():
-    ap = argparse.ArgumentParser(description='Essai de la flexion du poignet'); ap.add_argument('--port'); a = ap.parse_args()
+    ap = argparse.ArgumentParser(description='Essai de la flexion du poignet'); ap.add_argument('--port')
+    ap.add_argument('--id', type=int, default=ID, help='numéro du servo (6 = bras 1, 16 = bras 2)'); a = ap.parse_args()
+    global SENS
+    if a.id != ID: SENS = Path(__file__).with_name(f'sens_flexion_{a.id}.json')   # le bras 2 garde son propre fichier
     try: bus = Bus(a.port)
     except ErreurServo as e: sys.exit(str(e))
-    i, tenu = ID, False
+    i, tenu = a.id, False
     try:
         trouves = bus.chercher(); print('Servos trouvés :', trouves or 'aucun')
-        if i not in trouves: sys.exit(f'Servo n° {i} (flexion du poignet) introuvable. Vérifie son câble, le 12 V, que FD est fermé, et qu\'il porte bien le n° 6.')
+        if i not in trouves: sys.exit(f'Servo n° {i} (flexion du poignet) introuvable. Vérifie son câble, le 12 V, que FD est fermé, et qu\'il porte bien le n° {i}.')
         e = bus.etat(i)
         if (e['butee_min'], e['butee_max']) != BUTEES:
             print(f"Butées {e['butee_min']}–{e['butee_max']} : pour la flexion il faut {BUTEES[0]}–{BUTEES[1]}.")

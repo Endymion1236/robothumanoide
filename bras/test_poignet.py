@@ -33,13 +33,16 @@ def etat(bus, i=ID):
     print(f"   position {e['position']} ({degres(e['position'] - MILIEU):+.0f}°) · butées {e['butee_min']}–{e['butee_max']} · {e['tension']:.1f} V · {e['temperature']} °C · charge {e['charge']:+.0f} %")
 
 def main():
-    ap = argparse.ArgumentParser(description='Essai de la rotation du poignet'); ap.add_argument('--port'); a = ap.parse_args()
+    ap = argparse.ArgumentParser(description='Essai de la rotation du poignet'); ap.add_argument('--port')
+    ap.add_argument('--id', type=int, default=ID, help='numéro du servo (5 = bras 1, 15 = bras 2)'); a = ap.parse_args()
+    global FAIT
+    if a.id != ID: FAIT = Path(__file__).with_name(f'poignet_etalonne_{a.id}.json')   # le bras 2 garde son propre fichier
     try: bus = Bus(a.port)
     except ErreurServo as e: sys.exit(str(e))
-    i = ID
+    i = a.id
     try:
         trouves = bus.chercher(); print('Servos trouvés :', trouves or 'aucun')
-        if i not in trouves: sys.exit(f'Servo n° {i} (poignet) introuvable. Vérifie son câble, le 12 V, que FD est fermé, et qu\'il porte bien le n° 5.')
+        if i not in trouves: sys.exit(f'Servo n° {i} (poignet) introuvable. Vérifie son câble, le 12 V, que FD est fermé, et qu\'il porte bien le n° {i}.')
         e = bus.etat(i); etat(bus, i)
         if (e['butee_min'], e['butee_max']) != BUTEES:
             print(f"Butées {e['butee_min']}–{e['butee_max']} : pour le poignet il faut {BUTEES[0]}–{BUTEES[1]}.")

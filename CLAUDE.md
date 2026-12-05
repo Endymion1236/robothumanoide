@@ -785,3 +785,11 @@ rouvre le doigt. Calcul : le fil du haut bougeait de ≈ 19 mm sur la course →
 (≈ 20-25 % d'allongement) et être un peu tendu doigt droit. Programme : avec l'élastique il n'y a plus de butée côté « tendu » →
 `c` de `tester_doigt.py` est à adapter (une seule butée cherchée, côté plié) ; pas fait. À demander : élastique rond ou plat, passe-t-il
 dans le canal du haut (essai à la main), raideur (10 cm d'élastique + un objet de poids connu → longueur). Ne rien redessiner avant.
+**05/12/2026 : élastique COMMANDÉ (pas encore reçu) ; en attendant, montage du poignet du bras 2.** Numéros proposés (bras 1 + 10) :
+**flexion n° 16, rotation n° 15**. Ajouté : `--id` dans `test_flexion.py` et `test_poignet.py` (fichiers à part `sens_flexion_16.json`,
+`poignet_etalonne_15.json`), lanceurs `tester_flexion_bras2.bat` et `tester_poignet_bras2.bat` ; essayés sur servo simulé seulement.
+Pièces : celles du bras 1 (`poignet/sortie/flexion_*`, bride du coude, puis `poignet_support` + `poignet_barre`) ; la base de pince n'a de
+sens que si le bras 2 porte une pince (main à doigts supposée : à confirmer avant d'imprimer `poignet_base_pince`).
+Question de Nicolas le même jour : « à quoi servirait un STS3095 au coude ? » → trois fois le couple : canettes et main plus lourde sans
+forcer (le coude STS3215 est à ≈ 80 % avec une canette, par le calcul) ; contreparties : deux servos à acheter, +140 g portés par
+l'épaule, berceau et fourche du coude à redessiner, plus de courant. Rien de décidé.
