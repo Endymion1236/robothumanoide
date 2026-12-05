@@ -822,3 +822,10 @@ support), hauteurs et pieds ci-dessus ; milieux des cols : pion 35, tour 37, cav
 doigts de ≥ 32 mm sous les engrenages (la tête du roi monte à 28 mm au-dessus du milieu du col). Gris sur l'échiquier : reconnaissance
 par la caméra à vérifier. Même jour, Nicolas : « je peux imprimer la rotation ? » → oui `poignet_support` + `poignet_barre` (versions
 corrigées des 21-25/11), PAS `poignet_base_pince` (faite pour la V4, la petite pince aura la sienne).
+**05/12/2026, Nicolas : « Tu modélises la pince ? Tout doit être fixé, rien ne doit sortir, ni les bras ni les engrenages ; il me
+reste des roulements. »** Principe proposé (rien de dessiné) : boîtier FERMÉ à deux flasques vissés par entretoises, les deux
+engrenages entre les flasques sur axes M3 tenus des DEUX côtés (un roulement 623 dans chaque flasque, axe = vis M3 + écrou
+nylstop), mâchoires d'une seule pièce avec leur engrenage (plus de bras libres), dents grosses (module ≥ 1,5), servo STS3215 qui
+entraîne un engrenage par son palonnier, l'autre suit ; prise par le dessus au col Ø 14. Mesures demandées AVANT de dessiner :
+nombre de 623 restants et leurs cotes au pied à coulisse (jamais mesurés), vis M3 disponibles (longueurs), écrous M3 / nylstop,
+type d'inserts utilisé (Ø 4,7 × 3,8 ou 5,7 × 4,6), servo de la pince (STS3215 n° 14 supposé).
