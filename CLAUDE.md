@@ -798,3 +798,9 @@ mâchoires plus petites ont un sens.** Répondu : oui pour une pince SPÉCIALIS�
 des objets de 72 à 90 mm (`W_PARALLELE`, `W_MAX`), milieu des mâchoires à 117 mm du fond du manchon ; plus courte = moins de levier
 (moins de flèche, coude moins chargé), moins de largeur balayée au lâcher (pièces voisines du morpion), plus de précision. Proposé :
 bras 1 garde la V4 (gobelets), bras 2 reçoit la petite. Rien de dessiné ; demandé : objets visés et leur taille maxi.
+**05/12/2026, décision de Nicolas : petite pince À ENGRENAGES pour le bras 2, pour des PIÈCES D'ÉCHECS.** Rien de dessiné. Leçons de la
+V3 (`pince/LISEZ-MOI.md`) à appliquer : engrenages qui se décalaient en hauteur et sautaient des dents, engrenage B qui basculait sur
+son petit roulement, bras libres qui sortaient → les deux engrenages pris ENTRE DEUX PLAQUES (axes tenus des deux côtés), dents plus
+grosses, pas de bras libres. Prise conseillée : par le dessus, pince verticale (flexion du poignet), au niveau du col des pièces.
+Demandé avant tout dessin : jeu d'échecs (hauteur et Ø de base du roi et du pion, Ø du col le plus fin et le plus gros, matière/poids),
+taille d'une case. Précision du bras (≈ 1 cm) à comparer à la case : à vérifier dès qu'on a la mesure.
