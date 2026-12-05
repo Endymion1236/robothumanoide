@@ -778,3 +778,10 @@ console à tendeur montée ou non. Ne rien redessiner avant ce retour.
 Doigt, 2e `c` du 05/12/2026 : butées **977 et 213**, tendu 967, plié 223, **218°** : course stable (224 puis 218), mais les deux butées
 se sont décalées d'environ 20° dans le même sens → fils retendus entre les deux essais, ou un fil qui glisse (demandé). Le tendu est
 à ≈ 16° du bout de course (1023) : si ça continue de dériver, remonter les fils servo au milieu (`m`).
+**05/12/2026, DÉCISION de Nicolas : abandon des deux fils pour le doigt** (« laisse tomber avec 2 fils » ; en remontant, le trou du bas
+de la poulie était tourné vers la platine, inaccessible). **Un seul fil (celui du bas, qui plie) + un ÉLASTIQUE de mercerie de 1 mm**
+(10 m achetés) dans le canal du HAUT des phalanges actuelles (Ø 1,6 dessiné), ancré au bout du doigt et à un point FIXE du banc, qui
+rouvre le doigt. Calcul : le fil du haut bougeait de ≈ 19 mm sur la course → l'élastique doit avoir ≥ 80-90 mm de longueur libre
+(≈ 20-25 % d'allongement) et être un peu tendu doigt droit. Programme : avec l'élastique il n'y a plus de butée côté « tendu » →
+`c` de `tester_doigt.py` est à adapter (une seule butée cherchée, côté plié) ; pas fait. À demander : élastique rond ou plat, passe-t-il
+dans le canal du haut (essai à la main), raideur (10 cm d'élastique + un objet de poids connu → longueur). Ne rien redessiner avant.
