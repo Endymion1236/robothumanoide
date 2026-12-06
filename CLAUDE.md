@@ -848,3 +848,10 @@ la prise du servo n° 14 par rapport à la fente du câble : pas vérifié sur u
 d'après les photos (à confirmer) : support de flexion, fourche de flexion basse + haute, support de rotation (`poignet_support`).
 Pas vus : bride du berceau de flexion, `poignet_barre`, pièces de la pince « échecs ». Prochaine étape : flexion (servo n° 16) selon
 `poignet/sortie/plan_montage_flexion.pdf`, `tester_flexion_bras2.bat`, puis rotation (n° 15).
+**06/12/2026, portée du bras 2 avec la pince « échecs » (calcul, `geometrie.angles_plan`, pince VERTICALE, mâchoires à 166,6 mm de l'axe
+de flexion, épaule à 199 mm de l'échiquier avec la planche, butées actuelles)** : milieu des mâchoires à la hauteur des cols (35 à 67 mm),
+atteignable seulement de **≈ 200 à 280 mm devant l'épaule** (bande de 8 cm ; maxi = haut du bras + avant-bras = 281 mm) ; pour passer
+une pièce au-dessus des rois (mâchoires à 140-175 mm), presque rien : 182-214 mm à 140, rien au-dessus de 150. Sans la rotation du
+poignet : pareil en distance. **Conclusion : un échiquier de 40 × 40 (et même de 32) est hors de portée** d'un bras, et de deux bras à
+500 mm. Pistes dites à Nicolas, rien de décidé : Câlin annonce ses coups et Nicolas déplace (caméra + moteur d'échecs), bras plus longs
+(gros redessin, coude STS3215 déjà juste), ou un jeu plus petit. Conseil : ne pas imprimer la pince « échecs » avant ce choix.
