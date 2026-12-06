@@ -879,3 +879,7 @@ Corrigé à cette occasion : la base `poignet_base_pince` se visse sur le palonn
 non, la pince échecs avait sa propre base (`pince_echecs_base.stl`, servo couché, 4 poteaux) qui ne sert pas pour la V5 ; demander
 ce qu'il a imprimé. **Tous les plans sont copiés, numérotés dans l'ordre du montage, dans `PLANS/`** (demande de Nicolas) :
 après la mise à jour d'un plan, relancer `python PLANS/rassembler_plans.py`.
+**06/12/2026, bras taille adulte (question de Nicolas, rien d'acheté) : calculs et références notés dans `PISTES_BRAS_ADULTE.md`.**
+Épaule ≈ 8 N·m (500 g) à 11 N·m (1 kg) bras tendu → au-delà des STS3095 ; repéré **RobStride 03** (20 / 60 N·m, 880 g, 48 V, bus CAN ;
+annonce vue par Nicolas à 173-177 €) pour l'épaule, RobStride 02 (6 / 17 N·m) pour un coude. Avant tout achat : version exacte,
+alimentation 48 V, adaptateur USB-CAN, programme à écrire, arrêt d'urgence.
