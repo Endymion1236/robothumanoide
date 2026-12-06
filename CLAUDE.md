@@ -855,3 +855,12 @@ une pièce au-dessus des rois (mâchoires à 140-175 mm), presque rien : 182-214
 poignet : pareil en distance. **Conclusion : un échiquier de 40 × 40 (et même de 32) est hors de portée** d'un bras, et de deux bras à
 500 mm. Pistes dites à Nicolas, rien de décidé : Câlin annonce ses coups et Nicolas déplace (caméra + moteur d'échecs), bras plus longs
 (gros redessin, coude STS3215 déjà juste), ou un jeu plus petit. Conseil : ne pas imprimer la pince « échecs » avant ce choix.
+**06/12/2026, Nicolas : « je voulais qu'il puisse JOUER » (aux échecs, en déplaçant les pièces).** Calculs suivants (`geometrie.angles_pour`,
+bras 2 avec la pince « échecs », socle ±90°, épaule ≤ 80°, coude ≤ 90°) : la zone atteignable pince verticale est un ANNEAU étroit (≈ 8 cm
+de profondeur) ; c'est le coude limité à 90° qui l'empêche de s'approcher. Aucun échiquier 8 × 8 n'y entre, même avec des bras 80 mm plus
+longs. Ce qui passe par le calcul : pince inclinée (−90 à −45°) et DEUX bras à 500 mm qui se partagent l'échiquier → cases de 35 mm
+(plateau de 28 cm) aux hauteurs des cols, ou cases de 30 mm (24 cm) avec des jetons bas ; mais précision du bras (≈ 1 cm) juste pour
+des cases de 30-35 mm, pince inclinée qui frôle les pièces voisines, deux bras qui travaillent au même endroit (risque de choc).
+Proposé à Nicolas, choix attendu : (A) échiquier à aimant (chariot X-Y sous le plateau, aimant dans chaque pièce) : Câlin voit,
+réfléchit, parle et montre, l'échiquier déplace les pièces ; fiable ; (B) mini-échiquier de 24-28 cm entre les deux bras, jetons bas,
+défi de précision ; (C) Câlin annonce, Nicolas déplace. Rien de dessiné.
