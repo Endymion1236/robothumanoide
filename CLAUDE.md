@@ -873,3 +873,9 @@ fixe (poteau → plaque) avec une entretoise imprimée ; doigts d'une pièce ave
 (4 × M3 × 16), milieu au même endroit que la V4. Calcul : 33° de course au servo, 22 à 110 mm au creux, objets de 28 à 90 mm tenus
 par les deux mâchoires seulement (inclinaison −12° à +10°), rotation du poignet libre, ≈ 250 g. Pour le programme : bras 2 =
 `--machoire-fixe 0`, butées et étalonnage de la pince à refaire. La pince « échecs » reste dans le dépôt, non retenue.
+**06/12/2026 : plan de montage illustré de la pince V5** (`pince/sortie/plan_montage_pince_v5.pdf`, `pince/plan_montage_v5.py`, pièces + 8 étapes).
+Corrigé à cette occasion : la base `poignet_base_pince` se visse sur le palonnier de rotation avec les M2,5 de **5,3 mm** des servos
+(2,8 mm de plastique sous la tête), PAS des × 8. Nicolas croyait que `poignet_base_pince.stl` était la base de la pince « échecs » :
+non, la pince échecs avait sa propre base (`pince_echecs_base.stl`, servo couché, 4 poteaux) qui ne sert pas pour la V5 ; demander
+ce qu'il a imprimé. **Tous les plans sont copiés, numérotés dans l'ordre du montage, dans `PLANS/`** (demande de Nicolas) :
+après la mise à jour d'un plan, relancer `python PLANS/rassembler_plans.py`.
