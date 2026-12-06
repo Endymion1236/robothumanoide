@@ -864,3 +864,12 @@ des cases de 30-35 mm, pince inclinée qui frôle les pièces voisines, deux bra
 Proposé à Nicolas, choix attendu : (A) échiquier à aimant (chariot X-Y sous le plateau, aimant dans chaque pièce) : Câlin voit,
 réfléchit, parle et montre, l'échiquier déplace les pièces ; fiable ; (B) mini-échiquier de 24-28 cm entre les deux bras, jetons bas,
 défi de précision ; (C) Câlin annonce, Nicolas déplace. Rien de dessiné.
+**06/12/2026, Nicolas : « on laisse tomber la pince échecs » ; à la place, une GRANDE PINCE À ENGRENAGES pour le bras 2, « dans le même
+esprit de conception » que la pince échecs, pour la comparer à la V4 (« ce sera mieux qu'une pince à mâchoire fixe »).** Dessinée :
+**V5** (`pince/generer_pince_v5.py`, 5 STL `pince_v5_*`, prototype jamais imprimé) sur `poignet_base_pince` + bride + servo n° 14 debout
+(repère V3) : engrenages module 2 × 15 dents × 10 mm entre le servo / le poteau de B et une plaque du dessus vissée sur les poteaux
+des anciens bras libres ; A tenu par le palonnier + un 623 dans la plaque ; B par deux 623 dans l'engrenage, sur une vis M3 × 20
+fixe (poteau → plaque) avec une entretoise imprimée ; doigts d'une pièce avec leur engrenage, mâchoires V3/V4 vissées dessous
+(4 × M3 × 16), milieu au même endroit que la V4. Calcul : 33° de course au servo, 22 à 110 mm au creux, objets de 28 à 90 mm tenus
+par les deux mâchoires seulement (inclinaison −12° à +10°), rotation du poignet libre, ≈ 250 g. Pour le programme : bras 2 =
+`--machoire-fixe 0`, butées et étalonnage de la pince à refaire. La pince « échecs » reste dans le dépôt, non retenue.

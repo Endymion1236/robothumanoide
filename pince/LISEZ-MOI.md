@@ -1,5 +1,55 @@
 # Pince à mâchoires parallèles (V3)
 
+## Grande pince à engrenages V5, bras 2 (06/12/2026) — PROTOTYPE, rien d'imprimé
+
+Demande de Nicolas : une grande pince à engrenages pour le bras 2, **dans le même esprit que la pince « échecs »**, pour la
+comparer à la V4 du bras 1 (mâchoire fixe). Ici **les deux mâchoires bougent** : l'objet reste au milieu, sur l'axe du bras.
+Fichiers : `generer_pince_v5.py`, `sortie/pince_v5_*.stl`, `sortie/apercu_pince_v5.png`, `sortie/verification_pince_v5.json`.
+
+On garde : **`poignet_base_pince.stl`** (base sur le servo de rotation n° 15), la **bride** (`pince_bride.stl`), le servo de la pince
+(STS3215 n° 14) debout dans la base, comme la V4. Les poteaux des anciens bras libres portent maintenant la plaque du dessus.
+
+| Défaut de la V3 | V5 |
+|---|---|
+| engrenages qui montent / descendent, dents qui sautent | engrenages entre le palonnier / le poteau en dessous et une **plaque du dessus** (0,5 mm de jeu) |
+| B qui bascule sur son unique roulement | **deux 623 dans B**, sur une vis M3 × 20 fixe tenue en bas par le poteau, en haut par la plaque ; A tenu par le servo et un 623 dans la plaque |
+| bras libres qui sortent | **plus de bras libres** : chaque doigt est d'une pièce avec son engrenage |
+| petites dents | **module 2, 15 dents**, 10 mm de large |
+
+Les doigts pivotent : les mâchoires (mêmes que la V3/V4 : arc de rayon 45, 40 mm de long, bas à −20) restent parallèles pour
+72 mm et penchent de −12° (pion de 28) à +10° (gobelet de 90). Leur milieu est **au même endroit que la V4** : la géométrie
+du bras ne change pas, seule la mâchoire fixe disparaît (`--machoire-fixe 0` pour ce bras).
+
+**À imprimer (PETG)** :
+
+| Fichier | Nombre | Position | Support |
+|---|---|---|---|
+| `pince_v5_engrenage_a.stl` (≈ 26 g) | 1 | telle quelle (dessus de l'engrenage sur le plateau) | non |
+| `pince_v5_engrenage_b.stl` (≈ 26 g) | 1 | telle quelle | non |
+| `pince_v5_plaque_haut.stl` (≈ 21 g) | 1 | telle quelle | non |
+| `pince_v5_machoire.stl` (≈ 17 g) | **2** (les deux sont identiques, l'une retournée) | couchée sur le dos, creux vers le haut | non |
+| `pince_v5_entretoise.stl` (petit tube Ø 5 × 2,5) | 1 (en faire 2, c'est petit) | debout | non |
+| `poignet_base_pince.stl`, `pince_bride.stl` | 1 chacun | comme pour la V4 | voir leur fiche |
+
+On reconnaît A à ses 4 trous de vis autour du centre ; B a un grand trou au centre (deux roulements).
+
+**Visserie** : 4 × M2,5 × 8 (A sur le palonnier) ; 1 × M3 × 10 (axe de A) ; 1 × M3 × 20 + 1 rondelle M3 (axe de B) ; 2 × M3 × 10
+(plaque sur les poteaux) ; 4 × M3 × 16 (mâchoires) ; bride et base comme la V4 ; inserts M3 longs : 1 dans A, 2 par mâchoire ;
+**3 roulements 623**.
+
+**Montage (ordre)** : inserts → base sur le servo de rotation → servo n° 14 (numéroté seul, mis au milieu) + bride → rondelle sur
+le poteau de B, B avec ses deux roulements et l'entretoise entre eux → A sur le palonnier, doigts symétriques → roulement dans
+la plaque, plaque posée : M3 × 10 dans A, M3 × 20 dans le poteau de B, 2 M3 × 10 sur les poteaux → mâchoires sous les doigts
+→ à la main, servo NON alimenté : ça s'ouvre et se ferme sans point dur.
+
+**Vérifié par le calcul** (`python generer_pince_v5.py`) : course de **33° au servo** (−18° à +15° par engrenage) ; 22 mm au creux
+fermée (les bouts des mâchoires se touchent), 110 mm ouverte ; 0,33 mm entre les dents sur toute la course ; ≥ 0,5 mm entre les
+pièces mobiles et tout le reste ; objets ronds de 28, 36, 53, 70 et 90 mm tenus par les deux mâchoires seulement ; rotation du
+poignet de −90° à +90° sans contact ; largeur 82 mm fermée, 136 ouverte ; **≈ 250 g** avec le servo et la base (V4 ≈ 220).
+Non vérifié : rigidité, frottement réel, le doigt de B tenu par 2 roulements seulement (à essayer en serrant un gobelet).
+Pour le programme : butées du servo n° 14 à régler sur ces 33°, étalonnage de l'ouverture à refaire (`tester_pince`, commande e).
+
+
 ## Petite pince à engrenages « échecs », bras 2 (05/12/2026) — PROTOTYPE, rien d'imprimé
 
 Pour le jeu d'échecs « spécial Câlin » (`objets/generer_echecs.py` : col Ø 14 commun à toutes les pièces, têtes Ø 22 au plus).

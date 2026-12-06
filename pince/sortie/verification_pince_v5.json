@@ -1,0 +1,116 @@
+{
+ "etat": "PROTOTYPE, rien d'imprimé",
+ "course_par_engrenage_deg": [
+  -18.0,
+  15.0
+ ],
+ "course_du_servo_deg": 33.0,
+ "ecart_au_creux_mm": {
+  "fermee": 22.4,
+  "ouverte": 110.4
+ },
+ "jeu_mini_sur_la_course_mm": {
+  "A / base": 5.0,
+  "B / base": 0.5,
+  "A / bride": 3.5,
+  "B / bride": 4.54,
+  "A / servo (sans palonnier)": 0.99,
+  "B / servo (sans palonnier)": 2.57,
+  "A / plaque du haut": 0.5,
+  "B / plaque du haut": 0.5,
+  "A / entretoise": 5.0,
+  "B / entretoise": 0.99,
+  "A / B": 0.33
+ },
+ "jeu_entre_dents_mm": {
+  "mini": 0.33,
+  "maxi": 0.34
+ },
+ "objets_cylindriques_au_milieu_des_machoires": {
+  "28 mm": {
+   "phi_deg (= inclinaison des mâchoires)": -12.5,
+   "jeu aux mâchoires": [
+    0.29,
+    0.29
+   ],
+   "jeu avec la partie fixe": 20.0,
+   "jeu avec la barre des doigts": 3.0,
+   "entre pince ouverte de 8° de plus, décalé de 5 mm": "oui"
+  },
+  "36 mm": {
+   "phi_deg (= inclinaison des mâchoires)": -9.75,
+   "jeu aux mâchoires": [
+    0.06,
+    0.06
+   ],
+   "jeu avec la partie fixe": 20.0,
+   "jeu avec la barre des doigts": 3.0,
+   "entre pince ouverte de 8° de plus, décalé de 5 mm": "oui"
+  },
+  "53 mm": {
+   "phi_deg (= inclinaison des mâchoires)": -3.5,
+   "jeu aux mâchoires": [
+    0.08,
+    0.08
+   ],
+   "jeu avec la partie fixe": 20.0,
+   "jeu avec la barre des doigts": 3.0,
+   "entre pince ouverte de 8° de plus, décalé de 5 mm": "oui"
+  },
+  "70 mm": {
+   "phi_deg (= inclinaison des mâchoires)": 3.0,
+   "jeu aux mâchoires": [
+    0.32,
+    0.32
+   ],
+   "jeu avec la partie fixe": 20.0,
+   "jeu avec la barre des doigts": 3.0,
+   "entre pince ouverte de 8° de plus, décalé de 5 mm": "oui"
+  },
+  "90 mm": {
+   "phi_deg (= inclinaison des mâchoires)": 10.5,
+   "jeu aux mâchoires": [
+    0.1,
+    0.1
+   ],
+   "jeu avec la partie fixe": 17.0,
+   "jeu avec la barre des doigts": 3.0,
+   "entre pince ouverte de 8° de plus, décalé de 5 mm": "oui"
+  }
+ },
+ "rotation_du_poignet": "aucun contact de −90° à +90°, pince fermée, au milieu, ouverte",
+ "largeur_hors_tout_mm": {
+  "fermee": 82.0,
+  "ouverte": 136.2
+ },
+ "masses_g": {
+  "base du poignet (déjà prévue)": 71,
+  "bride": 2,
+  "servo": 55,
+  "plaque du haut": 21,
+  "engrenage A + doigt": 26,
+  "engrenage B + doigt": 26,
+  "mâchoires (×2)": 34,
+  "roulements, vis, inserts (estimé)": 15
+ },
+ "masse_totale_g": 250,
+ "milieu_des_machoires": "au même endroit que la V4 (117 mm dans le repère de la pince) : géométrie du bras inchangée",
+ "visserie": [
+  "4 × M2,5 × 8 : engrenage A sur le palonnier du servo de la pince (n° 14)",
+  "1 × M3 × 10 : axe de A (tête sur la bague intérieure du roulement de la plaque, vissée dans l'insert de A)",
+  "1 × M3 × 20 + 1 rondelle M3 : axe de B (de la plaque du haut jusqu'à l'insert du poteau de B)",
+  "2 × M3 × 10 : plaque du haut sur les poteaux des anciens bras libres",
+  "4 × M3 × 16 : les deux mâchoires sous les doigts",
+  "2 × M3 × 10 : bride (comme la V4)",
+  "4 × M2,5 × 8 : base sur le palonnier du servo de rotation (n° 15), comme la V4",
+  "inserts M3 (5,7 × Ø 4,6) : 1 dans A, 2 par mâchoire, + ceux de la base (poteaux, bride)",
+  "3 roulements 623 : 1 dans la plaque du haut (A), 2 dans l'engrenage B"
+ ],
+ "stl": [
+  "pince_v5_engrenage_a.stl",
+  "pince_v5_engrenage_b.stl",
+  "pince_v5_plaque_haut.stl",
+  "pince_v5_machoire.stl",
+  "pince_v5_entretoise.stl"
+ ]
+}
