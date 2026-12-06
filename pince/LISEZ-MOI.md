@@ -33,9 +33,11 @@ du bras ne change pas, seule la mâchoire fixe disparaît (`--machoire-fixe 0` p
 
 On reconnaît A à ses 4 trous de vis autour du centre ; B a un grand trou au centre (deux roulements).
 
-**Visserie** : 4 × M2,5 × 8 (A sur le palonnier) ; 1 × M3 × 10 (axe de A) ; 1 × M3 × 20 + 1 rondelle M3 (axe de B) ; 2 × M3 × 10
-(plaque sur les poteaux) ; 4 × M3 × 16 (mâchoires) ; bride et base comme la V4 ; inserts M3 longs : 1 dans A, 2 par mâchoire ;
+**Visserie** : 4 × M2,5 × 8 (A sur le palonnier) ; 4 × M2,5 de **5,3 mm** (vis des servos, PAS de × 8) pour la base sur le servo de rotation ; 1 × M3 × 10 (axe de A) ; 1 × M3 × 20 + 1 rondelle M3 (axe de B) ; 2 × M3 × 10
+(plaque sur les poteaux) ; 4 × M3 × 16 (mâchoires) ; bride comme la V4 ; inserts M3 longs : 1 dans A, 2 par mâchoire ;
 **3 roulements 623**.
+
+**Plan de montage illustré : `sortie/plan_montage_pince_v5.pdf`** (pièces + 8 étapes, `python plan_montage_v5.py`).
 
 **Montage (ordre)** : inserts → base sur le servo de rotation → servo n° 14 (numéroté seul, mis au milieu) + bride → rondelle sur
 le poteau de B, B avec ses deux roulements et l'entretoise entre eux → A sur le palonnier, doigts symétriques → roulement dans
