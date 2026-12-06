@@ -844,3 +844,7 @@ pince « échecs » (Ø 10,1, serrés de 0,1) sont donc bons : elle peut être i
 **Plan de montage illustré de la pince « échecs » (05/12/2026, à la demande de Nicolas)** : `pince/sortie/plan_montage_pince_echecs.pdf`
 (`pince/plan_montage_echecs.py`, page des pièces + 8 étapes, la dernière = contrôle à la main 12 V coupé, pas d'essai au moteur). Côté de
 la prise du servo n° 14 par rapport à la fente du câble : pas vérifié sur un vrai STS3215 dans ce berceau, Nicolas doit le dire.
+**06/12/2026, photos de Nicolas** : bras 2 monté jusqu'au coude (socle, épaule STS3095, coude, avant-bras orange). Imprimé pour son poignet,
+d'après les photos (à confirmer) : support de flexion, fourche de flexion basse + haute, support de rotation (`poignet_support`).
+Pas vus : bride du berceau de flexion, `poignet_barre`, pièces de la pince « échecs ». Prochaine étape : flexion (servo n° 16) selon
+`poignet/sortie/plan_montage_flexion.pdf`, `tester_flexion_bras2.bat`, puis rotation (n° 15).
