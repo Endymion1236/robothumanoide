@@ -3,6 +3,9 @@
 **Prototype : vérifié par le calcul, rien n'est imprimé.** Aperçu : `sortie/apercu_doigt.png`.
 
 Mécanisme retenu le 18/11/2026 : **deux fils par doigt**, un qui ferme, un qui ouvre, sans élastique ni ressort.
+**Remplacé le 05/12/2026 (décision de Nicolas) : UN fil (celui du bas, qui plie) + un ÉLASTIQUE de rappel** dans le canal du haut.
+Programme (`tester_doigt.bat`) : `b` met le servo au bout de sa course et montre le sens qui enroulera le fil ; on accroche le fil
+doigt droit, juste tendu ; puis `e` apprend la course (une seule butée, côté plié). Essayé sur le servo simulé seulement (07/12/2026).
 Première étape, comme prévu dans la feuille de route : **un seul doigt, essayé à la main, sans servo**. Il sert à valider
 les charnières, les butées et le passage des fils. La poulie et le support du petit servo ne sont PAS dessinés : le servo
 n'est pas encore reçu ni mesuré.

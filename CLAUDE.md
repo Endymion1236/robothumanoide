@@ -883,3 +883,8 @@ après la mise à jour d'un plan, relancer `python PLANS/rassembler_plans.py`.
 Épaule ≈ 8 N·m (500 g) à 11 N·m (1 kg) bras tendu → au-delà des STS3095 ; repéré **RobStride 03** (20 / 60 N·m, 880 g, 48 V, bus CAN ;
 annonce vue par Nicolas à 173-177 €) pour l'épaule, RobStride 02 (6 / 17 N·m) pour un coude. Avant tout achat : version exacte,
 alimentation 48 V, adaptateur USB-CAN, programme à écrire, arrêt d'urgence.
+**07/12/2026 : élastique de mercerie reçu par Nicolas** (rond ou plat, diamètre réel, passage dans le canal du haut Ø 1,6, raideur : à
+demander avant tout dessin de l'ancrage). `main/tester_doigt.py` adapté (servo simulé seulement) : **`b`** = servo au bout de sa course
+(position 70) + 30° aller-retour pour montrer le sens qui enroule (≈ 220° d'un seul côté : depuis `m` il n'en reste que 150°), **`e`** =
+apprentissage à UNE butée (côté plié ; départ = doigt droit, fil juste tendu ; côté mou écarté à 30° sur réponse de Nicolas), réglage
+`elastique: true` dans `doigts.json`. Ligne D12 du suivi.

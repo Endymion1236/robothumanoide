@@ -8,6 +8,10 @@ Commandes :
   m        mettre le servo au milieu de sa course (pour monter les fils, doigt à moitié plié)
   c        apprendre la course du doigt, fils montés : le servo tourne doucement d'un côté jusqu'à sentir la butée du doigt,
            puis de l'autre ; tu dis de quel côté le doigt est plié
+  b        doigt à élastique, AVANT d'accrocher le fil : le servo va au bout de sa course, puis tourne de 30° et revient pour
+           te montrer dans quel sens il enroulera le fil (il lui faut ≈ 220° d'un seul côté : le milieu ne suffit pas)
+  e        apprendre la course du doigt À ÉLASTIQUE (un seul fil, qui plie ; l'élastique rouvre) : monte le fil doigt TENDU,
+           juste tendu sans tirer ; le servo cherche le côté où le doigt se plie, jusqu'à sa butée. « e 50 » : butée cherchée plus fort
   t / p    doigt tendu / plié          a 50   aller à 50 % (0 = tendu, 100 = plié)       + / -   10 % de plus ou de moins
   r        relâcher (le doigt ne porte rien : il ne tombe pas)                                q   quitter
 La course apprise est gardée dans doigts.json (sur ton PC)."""
@@ -19,6 +23,8 @@ from doigt_servo import ErreurDoigt, pas, degres
 REGLAGES = Path(__file__).with_name('doigts.json')
 RECUL = 3.0                                # degrés : on s'arrête un peu avant chaque butée trouvée
 CHARGE_CONTACT = 350                       # sur 1000 : en apprenant la course, au-delà c'est la butée du doigt
+DEPART_ELASTIQUE = 70                      # pas : près d'un bout de course (≈ 20°), il reste ≈ 280° pour enrouler le fil
+ESSAI_MOU = 30.0                           # degrés : doigt à élastique, côté où le fil se détend, on ne va pas plus loin sans demander
 COURSE_ATTENDUE = 221.0                    # degrés, par le calcul (generer_banc_doigt.py, doigt et poulie du 29/11/2026) ; jamais plus de 260 accepté
 
 def lire_reglages():
@@ -98,6 +104,47 @@ class Essai:
         self.dire(f'   Course apprise : tendu {tendu}, plié {plie}, soit {degres(abs(plie - tendu)):.0f}° (le calcul en prévoyait {COURSE_ATTENDUE:.0f}).')
         self.aller_pct(0)
 
+    def bout_de_course(self):
+        """Doigt à élastique : un seul fil, enroulé d'un seul côté sur ≈ 220°. Depuis le milieu (« m »), il ne reste que 150° de
+        chaque côté : on part donc d'un bout, et on montre le sens dans lequel le servo enroulera."""
+        pos, etat = self.m.aller(self.id, DEPART_ELASTIQUE)
+        self.dire(f'   Servo au bout de sa course : position {pos} ({etat}). Regarde la poulie : je tourne de 30° dans le sens qui')
+        self.dire('   ENROULERA le fil, puis je reviens.')
+        self.m.aller(self.id, pos + pas(30)); self.m.aller(self.id, pos)
+        self.dire('   Accroche le fil du bas pour que ce sens-là l\'enroule, doigt DROIT, fil juste tendu ; puis « e ».')
+
+    def apprendre_elastique(self, force=None):
+        """Doigt à un seul fil + élastique de rappel (décision du 05/12/2026). Pas de butée côté « tendu » : c'est l'élastique qui
+        rouvre le doigt, le fil se détend simplement. Le départ (fil juste tendu, doigt droit) est donc la position « tendu ».
+        Le servo essaie un petit côté puis l'autre : du côté où le fil se détend, rien ne force (on s'arrête à ESSAI_MOU degrés
+        pour ne pas dérouler le fil de la poulie) ; du côté où il tire, le doigt se plie jusqu'à sa butée."""
+        seuil = CHARGE_CONTACT if force is None else int(10 * max(20.0, min(80.0, force)))
+        self.dire(f'   Doigt à élastique : je cherche la butée « plié », je m\'arrête quand la force dépasse {seuil / 10:.0f} %.')
+        if not self.demander('   Le fil du bas est monté, le doigt est DROIT et le fil juste tendu (sans tirer), le doigt dans le vide ? (o/n) ').strip().lower().startswith('o'): return
+        p0 = self.m.position(self.id); trouve = None
+        for sens in (1, -1):
+            pos, demande = p0, sens == -1        # le 2e côté n'est essayé que si le 1er est écarté : pas de question
+            while True:
+                cible = pos + sens * pas(6)
+                if not 0 <= cible <= S.PAS_MAX: self.dire('   Bout de course du servo atteint de ce côté.'); break
+                ecart = abs(degres(cible - p0))
+                if ecart > 260: self.dire('   Plus de 260° sans butée : le fil a sans doute glissé.'); break
+                pos, etat = self.m.aller(self.id, cible, vitesse=120, arret_charge=seuil)
+                if etat != 'arrivé': trouve = (sens, pos); break
+                if ecart >= ESSAI_MOU and not demande and (demande := True) and self.demander(f'   {ecart:.0f}° de ce côté : le doigt commence-t-il à se PLIER ? (o/n) ').strip().lower().startswith('n'):
+                    self.dire('   Pas de ce côté (le fil se détend) : je reviens au départ et j\'essaie l\'autre.'); break
+            self.m.aller(self.id, p0)
+            if trouve: break
+        if not trouve: raise ErreurDoigt('butée « plié » pas trouvée : le fil est-il bien accroché à la poulie et au doigt ? Le servo est revenu au départ.')
+        sens, butee = trouve
+        etendue = degres(abs(butee - p0))
+        self.dire(f'   Butée « plié » trouvée à la position {butee} ({degres(butee - p0):+.0f}° depuis le départ).')
+        if etendue < 60: raise ErreurDoigt(f'course de seulement {etendue:.0f}° : le doigt s\'arrête-t-il contre quelque chose ? (ou « e 50 » si l\'élastique force beaucoup)')
+        plie = butee - sens * pas(RECUL)
+        self.reglages[self.id] = {'tendu': int(p0), 'plie': int(plie), 'elastique': True}; ecrire_reglages(self.reglages)
+        self.dire(f'   Course apprise : tendu {p0}, plié {plie}, soit {degres(abs(plie - p0)):.0f}° (le calcul en prévoyait {COURSE_ATTENDUE:.0f}).')
+        self.aller_pct(0)
+
     def info(self):
         e = self.m.etat(self.id); txt = f'   position {e["position"]} ({degres(e["position"]):.0f}°)'
         if self.id in self.reglages:
@@ -106,7 +153,7 @@ class Essai:
 
     def boucle(self):
         self.choisir(); self.pct = 0.0
-        self.dire('Commandes : i · n 22 · v · m · c (ou c 50 : butées cherchées plus fort) · t · p · a 50 · + · - · r · q')
+        self.dire('Commandes : i · n 22 · v · m · c (ou c 50 : butées cherchées plus fort) · b puis e (doigt à élastique) · t · p · a 50 · + · - · r · q')
         while True:
             mots = self.demander('> ').strip().lower().replace(',', '.').split()
             if not mots: continue
@@ -121,6 +168,8 @@ class Essai:
                 elif c == 'v': self.petit_essai()
                 elif c == 'm': self.milieu()
                 elif c == 'c': self.apprendre(float(mots[1]) if len(mots) == 2 else None)
+                elif c == 'b': self.bout_de_course()
+                elif c == 'e': self.apprendre_elastique(float(mots[1]) if len(mots) == 2 else None)
                 elif c == 't': self.aller_pct(0)
                 elif c == 'p': self.aller_pct(100)
                 elif c == 'a' and len(mots) == 2: self.aller_pct(float(mots[1]))
