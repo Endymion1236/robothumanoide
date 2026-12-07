@@ -2,15 +2,15 @@
  "etat": "PROTOTYPE, rien n'est imprimé",
  "courses_des_charnieres_deg": [
   {
-   "butée doigt tendu": -2,
+   "butée doigt tendu": -3,
    "butée doigt plié": 90
   },
   {
-   "butée doigt tendu": -2,
+   "butée doigt tendu": -3,
    "butée doigt plié": 90
   },
   {
-   "butée doigt tendu": -2,
+   "butée doigt tendu": -3,
    "butée doigt plié": 90
   }
  ],
@@ -23,16 +23,22 @@
   ]
  },
  "longueur_du_doigt_mm": 72.8,
- "masse_g": 23.0,
+ "masse_g": 22.5,
  "il_faut": [
   "3 morceaux de filament de 1,75 mm, de 14 mm de long (les axes)",
-  "du fil de pêche tressé (un seul brin, environ 40 cm)",
+  "du fil de pêche tressé (canal du bas)",
+  "de l'élastique de 1,5 mm (canal du haut)",
   "2 vis à bois ou M3 pour fixer la base sur une planchette"
  ],
+ "parois_canal_du_haut_mm": {
+  "vers le dos": 2.1,
+  "vers le trou d'axe": 1.05,
+  "gorge de la languette, de chaque côté": 1.2
+ },
  "stl": [
-  "doigt_base.stl",
-  "doigt_phalange_1.stl",
-  "doigt_phalange_2.stl",
-  "doigt_phalange_3.stl"
+  "doigt_base_elastique15.stl",
+  "doigt_phalange_1_elastique15.stl",
+  "doigt_phalange_2_elastique15.stl",
+  "doigt_phalange_3_elastique15.stl"
  ]
 }

@@ -14,8 +14,17 @@ n'est pas encore reçu ni mesuré.
 
 | Fichier | Rôle |
 |---|---|
-| `doigt_base.stl` | base du doigt, 2 pattes pour la visser sur une planchette |
-| `doigt_phalange_1.stl`, `_2`, `_3` | les trois phalanges (30, 22 et 18 mm d'axe en axe) |
+| **`doigt_base_elastique15.stl`** | base du doigt, 2 pattes pour la visser sur une planchette — **version à élastique de 1,5 mm (07/12/2026)** |
+| **`doigt_phalange_1_elastique15.stl`**, `_2_`, `_3_` | les trois phalanges (30, 22 et 18 mm d'axe en axe) — **version à élastique de 1,5 mm** |
+| `doigt_base.stl`, `doigt_phalange_1.stl`, `_2`, `_3` | ANCIENNE version (deux fils de pêche), plus produite par `generer_doigt.py` |
+
+**Version à élastique de 1,5 mm (07/12/2026, prototype jamais imprimé)** : un fil de pêche dans le canal du BAS (il plie), un élastique de
+1,5 mm dans le canal du HAUT (il rouvre). Essai du 1 mm dans l'ancien canal de 1,6 : trop de frottement, la dernière phalange ne se
+redressait pas et l'élastique s'effilochait. Ce qui change : canal du haut de **2,6 mm** dessiné (celui du bas reste à 1,6), **ouvert en
+gouttière** sur le dessus de la languette, gorge du dos de la languette élargie à 2,6, **toutes les bouches du canal du haut évasées en
+cône** (plus d'arête vive), puits du bout de 3,4 mm avec son bord adouci au dos. On reconnaît les nouvelles pièces au trou du HAUT
+nettement plus gros que celui du bas, et à la gouttière ouverte sur la languette. Charnières, longueurs et butées inchangées (vérifié :
+butées −2° / 90°, doigt plié à 85° sans contact) ; parois d'au moins 1,05 mm autour du canal agrandi.
 
 Doigt de 73 mm, 14 × 14 mm de section, 23 g. Les phalanges s'impriment couchées sur le flanc (trous des axes à la verticale). Il FAUT un support sous la languette, qui est à 4,5 mm au-dessus du plateau (« supports sur le plateau uniquement » suffit) ; la fente entre les deux oreilles (5,5 mm) s'imprime en pont : vérifier après impression que la languette voisine y glisse librement.
 

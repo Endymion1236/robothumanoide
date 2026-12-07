@@ -22,12 +22,28 @@ D_AXE_SERRE, D_AXE_LIBRE = 2.15, 2.5      # filament de 1,75. Les trous imprimé
                                           # filament n'entrait presque pas (essai de Nicolas, 22/11/2026). L'axe est retenu en écrasant ses deux bouts à chaud.
 BAISSE = 2.0                              # la languette est plus basse de 2 mm côté dos : un pont de la fourche vient buter dessus (doigt tendu)
 Z_FIL, D_FIL = 3.6, 1.6                   # canaux des fils : à 3,6 mm au-dessus et au-dessous des axes
+# Version À ÉLASTIQUE (07/12/2026, demande de Nicolas) : le canal du HAUT porte un élastique de mercerie de 1,5 mm au lieu d'une
+# tresse de 0,28. Essai du 1 mm dans le canal de 1,6 : trop de frottement, la dernière phalange ne se redressait pas et l'élastique
+# s'effilochait sur les arêtes. Ici : canal du haut de 2,6 dessiné (un trou imprimé sort plus petit ; une fente passée à la main
+# doit faire 2,5 au moins), gorge du dos de la languette élargie à 2,6, bouches du canal du haut évasées en cône (plus d'arête
+# vive), puits du bout de 3,4. Le canal du BAS (fil de pêche) ne change pas.
+D_HAUT = 2.6                              # canal du haut (élastique de 1,5)
+L_GORGE_HAUT = 2.6                        # gorge du dos de la languette, où passe l'élastique
+EVASE, EVASE_L = 1.6, 1.2                 # bouche évasée : diamètre + 1,6 mm à l'entrée, sur 1,2 mm de long
+D_PUITS = 3.4
+SUFFIXE = '_elastique15'
 PLI_MAX = 85.0                            # angle de pliage visé à chaque charnière
 
 def box(x0, y0, z0, x1, y1, z1): return mf.Manifold.cube((x1 - x0, y1 - y0, z1 - z0)).translate((x0, y0, z0))
 def cyl_y(x, z, y0, y1, d, n=48): return mf.Manifold.cylinder(y1 - y0, d / 2, d / 2, n).rotate((-90, 0, 0)).translate((x, y0, z))
 def cyl_x(x0, x1, y, z, d, n=24): return mf.Manifold.cylinder(x1 - x0, d / 2, d / 2, n).rotate((0, 90, 0)).translate((x0, y, z))
 def cyl_z(x, y, z0, z1, d, n=24): return mf.Manifold.cylinder(z1 - z0, d / 2, d / 2, n).translate((x, y, z0))
+def evase(x_bouche, sens, z, d):
+    """Cône qui adoucit la bouche d'un canal le long de X : large (d + EVASE) à x_bouche, d à EVASE_L mm à l'intérieur ;
+    sens = +1 si le canal part vers +X depuis la bouche."""
+    c = mf.Manifold.cylinder(EVASE_L + 0.3, (d + EVASE) / 2 + 0.15, d / 2 - 0.05, 32).rotate((0, 90, 0))   # large en x = 0, vers +X
+    if sens < 0: c = c.rotate((0, 0, 180))
+    return c.translate((x_bouche - sens * 0.3, 0, z))
 def mesh(m):
     g = m.to_mesh(); return tm.Trimesh(vertices=np.asarray(g.vert_properties)[:, :3], faces=np.asarray(g.tri_verts), process=True)
 def plier(m, angle, x_axe): return m.translate((-x_axe, 0, 0)).rotate((0, angle, 0)).translate((x_axe, 0, 0))   # angle > 0 : le doigt se ferme (vers −Z)
@@ -49,11 +65,11 @@ L_GORGE, Z_DEGAGE = 1.8, 2.7              # largeur des gorges (fil de 0,28) ; s
 def languette():
     """Bout arrière d'une phalange : une languette arrondie autour de l'axe (x = 0), dont le dessus est plat et abaissé, avec dans
     le plan des fils (au milieu, 1,8 mm de large) le dégagement du fil du bas et la gorge du fil du haut."""
-    e, g = EP_LANGUETTE / 2, L_GORGE / 2
+    e, g, gh = EP_LANGUETTE / 2, L_GORGE / 2, L_GORGE_HAUT / 2
     m = cyl_y(0, 0, -e, e, 2 * R_L, 64) + box(0, -e, -R, R + 1.0, e, R_L)
     m -= box(-R_L - 1.5, -g, -R - 1, A_BAS, g, -Z_DEGAGE)                                            # fil du bas : libre sous l'axe, jusqu'à sa bouche
     m -= box(A_BAS - 0.1, -g, -R - 1, A_BAS + 1.0, g, -Z_FIL - D_FIL / 2 + 0.2)                      # lèvre du bas de la bouche adoucie : doigt plié, le fil y arrive par-dessous
-    m -= box(-R_L - 1.5, -g, -Z_DEGAGE, -1.9, g, R + 1) - cyl_y(0, 0, -e, e, 2 * R_GORGE, 64)         # fil du haut : gorge sur le dos, derrière l'axe
+    m -= box(-R_L - 1.5, -gh, -Z_DEGAGE, -1.9, gh, R + 1) - cyl_y(0, 0, -e, e, 2 * R_GORGE, 64)       # élastique : gorge sur le dos, derrière l'axe
     return m - cyl_y(0, 0, -e - 1, e + 1, D_AXE_LIBRE, 32)
 
 def fourche(x):
@@ -69,25 +85,44 @@ def fourche(x):
 def canaux(m, x0, x1, bas_depuis=None):
     """Les deux canaux des fils. bas_depuis : le canal du BAS ne commence qu'à cette abscisse (dans une phalange : A_BAS, devant
     l'axe ; le tunnel droit d'avant est supprimé)."""
-    m -= cyl_x(x0 - 1, x1 + 1, 0, Z_FIL, D_FIL)
+    m -= cyl_x(x0 - 1, x1 + 1, 0, Z_FIL, D_HAUT, 32)
     return m - cyl_x((x0 if bas_depuis is None else bas_depuis) - 1, x1 + 1, 0, -Z_FIL, D_FIL)
+
+X_GORGE = -math.sqrt(R_GORGE ** 2 - Z_FIL ** 2)          # où le canal du haut sort sur la gorge de la languette (−2,17)
+X_FENTE = -math.sqrt((R_L + 0.6) ** 2 - Z_FIL ** 2)      # où il débouche dans la fente de la fourche, par rapport à l'axe (−4,29)
+def gouttiere(m, corps0):
+    """Sur la languette (dessus abaissé à R_L = 5), le canal de 2,6 ne laisserait que 0,1 mm de plastique au-dessus : on l'ouvre en
+    gouttière jusqu'au corps de la phalange, et sa bouche dans le corps est évasée."""
+    m -= box(X_GORGE - 0.5, -D_HAUT / 2, Z_FIL, corps0, D_HAUT / 2, R + 1)
+    return m - evase(corps0, 1, Z_FIL, D_HAUT)
+
+def bouches(m, x_entree=None, x_fourche=None):
+    """Évase les bouches du canal du haut : à l'entrée côté languette (ou au dos de la base) et à la sortie dans la fente."""
+    if x_entree is not None: m -= evase(x_entree, 1, Z_FIL, D_HAUT)
+    if x_fourche is not None: m -= evase(x_fourche, -1, Z_FIL, D_HAUT)
+    return m
 
 def phalange(L, dernier=False):
     corps0, corps1 = R + 1.0, (L - R * 0.6 if dernier else L - R - 3)
     m = languette() + box(corps0, -LARGEUR / 2, -R, corps1, LARGEUR / 2, R)
+    m = gouttiere(m, corps0)
     if dernier:
         m += cyl_y(L - R * 0.6, 0, -LARGEUR / 2, LARGEUR / 2, 2 * R, 64) ^ box(corps1, -LARGEUR / 2, -R, L + R, LARGEUR / 2, R)   # bout arrondi
         m = canaux(m, -R - 1, L - 9.0, bas_depuis=A_BAS + 1)
-        m -= cyl_z(L - 9.0, 0, -R - 1, R + 1, 2.6)                                 # puits vertical : les deux fils s'y rejoignent et s'y nouent
+        m -= cyl_z(L - 9.0, 0, -R - 1, R + 1, D_PUITS, 32)                          # puits vertical : le fil et l'élastique s'y rejoignent et s'y nouent
+        m -= evase(L - 9.0 - D_PUITS / 2, -1, Z_FIL, D_HAUT)                         # bouche du canal du haut dans le puits, adoucie
+        m -= mf.Manifold.cylinder(1.2, D_PUITS / 2, D_PUITS / 2 + 1.0, 32).translate((L - 9.0, 0, R - 1.2))   # bord du puits au dos, adouci
+        m = bouches(m, x_entree=X_GORGE)
     else:
         m = canaux(m + fourche(L), -R - 1, L + R + 2, bas_depuis=A_BAS + 1)
+        m = bouches(m, x_entree=X_GORGE, x_fourche=L + X_FENTE)
     return m
 
 def base():
     m = box(-L_BASE, -LARGEUR / 2, -R, -R - 3, LARGEUR / 2, R) + fourche(0.0)
     m += box(-L_BASE, -LARGEUR / 2 - 9, -R, -L_BASE + 12, LARGEUR / 2 + 9, -R + 4)   # deux pattes pour visser la base sur une planchette
     for s in (1, -1): m -= cyl_z(-L_BASE + 6, s * (LARGEUR / 2 + 4.5), -R - 1, -R + 5, 3.4)
-    return canaux(m, -L_BASE - 1, R + 2)
+    return bouches(canaux(m, -L_BASE - 1, R + 2), x_entree=-L_BASE, x_fourche=X_FENTE)
 
 BASE, PHALANGES = base(), [phalange(L, k == 2) for k, L in enumerate(LONGUEURS)]
 def doigt(angles):
@@ -131,11 +166,15 @@ if __name__ == '__main__':
                            'bras de levier du fil du bas, de tendu à plié (mm)': [round(min(leviers), 1), round(max(leviers), 1)]}
     r['longueur_du_doigt_mm'] = sum(LONGUEURS) + R * 0.4
     r['masse_g'] = round(sum(m.volume() for m in [BASE] + PHALANGES) * 1.25e-3, 1)
-    r['il_faut'] = ['3 morceaux de filament de 1,75 mm, de 14 mm de long (les axes)', 'du fil de pêche tressé (un seul brin, environ 40 cm)', '2 vis à bois ou M3 pour fixer la base sur une planchette']
+    r['il_faut'] = ['3 morceaux de filament de 1,75 mm, de 14 mm de long (les axes)', 'du fil de pêche tressé (canal du bas)', 'de l\'élastique de 1,5 mm (canal du haut)', '2 vis à bois ou M3 pour fixer la base sur une planchette']
+    # parois autour du canal du haut agrandi : jusqu'au dessus de la pièce et jusqu'au trou de l'axe
+    r['parois_canal_du_haut_mm'] = {'vers le dos': round(R - Z_FIL - D_HAUT / 2, 2), 'vers le trou d\'axe': round(Z_FIL - D_HAUT / 2 - D_AXE_LIBRE / 2, 2),
+                                    'gorge de la languette, de chaque côté': round((EP_LANGUETTE - L_GORGE_HAUT) / 2, 2)}
+    assert min(r['parois_canal_du_haut_mm'].values()) >= 1.0, r['parois_canal_du_haut_mm']
     R_IMPR = [[1, 0, 0, 0], [0, 0, -1, 0], [0, 1, 0, LARGEUR / 2]]                 # couché sur le flanc : les trous des axes sont verticaux
     for nom, m in [('doigt_base', BASE)] + [(f'doigt_phalange_{k + 1}', p) for k, p in enumerate(PHALANGES)]:
         assert len(m.decompose()) == 1, f'{nom} en plusieurs morceaux'
         pose = m.transform(R_IMPR) if nom != 'doigt_base' else m.translate((0, 0, R))
-        mesh(pose).export(OUT / f'{nom}.stl'); r.setdefault('stl', []).append(f'{nom}.stl')
+        mesh(pose).export(OUT / f'{nom}{SUFFIXE}.stl'); r.setdefault('stl', []).append(f'{nom}{SUFFIXE}.stl')
     json.dump(r, open(OUT / 'verification_doigt.json', 'w'), ensure_ascii=False, indent=1)
     print(json.dumps(r, ensure_ascii=False, indent=1))

@@ -897,3 +897,8 @@ haut (Ø 1,6 dessiné, plus étroit imprimé) et sur les arêtes des bouches et 
 articulation en reçoit le moins. Idée de Nicolas retenue : vérifier les frottements et passer au 1,5 mm. Conseillé : repercer le canal
 du haut à 2 mm à la main, casser les arêtes, essai fil du bas décroché, 1,5 mm moins tendu. Plan B si ça ne suffit pas : phalanges
 redessinées avec un élastique par articulation sur le dos (ergots), sans canal. Ligne D13 du suivi.
+**07/12/2026 : Nicolas n'a pas de foret de 2 mm → doigt redessiné pour l'élastique de 1,5 mm** (`main/generer_doigt.py`, fichiers
+`doigt_base_elastique15.stl`, `doigt_phalange_{1,2,3}_elastique15.stl`, prototype jamais imprimé) : canal du HAUT 2,6 dessiné (bas
+inchangé à 1,6), ouvert en gouttière sur le dessus de la languette (sinon 0,1 mm de peau), gorge de la languette 2,6, bouches évasées
+en cône (`evase`), puits du bout Ø 3,4 au bord adouci. Charnières et butées inchangées (calcul). Reconnaissable : trou du haut bien plus
+gros que celui du bas. `plan_montage_phalanges.pdf` parle encore de deux fils : à refaire si Nicolas le demande.
