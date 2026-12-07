@@ -929,3 +929,14 @@ de fichier) ; une vis de l'engrenage A « tournait dans le vide » (M2,5 restée
 **Essai de la pince V5 : `bras\tester_pince_bras2.bat`** (`bras/test_pince_v5.py`, servo n° 14, simulé seulement) : butées 1866–2230,
 étalonnage à 68 mm au creux, sens gardé dans `sens_pince_v5_14.json`. `tester_pince.bat` (butées 1663–2433) ne convient PAS à la V5.
 Les autres programmes (`controle_bras`, tri, morpion) ne connaissent toujours que la pince du bras 1.
+**07/12/2026, 22 h 45 : rotation (n° 15) et pince V5 (n° 14) du bras 2 essayées au moteur, « tout fonctionne »** (Nicolas ; pince SANS
+ses mâchoires, étalonnée entre les trous de vis des doigts : 72 mm entre bords intérieurs au bout, 73,5 derrière ; serrage d'un objet
+pas encore essayé). Premier essai réel de `tester_pince_bras2.bat`. Issue de la vis folle de l'engrenage A et du support de rotation
+trop serré : toujours pas dite.
+**Pilotage du bras 2 entier : `bras/bras2.py`** (demande de Nicolas ; servos simulés seulement). Les programmes du bras 1 tournent tels
+quels : chaque numéro de servo est TRADUIT (+10) juste avant le câble, donc à l'écran le bras 2 s'affiche avec les numéros 1 à 6.
+En plus : épaule STS3095 plafonnée à 40 %, pince V5, fichiers d'étalonnage du bras 2, épaule à 199 mm de la table (planche), pince
+tournée comptée à 70 mm sous son axe. Lanceurs : `piloter_bras2.bat` (à lancer EN PREMIER : il apprend le sens du coude,
+`sens_coude_13.json`), `controle_bras2.bat` (la fenêtre), `protocole_bras2.bat` (le diagnostic des mouvements, rapport dans
+`rapports/`), `verifier_butees_bras2.bat`. Le tri et le morpion ne sont PAS adaptés (visée, `DECALAGE_BRAS`, mâchoire fixe).
+Toujours vrai : un seul bras sous tension à la fois, aucun programme n'empêche les deux bras de se toucher.

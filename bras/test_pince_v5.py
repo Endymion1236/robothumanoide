@@ -39,10 +39,11 @@ def etalonner(bus, ident):
     print(f'   fait : cette position est maintenant le milieu ({pos}). Butées {BUTEES_V5[0]}–{BUTEES_V5[1]}.')
     return True
 
-def installer(ident):
-    """Remplace dans test_pince les cotes de la V3 / V4 par celles de la V5 (pour cette exécution seulement)."""
+def installer(ident, reel=None):
+    """Remplace dans test_pince les cotes de la V3 / V4 par celles de la V5 (pour cette exécution seulement).
+    reel : vrai numéro du servo, pour le nom du fichier du sens, quand `ident` est un numéro traduit (bras2.py)."""
     P.BUTEES_PINCE, P.ID_PINCE = BUTEES_V5, ident
-    P.SENS = Path(__file__).with_name(f'sens_pince_v5_{ident}.json')
+    P.SENS = Path(__file__).with_name(f'sens_pince_v5_{reel or ident}.json')
     P.ecart_mm, P.etalonner, P.version_pince = ecart_mm, etalonner, lambda: 5
 
 if __name__ == '__main__':

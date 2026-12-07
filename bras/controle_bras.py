@@ -11,6 +11,7 @@ from servos import Bus, ErreurServo, degres, pas, numero_coude, numero_socle
 import test_epaule as E, test_pince as P, piloter_bras as B
 
 MILIEU = 2048
+TITRE = 'Bras de Câlin — commande'      # bras2.py met « Bras 2 »
 FICHIER = Path(__file__).with_name('reglages_bras.json')
 DEFAUT = {'vitesse': 300, 'acceleration': 20, 'serrage_doux': P.FORCE_DOUCE, 'serrage_fort': P.FORCE_FERME, 'maintien': P.FORCE_MAINTIEN}
 LIMITES = {'vitesse': (80, 800), 'acceleration': (5, 60), 'serrage_doux': (10, 40), 'serrage_fort': (20, 50), 'maintien': (8, 40)}
@@ -50,7 +51,7 @@ class Controleur:
         if self.socle:
             es = bus.etat(self.socle)
             if (es['butee_min'], es['butee_max']) != B.BUTEES_SOCLE: raise ErreurServo('Socle pas étalonné : lance tester_socle.bat')
-        self.hauteur = 179.0 if self.socle else 101.0
+        self.hauteur = B.HAUTEUR_SOCLE if self.socle else 101.0
         self.poignet = B.ID_POIGNET if B.regler_longueurs(trouves) else None      # avec le poignet, le bras est compté plus long
         self.flexion, self.sf = (B.ID_FLEXION if B.FLEXION else None), 1
         if self.flexion:
@@ -60,7 +61,7 @@ class Controleur:
             self.sf = json.loads(TF.SENS.read_text(encoding='utf-8'))['haut']; bus.limiter_force(self.flexion, 100); bus.retenir(self.flexion)
         if self.poignet:
             ew = bus.etat(self.poignet)
-            if (ew['butee_min'], ew['butee_max']) != B.BUTEES_POIGNET or not Path(__file__).with_name('poignet_etalonne.json').exists(): raise ErreurServo('Poignet pas étalonné : lance tester_poignet.bat')
+            if (ew['butee_min'], ew['butee_max']) != B.BUTEES_POIGNET or not B.FICHIER_POIGNET.exists(): raise ErreurServo('Poignet pas étalonné : lance tester_poignet.bat')
             bus.limiter_force(self.poignet, 50); bus.retenir(self.poignet)
         for i in [self.epaule, self.coude] + ([self.socle] if self.socle else []):
             bus.limiter_force(i, 100); bus.retenir(i)
@@ -257,7 +258,7 @@ class Controleur:
 def fenetre(ctrl):
     import tkinter as tk
     from tkinter import ttk, messagebox
-    f = tk.Tk(); f.title('Bras de Câlin — commande'); f.geometry('760x760')
+    f = tk.Tk(); f.title(TITRE); f.geometry('760x760')
     gros = ('Segoe UI', 11); titre = ('Segoe UI', 12, 'bold')
     cadre = ttk.LabelFrame(f, text=' Articulations (lâche le curseur pour envoyer) '); cadre.pack(fill='x', padx=10, pady=6)
     curseurs, etats = {}, {}

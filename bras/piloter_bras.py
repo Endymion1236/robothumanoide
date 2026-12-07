@@ -44,6 +44,8 @@ def regler_longueurs(trouves):
     L_AVANT = L_COUDE_FLEXION + L_APRES_FLEXION if FLEXION else 230.0 + (ALLONGE_POIGNET if poignet else 0.0)
     return poignet
 SENS_COUDE = Path(__file__).with_name('sens_coude.json')
+FICHIER_POIGNET = Path(__file__).with_name('poignet_etalonne.json')      # écrit par tester_poignet (le bras 2 a le sien : bras2.py)
+HAUTEUR_SOCLE = 179.0       # axe de l'épaule au-dessus de la table, avec le socle tournant (199 pour le bras 2, vissé sur la planche de 20 mm)
 TOL = E.TOLERANCE
 SEUIL_CONTACT = 10          # points de charge : variation qui signale que le verre touche la table (à ajuster à l'essai)
 
@@ -131,7 +133,7 @@ def main():
     try:
         trouves = bus.chercher(); print('Servos trouvés :', trouves or 'aucun')
         ID_COUDE, socle = numero_coude(trouves), numero_socle(trouves)
-        if a.hauteur is None: a.hauteur = 179.0 if socle else 101.0
+        if a.hauteur is None: a.hauteur = HAUTEUR_SOCLE if socle else 101.0
         poignet = regler_longueurs(trouves)
         sf, ang_f = 1, (lambda: 0.0)
         if FLEXION:
@@ -143,7 +145,7 @@ def main():
             print('Flexion du poignet : n° 6, tenue. Commande : f30 = pince relevée de 30° (de −90 à +90).')
         if poignet:
             ew = bus.etat(ID_POIGNET)
-            if (ew['butee_min'], ew['butee_max']) != BUTEES_POIGNET or not Path(__file__).with_name('poignet_etalonne.json').exists(): sys.exit('Poignet pas étalonné : lancer tester_poignet.bat')
+            if (ew['butee_min'], ew['butee_max']) != BUTEES_POIGNET or not FICHIER_POIGNET.exists(): sys.exit('Poignet pas étalonné : lancer tester_poignet.bat')
             bus.limiter_force(ID_POIGNET, 50); bus.retenir(ID_POIGNET)
             print(f'Poignet (rotation) : n° 5 · bras compté plus long de {ALLONGE_POIGNET} mm. Commande : p45 = pince tournée de 45° (de −90 à +90).')
         print(f"Coude : n° {ID_COUDE} · socle tournant : {'n° 1' if socle else 'pas monté'} · axe de l'épaule à {a.hauteur:.0f} mm de la table")
