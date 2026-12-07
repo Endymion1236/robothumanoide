@@ -24,7 +24,7 @@ du bras ne change pas, seule la mâchoire fixe disparaît (`--machoire-fixe 0` p
 
 | Fichier | Nombre | Position | Support |
 |---|---|---|---|
-| `pince_v5_engrenage_a.stl` (≈ 26 g) | 1 | telle quelle (dessus de l'engrenage sur le plateau) | non |
+| **`pince_v5_engrenage_a_m3.stl`** (≈ 26 g) — vis M3 (07/12/2026) ; l'ancien `pince_v5_engrenage_a.stl` (trous M2,5) est retiré | 1 | telle quelle (dessus de l'engrenage sur le plateau) | non |
 | `pince_v5_engrenage_b.stl` (≈ 26 g) | 1 | telle quelle | non |
 | `pince_v5_plaque_haut.stl` (≈ 21 g) | 1 | telle quelle | non |
 | `pince_v5_machoire.stl` (≈ 17 g) | **2** (les deux sont identiques, l'une retournée) | couchée sur le dos, creux vers le haut | non |
@@ -33,7 +33,7 @@ du bras ne change pas, seule la mâchoire fixe disparaît (`--machoire-fixe 0` p
 
 On reconnaît A à ses 4 trous de vis autour du centre ; B a un grand trou au centre (deux roulements).
 
-**Visserie** : 4 × M2,5 × 8 (A sur le palonnier) ; 4 × M2,5 de **5,3 mm** (vis des servos, PAS de × 8) pour la base sur le servo de rotation ; 1 × M3 × 10 (axe de A) ; 1 × M3 × 20 + 1 rondelle M3 (axe de B) ; 2 × M3 × 10
+**Visserie** : 4 × **M3 × 8** (A sur le palonnier : ses trous sont filetés en M3, constaté par Nicolas le 07/12/2026) ; 4 × M2,5 de **5,3 mm** (vis des servos, PAS de × 8) pour la base sur le servo de rotation ; 1 × M3 × 10 (axe de A) ; 1 × M3 × 20 + 1 rondelle M3 (axe de B) ; 2 × M3 × 10
 (plaque sur les poteaux) ; 4 × M3 × 16 (mâchoires) ; bride comme la V4 ; inserts M3 longs : 1 dans A, 2 par mâchoire ;
 **3 roulements 623**.
 

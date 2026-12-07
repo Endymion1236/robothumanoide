@@ -96,7 +96,7 @@
  "masse_totale_g": 250,
  "milieu_des_machoires": "au même endroit que la V4 (117 mm dans le repère de la pince) : géométrie du bras inchangée",
  "visserie": [
-  "4 × M2,5 × 8 : engrenage A sur le palonnier du servo de la pince (n° 14)",
+  "4 × M3 × 8 : engrenage A sur le palonnier du servo de la pince (n° 14) ; trous du palonnier filetés M3 (07/12/2026)",
   "1 × M3 × 10 : axe de A (tête sur la bague intérieure du roulement de la plaque, vissée dans l'insert de A)",
   "1 × M3 × 20 + 1 rondelle M3 : axe de B (de la plaque du haut jusqu'à l'insert du poteau de B)",
   "2 × M3 × 10 : plaque du haut sur les poteaux des anciens bras libres",
@@ -106,8 +106,13 @@
   "inserts M3 (5,7 × Ø 4,6) : 1 dans A, 2 par mâchoire, + ceux de la base (poteaux, bride)",
   "3 roulements 623 : 1 dans la plaque du haut (A), 2 dans l'engrenage B"
  ],
+ "engrenage_A_parois_mm": {
+  "logement de tête → insert du centre": 1.52,
+  "logement de tête → pied des dents": 2.58,
+  "entre deux logements voisins": 3.11
+ },
  "stl": [
-  "pince_v5_engrenage_a.stl",
+  "pince_v5_engrenage_a_m3.stl",
   "pince_v5_engrenage_b.stl",
   "pince_v5_plaque_haut.stl",
   "pince_v5_machoire.stl",

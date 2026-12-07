@@ -41,8 +41,10 @@ ROUL_D, ROUL_EP = 10.1, 4.0        # roulement 623 (10 × 3 × 4, confirmé par 
 BAGUE_INT = 2.6                    # rayon du bossage qui n'appuie que sur la bague intérieure
 TROU_LEVRE = 6.5                   # lèvre au-dessus d'un roulement : la tête de vis (5,5) n'appuie que sur la bague intérieure
 INSERT_D, INSERT_P = 4.0, 6.5      # inserts M3 de Nicolas (5,7 × Ø 4,6)
-TETE_M25 = 5.4
-VIS_M25 = 8.0                      # M2,5 × 8 du coffret Okeno : 2,5 mm dans le palonnier
+# Engrenage A sur le palonnier du servo de la pince : les trous du palonnier du STS3215 sont filetés en M3 (Nicolas, 07/12/2026,
+# en voulant y visser les M2,5 × 8 : « les pas de vis des servos, c'est du 3 »). Vis M3 × 8 : 5,5 mm de plastique sous la tête,
+# 2,5 mm dans le palonnier, comme prévu pour les M2,5. Trou de passage 3,4, logement de tête Ø 6,4 (tête cylindrique Ø 5,5).
+D_VIS_A, TETE_VIS_A, VIS_A = 3.4, 6.4, 8.0
 EP_RONDELLE = 0.5                  # rondelle M3 sur le poteau de B (comme en V3)
 
 # ---------------- Engrenages ----------------
@@ -106,10 +108,10 @@ def engrenage_a():
     m = extruder(prof, ZG0, ZG1).translate((A_C[0], A_C[1], 0)) + doigt(1)
     m += cyl(A_C[0], A_C[1], ZG0 - 1.0, ZG0, 18)                                   # patin sur le palonnier
     m -= recess(A_C, ZG1, 1)                                                       # seul l'intérieur du roulement du dessus appuie
-    sous_tete = VIS_M25 - 2.5
-    for k in range(4):                                                             # 4 vis M2,5 × 8 dans le palonnier du servo n° 14
+    sous_tete = VIS_A - 2.5
+    for k in range(4):                                                             # 4 vis M3 × 8 dans le palonnier du servo n° 14
         a = math.radians(45 + 90 * k); x, y = A_C[0] + CERCLE_TROUS / 2 * math.cos(a), A_C[1] + CERCLE_TROUS / 2 * math.sin(a)
-        m -= cyl(x, y, ZG0 - 1.1, ZG1 + 0.1, M2_5, 24); m -= cyl(x, y, ZG0 - 1.0 + sous_tete, ZG1 + 0.1, TETE_M25, 24)
+        m -= cyl(x, y, ZG0 - 1.1, ZG1 + 0.1, D_VIS_A, 24); m -= cyl(x, y, ZG0 - 1.0 + sous_tete, ZG1 + 0.1, TETE_VIS_A, 32)
     m -= cyl(A_C[0], A_C[1], ZG0 - 1.1, ZG0 + 2.0, 7.0)                             # tête de la vis centrale du palonnier
     m -= cyl(A_C[0], A_C[1], ZG1 - INSERT_P, ZG1 + 0.1, INSERT_D, 32)               # insert de l'axe du dessus
     return m
@@ -268,7 +270,7 @@ if __name__ == '__main__':
               'mâchoires (×2)': 2 * MACH[1].volume() * dens, 'roulements, vis, inserts (estimé)': 15}
     r['masses_g'] = {k: round(v) for k, v in masses.items()}; r['masse_totale_g'] = round(sum(masses.values()))
     r['milieu_des_machoires'] = 'au même endroit que la V4 (117 mm dans le repère de la pince) : géométrie du bras inchangée'
-    r['visserie'] = ['4 × M2,5 × 8 : engrenage A sur le palonnier du servo de la pince (n° 14)',
+    r['visserie'] = ['4 × M3 × 8 : engrenage A sur le palonnier du servo de la pince (n° 14) ; trous du palonnier filetés M3 (07/12/2026)',
                      '1 × M3 × 10 : axe de A (tête sur la bague intérieure du roulement de la plaque, vissée dans l\'insert de A)',
                      '1 × M3 × 20 + 1 rondelle M3 : axe de B (de la plaque du haut jusqu\'à l\'insert du poteau de B)',
                      '2 × M3 × 10 : plaque du haut sur les poteaux des anciens bras libres',
@@ -277,7 +279,12 @@ if __name__ == '__main__':
                      '4 × M2,5 de 5,3 mm (vis fournies avec les servos) : base sur le palonnier du servo de rotation (n° 15), comme la V4 ; PAS de × 8 ici',
                      'inserts M3 (5,7 × Ø 4,6) : 1 dans A, 2 par mâchoire, + ceux de la base (poteaux, bride)',
                      '3 roulements 623 : 1 dans la plaque du haut (A), 2 dans l\'engrenage B']
-    exp = {'pince_v5_engrenage_a': ENG_A.rotate((180, 0, 0)).translate((0, 0, ZG1)),
+    rc = CERCLE_TROUS / 2
+    r['engrenage_A_parois_mm'] = {'logement de tête → insert du centre': round(rc - TETE_VIS_A / 2 - INSERT_D / 2, 2),
+                                  'logement de tête → pied des dents': round(RP - 1.25 * MOD - rc - TETE_VIS_A / 2, 2),
+                                  'entre deux logements voisins': round(rc * math.sqrt(2) - TETE_VIS_A, 2)}
+    assert min(r['engrenage_A_parois_mm'].values()) >= 1.0, r['engrenage_A_parois_mm']
+    exp = {'pince_v5_engrenage_a_m3': ENG_A.rotate((180, 0, 0)).translate((0, 0, ZG1)),
            'pince_v5_engrenage_b': ENG_B.translate((0, 0, -ZG0)),
            'pince_v5_plaque_haut': HAUT.rotate((180, 0, 0)).translate((0, 0, ZH1)),
            'pince_v5_machoire': MACH[1].rotate((-90, 0, 0)),          # couchée sur le dos, creux vers le haut

@@ -92,15 +92,15 @@ def e4(fig):
     PM.dessiner(a2, pcs, vue=(35, -60), cadre=CADRE, marge=0.7)
     PM.guide(a2, wp((*B_C, V.ZG0 + 25)), wp(POT_B)); PM.etiquette(a2, wp(POT_B), 'rondelle M3\nsur le poteau', (-90, -50))
 
-@etape('L\'engrenage A sur le palonnier', ['l\'engrenage A (avec son insert)', '4 vis M2,5 × 8 (coffret)'],
+@etape('L\'engrenage A sur le palonnier', ['l\'engrenage A (avec son insert) : fichier pince_v5_engrenage_a_m3', '4 vis M3 × 8'],
        ['Le patin rond de A (le côté sans insert) se pose sur le palonnier du servo de la pince, dents engrenées avec B.',
         'Les deux doigts doivent être SYMÉTRIQUES (même angle des deux côtés). Sinon : soulève A et décale-le d\'une dent.',
-        'Visse les 4 M2,5 × 8 au fond des 4 puits, à tour de rôle.'],
+        'Visse les 4 M3 × 8 au fond des 4 puits, à tour de rôle (les trous du palonnier sont filetés en M3).'],
        'B n\'est pas encore tenu en haut : ne force pas sur son doigt avant la plaque du dessus.', [(C['A'], 'engrenage A')])
 def e5(fig):
     ax, = PM.panneaux(fig, 1); dz = 22
     pcs = [(PALONNIER_ROT, GS)] + w([(V.BASE_V3, GRIS), (SERVO, GS), (V.BRIDE, GRIS), (V.ENG_B, GRIS), (T(V.ENG_A, dz), C['A'])])
-    pcs += [(W(vis_haut(x, y, V.ZG0 - 1 + 5.5 + dz + 12, 8, 2.5)), NOIR) for x, y in VA]
+    pcs += [(W(vis_haut(x, y, V.ZG0 - 1 + 5.5 + dz + 12, 8, 3.0)), NOIR) for x, y in VA]
     PM.dessiner(ax, pcs, vue=(35, -60), cadre=CADRE, marge=0.62)
     for x, y in VA: PM.guide(ax, wp((x, y, V.ZG1 + dz + 10)), wp((x, y, V.ZG0)))
 
@@ -151,7 +151,7 @@ def page_pieces(pdf):
                                           ('Plaque du dessus', V.HAUT, C['haut'], (35, -60)), ('Mâchoire (× 2)', V.MACH[1], C['mach'], (25, -60)),
                                           ('Entretoise (petit tube Ø 5 × 2,5)', V.ENTR, NOIR, (30, -60)), ('Base du poignet (déjà prévue pour la V4)', V.BASE_V3, C['base'], (30, -60))]):
         ax = fig.add_subplot(2, 3, k + 1, projection='3d'); PM.dessiner(ax, [(m, c)], vue=vue, marge=0.72); ax.set_title(nom, fontsize=13, weight='bold', color=c)
-    fig.text(0.03, 0.03, 'Visserie : 4 × M2,5 × 8 (engrenage A) + 4 × M2,5 de 5,3 mm (base, vis des servos) · 5 × M3 × 10 · 1 × M3 × 20 + 1 rondelle M3 · 4 × M3 × 16 · inserts M3 longs · 3 roulements 623 · '
+    fig.text(0.03, 0.03, 'Visserie : 4 × M3 × 8 (engrenage A) + 4 × M2,5 de 5,3 mm (base, vis des servos) · 5 × M3 × 10 · 1 × M3 × 20 + 1 rondelle M3 · 4 × M3 × 16 · inserts M3 longs · 3 roulements 623 · '
              'servo STS3215 n° 14 · bride de la V4.\nDans les étapes : EN COULEUR = ce que tu poses maintenant · GRIS = déjà monté · pointillés rouges = où ça va.', fontsize=12)
     fig.subplots_adjust(left=0.01, right=0.99, top=0.92, bottom=0.1, hspace=0.15, wspace=0.02)
     fig.savefig(V.OUT / 'plan_montage_v5_00.png', dpi=90); pdf.savefig(fig); plt.close(fig)

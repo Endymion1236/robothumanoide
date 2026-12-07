@@ -907,3 +907,12 @@ Même jour, demande de Nicolas « casse les arêtes » : chanfreins à 45° de 0
 base du doigt**, pas sur le banc (derrière la base l'élastique frôlerait le haut de la poulie, à 25 mm) : nœud autour d'un bout de
 filament de 15 mm posé en travers de la bouche du canal du haut ; ≈ 93 mm d'élastique jusqu'au bout du doigt, ≈ 19 mm d'allongement
 (≈ 20 %) ; pré-tension 3 à 5 mm, doigt droit.
+**07/12/2026, Nicolas : « les pas de vis des servos, c'est du 3 »** (en montant la pince V5 : les M2,5 × 8 ne prennent pas dans le
+palonnier du STS3215 n° 14). Engrenage A de la V5 redessiné pour **4 × M3 × 8** (trous 3,4, logements de tête Ø 6,4, 2,5 mm dans le
+palonnier comme avant) : **`pince_v5_engrenage_a_m3.stl`**, l'ancien `pince_v5_engrenage_a.stl` retiré ; plan V5 refait, copie dans `PLANS/`.
+CONTRADICTION à lever avec Nicolas : jusqu'ici tout le dépôt parle de « vis M2,5 de 5,3 mm fournies avec les servos » et de trous de
+passage de 2,9 (moyeu du socle, `poignet_base_pince`). Si les trous du palonnier sont filetés M3, alors (1) les vis fournies sont sans
+doute des M3 (à mesurer : diamètre du filet), (2) le socle du bras 2, vissé avec des M2,5 du coffret Okeno, ne tient presque pas :
+à vérifier en priorité (cause possible aussi des desserrages du moyeu du bras 1), (3) tous les trous de passage « M2,5 » (2,9) des
+pièces vissées sur un palonnier sont à passer à 3,4 au prochain redessin. Question posée : diamètre des vis fournies, et quelles vis
+tiennent le socle du bras 2.
