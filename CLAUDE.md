@@ -891,3 +891,9 @@ apprentissage à UNE butée (côté plié ; départ = doigt droit, fil juste ten
 Élastique de Nicolas (07/12/2026) : il en a **deux grosseurs, 1,5 mm et 1 mm** (rond supposé, pas confirmé). Canal du haut des phalanges
 dessiné à Ø 1,6 (il sort plus petit à l'impression en PETG) → **essayer d'abord le 1 mm** ; le 1,5 ne passera sans doute pas sans
 repercer. Toujours à mesurer : passage réel dans le canal, raideur (10 cm + poids connu → longueur).
+**07/12/2026, premier essai de l'élastique de 1 mm (Nicolas)** : le doigt se redresse quand on tire l'élastique, mais **la dernière phalange
+ne se redresse pas** même élastique tendu à fond, et **l'élastique s'effiloche** (trop tendu). Lecture : frottement cumulé dans le canal du
+haut (Ø 1,6 dessiné, plus étroit imprimé) et sur les arêtes des bouches et du puits → la tension diminue vers le bout, la dernière
+articulation en reçoit le moins. Idée de Nicolas retenue : vérifier les frottements et passer au 1,5 mm. Conseillé : repercer le canal
+du haut à 2 mm à la main, casser les arêtes, essai fil du bas décroché, 1,5 mm moins tendu. Plan B si ça ne suffit pas : phalanges
+redessinées avec un élastique par articulation sur le dos (ergots), sans canal. Ligne D13 du suivi.
