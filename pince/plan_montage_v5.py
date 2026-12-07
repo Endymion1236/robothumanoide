@@ -36,7 +36,7 @@ def etape(titre, il_faut, faire, attention=None, leg=()):
 def w(pieces): return [(W(m), c) for m, c in pieces]
 def wp(p): return (p[0] + P.DEC, p[1], p[2] + DZ)                    # un point du repère de la pince → poignet
 
-@etape('Les inserts', ['la base du poignet (poignet_base_pince)', 'l\'engrenage A (4 trous autour du centre)', 'les 2 mâchoires', 'inserts M3 longs (5,7 × Ø 4,6) : 10 en tout', 'le fer à souder avec sa panne à inserts'],
+@etape('Les inserts', ['la base du poignet (poignet_base_pince_m3)', 'l\'engrenage A (4 trous autour du centre)', 'les 2 mâchoires', 'inserts M3 longs (5,7 × Ø 4,6) : 10 en tout', 'le fer à souder avec sa panne à inserts'],
        ['Base : un insert en tête des 3 grands poteaux ronds (les 2 du fond et celui de l\'engrenage B) et des 2 piliers de la bride.',
         'Engrenage A : un insert au centre de la face PLATE (celle sans patin rond).',
         'Mâchoires : 2 inserts dans le dessus de chacune (la petite face plate, en haut quand le creux regarde vers l\'objet).',
@@ -53,17 +53,17 @@ def e1(fig):
     PM.dessiner(a3, [(V.MACH[1], C['mach'])] + [(insert(x, y, V.ZG0 + 12), LAITON) for x, y in VM[1]], vue=(25, -60), marge=0.8)
     for x, y in VM[1]: PM.guide(a3, (x, y, V.ZG0 + 6), (x, y, V.ZG0))
 
-@etape('La base sur le servo de rotation (n° 15)', ['la base', '4 vis M2,5 de 5,3 mm (vis des servos)', 'le servo de rotation du poignet, monté et étalonné'],
+@etape('La base sur le servo de rotation (n° 15)', ['la base', '4 vis M3 de 5,3 mm (celles fournies avec les servos)', 'le servo de rotation du poignet, monté et étalonné'],
        ['Mets le servo de rotation à son milieu (tester_poignet_bras2, commande m), puis coupe le 12 V.',
         'Pose le col rond de la base sur le palonnier, le logement du servo de la pince vers le HAUT quand le poignet est droit.',
-        'Tourne-la jusqu\'à voir les 4 trous du palonnier au fond des 4 puits.', 'Visse les 4 M2,5 de 5,3 mm par l\'avant, à tour de rôle, sans forcer.'],
-       'Pas de M2,5 × 8 ici : elles entreraient trop loin dans le palonnier. À faire AVANT de mettre le servo de la pince : une fois posé, il cache ces 4 vis.', [(C['base'], 'base')])
+        'Tourne-la jusqu\'à voir les 4 trous du palonnier au fond des 4 puits.', 'Visse les 4 vis M3 de 5,3 mm par l\'avant, à tour de rôle, sans forcer.'],
+       'Pas de vis plus longues ici : elles entreraient trop loin dans le palonnier. À faire AVANT de mettre le servo de la pince : une fois posé, il cache ces 4 vis.', [(C['base'], 'base')])
 def e2(fig):
     ax, = PM.panneaux(fig, 1); dx = 25
     pcs = [(PALONNIER_ROT, GS), (P.BASE.translate((dx, 0, 0)), C['base'])] + [(vis_x(y, z, P.X_PAL + P.SOUS_TETE + dx + 12, 5.3), NOIR) for y, z in P.TROUS]
     PM.dessiner(ax, pcs, vue=(25, -50), cadre=(P.X_PAL - 30, 175, -60, 60, -45, 50), marge=0.62)
     for y, z in P.TROUS: PM.guide(ax, (P.X_PAL + dx + 4, y, z), (P.X_PAL, y, z))
-    PM.etiquette(ax, (P.X_PAL - 5, 0, 12), 'palonnier du\nservo de rotation', (-60, 70)); PM.etiquette(ax, (P.X_PAL + dx + 20, 6, 6), '4 × M2,5 de 5,3 mm', (80, 80))
+    PM.etiquette(ax, (P.X_PAL - 5, 0, 12), 'palonnier du\nservo de rotation', (-60, 70)); PM.etiquette(ax, (P.X_PAL + dx + 20, 6, 6), '4 × M3 de 5,3 mm', (80, 80))
 
 @etape('Le servo de la pince (n° 14) et la bride', ['le servo STS3215 n° 14 (numéroté seul, mis au milieu)', 'un câble de servo', 'la bride', '2 vis M3 × 10'],
        ['Branche le câble AVANT de poser le servo.', 'Palonnier en haut, à l\'avant : descends le servo tout droit dans son logement, le câble sort par une fente du côté.',
@@ -151,7 +151,7 @@ def page_pieces(pdf):
                                           ('Plaque du dessus', V.HAUT, C['haut'], (35, -60)), ('Mâchoire (× 2)', V.MACH[1], C['mach'], (25, -60)),
                                           ('Entretoise (petit tube Ø 5 × 2,5)', V.ENTR, NOIR, (30, -60)), ('Base du poignet (déjà prévue pour la V4)', V.BASE_V3, C['base'], (30, -60))]):
         ax = fig.add_subplot(2, 3, k + 1, projection='3d'); PM.dessiner(ax, [(m, c)], vue=vue, marge=0.72); ax.set_title(nom, fontsize=13, weight='bold', color=c)
-    fig.text(0.03, 0.03, 'Visserie : 4 × M3 × 8 (engrenage A) + 4 × M2,5 de 5,3 mm (base, vis des servos) · 5 × M3 × 10 · 1 × M3 × 20 + 1 rondelle M3 · 4 × M3 × 16 · inserts M3 longs · 3 roulements 623 · '
+    fig.text(0.03, 0.03, 'Visserie : 4 × M3 × 8 (engrenage A) + 4 × M3 de 5,3 mm (base, vis fournies avec les servos) · 5 × M3 × 10 · 1 × M3 × 20 + 1 rondelle M3 · 4 × M3 × 16 · inserts M3 longs · 3 roulements 623 · '
              'servo STS3215 n° 14 · bride de la V4.\nDans les étapes : EN COULEUR = ce que tu poses maintenant · GRIS = déjà monté · pointillés rouges = où ça va.', fontsize=12)
     fig.subplots_adjust(left=0.01, right=0.99, top=0.92, bottom=0.1, hspace=0.15, wspace=0.02)
     fig.savefig(V.OUT / 'plan_montage_v5_00.png', dpi=90); pdf.savefig(fig); plt.close(fig)

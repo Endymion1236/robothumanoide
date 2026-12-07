@@ -11,7 +11,7 @@ elle-même de −90° à +90°. Le bras s'allonge de **48,7 mm** et s'alourdit d
 |---|---|---|
 | `poignet_support.stl` (39 g) | s'enfile sur le bout de l'avant-bras à la place de la pince ; le servo y glisse par le haut | telle quelle, sans support |
 | `poignet_barre.stl` (6 g) | ferme le haut du support ; sa languette cale le haut du servo par derrière | retournée, languette en l'air |
-| `poignet_base_pince.stl` (71 g) | remplace la base de la pince : plus de manchon, un moyeu rond vissé sur le palonnier | à plat sur sa plaque |
+| `poignet_base_pince_m3.stl` (71 g ; trous de 3,4 pour les vis M3 fournies, 07/12/2026 — l'ancienne `poignet_base_pince.stl` avait des trous de 2,9) | remplace la base de la pince : plus de manchon, un moyeu rond vissé sur le palonnier | à plat sur sa plaque |
 
 Tout le reste de la pince V4 est gardé (bride, servo, 2 plaques, 2 mâchoires).
 
@@ -24,7 +24,7 @@ descendrait plus entre les rails. Ses câbles se branchent avant de le glisser :
 
 - 2 vis M3 × 30 : celles qui tenaient la pince sur l'avant-bras ;
 - 2 vis M3 × 10 et 2 inserts M3 (Ø 4,7 × 3,8) pour la barre ;
-- les 4 vis M2,5 du servo n° 5 (5,3 mm sous tête) : elles prennent 2,5 mm dans le palonnier.
+- les 4 vis fournies avec le servo n° 5 : **des M3** (confirmé le 07/12/2026), 5,3 mm sous tête : elles prennent 2,5 mm dans le palonnier.
 
 ## Ce que le calcul a vérifié (`generer_poignet.py`)
 

@@ -87,7 +87,7 @@ def barre():
     return m
 
 # ---------------- Base de la pince pour le poignet ----------------
-VIS_PAL, SOUS_TETE = 5.3, 2.8            # vis M2,5 du servo (mesurées) ; plastique sous la tête → 2,5 mm de prise dans le palonnier
+VIS_PAL, SOUS_TETE = 5.3, 2.8            # vis fournies avec le servo : M3 de 5,3 sous tête (M3 confirmé par Nicolas le 07/12/2026) ; plastique sous la tête → 2,5 mm de prise dans le palonnier
 X_BASE = X_LEVRE1 + 1.5                  # la base de la pince commence 1,5 mm devant les lèvres (44,5)
 DEC = X_BASE - (G.PIV_LIBRE[0] - 6.5)    # du repère de la pince au repère du poignet : X + DEC, Z − ZC
 X_FOND_PINCE = G.X0S - JEU + DEC         # fond du logement du servo de la pince, où débouchent les 4 puits
@@ -102,7 +102,7 @@ def base_pince():
     # Pilier de la bride de ce côté élargi vers l'extérieur, car le passage du tournevis le traverse.
     b += vers_poignet(box(G.BRIDE_X0 + 1, G.SY0 - JEU - 3 - 12, G.Z_BASE, G.BRIDE_X0 + 9, G.SY0 - JEU - 3 - 7.9, G.BRIDE_Z))
     for y, z in TROUS:
-        b -= cyl_x(X_PAL - 0.1, X_FOND_PINCE + 0.1, y, z, M2_5, 24)
+        b -= cyl_x(X_PAL - 0.1, X_FOND_PINCE + 0.1, y, z, M3, 24)                # vis fournies = M3 (Nicolas, 07/12/2026) : passage 3,4 (2,9 avant)
         b -= cyl_x(X_PAL + SOUS_TETE, X_FOND_PINCE + 120, y, z, 5.4, 24)      # puits de la tête, prolongé en passage de tournevis jusqu'à l'avant
     b -= cyl_x(X_PAL - 0.1, X_PAL + 3.0, 0, 0, 7.0)                                                  # vis centrale du palonnier
     return b
@@ -144,7 +144,7 @@ if __name__ == '__main__':
     r['visserie'] = ['2 vis M3 × 30 (celles de la pince, sur l\'avant-bras)', '4 vis M3 × 6 (blocage du manchon, avant-trous de 2,5 à percer dans le bout de la fourche)', '2 vis M3 × 10 + 2 inserts M3 (barre)', '4 vis M2,5 du servo (palonnier)']
     # export, pièces posées pour l'impression
     for nom, m in (('poignet_support', SUPPORT.translate((0, 0, -Z_FOND))), ('poignet_barre', BARRE.rotate((180, 0, 0)).translate((0, 0, Z_MURS + 4))),
-                   ('poignet_base_pince', BASE.translate((0, 0, G.ZC - G.Z_BASE)))):
+                   ('poignet_base_pince_m3', BASE.translate((0, 0, G.ZC - G.Z_BASE)))):
         assert len(m.decompose()) == 1, f'{nom} : pièce en plusieurs morceaux'
         mesh(m).export(OUT / f'{nom}.stl'); r.setdefault('stl', []).append(f'{nom}.stl')
     json.dump(r, open(OUT / 'verification_poignet.json', 'w'), ensure_ascii=False, indent=1)

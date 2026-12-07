@@ -916,3 +916,9 @@ doute des M3 (à mesurer : diamètre du filet), (2) le socle du bras 2, vissé a
 à vérifier en priorité (cause possible aussi des desserrages du moyeu du bras 1), (3) tous les trous de passage « M2,5 » (2,9) des
 pièces vissées sur un palonnier sont à passer à 3,4 au prochain redessin. Question posée : diamètre des vis fournies, et quelles vis
 tiennent le socle du bras 2.
+**Confirmé par Nicolas (07/12/2026) : les vis FOURNIES avec les servos STS3215 sont des M3 (5,3 mm sous tête), pas des M2,5** ; les trous
+des palonniers sont filetés M3. Partout où le dépôt dit « vis M2,5 de 5,3 mm (fournies) », lire **M3 de 5,3 mm**. Les M2,5 du coffret
+Okeno ne prennent PAS dans un palonnier. Socle du bras 2 : « pour l'instant bien tenu » (Nicolas) ; vis réellement utilisées non dites.
+Fait le même jour : `poignet_base_pince_m3.stl` (trous de passage 3,4 au lieu de 2,9 ; l'ancien fichier retiré), plan V5 et `PLANS/`
+mis à jour. Reste à faire au prochain redessin : moyeu du plateau du socle (trous 2,9 → 3,4 ou haricots, déjà demandé le 03/12),
+textes des anciens plans (`plan_montage_poignet`, socle) qui parlent de M2,5.

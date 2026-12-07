@@ -29,11 +29,11 @@ du bras ne change pas, seule la mâchoire fixe disparaît (`--machoire-fixe 0` p
 | `pince_v5_plaque_haut.stl` (≈ 21 g) | 1 | telle quelle | non |
 | `pince_v5_machoire.stl` (≈ 17 g) | **2** (les deux sont identiques, l'une retournée) | couchée sur le dos, creux vers le haut | non |
 | `pince_v5_entretoise.stl` (petit tube Ø 5 × 2,5) | 1 (en faire 2, c'est petit) | debout | non |
-| `poignet_base_pince.stl`, `pince_bride.stl` | 1 chacun | comme pour la V4 | voir leur fiche |
+| `poignet_base_pince_m3.stl` (trous de 3,4 pour les vis M3 fournies ; l'ancienne `poignet_base_pince.stl` avait des trous de 2,9), `pince_bride.stl` | 1 chacun | comme pour la V4 | voir leur fiche |
 
 On reconnaît A à ses 4 trous de vis autour du centre ; B a un grand trou au centre (deux roulements).
 
-**Visserie** : 4 × **M3 × 8** (A sur le palonnier : ses trous sont filetés en M3, constaté par Nicolas le 07/12/2026) ; 4 × M2,5 de **5,3 mm** (vis des servos, PAS de × 8) pour la base sur le servo de rotation ; 1 × M3 × 10 (axe de A) ; 1 × M3 × 20 + 1 rondelle M3 (axe de B) ; 2 × M3 × 10
+**Visserie** : 4 × **M3 × 8** (A sur le palonnier : ses trous sont filetés en M3, constaté par Nicolas le 07/12/2026) ; 4 × **M3 de 5,3 mm** (vis fournies avec les servos, PAS plus longues) pour la base sur le servo de rotation ; 1 × M3 × 10 (axe de A) ; 1 × M3 × 20 + 1 rondelle M3 (axe de B) ; 2 × M3 × 10
 (plaque sur les poteaux) ; 4 × M3 × 16 (mâchoires) ; bride comme la V4 ; inserts M3 longs : 1 dans A, 2 par mâchoire ;
 **3 roulements 623**.
 
