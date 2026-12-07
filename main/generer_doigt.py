@@ -90,6 +90,30 @@ def canaux(m, x0, x1, bas_depuis=None):
 
 X_GORGE = -math.sqrt(R_GORGE ** 2 - Z_FIL ** 2)          # où le canal du haut sort sur la gorge de la languette (−2,17)
 X_FENTE = -math.sqrt((R_L + 0.6) ** 2 - Z_FIL ** 2)      # où il débouche dans la fente de la fourche, par rapport à l'axe (−4,29)
+CHANFREIN = 0.6                           # arêtes cassées à 45° le long du chemin de l'élastique
+def chanfreins_languette(m, corps0):
+    """Arêtes vives sur le chemin de l'élastique, cassées à 45° (07/12/2026, demande de Nicolas : l'élastique s'effilochait) :
+    bords du dessus de la gouttière, et bords de la gorge du dos là où ils rencontrent l'arrondi de la languette."""
+    gh, c = L_GORGE_HAUT / 2, CHANFREIN
+    for s in (1, -1):                                                            # gouttière : bords du dessus (z = R_L)
+        tri = [(s * gh - s * 0.01, R_L - c), (s * gh - s * 0.01, R_L + 0.1), (s * (gh + c + 0.1), R_L + 0.1)]
+        if s < 0: tri = tri[::-1]
+        m -= _prisme_x(tri, X_GORGE - 0.5, corps0)
+    # gorge : anneau en V autour de l'axe, au ras de l'arrondi de la languette, limité au dos derrière l'axe
+    prof = [(R_L - c, -gh + 0.01), (R_L + 0.2, -gh + 0.01), (R_L + 0.2, -gh - c - 0.2)]
+    anneau = None
+    for sgn in (1, -1):
+        p = [(x, sgn * y) for x, y in prof]
+        if sgn < 0: p = p[::-1]
+        a = mf.Manifold.revolve(mf.CrossSection.hull_points(p), 96).rotate((-90, 0, 0))
+        anneau = a if anneau is None else anneau + a
+    return m - (anneau ^ box(-R_L - 2, -3, -Z_DEGAGE, -1.9, 3, R + 1))
+
+def _prisme_x(tri_yz, x0, x1):
+    """Prisme de section triangulaire (points (y, z)) le long de X, de x0 à x1."""
+    pts = [(x, y, z) for x in (x0, x1) for (y, z) in tri_yz]
+    return mf.Manifold.hull_points(pts)
+
 def gouttiere(m, corps0):
     """Sur la languette (dessus abaissé à R_L = 5), le canal de 2,6 ne laisserait que 0,1 mm de plastique au-dessus : on l'ouvre en
     gouttière jusqu'au corps de la phalange, et sa bouche dans le corps est évasée."""
@@ -105,7 +129,7 @@ def bouches(m, x_entree=None, x_fourche=None):
 def phalange(L, dernier=False):
     corps0, corps1 = R + 1.0, (L - R * 0.6 if dernier else L - R - 3)
     m = languette() + box(corps0, -LARGEUR / 2, -R, corps1, LARGEUR / 2, R)
-    m = gouttiere(m, corps0)
+    m = chanfreins_languette(gouttiere(m, corps0), corps0)
     if dernier:
         m += cyl_y(L - R * 0.6, 0, -LARGEUR / 2, LARGEUR / 2, 2 * R, 64) ^ box(corps1, -LARGEUR / 2, -R, L + R, LARGEUR / 2, R)   # bout arrondi
         m = canaux(m, -R - 1, L - 9.0, bas_depuis=A_BAS + 1)

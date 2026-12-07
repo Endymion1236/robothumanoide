@@ -24,7 +24,14 @@ redressait pas et l'élastique s'effilochait. Ce qui change : canal du haut de *
 gouttière** sur le dessus de la languette, gorge du dos de la languette élargie à 2,6, **toutes les bouches du canal du haut évasées en
 cône** (plus d'arête vive), puits du bout de 3,4 mm avec son bord adouci au dos. On reconnaît les nouvelles pièces au trou du HAUT
 nettement plus gros que celui du bas, et à la gouttière ouverte sur la languette. Charnières, longueurs et butées inchangées (vérifié :
-butées −2° / 90°, doigt plié à 85° sans contact) ; parois d'au moins 1,05 mm autour du canal agrandi.
+butées −3° / 90°, doigt plié à 85° sans contact) ; parois d'au moins 1,05 mm autour du canal agrandi. **Arêtes cassées à 45° (0,6 mm)**
+le long du chemin de l'élastique : bords de la gouttière et bords de la gorge du dos (`chanfreins_languette`).
+
+**Où accrocher l'élastique (07/12/2026)** : PAS sur le banc. Derrière la base, l'élastique passerait au ras du haut de la poulie
+(même hauteur, à 25 mm seulement). On l'arrête à l'ARRIÈRE DE LA BASE, à la sortie du canal du haut (bouche évasée) : nœud autour d'un
+bout de filament de 1,75 mm d'environ 15 mm posé en travers du trou. Longueur d'élastique entre ce bout de filament et le nœud du bout
+du doigt : ≈ 32 (base) + 61 (phalanges) ≈ 93 mm ; il s'allonge d'environ 19 mm quand le doigt plie (≈ 20 %, ce qu'il faut).
+Réglage : doigt droit, élastique tiré de 3 à 5 mm seulement avant de faire le nœud.
 
 Doigt de 73 mm, 14 × 14 mm de section, 23 g. Les phalanges s'impriment couchées sur le flanc (trous des axes à la verticale). Il FAUT un support sous la languette, qui est à 4,5 mm au-dessus du plateau (« supports sur le plateau uniquement » suffit) ; la fente entre les deux oreilles (5,5 mm) s'imprime en pont : vérifier après impression que la languette voisine y glisse librement.
 

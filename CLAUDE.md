@@ -902,3 +902,8 @@ redessinées avec un élastique par articulation sur le dos (ergots), sans canal
 inchangé à 1,6), ouvert en gouttière sur le dessus de la languette (sinon 0,1 mm de peau), gorge de la languette 2,6, bouches évasées
 en cône (`evase`), puits du bout Ø 3,4 au bord adouci. Charnières et butées inchangées (calcul). Reconnaissable : trou du haut bien plus
 gros que celui du bas. `plan_montage_phalanges.pdf` parle encore de deux fils : à refaire si Nicolas le demande.
+Même jour, demande de Nicolas « casse les arêtes » : chanfreins à 45° de 0,6 mm sur les bords de la gouttière et de la gorge du dos
+(`chanfreins_languette`, mêmes fichiers `*_elastique15.stl`, butée tendu −3° au lieu de −2°). **Accroche de l'élastique : à l'ARRIÈRE de la
+base du doigt**, pas sur le banc (derrière la base l'élastique frôlerait le haut de la poulie, à 25 mm) : nœud autour d'un bout de
+filament de 15 mm posé en travers de la bouche du canal du haut ; ≈ 93 mm d'élastique jusqu'au bout du doigt, ≈ 19 mm d'allongement
+(≈ 20 %) ; pré-tension 3 à 5 mm, doigt droit.
