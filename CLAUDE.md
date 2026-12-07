@@ -888,3 +888,6 @@ demander avant tout dessin de l'ancrage). `main/tester_doigt.py` adapté (servo 
 (position 70) + 30° aller-retour pour montrer le sens qui enroule (≈ 220° d'un seul côté : depuis `m` il n'en reste que 150°), **`e`** =
 apprentissage à UNE butée (côté plié ; départ = doigt droit, fil juste tendu ; côté mou écarté à 30° sur réponse de Nicolas), réglage
 `elastique: true` dans `doigts.json`. Ligne D12 du suivi.
+Élastique de Nicolas (07/12/2026) : il en a **deux grosseurs, 1,5 mm et 1 mm** (rond supposé, pas confirmé). Canal du haut des phalanges
+dessiné à Ø 1,6 (il sort plus petit à l'impression en PETG) → **essayer d'abord le 1 mm** ; le 1,5 ne passera sans doute pas sans
+repercer. Toujours à mesurer : passage réel dans le canal, raideur (10 cm + poids connu → longueur).
