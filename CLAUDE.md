@@ -922,3 +922,10 @@ Okeno ne prennent PAS dans un palonnier. Socle du bras 2 : « pour l'instant bie
 Fait le même jour : `poignet_base_pince_m3.stl` (trous de passage 3,4 au lieu de 2,9 ; l'ancien fichier retiré), plan V5 et `PLANS/`
 mis à jour. Reste à faire au prochain redessin : moyeu du plateau du socle (trous 2,9 → 3,4 ou haricots, déjà demandé le 03/12),
 textes des anciens plans (`plan_montage_poignet`, socle) qui parlent de M2,5.
+**07/12/2026 au soir : poignet et pince V5 du bras 2 MONTÉS** (Nicolas : « j'ai tout monté, il reste à tester la rotation et la pince »).
+En route, deux soucis dont l'issue n'a pas été dite : le servo de rotation « ne rentrait plus » dans `poignet_support` (version à
+lèvres basses, 0,2 mm de jeu entre rails et lèvres : trop serré en PETG, à passer à 0,5 au prochain redessin, avec un nouveau nom
+de fichier) ; une vis de l'engrenage A « tournait dans le vide » (M2,5 restée en place, ou filet M3 du palonnier arraché : à demander).
+**Essai de la pince V5 : `bras\tester_pince_bras2.bat`** (`bras/test_pince_v5.py`, servo n° 14, simulé seulement) : butées 1866–2230,
+étalonnage à 68 mm au creux, sens gardé dans `sens_pince_v5_14.json`. `tester_pince.bat` (butées 1663–2433) ne convient PAS à la V5.
+Les autres programmes (`controle_bras`, tri, morpion) ne connaissent toujours que la pince du bras 1.

@@ -49,7 +49,9 @@ fermée (les bouts des mâchoires se touchent), 110 mm ouverte ; 0,33 mm entre l
 pièces mobiles et tout le reste ; objets ronds de 28, 36, 53, 70 et 90 mm tenus par les deux mâchoires seulement ; rotation du
 poignet de −90° à +90° sans contact ; largeur 82 mm fermée, 136 ouverte ; **≈ 250 g** avec le servo et la base (V4 ≈ 220).
 Non vérifié : rigidité, frottement réel, le doigt de B tenu par 2 roulements seulement (à essayer en serrant un gobelet).
-Pour le programme : butées du servo n° 14 à régler sur ces 33°, étalonnage de l'ouverture à refaire (`tester_pince`, commande e).
+**Essai au moteur : `bras\tester_pince_bras2.bat`** (`bras/test_pince_v5.py`, 07/12/2026, servo simulé seulement) : mêmes commandes que
+`tester_pince`, mais butées 1866–2230 (16° de chaque côté) et étalonnage à **68 mm** au creux des mâchoires. NE PAS lancer
+`tester_pince.bat` sur la V5 : ses butées (68° de course) feraient forcer la pince en bout de course.
 
 
 ## Petite pince à engrenages « échecs », bras 2 (05/12/2026) — PROTOTYPE, rien d'imprimé
