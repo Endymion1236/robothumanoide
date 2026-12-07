@@ -13,3 +13,9 @@ bras/largeur_pince.json
 bras/mes_reglages.bat
 bras/mes_reglages.txt
 bras/sens_pince_v5_*.json
+bras/*_bras2.json
+bras/mes_reglages_bras2.txt
+bras/sens_*_1[0-9].json
+bras/poignet_etalonne_1[0-9].json
+camera/table_bras2.json
+camera/fond_table_bras2.png

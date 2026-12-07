@@ -940,3 +940,15 @@ tournée comptée à 70 mm sous son axe. Lanceurs : `piloter_bras2.bat` (à lanc
 `sens_coude_13.json`), `controle_bras2.bat` (la fenêtre), `protocole_bras2.bat` (le diagnostic des mouvements, rapport dans
 `rapports/`), `verifier_butees_bras2.bat`. Le tri et le morpion ne sont PAS adaptés (visée, `DECALAGE_BRAS`, mâchoire fixe).
 Toujours vrai : un seul bras sous tension à la fois, aucun programme n'empêche les deux bras de se toucher.
+**07/12/2026, 23 h 12 : `verifier_butees_bras2.bat` sur le vrai bras 2 : les 6 servos répondent, 6 « BON »** (butées : socle 1024–3072,
+épaule 1024–2389 → son sens est inversé par rapport au bras 1, coude 908–3188, pince V5 1866–2230, rotation et flexion 1024–3072).
+Premier essai réel de la traduction des numéros (`bras2.py`). Nicolas a trouvé mes consignes de `piloter_bras2` « pas claires » :
+pour lui, expliquer chaque question que le programme pose, et donner les commandes dans un tableau « tu tapes / ce qui bouge ».
+**Décision de Nicolas (07/12/2026) : le bras 2 prend la place du bras 1 devant le plateau actuel** (on déplace le plateau ou les
+marqueurs devant lui ; une caméra, un plateau). **Tri, morpion et visée étendus au bras 2 dans `bras2.py`** (simulation seulement) :
+fichiers à part (`correction_point_bras2.json`, `largeur_pince_bras2.json`, `mes_reglages_bras2.txt`, `bacs_bras2.json`,
+`camera/table_bras2.json`, `camera/fond_table_bras2.png`), plan du bras à −61,5 mm (par le dessin, jamais mesuré), pince symétrique
+(MACHOIRE_FIXE et DECALE à 0 par défaut), ouverture bornée à 105 mm. Lanceurs, dans l'ordre : `regler_table_bras2.bat`,
+`etalonner_largeur_bras2.bat`, `viser_camera_bras2.bat`, `morpion_bras2.bat` (touche A pour la visée), `trier_bras2.bat`.
+Par le calcul (visée vide, bras complet) : les 9 cases du morpion restent à portée, plateau sur la table (épaule à 199 mm) comme
+rehaussé de 20 mm. Les réglages du bras 1 (AVANCE 30, LEVER 15…) ne sont PAS repris : la V5 repart de zéro, un réglage à la fois.
