@@ -538,7 +538,7 @@ class Trieur(Poste):
         if not nouvelles:
             if arret: self.dire(f'Arrêt : {arret}. Rien d\'appris cette fois ; remets le pion debout, seul, puis A.')
             return
-        C.FICHIER.with_name('correction_point_avant.json').write_text(__import__('json').dumps(self.corrections, indent=1), encoding='utf-8')
+        C.FICHIER.with_name(C.FICHIER.stem + '_avant.json').write_text(__import__('json').dumps(self.corrections, indent=1), encoding='utf-8')
         complet = not arret and not points and len(nouvelles) >= 8 and not getattr(self, 'visee_reprise', False)
         gardes = [] if complet else [a for a in self.corrections if all(math.hypot(a['X'] - n['X'], a['Y'] - n['Y']) > 60 for n in nouvelles)]
         self.corrections = nouvelles + gardes; C.enregistrer(self.corrections)

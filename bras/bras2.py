@@ -10,6 +10,10 @@ Ce qui change en plus pour le bras 2 :
   - fichiers d'étalonnage du bras 2 (sens_epaule_12, sens_flexion_16, poignet_etalonne_15, sens_pince_v5_14, sens_coude_13) ;
   - axe de l'épaule à 199 mm de la table (socle vissé sur la planche de 20 mm) ; pince tournée : 70 mm sous son axe.
 Lancer : piloter_bras2.bat (une première fois : il apprend le sens du coude), controle_bras2.bat, protocole_bras2.bat.
+Avec la caméra (le bras 2 a pris la place du bras 1 devant le plateau, choix de Nicolas du 07/12/2026) : regler_table_bras2.bat
+(position des 4 marqueurs par rapport au socle du bras 2), etalonner_largeur_bras2.bat, viser_camera_bras2.bat, trier_bras2.bat,
+morpion_bras2.bat. Le bras 2 a SES fichiers (visée, bacs, largeur de pince, réglages, marqueurs, photo du fond) : rien du bras 1
+n'est écrasé. Plan du bras à −61,5 mm de l'axe du socle (épaule STS3095, par le dessin), pince symétrique (MACHOIRE_FIXE = 0).
 UN SEUL BRAS SOUS TENSION À LA FOIS : rien n'empêche encore les deux bras de se toucher.
 PROTOTYPE : essayé sur des servos simulés seulement."""
 import sys
@@ -49,8 +53,36 @@ def installer():
     V.installer(4, reel=4 + DECALAGE)
     return B
 
+DECALAGE_PLAN = -61.5              # mm : plan du bras par rapport à l'axe du socle (épaule STS3095 : −61,5 par le dessin, jamais mesuré)
+OUVERTURE_MAX = 105.0              # mm : la V5 s'ouvre à ≈ 109 mm (la V4 : 133)
+SUFFIXE = '_bras2'
+
+def installer_reglages():
+    """Fichiers et réglages du bras 2 qui ne demandent pas la caméra : visée apprise, largeur lue par la pince, réglages de Nicolas."""
+    import correction as C, largeur_pince as LP, reglages as RG, geometrie as G
+    ici = Path(__file__)
+    C.FICHIER = ici.with_name(f'correction_point{SUFFIXE}.json'); LP.FICHIER = ici.with_name(f'largeur_pince{SUFFIXE}.json')
+    RG.FICHIER = ici.with_name(f'mes_reglages{SUFFIXE}.txt'); RG.ANCIEN = ici.with_name('mes_reglages_bras2_ancien.inexistant')
+    G.DECALAGE_BRAS = DECALAGE_PLAN
+    neufs = {'MACHOIRE_FIXE': (0.0, ['BRAS 2, pince V5 à engrenages : les deux mâchoires bougent, la pince est symétrique. Laisse 0.']),
+             'DECALE': (0.0, ['Après avoir lâché un pion, la pince s\'écarte de ce nombre de mm vers la droite avant de remonter.',
+                              'BRAS 2 : 0 au départ (la pince s\'ouvre des deux côtés). Le pion accroche d\'un côté en remontant -> essaie 5 ou -5.'])}
+    RG.REGLAGES[:] = [(nom, opt, *neufs[nom]) if nom in neufs else (nom, opt, defaut, aide) for nom, opt, defaut, aide in RG.REGLAGES]
+
+def installer_camera():
+    """Fichiers du bras 2 pour les programmes à caméra (il faut OpenCV) : marqueurs de la table, photo du fond, bacs."""
+    camera = Path(__file__).resolve().parent.parent / 'camera'
+    if str(camera) not in sys.path: sys.path.insert(0, str(camera))
+    import table as T
+    T.FICHIER = camera / f'table{SUFFIXE}.json'
+    import trier as TR
+    TR.FICHIER_BACS = Path(__file__).with_name(f'bacs{SUFFIXE}.json'); TR.FICHIER_FOND = camera / f'fond_table{SUFFIXE}.png'
+    TR.MACHOIRE_FIXE, TR.DECALE_LACHER, TR.OUVERTURE_MAX = 0.0, 0.0, OUVERTURE_MAX
+    return T, TR
+
 AIDE = {'tester_epaule': 'tester_epaule_bras2', 'tester_coude': 'tester_coude_bras2', 'tester_pince': 'tester_pince_bras2', 'tester_socle': 'tester_socle_bras2',
-        'tester_flexion': 'tester_flexion_bras2', 'tester_poignet': 'tester_poignet_bras2', 'piloter_bras': 'piloter_bras2', 'controle_bras': 'controle_bras2'}
+        'tester_flexion': 'tester_flexion_bras2', 'tester_poignet': 'tester_poignet_bras2', 'piloter_bras': 'piloter_bras2', 'controle_bras': 'controle_bras2',
+        'camera\\regler_table': 'bras\\regler_table_bras2', 'etalonner_largeur': 'etalonner_largeur_bras2', 'trier': 'trier_bras2', 'viser_camera': 'viser_camera_bras2'}
 def pour_bras2(texte):
     """Dans un message d'erreur écrit pour le bras 1, remplace le nom des lanceurs par ceux du bras 2."""
     for a, b in AIDE.items(): texte = texte.replace(a + '.bat', b + '.bat')
@@ -58,14 +90,28 @@ def pour_bras2(texte):
 
 def main():
     quoi = sys.argv[1] if len(sys.argv) > 1 else ''
-    if quoi not in ('piloter', 'controle', 'protocole', 'butees'):
-        sys.exit('Usage : bras2.py piloter | controle | protocole | butees   (voir les lanceurs *_bras2.bat)')
+    CAMERA = ('table', 'viser', 'trier', 'morpion')
+    if quoi not in ('piloter', 'controle', 'protocole', 'butees', 'largeur') + CAMERA:
+        sys.exit('Usage : bras2.py piloter | controle | protocole | butees | largeur | table | viser | trier | morpion   (voir les lanceurs *_bras2.bat)')
     del sys.argv[1]
-    B = installer()
+    B = installer(); installer_reglages()
+    if quoi in CAMERA:
+        T, TR = installer_camera()
+        print(f'Fichiers du bras 2 : {T.FICHIER.name} (marqueurs), correction_point{SUFFIXE}.json (visée), mes_reglages{SUFFIXE}.txt, bacs{SUFFIXE}.json.')
+        if quoi != 'table' and not T.charger(): sys.exit('Les marqueurs ne sont pas encore repérés par rapport au socle du BRAS 2 : lance d\'abord regler_table_bras2.bat')
     print(f'=== BRAS 2 === servos {1 + DECALAGE} à {6 + DECALAGE} (affichés 1 à 6 : ajouter {DECALAGE}) · épaule plafonnée à {FORCE_EPAULE} % · pince V5 · épaule à {HAUTEUR:.0f} mm de la table')
     print('Le bras 1 doit être HORS TENSION : rien n\'empêche encore les deux bras de se toucher.\n')
     try:
         if quoi == 'piloter': B.main()
+        elif quoi == 'largeur':
+            import etalonner_largeur; return etalonner_largeur.main()
+        elif quoi == 'table':
+            import runpy; runpy.run_path(str(T.FICHIER.with_name('regler_table.py')), run_name='__main__'); return 0
+        elif quoi == 'viser':
+            import viser_camera; return viser_camera.main()
+        elif quoi == 'trier': return TR.main()
+        elif quoi == 'morpion':
+            import jouer_morpion; return jouer_morpion.main()
         elif quoi == 'butees':
             import verifier_butees; verifier_butees.main()
         elif quoi == 'protocole':
