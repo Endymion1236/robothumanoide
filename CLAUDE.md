@@ -994,3 +994,10 @@ seuil 80 % → arrêt à +137° (course apprise tendu 68, plié 526, 134° pour 
 la butée du doigt : courses fausses, ne pas s'en servir. Dit à Nicolas : ne pas rester à 80 % (le servo chauffe), ne plus régler
 l'ancien doigt, attendre la base à serre-élastique et la phalange 1 à tranchée. Ligne D15 du suivi.
 Précisé par Nicolas : à l'arrêt à 80 %, **les trois phalanges étaient pliées un peu** → aucune articulation bloquée, le fil du bas tire bien sur les trois ; il manque seulement de la force face à l'élastique.
+**08/12/2026, 14 h 58, bras 2, lectures SANS moteur (Nicolas)** : haut du bras tenu à l'horizontale → épaule n° 12 à **2004 (−4°)** ;
+levé à ≈ 45° → **1609 (−39°)**. Donc zéro juste, et la position DIMINUE quand le bras monte : cohérent avec ses butées 1024–2389
+(`E.butees(haut)` avec `haut = −1`, que `piloter_bras` contrôle au démarrage). **L'épaule est bien étalonnée : elle n'est plus suspecte**
+pour l'incident du 07/12 (le « −82° » de la veille était bien un bras presque levé). Suspect restant : le sens du COUDE appris par
+`piloter_bras2` (`sens_coude_13.json`) ; avant-bras pendant, le coude lisait 874 (−103°) → la position baisse quand l'avant-bras
+descend, le fichier devrait donc contenir `{"haut": 1}`. Demandé à Nicolas : contenu de ce fichier. S'il dit −1 : le supprimer et
+refaire l'apprentissage. Toujours rien au moteur avant. À noter : `verifier_butees.bat` (bras 1) affiche « inconnu » pour 11 à 16, sans gravité.
