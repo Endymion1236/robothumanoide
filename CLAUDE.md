@@ -993,3 +993,4 @@ Ligne D14 du suivi.
 seuil 80 % → arrêt à +137° (course apprise tendu 68, plié 526, 134° pour 221 prévus). L'élastique arrête le servo (en 5,1 V) avant
 la butée du doigt : courses fausses, ne pas s'en servir. Dit à Nicolas : ne pas rester à 80 % (le servo chauffe), ne plus régler
 l'ancien doigt, attendre la base à serre-élastique et la phalange 1 à tranchée. Ligne D15 du suivi.
+Précisé par Nicolas : à l'arrêt à 80 %, **les trois phalanges étaient pliées un peu** → aucune articulation bloquée, le fil du bas tire bien sur les trois ; il manque seulement de la force face à l'élastique.
