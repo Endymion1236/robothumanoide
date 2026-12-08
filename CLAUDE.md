@@ -1039,3 +1039,8 @@ le +, un pour le −, un fil par carte jusqu'à son bornier DC+ / DC−, 1 mm² 
 polarité repérée au multimètre, 12 V contrôlé sur chaque bornier AVANT d'y brancher un servo ; 10 A suffit tant qu'un seul bras
 bouge à la fois ; un fusible par branche serait un plus (valeurs à choisir). Rien de câblé. Demandé : modèle de ses Wago, section
 du fil qu'il a.
+Même échange, question « et pour la tête ? » : répondu, rien de câblé ni de décidé → le COU (2 STS3215) est une carte 12 V comme
+les bras ; l'INTÉRIEUR de la tête (anneaux de LED, micro-servos MF90, ESP32) est en 5 V, derrière un convertisseur 12 V → 5 V pris
+sur le 12 V commun, jamais en direct ; webcam en USB sur le PC. Piste : réutiliser le GRELUMA 5 V 3 A quand l'UBEC 6 V aura pris
+la main (3 A : juste, luminosité des LED à limiter dans le programme ; courants des MF90 jamais lus sur leur fiche). Point à ne pas
+oublier au câblage : masse commune entre l'ESP32 et le 5 V des LED / servos.
