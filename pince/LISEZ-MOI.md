@@ -27,7 +27,7 @@ du bras ne change pas, seule la mâchoire fixe disparaît (`--machoire-fixe 0` p
 | **`pince_v5_engrenage_a_m3.stl`** (≈ 26 g) — vis M3 (07/12/2026) ; l'ancien `pince_v5_engrenage_a.stl` (trous M2,5) est retiré | 1 | telle quelle (dessus de l'engrenage sur le plateau) | non |
 | `pince_v5_engrenage_b.stl` (≈ 26 g) | 1 | telle quelle | non |
 | `pince_v5_plaque_haut.stl` (≈ 21 g) | 1 | telle quelle | non |
-| `pince_v5_machoire.stl` (≈ 17 g) | **2** (les deux sont identiques, l'une retournée) | couchée sur le dos, creux vers le haut | non |
+| **`pince_v5_machoire_inserts.stl`** (≈ 26 g) — corrigée le 08/12/2026 : l'ancienne `pince_v5_machoire.stl` était dessinée à l'envers et n'avait PAS ses trous d'insert ; on la reconnaît à ses 2 trous Ø 4 sur un petit côté et à son dos plat | **2** (les deux sont identiques, l'une retournée) | couchée sur le dos (face plate sur le plateau), creux vers le haut | non |
 | `pince_v5_entretoise.stl` (petit tube Ø 5 × 2,5) | 1 (en faire 2, c'est petit) | debout | non |
 | `poignet_base_pince_m3.stl` (trous de 3,4 pour les vis M3 fournies ; l'ancienne `poignet_base_pince.stl` avait des trous de 2,9), `pince_bride.stl` | 1 chacun | comme pour la V4 | voir leur fiche |
 

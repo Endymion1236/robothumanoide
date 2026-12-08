@@ -71,18 +71,40 @@ LARG_DOIGT = 12.0
 def _yi(s): return s * W0 / 2      # face de serrage au creux de l'arc, à φ = 0
 
 def profil_machoire(s, z0, z1):
+    """Le « dessus couvert » du DOIGT, au-dessus de la mâchoire, tel qu'il est imprimé (07/12/2026) : face plate vers l'objet
+    (à W0/2 − 4,7), creux dans le dos. Jusqu'au 08/12/2026 la mâchoire prenait cette forme par erreur (cylindre du mauvais côté :
+    + s au lieu de − s) ; elle prend maintenant profil_serrage. Conséquence connue, voulue ou non au dessin du 06/12 : la barre du
+    doigt et ce dessus avancent de 5 à 6 mm au-delà du creux des mâchoires → la V5 serre ce qui passe SOUS les doigts (54 mm de
+    mâchoire) ; un objet plus haut, pris par le côté, touche les doigts avant les tapis (contrôle 4 bis)."""
     yi = _yi(s); y_bout = yi - s * PAD_FLECHE
     y0, y1 = (y_bout, yi + PAD_EP) if s > 0 else (yi - PAD_EP, y_bout)
     return box(XM0, y0, z0, XM0 + PAD_LONG, y1, z1) - cyl(XM_MIL, yi + s * PAD_R, z0 - 1, z1 + 1, 2 * PAD_R, 192)
 
+DOS_MACHOIRE = PAD_EP + 2.0        # dos de la mâchoire au ras du dos de la barre du doigt (les trous déjà imprimés des doigts y tombent)
+def profil_serrage(s, z0, z1):
+    """La mâchoire vue de dessus, comme la V3 / V4 : creusée en arc de rayon 45 CÔTÉ OBJET (creux à W0/2, bouts 4,7 mm plus
+    près de l'objet), dos plat."""
+    yi = _yi(s); y_bout = yi - s * PAD_FLECHE; y_dos = yi + s * DOS_MACHOIRE
+    y0, y1 = (y_bout, y_dos) if s > 0 else (y_dos, y_bout)
+    return box(XM0, y0, z0, XM0 + PAD_LONG, y1, z1) - cyl(XM_MIL, yi - s * PAD_R, z0 - 1, z1 + 1, 2 * PAD_R, 192)
+
 def vis_machoire(s):
+    """Les 2 vis d'une mâchoire. NE PAS DÉPLACER : ce sont les trous des doigts tels qu'ils sont imprimés (06/12/2026)."""
     creux = PAD_R - math.sqrt(PAD_R ** 2 - VIS_U ** 2)
     return [(XM_MIL + u, _yi(s) + s * (PAD_EP + creux) / 2) for u in (-VIS_U, VIS_U)]
 
+PAROI_INSERT = 1.8                 # mm de plastique au moins autour d'un insert
 def machoire(s):
-    """Mâchoire vissée SOUS le doigt par 2 M3 × 16 (inserts dans son dessus). S'imprime couchée sur le dos."""
-    m = profil_machoire(s, PAD_BAS, ZG0)
-    for x, y in vis_machoire(s): m -= cyl(x, y, ZG0 - INSERT_P, ZG0 + 0.1, INSERT_D, 24)
+    """Mâchoire vissée SOUS le doigt par 2 M3 × 16 (inserts dans son dessus). S'imprime couchée sur le dos.
+    Corrigée le 08/12/2026 (Nicolas : « pas de trou dans les mâchoires V5 ») : la première était dessinée à l'envers (creux dans
+    le dos) et ses deux trous d'insert tombaient dans le vide. Fichier : pince_v5_machoire_inserts.stl."""
+    plein = profil_serrage(s, PAD_BAS, ZG0); m = plein
+    for x, y in vis_machoire(s):
+        trou = cyl(x, y, ZG0 - INSERT_P, ZG0 + 0.1, INSERT_D, 48)
+        assert abs((plein ^ trou).volume() - math.pi * (INSERT_D / 2) ** 2 * INSERT_P) < 2.0, 'un trou d\'insert de la mâchoire sort de la matière'
+        assert ((plein ^ cyl(x, y, ZG0 - INSERT_P, ZG0, INSERT_D + 2 * PAROI_INSERT, 48)).volume()
+                > 0.995 * math.pi * (INSERT_D / 2 + PAROI_INSERT) ** 2 * INSERT_P), f'moins de {PAROI_INSERT} mm de paroi autour d\'un insert de la mâchoire'
+        m -= trou
     return m
 
 def doigt(s):
@@ -95,7 +117,7 @@ def doigt(s):
     # barre du doigt : du moyeu jusqu'au-dessus de la mâchoire (enveloppe convexe du moyeu et du dessus de la mâchoire)
     pts += [(XM0, yi), (XM0 + PAD_LONG, yi), (XM0 + PAD_LONG, ydos + s * 2.0), (XM0, ydos + s * 2.0)]
     m = mf.Manifold.extrude(mf.CrossSection.hull_points(pts), EP).translate((0, 0, ZG0))
-    m += profil_machoire(s, ZG0, ZG1)                      # dessus de la mâchoire couvert
+    m += profil_machoire(s, ZG0, ZG1)                      # dessus de la mâchoire couvert (forme d'origine : les doigts sont imprimés)
     for x, y in vis_machoire(s): m -= cyl(x, y, ZG0 - 0.1, ZG1 + 0.1, M3, 24)
     return m
 
@@ -251,6 +273,15 @@ if __name__ == '__main__':
                           'entre pince ouverte de 8° de plus, décalé de 5 mm': ('oui' if entre > 0 else 'NON')}
         assert corps[0] > 2 and g_doigt > 1.0, f'objet de {d} mm : touche autre chose que les mâchoires'
     r['objets_cylindriques_au_milieu_des_machoires'] = obj
+    # 4 bis) objet HAUT (il dépasse le dessus des mâchoires, là où passent les doigts) : le « dessus couvert » des doigts imprimés
+    # a sa face plate vers l'objet (erreur du 06/12) ; il arrive avant le creux des mâchoires pour les gros diamètres.
+    hauts = {}
+    for d in (28, 36, 53, 70, 90):
+        o = objet(d, h1=ZG1 + 5)
+        phi_m = next(p for p in np.arange(PHI_F, PHI_O + 0.01, 0.25) if all(gap(o, tourner_z(MACH[k], *c, k * p), 0.5) >= 0 for k, c in ((1, A_C), (-1, B_C))))
+        mord = sum((o ^ tourner_z(e, *c, k * phi_m)).volume() for e, k, c in ((ENG_A, 1, A_C), (ENG_B, -1, B_C)))   # mm3 de doigt DANS l'objet quand les mâchoires le touchent
+        hauts[f'{d} mm'] = 'serré par les mâchoires' if mord < 2.0 else f'touche d\'abord le dessus des doigts ({mord:.0f} mm3 dans l\'objet)'
+    r['objets_plus_hauts_que_les_machoires'] = hauts
     # 5) rotation du poignet : rien ne touche le support de −90° à +90°
     fixe_p = P.SUPPORT + P.BARRE + P.SERVO + box(-60, -P.FOURCHE_EP / 2, -P.FOURCHE_L / 2, 0, P.FOURCHE_EP / 2, P.FOURCHE_L / 2)
     pire_rot = 0.0
@@ -287,7 +318,7 @@ if __name__ == '__main__':
     exp = {'pince_v5_engrenage_a_m3': ENG_A.rotate((180, 0, 0)).translate((0, 0, ZG1)),
            'pince_v5_engrenage_b': ENG_B.translate((0, 0, -ZG0)),
            'pince_v5_plaque_haut': HAUT.rotate((180, 0, 0)).translate((0, 0, ZH1)),
-           'pince_v5_machoire': MACH[1].rotate((-90, 0, 0)),          # couchée sur le dos, creux vers le haut
+           'pince_v5_machoire_inserts': MACH[1].rotate((-90, 0, 0)),  # couchée sur le dos, creux vers le haut (corrigée le 08/12/2026)
            'pince_v5_entretoise': ENTR.translate((0, 0, -ENTRETOISE[0]))}
     for nom, m in exp.items():
         bb = m.bounding_box(); m = m.translate((-bb[0], -bb[1], -bb[2]))

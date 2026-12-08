@@ -952,3 +952,25 @@ fichiers à part (`correction_point_bras2.json`, `largeur_pince_bras2.json`, `me
 `etalonner_largeur_bras2.bat`, `viser_camera_bras2.bat`, `morpion_bras2.bat` (touche A pour la visée), `trier_bras2.bat`.
 Par le calcul (visée vide, bras complet) : les 9 cases du morpion restent à portée, plateau sur la table (épaule à 199 mm) comme
 rehaussé de 20 mm. Les réglages du bras 1 (AVANCE 30, LEVER 15…) ne sont PAS repris : la V5 repart de zéro, un réglage à la fois.
+**07/12/2026, 23 h 28, INCIDENT sur le bras 2 (Nicolas) : « l'épaule descendait jusqu'à la table, la pince forçait sur la table »**, à son
+premier essai de pilotage (programme et commande tapée : pas encore dits). Cause NON établie. Suspects : zéro ou sens de l'épaule
+n° 12 (j'avais affirmé sans vérifier que « −82° » au contrôle des butées voulait dire bras levé), sens du coude appris à l'envers,
+force de l'épaule plafonnée à 40 %. Demandé pour le 08/12, SANS moteur : `verifier_butees_bras2.bat` haut du bras tenu à
+l'horizontale puis levé à 45° (ligne de l'épaule), ce qu'il avait tapé, le texte de la fenêtre. Ne rien faire bouger au moteur
+sur le bras 2 (pilotage, visée, morpion) avant d'avoir ces lectures ; si l'épaule est fausse : `tester_epaule_bras2.bat`, commande `e`.
+Le même soir : Nicolas a imprimé des pièces en PC Blend (lesquelles : pas dit ; odeur forte) et **revient au PETG**.
+**Doigt, précision de Nicolas (07/12/2026 au soir) : la phalange qui ne se redresse pas est celle COLLÉE AU SOCLE** (j'avais compris
+celle du bout : la lecture « frottement cumulé dans le canal » de D13 tient donc mal). Même symptôme avec l'élastique noué à
+l'entrée du socle. Hypothèse : l'élastique de 1 mm est trop faible pour le poids du doigt entier à cette articulation, ou elle
+frotte. Tests demandés, rien redessiné : doigt SANS élastique, banc penché (la phalange du socle bascule-t-elle librement ?),
+puis banc couché sur le côté avec l'élastique. SCS0009 (fiches des revendeurs, lues le 07/12) : 2,3 kg·cm au blocage, 0,7 nominal
+à 6 V → ≈ 1,4 kg de traction en continu sur le fil (poulie Ø 9,5) ; un ressort de rappel de 300-400 g doigt plié resterait possible.
+**08/12/2026, Nicolas : « pas de trou dans les mâchoires V5 ».** Erreur de dessin du 06/12 confirmée sur le fichier : la mâchoire
+était dessinée À L'ENVERS (cylindre du mauvais côté : face plate vers l'objet, creux dans le dos) et ses 2 trous d'insert
+tombaient dans le vide (3 mm³ retirés au lieu de 163) ; aucun contrôle ne regardait les trous. Corrigé : **`pince_v5_machoire_inserts.stl`**
+(l'ancien `pince_v5_machoire.stl` retiré) : creux côté objet comme la V3 / V4, dos plat 2 mm plus loin (12,7 mm d'épaisseur aux
+bouts, ≈ 26 g), 2 trous Ø 4 × 6,5 AUX MÊMES ENDROITS que les trous des doigts déjà imprimés, contrôle des trous et de leur paroi
+(1,8 mm) ajouté. Engrenages + doigts, course (−18 / +15°), butées et `test_pince_v5.py` inchangés ; l'écart « au creux » du
+programme devient juste. Limite vue par le calcul, à dire et à faire confirmer : la barre des doigts avance de 5-6 mm au-delà du
+creux → la V5 ne serre que ce qui passe SOUS les doigts (mâchoires de 54 mm de haut) ; un gobelet plus haut pris par le côté
+touche les doigts avant les tapis. Y remédier = redessiner et réimprimer les deux engrenages : pas fait, à décider avec lui.
