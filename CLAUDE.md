@@ -27,6 +27,9 @@ Objets à saisir (pour la pince V4) : gobelet de **70 mm en haut, 53 mm en bas**
   un bras qui porte du poids est RETENU, jamais lâché, par les sécurités.
 - Les clés d'API et les données personnelles (visages, souvenirs) restent sur le PC de Nicolas, jamais dans le dépôt.
 - Un commit par sujet, en français : le problème tel que Nicolas l'a vu, puis ce qui change.
+- **Mettre SYSTÉMATIQUEMENT le travail sur GitHub, sans redemander** (consigne de Nicolas du 08/12/2026 : « oui, mets
+  systématiquement sur GitHub ») : une branche par sujet, demande de fusion, fusion en « squash » dans `main`, puis lui dire que
+  c'est en ligne et de mettre son dossier à jour.
 
 Dit par Nicolas le 20/11/2026 : il a **9 câbles de servo de 90 cm** (confirmé ; les câbles fournis avec les servos font 152 mm)
 et un tournevis fin. Ses mâchoires de pince V3 sont **d'un seul bloc** avec leur plaque (pas la version à inserts).
