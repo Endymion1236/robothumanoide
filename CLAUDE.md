@@ -1058,3 +1058,8 @@ Autre capture (17 h 41) : **Creative Pebble V3** (paire 2.0, Bluetooth 5.0, USB-
 123 × 120 × 118 mm et ≈ 360 g par enceinte (≈ 720 g la paire), son ET alimentation par un seul câble USB-C (reconnue par le PC
 sans pilote), entrée jack en plus. Dit à Nicolas : encore plus grosses que les Amazon Basics, donc buste ou planche seulement ;
 avantage : un seul câble et un traitement des voix. Rien d'acheté.
+17 h 43, « tu peux m'en trouver » : cherché des petites enceintes USB (fiches lues le 08/12/2026, PAS des mesures, prix non
+relevés). Proposé pour la TÊTE : **mini haut-parleur stéréo USB 2 × 2 W (Odseven / SparkFun, vendu par RobotShop, Kiwi
+Electronics, Opencircuit) : 84 × 43 × 32 mm, ≈ 74 g, son et courant par le seul câble USB (1,17 m), sans prise jack**.
+Pour le buste : mini barre de son USB (DEEPOW, Amazon, cotes non trouvées) ou les Pebble V3. Rien d'acheté ; à mesurer à
+réception avant tout logement ; câble de 1,17 m : prévoir une rallonge USB jusqu'au PC.
