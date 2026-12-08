@@ -1050,3 +1050,7 @@ tête, micro = les 2 micros de la webcam UGREEN pour commencer ; (B) enceinte Bl
 (C) ampli + haut-parleur sur l'ESP32 (ou DFPlayer pour des sons enregistrés) : soudure en plus, utile seulement si la tête doit
 parler sans PC. Pour le club-house bruyant, plus tard : micro-enceinte de conférence USB (annulation d'écho). À faire avant tout
 logement : mesurer l'enceinte choisie. Aucun modèle précis donné.
+Suite (captures Amazon de Nicolas, 17 h 39, rien d'acheté) : il regarde les **enceintes Amazon Basics stéréo 2.0** (paire, entrée
+jack 3,5 mm, alimentation USB ; annonce : 6,6 × 10 × 7,3 cm chacune, 649 g, cotes d'annonce et pas des mesures) et demande si
+c'est gros. Répondu : oui pour la TÊTE (le cou est calculé pour ≈ 500 g de tête en tout), acceptable posées dans le buste ou sur
+la planche, où le cou ne les porte pas ; le son passe par la prise casque du PC (ce n'est pas une enceinte USB audio).
