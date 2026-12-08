@@ -1001,3 +1001,10 @@ pour l'incident du 07/12 (le « −82° » de la veille était bien un bras pres
 `piloter_bras2` (`sens_coude_13.json`) ; avant-bras pendant, le coude lisait 874 (−103°) → la position baisse quand l'avant-bras
 descend, le fichier devrait donc contenir `{"haut": 1}`. Demandé à Nicolas : contenu de ce fichier. S'il dit −1 : le supprimer et
 refaire l'apprentissage. Toujours rien au moteur avant. À noter : `verifier_butees.bat` (bras 1) affiche « inconnu » pour 11 à 16, sans gravité.
+**08/12/2026, 15 h 02, CAUSE de l'incident du bras 2 trouvée par la mesure** : `sens_coude_13.json` contenait `{"haut": -1}` alors que,
+sans moteur, haut du bras à plat et avant-bras relevé vers le plafond, le coude n° 13 lit **3002 (+84°)** (avant-bras pendant : 874) :
+la position AUGMENTE quand l'avant-bras remonte, le bon sens est **+1**. Sens appris à l'envers le 07/12 (consignes pas claires) :
+`piloter_bras` pliait le coude du mauvais côté et son contrôle de hauteur calculait avec un angle faux, d'où la pince sur la table.
+Remède donné : mettre `{"haut": 1}` dans le fichier, puis premier essai prudent (`i`, puis `c20` : l'avant-bras doit MONTER).
+À faire dans le programme, pas fait : rendre `apprendre_sens_coude` plus sûr (relire le sens par un petit mouvement contrôlé, ou
+refuser de piloter tant que l'angle affiché n'a pas été confirmé par Nicolas).
