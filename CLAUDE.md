@@ -1054,3 +1054,7 @@ Suite (captures Amazon de Nicolas, 17 h 39, rien d'acheté) : il regarde les **e
 jack 3,5 mm, alimentation USB ; annonce : 6,6 × 10 × 7,3 cm chacune, 649 g, cotes d'annonce et pas des mesures) et demande si
 c'est gros. Répondu : oui pour la TÊTE (le cou est calculé pour ≈ 500 g de tête en tout), acceptable posées dans le buste ou sur
 la planche, où le cou ne les porte pas ; le son passe par la prise casque du PC (ce n'est pas une enceinte USB audio).
+Autre capture (17 h 41) : **Creative Pebble V3** (paire 2.0, Bluetooth 5.0, USB-C). Fiches lues le 08/12/2026, PAS des mesures :
+123 × 120 × 118 mm et ≈ 360 g par enceinte (≈ 720 g la paire), son ET alimentation par un seul câble USB-C (reconnue par le PC
+sans pilote), entrée jack en plus. Dit à Nicolas : encore plus grosses que les Amazon Basics, donc buste ou planche seulement ;
+avantage : un seul câble et un traitement des voix. Rien d'acheté.
