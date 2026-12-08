@@ -1008,3 +1008,7 @@ la position AUGMENTE quand l'avant-bras remonte, le bon sens est **+1**. Sens ap
 Remède donné : mettre `{"haut": 1}` dans le fichier, puis premier essai prudent (`i`, puis `c20` : l'avant-bras doit MONTER).
 À faire dans le programme, pas fait : rendre `apprendre_sens_coude` plus sûr (relire le sens par un petit mouvement contrôlé, ou
 refuser de piloter tant que l'angle affiché n'a pas été confirmé par Nicolas).
+**08/12/2026, 15 h 06 : sens du coude du bras 2 corrigé à la main (`{"haut": 1}`), premier pilotage au moteur RÉUSSI** (Nicolas,
+`piloter_bras2`) : `c20` l'avant-bras monte, `c0` revient ; puis `e45`, `plat`, `e60`, `n30`, `repos`, `i` : « tout est bon » (pas de
+chiffres donnés). L'interdiction de bouger le bras 2 au moteur est levée. `poser` pas encore essayé. Suite : `controle_bras2.bat`,
+`protocole_bras2.bat` (rapport dans `rapports/`), puis table, largeur (avec les mâchoires à inserts), visée.
