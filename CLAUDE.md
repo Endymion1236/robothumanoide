@@ -1032,3 +1032,10 @@ Bus Servo Adapter (A) », comme ses deux premières). Rien branché. Répartitio
 le cou (les deux anciennes : bras 1 et main en 5-6 V). À vérifier à la réception : marquage de tension, cavalier jaune sur B
 (USB – SERVO), bornier DC+ / DC−, puis le port COM que Windows donne à chacune (étiqueter les cartes). Pas dit : sur quelle carte
 tournait le bras 2 jusqu'ici.
+**08/12/2026, 17 h 29, idée de Nicolas : alimenter les différentes cartes avec le seul bloc LEICKE 12 V 10 A** (« on n'a qu'un seul
+embout »). Répondu : oui pour les cartes 12 V (bras 1, bras 2, cou), branchées en ÉTOILE depuis le bloc (un Wago à leviers pour
+le +, un pour le −, un fil par carte jusqu'à son bornier DC+ / DC−, 1 mm² au moins) ; **jamais la carte de la main en direct**
+(elle reste derrière son convertisseur 5 V, plus tard l'UBEC 6 V). Rappels faits : fiche à couper bloc DÉBRANCHÉ du secteur,
+polarité repérée au multimètre, 12 V contrôlé sur chaque bornier AVANT d'y brancher un servo ; 10 A suffit tant qu'un seul bras
+bouge à la fois ; un fusible par branche serait un plus (valeurs à choisir). Rien de câblé. Demandé : modèle de ses Wago, section
+du fil qu'il a.
