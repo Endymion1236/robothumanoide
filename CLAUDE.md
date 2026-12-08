@@ -977,3 +977,15 @@ bouts, ≈ 26 g), 2 trous Ø 4 × 6,5 AUX MÊMES ENDROITS que les trous des doig
 programme devient juste. Limite vue par le calcul, à dire et à faire confirmer : la barre des doigts avance de 5-6 mm au-delà du
 creux → la V5 ne serre que ce qui passe SOUS les doigts (mâchoires de 54 mm de haut) ; un gobelet plus haut pris par le côté
 touche les doigts avant les tapis. Y remédier = redessiner et réimprimer les deux engrenages : pas fait, à décider avec lui.
+**08/12/2026, doigt, essais de Nicolas** : sans fil ni élastique, la phalange du socle tombe librement à 90° (ma lecture d'une photo,
+« elle tient à 45°, les axes courbes coincent », était FAUSSE : ne pas juger un angle sur une photo en perspective) ; **avec deux
+brins de 1 mm bien tendus, le doigt se tend** ; le nœud se relâche pendant qu'il le fait. Choix « C » de Nicolas, dessiné
+(`main/generer_doigt.py`, calcul seulement, jamais imprimé) : **`doigt_base_serre_elastique.stl`** (talon de 9 mm derrière la base,
+insert M3 long + vis M3 × 8 + rondelle qui pince l'élastique, rainure sur le dessus ; imprimée debout) et
+**`doigt_phalange_1_tranchee.stl`** (dos ouvert sur 6 mm). L'élastique passe PAR-DESSUS le pont de la base : 8,5 mm de levier à la
+première articulation doigt tendu (3,6 avant), 4,2 plié ; 10,3 mm d'allongement à cette articulation (23 en tout). Phalanges 2 et 3 :
+`*_elastique15` inchangées. Le talon ne touche rien sur le banc (2 mm des vis de la console, 16 mm de la poulie). Les anciens
+`doigt_base_elastique15.stl` et `doigt_phalange_1_elastique15.stl` sont retirés. Il garde la poulie à trous traversants (une seule
+gorge sert, pour le fil du bas). À surveiller à l'essai : la charge du servo (levier du fil du bas 3,1 à 4,7 mm contre 8,5 pour
+l'élastique au départ : commencer peu tendu), et la tranchée, imprimée en pont (à nettoyer à la lame si elle s'est refermée).
+Ligne D14 du suivi.
