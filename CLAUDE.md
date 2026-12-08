@@ -1019,3 +1019,11 @@ montant, 15 → 16 °C** (plafond à 40 % : large marge) ; coude : 31 % au plus 
 17 % au plus, revenu en face du repère (« oui ») ; flexion et rotation ≤ 16 % ; tension 12,1 V au plus bas (bloc utilisé : pas dit).
 La pince ouvre et ferme en 1,4-1,5 s. À refaire avec les mâchoires et un objet pour connaître les efforts en charge.
 Suite : plateau devant le bras 2, `regler_table_bras2`, `viser_camera_bras2`, puis largeur (mâchoires à inserts) et visée (touche A).
+Bloc du bras 2 pendant ce protocole : **le 5 A, « je pense »** (Nicolas, 08/12/2026 ; étiquette à faire confirmer). Le LEICKE 10 A
+n'est toujours pas câblé (fiche à couper, polarité à repérer au multimètre) : à faire avant les objets lourds.
+**Décision de Nicolas (08/12/2026) pour les DEUX bras : (B) les deux bras jouent ENSEMBLE contre lui au morpion, chacun sur sa
+moitié du plateau, et (C) d'autres tâches à deux (tri, passer un objet d'une pince à l'autre). PAS de partie bras contre bras.**
+D'abord le morpion au bras 2 SEUL (visée, pince V5 jamais essayée sur un objet). Rien de programmé pour deux bras : à écrire avant
+tout essai à deux → un seul bras en mouvement à la fois pour commencer, l'autre rangé au repos ; position de chaque socle par
+rapport à la table (une caméra, deux bras) ; partage des cases selon la portée ; zone interdite autour de l'autre bras. Préalable
+matériel : le bras 1 sur la planche (visée à refaire), une alimentation qui tient les deux bras.
