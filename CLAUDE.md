@@ -1027,3 +1027,8 @@ D'abord le morpion au bras 2 SEUL (visée, pince V5 jamais essayée sur un objet
 tout essai à deux → un seul bras en mouvement à la fois pour commencer, l'autre rangé au repos ; position de chaque socle par
 rapport à la table (une caméra, deux bras) ; partage des cases selon la portée ; zone interdite autour de l'autre bras. Préalable
 matériel : le bras 1 sur la planche (visée à refaire), une alimentation qui tient les deux bras.
+**08/12/2026, 17 h 04 : Nicolas a reçu 2 nouvelles cartes de servos** (modèle pas encore vu : demandé une photo ; attendu « Waveshare
+Bus Servo Adapter (A) », comme ses deux premières). Rien branché. Répartition proposée, à confirmer : une pour le bras 2, une pour
+le cou (les deux anciennes : bras 1 et main en 5-6 V). À vérifier à la réception : marquage de tension, cavalier jaune sur B
+(USB – SERVO), bornier DC+ / DC−, puis le port COM que Windows donne à chacune (étiqueter les cartes). Pas dit : sur quelle carte
+tournait le bras 2 jusqu'ici.
