@@ -989,3 +989,7 @@ première articulation doigt tendu (3,6 avant), 4,2 plié ; 10,3 mm d'allongemen
 gorge sert, pour le fil du bas). À surveiller à l'essai : la charge du servo (levier du fil du bas 3,1 à 4,7 mm contre 8,5 pour
 l'élastique au départ : commencer peu tendu), et la tranchée, imprimée en pont (à nettoyer à la lame si elle s'est refermée).
 Ligne D14 du suivi.
+**08/12/2026, 14 h 44, ANCIEN doigt avec deux brins de 1 mm très tendus, commande `e`** : seuil 50 % → arrêt à +84° (course 81°) ;
+seuil 80 % → arrêt à +137° (course apprise tendu 68, plié 526, 134° pour 221 prévus). L'élastique arrête le servo (en 5,1 V) avant
+la butée du doigt : courses fausses, ne pas s'en servir. Dit à Nicolas : ne pas rester à 80 % (le servo chauffe), ne plus régler
+l'ancien doigt, attendre la base à serre-élastique et la phalange 1 à tranchée. Ligne D15 du suivi.
