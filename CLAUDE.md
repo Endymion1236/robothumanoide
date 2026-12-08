@@ -1044,3 +1044,9 @@ les bras ; l'INTÉRIEUR de la tête (anneaux de LED, micro-servos MF90, ESP32) e
 sur le 12 V commun, jamais en direct ; webcam en USB sur le PC. Piste : réutiliser le GRELUMA 5 V 3 A quand l'UBEC 6 V aura pris
 la main (3 A : juste, luminosité des LED à limiter dans le programme ; courants des MF90 jamais lus sur leur fiche). Point à ne pas
 oublier au câblage : masse commune entre l'ESP32 et le 5 V des LED / servos.
+**08/12/2026, question de Nicolas : « pour le son, tu me conseilles quoi ? »** Conseillé, rien d'acheté ni de décidé : la voix de
+Câlin est fabriquée par le PC, donc (A, conseillé) une petite enceinte USB filaire branchée sur le PC et logée dans le buste ou la
+tête, micro = les 2 micros de la webcam UGREEN pour commencer ; (B) enceinte Bluetooth : déconseillée (retard, appairage, batterie) ;
+(C) ampli + haut-parleur sur l'ESP32 (ou DFPlayer pour des sons enregistrés) : soudure en plus, utile seulement si la tête doit
+parler sans PC. Pour le club-house bruyant, plus tard : micro-enceinte de conférence USB (annulation d'écho). À faire avant tout
+logement : mesurer l'enceinte choisie. Aucun modèle précis donné.
