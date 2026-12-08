@@ -1063,3 +1063,10 @@ relevés). Proposé pour la TÊTE : **mini haut-parleur stéréo USB 2 × 2 W (O
 Electronics, Opencircuit) : 84 × 43 × 32 mm, ≈ 74 g, son et courant par le seul câble USB (1,17 m), sans prise jack**.
 Pour le buste : mini barre de son USB (DEEPOW, Amazon, cotes non trouvées) ou les Pebble V3. Rien d'acheté ; à mesurer à
 réception avant tout logement ; câble de 1,17 m : prévoir une rallonge USB jusqu'au PC.
+17 h 45, « les Pebble, on les intègre comment discrètement ? » : conseillé dans le buste derrière le tissu, une de chaque côté du
+cou (140 mm libres entre les bases, 123 de large d'après la fiche : juste), aimants à quelques cm des servos (capteur magnétique),
+passage des bras à calculer avant de dessiner. 17 h 49, captures Amazon : **mini barre de son USB ADELGO** (pince pour écran,
+« plug and play ») ; annonce, PAS une mesure : **4 (profondeur) × 21 (largeur) × 5 (hauteur) cm, 280 g**. Répondu : bon compromis
+pour le BUSTE (une seule pièce, en travers du poitrail derrière le tissu), pas pour la tête (21 cm pour un crâne de 16, et plus de
+la moitié des 500 g prévus). À vérifier sur l'annonce avant d'acheter : le son passe-t-il par le câble USB seul (pas de jack),
+longueur du câble, pince démontable ou non. Rien d'acheté.
