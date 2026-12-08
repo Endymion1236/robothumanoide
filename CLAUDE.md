@@ -1012,3 +1012,10 @@ refuser de piloter tant que l'angle affiché n'a pas été confirmé par Nicolas
 `piloter_bras2`) : `c20` l'avant-bras monte, `c0` revient ; puis `e45`, `plat`, `e60`, `n30`, `repos`, `i` : « tout est bon » (pas de
 chiffres donnés). L'interdiction de bouger le bras 2 au moteur est levée. `poser` pas encore essayé. Suite : `controle_bras2.bat`,
 `protocole_bras2.bat` (rapport dans `rapports/`), puis table, largeur (avec les mâchoires à inserts), visée.
+**08/12/2026, 15 h 08-15 h 13 : PREMIER protocole d'essai complet sur le vrai bras 2 (`protocole_bras2.bat`) : « Tout est BON »**
+(rapport de Nicolas ; pince V5 SANS ses mâchoires, à vide). Chiffres : écarts ≤ 0,8° partout, répétabilité 0,0 à 0,2° (coude,
+épaule, socle, flexion, rotation) ; **épaule STS3095 : 6 % d'effort en tenue bras tendu à l'horizontale (30 s), 21 % au plus en
+montant, 15 → 16 °C** (plafond à 40 % : large marge) ; coude : 31 % au plus (retour de −90°), 5-6 % en tenue, 20-21 °C ; socle
+17 % au plus, revenu en face du repère (« oui ») ; flexion et rotation ≤ 16 % ; tension 12,1 V au plus bas (bloc utilisé : pas dit).
+La pince ouvre et ferme en 1,4-1,5 s. À refaire avec les mâchoires et un objet pour connaître les efforts en charge.
+Suite : plateau devant le bras 2, `regler_table_bras2`, `viser_camera_bras2`, puis largeur (mâchoires à inserts) et visée (touche A).
