@@ -32,6 +32,20 @@ L_GORGE_HAUT = 2.6                        # gorge du dos de la languette, où pa
 EVASE, EVASE_L = 1.6, 1.2                 # bouche évasée : diamètre + 1,6 mm à l'entrée, sur 1,2 mm de long
 D_PUITS = 3.4
 SUFFIXE = '_elastique15'
+# Version du 08/12/2026 (choix « C » de Nicolas). Essai réel : la phalange COLLÉE AU SOCLE ne se redressait pas avec un élastique de
+# 1 mm, elle se redresse avec deux brins bien tendus → c'est la force qui manque à cette articulation, qui porte tout le doigt ;
+# et le nœud se relâchait pendant qu'il le faisait. Deux ajouts, sur la BASE et la PHALANGE 1 seulement :
+#  1. un SERRE-ÉLASTIQUE à vis derrière la base : l'élastique passe sous une rondelle et une vis M3 (insert) ; on tire, on serre ;
+#  2. un PASSAGE HAUT à la première articulation : l'élastique court dans une rainure sur le DESSUS de la base, passe PAR-DESSUS
+#     le pont de butée, et plonge dans le canal de la phalange 1 par une tranchée ouverte sur son dos. Doigt tendu, il tire à
+#     ≈ 8 mm de l'axe au lieu de 3,6. Le canal du haut de la base reste là : le passage bas (sous le pont) est toujours possible.
+NOMS = {'doigt_base': 'doigt_base_serre_elastique', 'doigt_phalange_1': 'doigt_phalange_1_tranchee'}   # les autres gardent SUFFIXE
+BLOC_L, BLOC_Y1, Z_BLOC = 9.0, 10.0, 2.0  # talon derrière la base : 9 mm de long, élargi d'un côté jusqu'à y = +10, dessus à z = +2 (sous la sortie du canal du haut)
+X_VIS, Y_VIS = -L_BASE - BLOC_L / 2, 5.0  # vis M3 du serre-élastique : à côté du plan des fils (le fil du bas passe au milieu, dessous)
+INSERT_D, INSERT_P = 4.0, 7.5             # insert M3 de Nicolas (5,7 × Ø 4,6) ; trou de 7,5 : une M3 × 8 n'y touche pas le fond
+D_RONDELLE = 7.0                          # rondelle M3 (DIN 125), déjà utilisée sur la pince V3
+RAINURE_P = 1.0                           # rainure de guidage sur le dessus de la base
+X_TRANCHEE, L_TRANCHEE = 14.0, 3.2        # phalange 1 : tranchée ouverte sur le dos jusqu'à 14 mm de son axe, 3,2 de large (elle s'imprime en pont)
 PLI_MAX = 85.0                            # angle de pliage visé à chaque charnière
 
 def box(x0, y0, z0, x1, y1, z1): return mf.Manifold.cube((x1 - x0, y1 - y0, z1 - z0)).translate((x0, y0, z0))
@@ -126,10 +140,17 @@ def bouches(m, x_entree=None, x_fourche=None):
     if x_fourche is not None: m -= evase(x_fourche, -1, Z_FIL, D_HAUT)
     return m
 
-def phalange(L, dernier=False):
+def phalange(L, dernier=False, tranchee=False):
     corps0, corps1 = R + 1.0, (L - R * 0.6 if dernier else L - R - 3)
     m = languette() + box(corps0, -LARGEUR / 2, -R, corps1, LARGEUR / 2, R)
     m = chanfreins_languette(gouttiere(m, corps0), corps0)
+    if tranchee:                                # passage haut : le dos du corps est ouvert jusqu'au canal, de la languette à X_TRANCHEE
+        t, c = L_TRANCHEE / 2, CHANFREIN
+        m -= box(corps0 - 0.5, -t, Z_FIL - D_HAUT / 2, X_TRANCHEE, t, R + 1)
+        m -= evase(X_TRANCHEE, 1, Z_FIL, D_HAUT + 0.6)   # bouche du canal au bout de la tranchée, en cône : l'élastique y plonge sans arête vive
+        for sg in (1, -1):                      # bords du dessus cassés à 45°
+            tri = [(sg * t - sg * 0.01, R - c), (sg * t - sg * 0.01, R + 0.1), (sg * (t + c + 0.1), R + 0.1)]
+            m -= _prisme_x(tri if sg > 0 else tri[::-1], corps0 - 0.5, X_TRANCHEE + 1.0)
     if dernier:
         m += cyl_y(L - R * 0.6, 0, -LARGEUR / 2, LARGEUR / 2, 2 * R, 64) ^ box(corps1, -LARGEUR / 2, -R, L + R, LARGEUR / 2, R)   # bout arrondi
         m = canaux(m, -R - 1, L - 9.0, bas_depuis=A_BAS + 1)
@@ -142,13 +163,24 @@ def phalange(L, dernier=False):
         m = bouches(m, x_entree=X_GORGE, x_fourche=L + X_FENTE)
     return m
 
+X_RAINURE1 = -(R_L + 0.6) + 0.01           # la rainure du dessus débouche dans la fente de la fourche
 def base():
     m = box(-L_BASE, -LARGEUR / 2, -R, -R - 3, LARGEUR / 2, R) + fourche(0.0)
     m += box(-L_BASE, -LARGEUR / 2 - 9, -R, -L_BASE + 12, LARGEUR / 2 + 9, -R + 4)   # deux pattes pour visser la base sur une planchette
     for s in (1, -1): m -= cyl_z(-L_BASE + 6, s * (LARGEUR / 2 + 4.5), -R - 1, -R + 5, 3.4)
-    return bouches(canaux(m, -L_BASE - 1, R + 2), x_entree=-L_BASE, x_fourche=X_FENTE)
+    m += box(-L_BASE - BLOC_L, -LARGEUR / 2, -R, -L_BASE + 0.01, BLOC_Y1, Z_BLOC)     # talon du serre-élastique
+    m -= cyl_z(X_VIS, Y_VIS, Z_BLOC - INSERT_P, Z_BLOC + 0.1, INSERT_D, 32)           # insert M3, par le dessus
+    m = bouches(canaux(m, -L_BASE - BLOC_L - 1, R + 2), x_entree=-L_BASE, x_fourche=X_FENTE)   # le canal du BAS traverse le talon ; celui du haut passe au-dessus
+    g, c = D_HAUT / 2, CHANFREIN
+    m -= box(-L_BASE - 1, -g, R - RAINURE_P, X_RAINURE1, g, R + 1)                    # rainure de guidage du passage haut
+    for sg in (1, -1):
+        tri = [(sg * g - sg * 0.01, R - c), (sg * g - sg * 0.01, R + 0.1), (sg * (g + c + 0.1), R + 0.1)]
+        m -= _prisme_x(tri if sg > 0 else tri[::-1], -L_BASE - 1, X_RAINURE1)
+    m -= mf.Manifold.hull_points([(-L_BASE - 0.1, y, z) for y in (-g, g) for z in (R - RAINURE_P - 2.5, R + 1)] +
+                                 [(-L_BASE + 2.5, y, z) for y in (-g, g) for z in (R - RAINURE_P, R + 1)])   # entrée de la rainure adoucie, côté talon
+    return m
 
-BASE, PHALANGES = base(), [phalange(L, k == 2) for k, L in enumerate(LONGUEURS)]
+BASE, PHALANGES = base(), [phalange(L, k == 2, tranchee=(k == 0)) for k, L in enumerate(LONGUEURS)]
 def doigt(angles):
     """Les 4 pièces en place pour 3 angles de pliage (degrés). Renvoie la liste des pièces."""
     pieces, m_tr = [BASE], []
@@ -190,15 +222,40 @@ if __name__ == '__main__':
                            'bras de levier du fil du bas, de tendu à plié (mm)': [round(min(leviers), 1), round(max(leviers), 1)]}
     r['longueur_du_doigt_mm'] = sum(LONGUEURS) + R * 0.4
     r['masse_g'] = round(sum(m.volume() for m in [BASE] + PHALANGES) * 1.25e-3, 1)
-    r['il_faut'] = ['3 morceaux de filament de 1,75 mm, de 14 mm de long (les axes)', 'du fil de pêche tressé (canal du bas)', 'de l\'élastique de 1,5 mm (canal du haut)', '2 vis à bois ou M3 pour fixer la base sur une planchette']
+    r['il_faut'] = ['3 morceaux de filament de 1,75 mm, de 14 mm de long (les axes)', 'du fil de pêche tressé (canal du bas)', 'de l\'élastique de 1,5 mm (ou deux brins de 1 mm)', '2 vis à bois ou M3 pour fixer la base sur une planchette', '1 insert M3 (5,7 × Ø 4,6), 1 vis M3 × 8, 1 rondelle M3 : le serre-élastique']
     # parois autour du canal du haut agrandi : jusqu'au dessus de la pièce et jusqu'au trou de l'axe
     r['parois_canal_du_haut_mm'] = {'vers le dos': round(R - Z_FIL - D_HAUT / 2, 2), 'vers le trou d\'axe': round(Z_FIL - D_HAUT / 2 - D_AXE_LIBRE / 2, 2),
                                     'gorge de la languette, de chaque côté': round((EP_LANGUETTE - L_GORGE_HAUT) / 2, 2)}
     assert min(r['parois_canal_du_haut_mm'].values()) >= 1.0, r['parois_canal_du_haut_mm']
+    # ---- Serre-élastique et passage haut (08/12/2026) ----
+    r['serre_elastique_parois_mm'] = {'insert → bord du talon (côté large)': round(BLOC_Y1 - Y_VIS - INSERT_D / 2, 2), 'insert → canal du fil du bas': round(Y_VIS - INSERT_D / 2 - D_FIL / 2, 2),
+                                      'insert → bouts du talon': round(BLOC_L / 2 - INSERT_D / 2, 2), 'fond du trou d\'insert': round(Z_BLOC - INSERT_P + R, 2),
+                                      'rondelle → plan du fil du bas': round(Y_VIS - D_RONDELLE / 2, 2), 'rainure du dessus → canal du haut': round(R - RAINURE_P - Z_FIL - D_HAUT / 2, 2)}
+    assert min(r['serre_elastique_parois_mm'].values()) >= 1.0, r['serre_elastique_parois_mm']
+    assert Z_BLOC < Z_FIL - D_HAUT / 2, 'le talon bouche la sortie du canal du haut'
+    # Passage haut : l'élastique (Ø 1,5) va du dessus du pont de la base au bout de la tranchée de la phalange 1.
+    re_ = 0.75; pont = np.array([3.5, R + re_])                      # coin avant du dessus du pont, élastique posé dessus
+    def bout_tranchee(a):                                            # point où l'élastique entre dans le canal de la phalange 1, pliée de a°
+        t = math.radians(a); x, z = X_TRANCHEE, Z_FIL + D_HAUT / 2 - re_
+        return np.array([x * math.cos(t) + z * math.sin(t), -x * math.sin(t) + z * math.cos(t)])
+    def levier(a):
+        q = bout_tranchee(a); d = q - pont
+        return abs(pont[0] * d[1] - pont[1] * d[0]) / np.linalg.norm(d)
+    haut = {}
+    for a in (0, 20, 45, 70, 85):
+        q = bout_tranchee(a); d = q - pont; L_ = float(np.linalg.norm(d))
+        corde_ = mf.Manifold.cylinder(L_ - 1.5, 0.5, 0.5, 16).translate((0, 0, 0.75)).rotate((0, 90 - math.degrees(math.atan2(d[1], d[0])), 0)).translate((pont[0], 0, pont[1]))
+        gene = (corde_ ^ PHALANGES[0].rotate((0, a, 0))).volume() + (corde_ ^ BASE).volume()
+        haut[f'{a}°'] = {'bras de levier (mm)': round(float(levier(a)), 1), 'longueur pont → tranchée (mm)': round(L_, 1), 'élastique dans la matière (mm3)': round(gene, 2)}
+    r['passage_haut_premiere_articulation'] = haut
+    r['passage_haut_resume'] = {'levier doigt tendu (mm)': haut['0°']['bras de levier (mm)'], 'levier du passage bas (mm)': Z_FIL,
+                                'allongement de l\'élastique à cette articulation (mm)': round(haut['85°']['longueur pont → tranchée (mm)'] - haut['0°']['longueur pont → tranchée (mm)'], 1)}
+    assert haut['0°']['bras de levier (mm)'] >= 1.8 * Z_FIL, 'le passage haut ne double pas le bras de levier doigt tendu'
     R_IMPR = [[1, 0, 0, 0], [0, 0, -1, 0], [0, 1, 0, LARGEUR / 2]]                 # couché sur le flanc : les trous des axes sont verticaux
     for nom, m in [('doigt_base', BASE)] + [(f'doigt_phalange_{k + 1}', p) for k, p in enumerate(PHALANGES)]:
         assert len(m.decompose()) == 1, f'{nom} en plusieurs morceaux'
         pose = m.transform(R_IMPR) if nom != 'doigt_base' else m.translate((0, 0, R))
-        mesh(pose).export(OUT / f'{nom}{SUFFIXE}.stl'); r.setdefault('stl', []).append(f'{nom}{SUFFIXE}.stl')
+        fichier = (NOMS[nom] if nom in NOMS else nom + SUFFIXE) + '.stl'
+        mesh(pose).export(OUT / fichier); r.setdefault('stl', []).append(fichier)
     json.dump(r, open(OUT / 'verification_doigt.json', 'w'), ensure_ascii=False, indent=1)
     print(json.dumps(r, ensure_ascii=False, indent=1))

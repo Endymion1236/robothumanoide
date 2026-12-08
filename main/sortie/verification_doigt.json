@@ -23,21 +23,62 @@
   ]
  },
  "longueur_du_doigt_mm": 72.8,
- "masse_g": 22.5,
+ "masse_g": 23.9,
  "il_faut": [
   "3 morceaux de filament de 1,75 mm, de 14 mm de long (les axes)",
   "du fil de pêche tressé (canal du bas)",
-  "de l'élastique de 1,5 mm (canal du haut)",
-  "2 vis à bois ou M3 pour fixer la base sur une planchette"
+  "de l'élastique de 1,5 mm (ou deux brins de 1 mm)",
+  "2 vis à bois ou M3 pour fixer la base sur une planchette",
+  "1 insert M3 (5,7 × Ø 4,6), 1 vis M3 × 8, 1 rondelle M3 : le serre-élastique"
  ],
  "parois_canal_du_haut_mm": {
   "vers le dos": 2.1,
   "vers le trou d'axe": 1.05,
   "gorge de la languette, de chaque côté": 1.2
  },
+ "serre_elastique_parois_mm": {
+  "insert → bord du talon (côté large)": 3.0,
+  "insert → canal du fil du bas": 2.2,
+  "insert → bouts du talon": 2.5,
+  "fond du trou d'insert": 1.5,
+  "rondelle → plan du fil du bas": 1.5,
+  "rainure du dessus → canal du haut": 1.1
+ },
+ "passage_haut_premiere_articulation": {
+  "0°": {
+   "bras de levier (mm)": 8.5,
+   "longueur pont → tranchée (mm)": 11.1,
+   "élastique dans la matière (mm3)": 0.0
+  },
+  "20°": {
+   "bras de levier (mm)": 8.3,
+   "longueur pont → tranchée (mm)": 14.0,
+   "élastique dans la matière (mm3)": 0.0
+  },
+  "45°": {
+   "bras de levier (mm)": 7.1,
+   "longueur pont → tranchée (mm)": 17.4,
+   "élastique dans la matière (mm3)": 0.0
+  },
+  "70°": {
+   "bras de levier (mm)": 5.4,
+   "longueur pont → tranchée (mm)": 20.2,
+   "élastique dans la matière (mm3)": 0.0
+  },
+  "85°": {
+   "bras de levier (mm)": 4.2,
+   "longueur pont → tranchée (mm)": 21.4,
+   "élastique dans la matière (mm3)": 0.21
+  }
+ },
+ "passage_haut_resume": {
+  "levier doigt tendu (mm)": 8.5,
+  "levier du passage bas (mm)": 3.6,
+  "allongement de l'élastique à cette articulation (mm)": 10.3
+ },
  "stl": [
-  "doigt_base_elastique15.stl",
-  "doigt_phalange_1_elastique15.stl",
+  "doigt_base_serre_elastique.stl",
+  "doigt_phalange_1_tranchee.stl",
   "doigt_phalange_2_elastique15.stl",
   "doigt_phalange_3_elastique15.stl"
  ]

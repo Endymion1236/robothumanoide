@@ -14,8 +14,9 @@ n'est pas encore reçu ni mesuré.
 
 | Fichier | Rôle |
 |---|---|
-| **`doigt_base_elastique15.stl`** | base du doigt, 2 pattes pour la visser sur une planchette — **version à élastique de 1,5 mm (07/12/2026)** |
-| **`doigt_phalange_1_elastique15.stl`**, `_2_`, `_3_` | les trois phalanges (30, 22 et 18 mm d'axe en axe) — **version à élastique de 1,5 mm** |
+| **`doigt_base_serre_elastique.stl`** | base du doigt — **version du 08/12/2026** : un talon derrière porte une vis M3 × 8 + rondelle (insert M3 long) qui pince l'élastique, plus de nœud ; rainure sur le dessus pour le passage haut. Imprimée DEBOUT sur ses pattes, sans support. Remplace `doigt_base_elastique15.stl` (jamais imprimée) |
+| **`doigt_phalange_1_tranchee.stl`** | phalange 1 (30 mm d'axe en axe) — **version du 08/12/2026** : son dos est ouvert en tranchée sur 6 mm, l'élastique y plonge après être passé PAR-DESSUS le pont de la base (levier de 8,5 mm doigt tendu au lieu de 3,6). Remplace `doigt_phalange_1_elastique15.stl` |
+| **`doigt_phalange_2_elastique15.stl`**, `_3_` | phalanges 2 et 3 (22 et 18 mm) — version à élastique de 1,5 mm (canal du haut élargi), inchangées |
 | `doigt_base.stl`, `doigt_phalange_1.stl`, `_2`, `_3` | ANCIENNE version (deux fils de pêche), plus produite par `generer_doigt.py` |
 
 **Version à élastique de 1,5 mm (07/12/2026, prototype jamais imprimé)** : un fil de pêche dans le canal du BAS (il plie), un élastique de
@@ -186,3 +187,10 @@ standard de 5,0 × 2,0). Impression : dessus de la console sur le plateau, talon
 toute la course (banc, poulie, doigt plié). Aperçu : `sortie/apercu_console_tendeur.png`. Prototype, pas encore imprimée.
 Le tendeur tend les DEUX fils à la fois : la différence entre les deux (un nœud fait plus loin que l'autre) ne fait que décaler le
 milieu du servo, que la commande `c` de `tester_doigt` apprend.
+
+## Trajet de l'élastique (08/12/2026) : `sortie/apercu_doigt_passage_haut.png`
+
+Vis du talon → rainure sur le dessus de la base → par-dessus le petit pont → tranchée de la phalange 1 → canal du haut des
+phalanges 2 et 3 → puits du bout (nœud). Le fil du bas ne change pas. Commencer avec UN brin de 1,5 mm (ou deux de 1 mm) peu
+tendu : avec ce passage, l'élastique a 2,4 fois plus de levier sur la première articulation, il n'a plus besoin d'être tiré fort.
+Le passage bas (canal de la base, sous le pont) reste possible pour comparer. Dessin : `apercu_passage_haut.py`.
