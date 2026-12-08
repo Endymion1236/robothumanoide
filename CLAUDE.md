@@ -1070,3 +1070,9 @@ passage des bras à calculer avant de dessiner. 17 h 49, captures Amazon : **min
 pour le BUSTE (une seule pièce, en travers du poitrail derrière le tissu), pas pour la tête (21 cm pour un crâne de 16, et plus de
 la moitié des 500 g prévus). À vérifier sur l'annonce avant d'acheter : le son passe-t-il par le câble USB seul (pas de jack),
 longueur du câble, pince démontable ou non. Rien d'acheté.
+**08/12/2026, 21 h, doigt remonté (photo : élastique noir sur le dessus, axes en filament blanc) : « avec cette configuration et
+l'élastique de 1 mm, ça a l'air de fonctionner »** (Nicolas ; pièces montées à faire confirmer : base à serre-élastique et
+phalange 1 à tranchée ?). Reste : **il faut tirer fort sur le fil du dessous pour plier la dernière phalange** (à la main, supposé).
+Cause non établie : ordre normal de pliage avec un seul fil + frottement du fil aux bouches, ou élastique trop pré-tendu. Demandé,
+un essai à la fois : fil du bas tiré élastique décroché, puis élastique à 3 mm de pré-tension, puis `e` au servo (pas à 80 %).
+Rien redessiné. Ligne D16 du suivi.
