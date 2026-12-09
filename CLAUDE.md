@@ -1076,3 +1076,6 @@ phalange 1 à tranchée ?). Reste : **il faut tirer fort sur le fil du dessous p
 Cause non établie : ordre normal de pliage avec un seul fil + frottement du fil aux bouches, ou élastique trop pré-tendu. Demandé,
 un essai à la fois : fil du bas tiré élastique décroché, puis élastique à 3 mm de pré-tension, puis `e` au servo (pas à 80 %).
 Rien redessiné. Ligne D16 du suivi.
+**Confirmé par Nicolas (09/12/2026) : le doigt de la photo du 08/12 est bien monté avec `doigt_base_serre_elastique.stl` et
+`doigt_phalange_1_tranchee.stl`.** Ces deux prototypes sont donc imprimés et montés, et un seul brin de 1 mm redresse le doigt.
+Toujours attendus : les trois essais de D16 (fil du bas élastique décroché, pré-tension de 3 mm, `e` au servo).
