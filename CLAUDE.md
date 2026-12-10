@@ -1313,3 +1313,6 @@ la caméra » comme je l'avais annoncé. Calcul qui renforce la piste du jeu : v
 M3, puis `tester_socle_bras2`, `e`) ; trait aligné → bras innocent, refaire les marqueurs (`regler_table_bras2`). Ne plus toucher
 au programme pour ce défaut avant ce résultat. La fin lente de `Pointeur.aller` reste en place (sans danger), à retirer si inutile.
 ECART = 40 : ouvertures de 70 à 80 mm, 4 prises tenues et 4 lâchers bons. Ligne B8.
+**10/12/2026, 17 h 54, Nicolas refait `regler_table_bras2` et ne comprend pas « de combien est-il EN AVANT de l'axe du socle » :**
+expliqué (distance tout droit devant le bras, du centre du plateau tournant jusqu'à la hauteur du marqueur 0) et question du
+programme complétée de deux lignes d'explication (`camera/regler_table.py`, texte seulement). Résultat du test au crayon (B8) : pas dit.
