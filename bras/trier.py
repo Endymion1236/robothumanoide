@@ -233,6 +233,26 @@ class Trieur(Poste):
         y0 = min(y for _, y in T.coins_table(self.reglage).values())
         return [o for o in objs if o['Y'] >= y0 - DEVANT_MARQUEURS]
 
+    def point_de_transit(self, depuis, incl_o, actuelles, cibles, h):
+        """Un endroit où poser le pion (tenu à l'inclinaison incl_o) pour pouvoir le REPRENDRE avec une inclinaison plus proche de
+        celles des points restants (`cibles`). Cherché sur la ligne socle → pion, du plus loin au plus près, dans le rectangle des
+        marqueurs et loin d'eux. None si rien ne convient."""
+        d0 = math.hypot(*depuis)
+        if d0 < 1: return None
+        ux, uy = depuis[0] / d0, depuis[1] / d0
+        coins = list(T.coins_table(self.reglage).values()); xs, ys = [c[0] for c in coins], [c[1] for c in coins]
+        ecart = lambda i: min(abs(i - c) for c in cibles)
+        for dd in [d for k in range(15, 1, -1) for d in (10.0 * k, -10.0 * k)]:      # ±150 … ±20 mm, les plus grands pas d'abord
+            t = (round(ux * (d0 + dd)), round(uy * (d0 + dd)))
+            if not (min(xs) <= t[0] <= max(xs) and min(ys) <= t[1] <= max(ys)): continue
+            if any(math.hypot(t[0] - x, t[1] - y) < LOIN_DES_MARQUEURS for x, y in coins) or dans_un_bac(*t, self.bacs, 70.0): continue
+            try:
+                G.prise_et_approche(*C.corriger(*t, self.corrections), h, incl_o, 0.0)          # on peut l'y poser sans changer d'inclinaison
+                i_t = G.choisir_inclinaison(*C.corriger(*t, actuelles), h)[0]                    # et, de là, la pince le reprendra ainsi
+            except G.HorsDePortee: continue
+            if ecart(i_t) < ecart(incl_o): return (float(t[0]), float(t[1]))
+        return None
+
     def regarder(self, delai=8.0):
         """Ramène le socle droit devant (bras au repos, levé : le bras tourné de côté cachait un marqueur à la caméra, essai de
         Nicolas du 26/11/2026), attend une image et renvoie les objets trouvés (copie)."""
@@ -431,6 +451,7 @@ class Trieur(Poste):
         tenu_en_main = None      # (point où le pion a été repris sans être vu, inclinaison, largeur) : voir « hors de vue » plus bas
         hors_vue = []; vu_avant = None
         faits, relais_pris = [], []     # points déjà appris ; ceux qui ont servi d'étape (voir « relais » plus bas)
+        transits = []                   # endroits de passage ajoutés pour changer l'inclinaison de la pince (voir « transit »)
         try:
             while reste:
                 # Pour PRENDRE, on se sert tout de suite de ce qui vient d'être appris : le pion est exactement là où la pince l'a posé,
@@ -484,6 +505,14 @@ class Trieur(Poste):
                         if etapes:
                             m = min(etapes)[1]; relais_pris.append(m); reste.append(m)
                             self.dire(f'   Les points restants demandent une autre inclinaison de pince : je repasse d\'abord par X {m[0]:+.0f}, Y {m[1]:.0f}.'); continue
+                        # TRANSIT. Aucun point déjà appris ne fait l'affaire (journal de Nicolas du 10/12/2026, bras 2 : pion pris à 75°
+                        # sur la rangée proche, tous les points restants à 45° ; le relais ramenait au même endroit, à 75°) : on pose le
+                        # pion un peu plus loin (ou plus près) sur la même ligne, là où la pince pourra le reprendre moins (ou plus)
+                        # inclinée. Cet endroit est appris comme les autres. Trois transits au plus par passe.
+                        t = self.point_de_transit(depuis, incl_o, actuelles, cibles, h) if cibles and len(transits) < 3 else None
+                        if t:
+                            transits.append(t); reste.append(t)
+                            self.dire(f'   Les points restants demandent une autre inclinaison de pince : je pose d\'abord le pion en X {t[0]:+.0f}, Y {t[1]:.0f}, pour le reprendre autrement.'); continue
                     self.dire(f'   Les {len(reste)} points restants ne sont pas atteignables d\'ici : je m\'arrête là.'); break
                 _, _, pt, q, ip = min(cands); reste.remove(pt); k += 1; en_cours = pt
                 if tenu_en_main:
@@ -538,7 +567,7 @@ class Trieur(Poste):
                     for n in nouvelles: n['da'] = max(-COTE_MAX, min(COTE_MAX, n['da']))
                 self.dire(f'   Visé X {pt[0]:+.0f}, Y {pt[1]:.0f} → arrivé en X {arrive[0]:+.0f}, Y {arrive[1]:.0f} : {e:.0f} mm d\'écart ({C.en_clair(pt, arrive)}).')
         except ErreurServo as err: arret = str(err)
-        self.visee_reste = list(reste) + ([en_cours] if en_cours and en_cours not in reste else [])
+        self.visee_reste = [pt for pt in list(reste) + ([en_cours] if en_cours and en_cours not in reste else []) if pt not in transits]
         if hors_vue: self.dire('Endroit(s) que la caméra ne voit pas, donc non appris : ' + ', '.join(f'X {x:+.0f} Y {y:.0f}' for x, y in hors_vue) + '. Le bras y va avec la correction des points voisins.')
         # Arrêt en route (pion tombé, reflet, prise ratée, ESPACE) : ce qui est appris est GARDÉ, et le prochain A reprend aux points
         # restants (Nicolas, 27/11/2026 : « dès qu'il y a la moindre erreur ça s'arrête et il faut tout recommencer »).
