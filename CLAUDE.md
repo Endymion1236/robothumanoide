@@ -1191,3 +1191,10 @@ ni la visserie (estimation : plastique compté à 45 % du plein). NON mesuré, c
 sortie exacte du câble (patin du capot sur la moitié « axe » du dessous, comme l'étrier du banc), trous des pattes (non utilisés).
 Reste à dessiner : pouce (2 servos, sur une plaque de paume vissée aux 4 inserts du dessous), rangement des câbles de 15 cm et des
 cartes de dérivation (5 cartes pour 6 servos sur une prise, 4 sur deux), plan de montage, poulie à une gorge (4 mm d'épaisseur à gagner).
+**10/12/2026, 14 h 53-14 h 58, bras 2, `etalonner_largeur` (Nicolas)** : d'abord lancé le lanceur du BRAS 1 par erreur (« limite de force :
+pas de réponse », servo n° 4 hors tension). Puis avec `etalonner_largeur_bras2.bat` (premier essai réel) : **gros rond de 40 mm tenu à la
+position 2211 (16 % sur 20 %), alors que le dessin y annonce 28 mm ; petit rond de 28 mm : « fermée jusqu'au bout », les mâchoires ne
+le touchent pas.** La butée « fermée » (2230) arrive donc vers 38 mm réels : le milieu de la pince V5 est décalé d'environ 12 mm
+d'écart. Cause très probable : le milieu a été étalonné le 07/12 SANS les mâchoires (72 mm pris entre les doigts, pas 68 mm au creux
+des mâchoires). Remède donné, aucun code changé : `tester_pince_bras2.bat`, commande `e`, mâchoires réglées à 68 mm au creux (64 avec
+les tapis de 2 mm), puis refaire `etalonner_largeur_bras2.bat`. Leçon : après le montage des mâchoires, refaire l'étalonnage du milieu.
