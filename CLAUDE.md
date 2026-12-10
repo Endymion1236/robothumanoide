@@ -1118,3 +1118,17 @@ l'élastique ni passer au 1,5 mm pour cela. Pistes à faire regarder, aucune ét
 languette dans sa fente, bavure), nœud de l'élastique qui sort du puits du bout et s'accroche au bord, fil du bas détendu qui se
 coince dans une bouche au retour. Demandé : plier la dernière phalange seule à la main et lâcher (revient-elle, où s'arrête-t-elle),
 et ce qu'il fait exactement pour « débloquer ». Rien redessiné avant. Ligne D20 du suivi.
+**10/12/2026, 12 h 19-12 h 20, Nicolas : la dernière phalange pliée à fond à la main « reste pliée » ; « je pousse un peu vers le
+haut et elle se débloque ».** Cause très probable, trouvée PAR LE CALCUL (`generer_doigt.py`), pas encore vue sur la pièce : aux
+charnières 2 et 3, au-delà de ≈ 30-45° de pliage, l'élastique enroulé dans la gorge du dos de la languette (`R_GORGE` = 4,2) passe
+sous le pont de butée de la fourche (dessous à `R_L` + 0,15 = 5,15) : **0,95 mm de passage**, pour un élastique de 1 mm (et 0,52 mm
+de trop pour le 1,5 mm, pour lequel j'avais pourtant dessiné ces pièces le 07/12 : gorge élargie, pas approfondie). Il s'y coince
+plié et s'y use. Corrections possibles, rien de dessiné, choix demandé : (A) gorge plus profonde (`R_GORGE` ≈ 3,0 → phalanges 2 et 3
+à réimprimer, bras de levier du rappel un peu plus petit, à recalculer) ; (B) pont fendu au milieu sur 3 mm (phalanges 1 et 2 à
+réimprimer, butée gardée sur 1 mm de chaque côté). Leçon : vérifier le passage d'un fil ou d'un élastique en SECTION sur toute la
+course (place entre les pièces mobiles), pas seulement son bras de levier et sa longueur.
+**Même moment, demande de Nicolas : « un protocole de test sur 100 plié / déplié ».** Ajouté : commande **`x 100`** de
+`main/tester_doigt.py` (1 à 500 cycles sur la course apprise ; à chaque cycle : cible atteinte ou non, force de tenue doigt plié,
+tension, température ; arrêt après 3 pliages bloqués de suite, si le servo chauffe ou par Ctrl+C ; compte rendu dans
+`main/rapports/endurance_doigt_….txt`, hors dépôt). Limite dite à Nicolas : le servo ne VOIT pas si le doigt revient droit (fil
+détendu) → le programme lui demande à la fin combien de retours ont raté. Essayé sur le faux servo seulement. Ligne D21 du suivi.
