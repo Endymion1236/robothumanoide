@@ -360,6 +360,7 @@ def main():
         opts, texte = RG.charger(); print(texte)
         for k, v in opts.items(): setattr(a, k, v)
     C.AVANCE = float(getattr(a, 'avance', 0.0) or 0.0)                       # réglage AVANCE : voir correction.py
+    globals()['OUV_LARGE'] = max(OUV_PION, 30.0 + TR.regler_ecart(getattr(a, 'ecart', None)))   # réglage ECART : 85 mm par défaut, comme avant
     TR.VISEE_COTE = bool(getattr(a, 'visee_cote', 0)) or '--visee-cote' in sys.argv
     globals()['LEVE_HAUT'] = max(0.0, min(30.0, float(getattr(a, 'pose_haute', LEVE_HAUT))))   # réglage POSE_HAUTE : lâcher plus haut derrière une pièce (30 mm au plus)
     A.B.MARGE_TABLE = 20.0 + max(0.0, min(15.0, float(getattr(a, 'lever', 0.0) or 0.0)))   # réglage LEVER : garde au-dessus de la table (20 mm + LEVER, 15 au plus)
