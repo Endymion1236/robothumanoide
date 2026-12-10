@@ -1327,3 +1327,11 @@ point). Le test au crayon n'est plus demandé. Leçon : avant d'accuser un jeu, 
 chiffre deux fois au même endroit = biais, pas jeu) et le tracer en fonction de l'angle. Validé sur le bras dans ce journal : le
 point de transit (B5), ECART = 40 (17 prises tenues, lâchers bons). « J'en vois 2 » est revenu deux fois (après une prise ratée
 et après une pose au fond à gauche) : cause pas vue, capture à demander si ça se reproduit. Ligne B9.
+**10/12/2026, 18 h 07, Nicolas : « ça ne me demande pas les mesures avec les autres marqueurs ».** Il a raison : `regler_table`
+supposait un RECTANGLE PARFAIT (seuls 0-1, 0-3 et la place du marqueur 0 étaient mesurés) ; les marqueurs 1 et 2, ceux de droite,
+n'étaient jamais contrôlés. Cause possible du biais de côté à droite (B9), PAS vérifiée. Ajouté : 4 mesures de contrôle (côté
+droit 1-2, fond 3-2, diagonales 0-2 et 1-3) → `table.coins_mesures` place les marqueurs 2 et 3 où ils sont vraiment, `coins_table`
+s'en sert (clé `coins` de `table*.json`, absente = rectangle comme avant). Essayé par le calcul seulement. Reste supposé, jamais
+mesuré : la ligne des marqueurs 0-1 parallèle à la planche (un biais uniforme, que la visée apprend). Ordre conseillé : refaire
+`regler_table_bras2`, fermer et relancer le morpion, effacer `correction_point_bras2.json`, A ; `VISEE_COTE=1` seulement si la
+droite reste fausse après cela. Ligne B10.
