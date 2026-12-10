@@ -1345,3 +1345,9 @@ la valeur tapée pour « à gauche de l'axe ».
 rectangle PARFAIT de 400 × 290, donc les 4 mesures de contrôle n'ont sans doute pas été saisies (ligne « à N mm d'un rectangle
 parfait » pas collée ; dossier à jour ?). Avec 205 à gauche et 195 à droite, le programme croit le socle à 5 mm À DROITE du milieu,
 alors que Nicolas dit le bras « plus à gauche » : valeur « à gauche de l'axe » à faire remesurer à la règle. Rien de codé.
+**10/12/2026, 18 h 49, `regler_table_bras2` refait AVEC les 4 contrôles (premier essai réel de B10)** : marqueur 0 (−200, +150),
+1 (+200, +150), 2 (**+188, +450**), 3 (−201, +440). Le marqueur du fond à droite est donc ≈ 12 mm plus à gauche et 10 mm plus loin
+qu'un rectangle parfait ; celui du fond à gauche est bon à 1 mm. Défaut réel du côté droit, dans le sens d'expliquer une partie
+du biais de B9 (pas tout, par l'ordre de grandeur : 12 mm au coin pour 26-40 mm d'écart observés). « 200 à gauche » = pile la
+moitié de 400, alors que Nicolas disait le bras « plus à gauche » : mesuré ou supposé, pas dit. Suite demandée : fermer et
+relancer le morpion, effacer `correction_point_bras2.json`, A, journal ; `VISEE_COTE=1` seulement si la droite reste fausse.
