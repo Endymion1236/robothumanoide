@@ -1105,3 +1105,10 @@ Leçon : un fil ou un élastique ne change jamais de direction sur une arête vi
 (≈ 2,5 mm de fil) : pliage pas tout à fait fini (dernière phalange ?) ou course réelle plus courte, à départager par `e 50` puis
 `p` / `t` en regardant le bout du doigt. Pas dit : élastique de 1 ou 1,5 mm, coin de la base repris ou non, programme mis à jour ou
 non (le refus du bout de course n'a pas eu à jouer). Ligne D19 du suivi.
+**10/12/2026, 12 h 15, photos « plié » et « tendu » du doigt à élastique (course de 191°).** Plié : les trois phalanges s'enroulent,
+le doigt passe SOUS la console du banc (à vérifier : touche-t-il le banc ? ce serait alors la « butée » à 191°). Tendu : le doigt
+ne revient PAS droit, il pend vers le bout (doigt à l'horizontale, dans le vide). Le fil du bas ne peut pas le retenir (un doigt
+qui pend le détend) : c'est l'élastique de 1 mm qui ne porte pas le poids, ou un frottement. Demandé : relever le bout à la main
+et lâcher (reste = frottement, retombe = élastique faible), puis retendre l'élastique par pas de 2 mm à la vis ou passer au
+1,5 mm, avec un `e` après chaque réglage pour vérifier que le servo plie encore. Rien redessiné. Ligne D20 du suivi.
+À garder pour la main : un doigt à l'horizontale doit porter son propre poids ; à calculer (masse des phalanges) avant de choisir l'élastique.
