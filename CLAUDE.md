@@ -1232,3 +1232,17 @@ doigt de référence pour la main est : `doigt_base_serre_elastique` + `doigt_ph
 un fil (bas) + un brin de 1 mm, poulie à trous traversants. Le coin de sortie de la rainure de la base n'use pas l'élastique sur
 100 cycles (repris à la lame ou non : pas dit) : à revoir seulement si l'usure revient. Condition posée à 13 h 10 remplie : le jeu
 d'essai de la paume (P1) peut être imprimé, puis les doigts de la main.
+**10/12/2026, 16 h 15, choix de Nicolas : A (plan de montage du jeu d'essai de la paume) pendant qu'il fait C (jeu du socle du
+bras 2).** Fait : `main/sortie/plan_montage_essai_paume.pdf` (`main/plan_montage_essai_paume.py`, pièces + 8 étapes, copie
+`PLANS/07c_main_paume_essai_un_doigt.pdf`). Conseil donné : garder le banc monté comme référence (imprimer une 2e poulie et 3 phalanges,
+servo neuf numéroté 23), ou démonter le banc. **Deux points NON vérifiés, dits dans le plan** : (1) la sortie du câble du SCS0009
+n'est pas mesurée, le patin du capot peut tomber dessus ; (2) dans la paume le fil ne peut arriver que d'UN côté de la poulie
+(tangent, dans le plan du doigt) : il faut que le sens d'enroulement montré par `b` (positions croissantes depuis 70) soit le bon.
+Si ce n'est pas le cas, corriger le PROGRAMME (partir de l'autre bout de course, positions décroissantes), pas la pièce, et ne pas
+faire croiser le fil. Demandé à Nicolas : sur le banc, son fil arrive-t-il tout droit SOUS la poulie (côté platine) ou en biais
+par-dessus ? Tout droit dessous = même montage que la paume.
+Trouvé en écrivant ce plan : **`du_servo` de `generer_banc_doigt.py` est un MIROIR** (matrice de déterminant −1 : y du servo → +Z
+du banc). Les dessins du banc (`plan_montage_doigt.pdf`, trajet des fils) montrent donc la poulie en miroir de la pièce réelle : le
+sens du demi-tour par rapport au trou rond y est inversé (cause possible du « trou du bas tourné vers la platine » du 05/12).
+Sans effet sur les pièces imprimées (servo et poulie presque symétriques) ; `generer_paume.py` (`vers_main`) utilise une vraie
+rotation et le plan de la paume dessine le vrai sens. À corriger si le plan du banc est refait.
