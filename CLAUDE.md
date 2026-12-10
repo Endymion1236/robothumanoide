@@ -1271,4 +1271,10 @@ Demandé pour la 3e fois, en 10 secondes : bras sous tension, pince poussée de 
 vis du moyeu. Réparation attendue : 4 vis M3 dans le disque (les M3 de 5,3 des sachets de servos si leurs têtes entrent dans le
 creux du moyeu : à vérifier), puis `tester_socle_bras2`, `e`. Parade logicielle possible APRÈS ce contrôle, pas écrite : finir toute
 rotation du socle par un petit mouvement lent dans le même sens. Ligne B3 du suivi.
+**10/12/2026, 17 h 21, bras 2 (capture) : la touche A refuse, « j'en vois 2 » ; le 2e objet (« Calin 19 ») est un FANTÔME vu sur
+la planche des bras**, en bas à droite de l'image, sous le marqueur « près, à droite ». La caméra regarde 100 mm autour du
+rectangle des marqueurs (`objets.MARGE`) : la planche blanche y entre. Corrigé pour l'apprentissage de la visée seulement :
+`Trieur.sur_la_table` (`bras/trier.py`, `DEVANT_MARQUEURS = 30`) écarte ce qui est vu à plus de 30 mm devant les deux marqueurs
+du bas. Fonction essayée seule (4 points), pas sur le bras ; partie de morpion et tri inchangés (à étendre si un faux pion y gêne).
+Ligne B4 du suivi. Toujours sans réponse : jeu du socle à la main (B3), vis du moyeu.
 
