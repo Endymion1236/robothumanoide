@@ -1086,3 +1086,8 @@ la position 70, il reste ≈ 280°). L'essai ne dit donc rien de la force du ser
 `main/tester_doigt.py` (faux servo seulement) : `e` refuse une butée à moins de 12° d'un bout de course (`MARGE_BOUT`), n'enregistre
 rien et dit de faire `b`. À refaire par Nicolas : vis du fil desserrée, `b`, fil retendu doigt droit, `e` puis `e 50` si besoin
 (il était à 70 % : demander ce que donnaient les seuils plus bas). Ligne D17 du suivi.
+**10/12/2026, 12 h 06, Nicolas sur le même doigt : « c'est quand même mieux »** ; restent : la DERNIÈRE phalange ne se redresse pas
+complètement, « comme si quelque chose frottait », et l'élastique de 1 mm continue de s'effilocher (il le pense « un peu léger »).
+Cause non établie. Demandé, un essai à la fois : l'endroit où l'élastique est usé (il désigne l'arête qui frotte), fil du bas
+détendu (le bout se redresse-t-il à fond ?), puis un brin de 1,5 mm peu tendu (les phalanges 2 et 3 `*_elastique15` sont faites
+pour lui). Rien redessiné avant ces réponses. Ligne D18 du suivi.
