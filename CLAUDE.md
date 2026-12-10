@@ -1198,3 +1198,9 @@ le touchent pas.** La butée « fermée » (2230) arrive donc vers 38 mm réels 
 d'écart. Cause très probable : le milieu a été étalonné le 07/12 SANS les mâchoires (72 mm pris entre les doigts, pas 68 mm au creux
 des mâchoires). Remède donné, aucun code changé : `tester_pince_bras2.bat`, commande `e`, mâchoires réglées à 68 mm au creux (64 avec
 les tapis de 2 mm), puis refaire `etalonner_largeur_bras2.bat`. Leçon : après le montage des mâchoires, refaire l'étalonnage du milieu.
+**10/12/2026, 15 h 08, `viser_camera_bras2` (capture de Nicolas)** : clic sur un objet posé en X −3, Y +322 → « impossible », avec
+« Objet tenu : je le pose avec la pince inclinée comme à la prise (15°) » puis « coude à −113° : hors de ±90 (trop près) ». Ce n'est
+pas la portée du bras 2 : le programme croyait TENIR un objet (touche S pressée pince descendue, jamais suivie de O), il imposait
+donc l'inclinaison de 15° de cette prise, impossible si près. Remède donné : touche O, puis recliquer. Message du programme complété
+(« si la pince est vide, appuie sur O ») ; texte seulement, compilé, pas essayé sur le bras. Pas dit : la pince V5 a-t-elle été
+réétalonnée avec ses mâchoires (`e` à 68 mm) avant cet essai.

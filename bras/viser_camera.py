@@ -61,7 +61,7 @@ class Poste:
         X, Y = T.vers_table(self.h, x, y); self.cible, self.plan, self.place = (X, Y), None, False
         self.visee = C.corriger(X, Y, self.corrections)          # où viser pour que la pince tombe sur le point cliqué
         if self.corrections: self.dire(f'Point cliqué : X {X:+.0f}, Y {Y:+.0f}. Correction apprise : je vise {C.en_clair(self.cible, self.visee)}.')
-        if self.incl_objet is not None: self.dire(f'Objet tenu : je le pose avec la pince inclinée comme à la prise ({abs(self.incl_objet):.0f}°), pour qu\'il reste droit.')
+        if self.incl_objet is not None: self.dire(f'Objet tenu : je le pose avec la pince inclinée comme à la prise ({abs(self.incl_objet):.0f}°), pour qu\'il reste droit. Si la pince est VIDE, appuie sur O (ouvrir) puis reclique : je choisirai l\'inclinaison.')
         try: self.plan = self.p.preparer(*self.visee, self.incl_objet)
         except ErreurServo as err: self.dire(f'Refusé : {err}')
         if self.plan: self.dire('ENTRÉE pour y aller, ou clique ailleurs.')
