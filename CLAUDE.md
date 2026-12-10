@@ -1259,4 +1259,16 @@ changé. Dit à Nicolas : les corrections apprises socle desserré sont fausses 
 que le bras au repos est droit après le resserrage (sinon `tester_socle_bras2`, `e`) ; UN réglage : `LEVER=8` dans
 `mes_reglages_bras2.txt` ; puis A. Demandé : ce que « plus loin » veut dire (pince qui dépasse le pion, ou pion tenu du bout des
 mâchoires), et les vis du moyeu. Ligne B2 du suivi. Ne pas toucher à AVANCE avant cette réponse.
+**10/12/2026, 17 h 14, bras 2, journal après remise à zéro de la visée (LEVER = 8, APPUI = 12, AVANCE = 0)** : les 4 premières
+prises tiennent le pion (largeur ≈ 40), plus de raclage signalé. 4 points appris, écart moyen 18 mm (première passe, sans
+correction) : 1 mm au centre ; +1,2° et +1,0° après un petit retour de 6° (et 13 / 20 mm « plus loin », pince à 45°) ;
+**+4,9° (36 mm à droite) après une rotation DIRECTE de 55° vers la droite** (socle −17 → +38° en 2,3 s) ; ensuite 3 prises ratées
+à droite (socle +43 à +50° en direct), pion poussé de 6 cm, arrêt. **Le resserrage n'a donc PAS supprimé le défaut de B1.** Lecture
+(pas vérifiée à la main) : le plateau a ≈ 4-5° de jeu libre en rotation sur le disque du servo ; après une grande rotation rapide
+l'élan le porte au bout du jeu, après un petit mouvement lent il reste en retrait. Les deux cas finissent pourtant par un
+mouvement vers la droite : ce n'est donc pas un simple jeu « de sens », et `RATTRAPAGE_SOCLE` tel quel ne peut pas le rattraper.
+Demandé pour la 3e fois, en 10 secondes : bras sous tension, pince poussée de côté à la main, mm de jeu libre (≈ 3 cm attendus) ;
+vis du moyeu. Réparation attendue : 4 vis M3 dans le disque (les M3 de 5,3 des sachets de servos si leurs têtes entrent dans le
+creux du moyeu : à vérifier), puis `tester_socle_bras2`, `e`. Parade logicielle possible APRÈS ce contrôle, pas écrite : finir toute
+rotation du socle par un petit mouvement lent dans le même sens. Ligne B3 du suivi.
 
