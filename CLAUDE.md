@@ -1351,3 +1351,7 @@ qu'un rectangle parfait ; celui du fond à gauche est bon à 1 mm. Défaut réel
 du biais de B9 (pas tout, par l'ordre de grandeur : 12 mm au coin pour 26-40 mm d'écart observés). « 200 à gauche » = pile la
 moitié de 400, alors que Nicolas disait le bras « plus à gauche » : mesuré ou supposé, pas dit. Suite demandée : fermer et
 relancer le morpion, effacer `correction_point_bras2.json`, A, journal ; `VISEE_COTE=1` seulement si la droite reste fausse.
+**10/12/2026, 18 h 54, bras 2, après la table mesurée aux 4 marqueurs : « c'est mieux, mais ce n'est pas encore ça à droite »**
+(Nicolas, sans journal ni chiffres). B10 améliore donc sans tout expliquer. Étape suivante déjà prévue, donnée : `VISEE_COTE=1`
+dans `mes_reglages_bras2.txt`, relancer, A deux fois (borne de 6° par point), puis le journal. Pas confirmé : visée effacée et
+morpion relancé avant cet essai. Rien de codé.
