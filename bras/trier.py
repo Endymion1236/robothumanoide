@@ -32,6 +32,7 @@ from viser_camera import Poste, sans_accents, FLECHES
 # ±65° et pas ±40° : à ±40°, pince inclinée de 60 à 90°, la place de pose tombait SUR les marqueurs de devant (±46°, à 27 cm du
 # socle). Essai de Nicolas du 26/11/2026 : objet posé à 28 mm du centre du marqueur n° 0, qui a disparu de la vue → arrêt.
 ZONES = {'petit': -65.0, 'gros': 65.0}
+DEVANT_MARQUEURS = 30.0                                           # mm : pour apprendre la visée, ce qui est vu plus près du robot que les 2 marqueurs du bas n'est pas le pion (planche des bras, câbles : capture de Nicolas du 10/12/2026)
 LOIN_DES_MARQUEURS = 75.0                                         # mm : jamais de pose plus près du centre d'un marqueur
 PLURIEL = {'petit': 'petits', 'gros': 'gros'}
 SECTEUR = 16.0                                                    # degrés de part et d'autre : on n'y cherche pas d'objets à trier
@@ -226,6 +227,12 @@ class Trieur(Poste):
         self.deposes = {z: [] for z in ZONES}                                     # table vide : plus rien de posé dans les zones
         self.dire('Fond enregistré, zones vidées. Pose maintenant les objets sur la table.')
 
+    def sur_la_table(self, objs):
+        """Les objets vus sur la table de jeu : on écarte ce qui est vu DEVANT les deux marqueurs du bas (côté robot), où il n'y a
+        que la planche des bras et les câbles. Sert à l'apprentissage de la visée, qui veut un seul pion."""
+        y0 = min(y for _, y in T.coins_table(self.reglage).values())
+        return [o for o in objs if o['Y'] >= y0 - DEVANT_MARQUEURS]
+
     def regarder(self, delai=8.0):
         """Ramène le socle droit devant (bras au repos, levé : le bras tourné de côté cachait un marqueur à la caméra, essai de
         Nicolas du 26/11/2026), attend une image et renvoie les objets trouvés (copie)."""
@@ -410,7 +417,7 @@ class Trieur(Poste):
         p, c = self.p, self.p.c; h = c.hauteur
         p.repos(); self.redresser()
         def seul():
-            objs = self.regarder()
+            objs = self.sur_la_table(self.regarder())
             if len(objs) != 1: raise ErreurServo(f'pour apprendre la visée, il faut UN SEUL objet sur la table (un rond de préférence), j\'en vois {len(objs)}')
             return objs[0]
         o = seul(); nouvelles, erreurs, rates, k = [], [], 0, 0
@@ -497,8 +504,8 @@ class Trieur(Poste):
                 if not plan2: raise ErreurServo('pose impossible (objet en main : O pour ouvrir, bras tenu)')
                 p.aller(*plan2); self.etape(p.prise is plan2[0], 'le transport'); self.etape(p.descendre(), 'la pose')
                 self.lacher_doucement(max(largeur, 20.0), 50, appuyer=(ip == incl_prise)); time.sleep(0.3); self.etape(p.monter(), 'la remontée'); p.repos()    # seul sur la table : ouverture large, rien à côté
-                objs = self.regarder()
-                if not objs: time.sleep(1.0); objs = self.regarder()
+                objs = self.sur_la_table(self.regarder())
+                if not objs: time.sleep(1.0); objs = self.sur_la_table(self.regarder())
                 if not objs:
                     # HORS DE VUE : le pion vient d'être posé mais la caméra ne le voit pas (rond bleu du bord, hors de son champ ;
                     # Nicolas, 29/11/2026 : « il le pose à gauche et il me dit qu'il n'y a plus d'objet »). Il est là où la pince
