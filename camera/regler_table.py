@@ -14,6 +14,8 @@ r = {'largeur': nombre('Largeur : distance entre les centres des marqueurs 0 et 
      'profondeur': nombre('Profondeur : distance entre les centres des marqueurs 0 et 3 (mm) : ')}
 print('\nPosition du marqueur 0 par rapport à l\'AXE du socle (le centre du plateau tournant) :')
 g = nombre('  de combien le centre du marqueur 0 est-il À GAUCHE de l\'axe du socle (mm ; s\'il est à droite, mets un nombre négatif) : ')
+print('  Maintenant dans l\'autre sens : en partant du centre du plateau tournant et en allant TOUT DROIT devant le bras (vers le fond')
+print('  de la table), de combien de mm faut-il avancer pour arriver à la hauteur du marqueur 0 ? (règle posée dans l\'axe du bras au repos)')
 r['x0'] = -g; r['y0'] = nombre('  de combien est-il EN AVANT de l\'axe du socle (mm) : ')
 T.FICHIER.write_text(json.dumps(r, indent=1), encoding='utf-8')
 print('\nEnregistré. Les 4 centres, dans le repère du bras (X à droite, Y en avant) :')
