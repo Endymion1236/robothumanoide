@@ -1250,4 +1250,13 @@ rotation et le plan de la paume dessine le vrai sens. À corriger si le plan du 
 imprime donc en plus une 2e poulie à trous traversants et 3 phalanges (n° 1 tranchée, n° 2 et 3 gorge profonde), et prend un
 SCS0009 neuf, à numéroter 23 seul sur la carte de la main. Toujours sans réponse : sur le banc, le fil arrive-t-il tout droit sous
 la poulie ou en biais par-dessus ; jeu du socle du bras 2 (ligne B1).
+**10/12/2026, 16 h 39, bras 2 : « socle resserré » (Nicolas).** Les vis du moyeu avaient donc du jeu : l'hypothèse de B1 est
+confirmée par le geste (jeu en mm et type de vis toujours pas dits ; si ce sont encore des M2,5 dans des trous M3, ça se
+redesserrera : à remplacer par des M3). Passe A suivante : 3 points, **écart moyen 13 mm** (pire 23), arrêtée parce que la caméra
+voyait 2 objets. Puis : **« la pince prend de plus en plus loin et le bas des mâchoires racle la table en partant »** ; journal :
+prise à 45° ratée (« fermée jusqu'au bout »), « plus bas que prévu : 19 mm de la table par le calcul, le bras fléchit ». Aucun code
+changé. Dit à Nicolas : les corrections apprises socle desserré sont fausses → effacer `bras/correction_point_bras2.json` ; vérifier
+que le bras au repos est droit après le resserrage (sinon `tester_socle_bras2`, `e`) ; UN réglage : `LEVER=8` dans
+`mes_reglages_bras2.txt` ; puis A. Demandé : ce que « plus loin » veut dire (pince qui dépasse le pion, ou pion tenu du bout des
+mâchoires), et les vis du moyeu. Ligne B2 du suivi. Ne pas toucher à AVANCE avant cette réponse.
 
