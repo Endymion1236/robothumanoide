@@ -1246,3 +1246,8 @@ du banc). Les dessins du banc (`plan_montage_doigt.pdf`, trajet des fils) montre
 sens du demi-tour par rapport au trou rond y est inversé (cause possible du « trou du bas tourné vers la platine » du 05/12).
 Sans effet sur les pièces imprimées (servo et poulie presque symétriques) ; `generer_paume.py` (`vers_main`) utilise une vraie
 rotation et le plan de la paume dessine le vrai sens. À corriger si le plan du banc est refait.
+**Choix de Nicolas (10/12/2026, 16 h 29) : A, le banc du doigt reste monté comme référence.** Pour le jeu d'essai de la paume il
+imprime donc en plus une 2e poulie à trous traversants et 3 phalanges (n° 1 tranchée, n° 2 et 3 gorge profonde), et prend un
+SCS0009 neuf, à numéroter 23 seul sur la carte de la main. Toujours sans réponse : sur le banc, le fil arrive-t-il tout droit sous
+la poulie ou en biais par-dessus ; jeu du socle du bras 2 (ligne B1).
+
