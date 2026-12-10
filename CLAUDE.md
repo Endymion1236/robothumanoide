@@ -1158,3 +1158,17 @@ commandés pour la tête, qui ne vont PAS sur le bus). Mesures demandées AVANT 
 SCS0009, entraxe des trous des pattes (≈ 28 lu sur photo), poids d'un servo, vis M2 (longueurs sous tête, Ø de tête), carte de
 dérivation SCS-Y4-2012 (L × l × épaisseur). Contrainte vue d'avance : l'axe de chaque servo est en travers de son doigt (servo +
 poulie ≈ 49 mm de large pour des doigts espacés de ≈ 17,5) → servos décalés en profondeur dans la paume, à calculer.
+**Mesures de Nicolas pour la paume (10/12/2026, 14 h 21)** : **câble fixe du SCS0009 : 15 cm** ; **carte de dérivation SCS-Y4-2012 :
+20,2 × 16,8 × 8,2 mm** ; **trous des pattes du SCS0009 : 29,8 mm** (demandé « d'un bord extérieur à l'autre » → entraxe 27,7 si
+c'est bien ça, cohérent avec ≈ 28 lu sur photo ; à confirmer, prévoir des trous oblongs ou tenir le servo par la forme) ; **poids :
+6 g** (servo avec son câble ? à confirmer). Vis M2 : il demande « quelles M2 ? » → celles qu'il a dit avoir le 03/12 ; longueurs
+toujours inconnues, donc ne PAS compter dessus : servos tenus par la forme et un couvercle, comme l'étrier du banc.
+**Étude d'implantation de la paume (`main/apercu_paume.py`, `main/sortie/apercu_paume_servos_debout.png`, MAQUETTE, aucune pièce)** :
+servo couché en travers (comme sur le banc) écarté par le calcul : servo + poulie = 47 mm de large pour des doigts à 17,5, et le
+fil d'un doigt voisin traverserait le boîtier (à 0,85 mm près). Retenu pour la maquette : **un servo DEBOUT derrière chaque
+doigt**, axe perpendiculaire à la paume, corps du côté du DOS de la main, poulie à trous traversants telle quelle ; le fil du bas
+va tout droit du doigt à sa gorge (aucun renvoi) ; poulies sur deux rangées décalées de 13,5 mm (leur base de Ø 20,9 dépasse
+l'entraxe). Encombrement sans parois : **78 mm derrière l'axe des doigts × 75 de large × 48 d'épais** (dos à +32 mm de l'axe des
+doigts, poulies à −16 côté paume) ; doigt plié à fond : il revient à x = −29,6, les poulies commencent à −42,5 (13 mm de marge).
+Pas encore placés : les 2 servos du pouce, la carte de dérivation, la fixation au poignet. Contrepartie dite à Nicolas : main
+épaisse (≈ 5 cm avec les parois), bosse sur le dos. Choix attendu avant de dessiner les pièces.
