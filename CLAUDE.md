@@ -1172,3 +1172,22 @@ l'entraxe). Encombrement sans parois : **78 mm derrière l'axe des doigts × 75 
 doigts, poulies à −16 côté paume) ; doigt plié à fond : il revient à x = −29,6, les poulies commencent à −42,5 (13 mm de marge).
 Pas encore placés : les 2 servos du pouce, la carte de dérivation, la fixation au poignet. Contrepartie dite à Nicolas : main
 épaisse (≈ 5 cm avec les parois), bosse sur le dos. Choix attendu avant de dessiner les pièces.
+**10/12/2026, 14 h 41, réponses de Nicolas : le pouce plie ET s'écarte ; 29,8 mm = d'un bord extérieur à l'autre des trous des pattes
+du SCS0009 (entraxe 27,7) ; 6 g = servo avec son câble ; « paume large » acceptée.** Toujours pas dit : ses 10 petits servos sont-ils
+tous des SCS0009. Pendant le dessin il fait la visée du bras 2 (ordre donné : `regler_table_bras2`, `etalonner_largeur_bras2`,
+`viser_camera_bras2`, `morpion_bras2` + touche A ; bras 1 hors tension, réglages de la V5 repartis de zéro).
+**Paume, étape 1, dessinée (`main/generer_paume.py`, PROTOTYPE jamais imprimé ; aperçu `main/sortie/apercu_paume_pieces.png`)** : 4 servos
+debout derrière les doigts, corps côté dos, axes en x = −55,5 (index, annulaire) et −69 (majeur, auriculaire), poulie du banc
+inchangée, fil tout droit jusqu'à la gorge « ferme ». 4 pièces : `main_cadre.stl` (dalle de 10 mm où les servos descendent par le dos,
+pattes posées au fond d'un logement ; flancs ; cloison fendue derrière les talons ; joues du poignet ; s'imprime le dos sur le
+plateau, sans support), `main_bloc_doigts.stl` (les 4 bases à serre-élastique d'un bloc, tenu par 2 M3 × 8 de chaque côté),
+`main_capot.stl` (plaque sur 4 colonnes, un patin par servo, 4 M3 × 25), `main_adaptateur_poignet.stl` (4 M3 de 5,3 sur le palonnier
+de rotation, cercle de 13,6 mesuré, puis 4 M3 × 8 par les joues). **Jeu d'essai à UN doigt, à imprimer d'abord : `essai_cadre.stl`,
+`essai_bloc_doigt.stl`, `essai_capot.stl`** (mêmes fonctions, donc mêmes cotes). Contrôlé par le calcul : servos, poulies sur un tour,
+vis des fils, fils, doigts pliés de −3 à 85°, tournevis vers les vis des élastiques, descente des servos et montée des poulies,
+rotation du poignet sur ± 180° ; les contrôles refusent bien une rangée déplacée ou un capot trop bas. Encombrement : 85 de large ×
+54 d'épais (dos +37, paume −17, vis des fils à −20) ; 108 mm du palonnier du poignet à l'axe des doigts ; ≈ 126 g sans le pouce
+ni la visserie (estimation : plastique compté à 45 % du plein). NON mesuré, contourné : dessus du boîtier du SCS0009 (fenêtre large),
+sortie exacte du câble (patin du capot sur la moitié « axe » du dessous, comme l'étrier du banc), trous des pattes (non utilisés).
+Reste à dessiner : pouce (2 servos, sur une plaque de paume vissée aux 4 inserts du dessous), rangement des câbles de 15 cm et des
+cartes de dérivation (5 cartes pour 6 servos sur une prise, 4 sur deux), plan de montage, poulie à une gorge (4 mm d'épaisseur à gagner).

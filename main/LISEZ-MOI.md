@@ -194,3 +194,22 @@ Vis du talon → rainure sur le dessus de la base → par-dessus le petit pont �
 phalanges 2 et 3 → puits du bout (nœud). Le fil du bas ne change pas. Commencer avec UN brin de 1,5 mm (ou deux de 1 mm) peu
 tendu : avec ce passage, l'élastique a 2,4 fois plus de levier sur la première articulation, il n'a plus besoin d'être tiré fort.
 Le passage bas (canal de la base, sous le pont) reste possible pour comparer. Dessin : `apercu_passage_haut.py`.
+
+## Paume, étape 1 (10/12/2026, PROTOTYPE jamais imprimé)
+
+`generer_paume.py` : 4 doigts et 4 servos SCS0009 debout derrière eux, corps du côté du dos de la main ; le fil qui plie va tout droit
+de la base du doigt à la gorge « ferme » de la poulie du banc (`banc_doigt_poulie_trous_traversants.stl`, inchangée).
+
+| Fichier | Quoi | Impression |
+|---|---|---|
+| `essai_cadre.stl`, `essai_bloc_doigt.stl`, `essai_capot.stl` | le même montage pour UN doigt : **à imprimer d'abord** | cadre et capot le dos sur le plateau, bloc à plat ; sans support |
+| `main_cadre.stl` | dalle des 4 servos, flancs, cloison fendue, joues du poignet | le dos sur le plateau, sans support |
+| `main_bloc_doigts.stl` | les 4 bases à serre-élastique d'un seul bloc | à plat, comme la base du banc |
+| `main_capot.stl` | plaque sur 4 colonnes, un patin par servo | plaque sur le plateau |
+| `main_adaptateur_poignet.stl` | se visse sur le palonnier du servo de rotation | grande face sur le plateau |
+
+Visserie : 4 inserts + 4 M3 × 25 (capot), 4 inserts + 4 M3 × 8 (bloc des doigts, par les côtés), 4 inserts + 4 M3 × 8 (poignet),
+4 M3 de 5,3 fournies (palonnier), 4 inserts sous le cadre pour la future plaque de paume (pouce). Par doigt : comme sur le banc.
+Encombrement : 85 de large, 54 d'épais (dos à +37, paume à −17 ; les vis des fils descendent à −20), 108 mm du palonnier du poignet
+à l'axe des doigts. Pas encore dessinés : le pouce (2 servos), le rangement des câbles et des cartes de dérivation, le plan de montage.
+Aperçu : `sortie/apercu_paume_pieces.png` (`apercu_paume_pieces.py`).
