@@ -1303,3 +1303,13 @@ aussi de TEST : si les poses à droite tombent à ≈ 1°, c'est l'élan + du je
 main n'a toujours pas été fait (demandé 5 fois : ne plus le redemander tel quel, passer par ce test). Autre constat du journal :
 distance +16 / +17 mm « plus loin » à gauche pince à 45°, −7 à droite ; « pas de contact senti » à chaque pose (bas de pince à 18 mm).
 Son programme n'avait pas encore le réglage ECART (ouvertures de 87 à 92 mm). Ligne B7.
+**10/12/2026, 17 h 50, bras 2 : « toujours raté à droite » avec la fin de rotation lente (journal, ECART = 40).** Pose à droite :
+**+5,2° (30 mm), à la même distance du socle** ; centre +0,7°, gauche +0,8° et +0,6° (et 10 mm « plus loin » à 45°) ; 2 prises
+ratées ensuite à +43 / +44°. Le correctif B7 est SANS EFFET, et **mon test était mal conçu** : avec du jeu au moyeu, c'est l'arrêt
+du grand mouvement qui jette le plateau au bout de son jeu, les 6° lents ne changent rien ; je ne peux donc PAS conclure « c'est
+la caméra » comme je l'avais annoncé. Calcul qui renforce la piste du jeu : vis M2,5 dans des trous filetés M3, sur un cercle de
+Ø 13,6 → ± 2° de liberté, soit les 4-5° observés. Rien de codé. **Test demandé, au crayon, sans mesure** : `piloter_bras2`,
+`repos`, `t-30`, `t40`, trait à cheval plateau / base, puis `t80`, `t40` : trait décalé de 3-4 mm → jeu du plateau (mettre 4 vis
+M3, puis `tester_socle_bras2`, `e`) ; trait aligné → bras innocent, refaire les marqueurs (`regler_table_bras2`). Ne plus toucher
+au programme pour ce défaut avant ce résultat. La fin lente de `Pointeur.aller` reste en place (sans danger), à retirer si inutile.
+ECART = 40 : ouvertures de 70 à 80 mm, 4 prises tenues et 4 lâchers bons. Ligne B8.
