@@ -1363,3 +1363,11 @@ Suite donnée : `VISEE_COTE=1` (la borne de 6° suffit maintenant), A deux fois,
 vois 2 / 3 » (5 refus, 3 photos du fond refaites, dont une après une pose au fond à gauche) : cause pas vue, capture d'écran
 demandée au prochain refus. Distance : +8 à +17 mm « plus loin » au centre gauche pince à 45° ; à droite l'écart « plus près »
 vient de l'angle (rayon juste à 3 mm).
+**10/12/2026, 23 h 01, bras 2, Nicolas : « il faut qu'on refasse un peu de tout : il ne les pose pas droit, il racle le sol, il y a
+plein d'erreurs »** (fin de journal : une pose à 9 mm, puis « les 3 points restants ne sont pas atteignables d'ici » malgré le
+transit ; réglages de cet essai pas vus, `VISEE_COTE` 0 ou 1 : pas dit). Répondu : arrêter d'empiler des réglages ; le modèle du
+bras 2 n'a JAMAIS été mesuré (épaule à 199 mm, plan du bras à −61,5 mm, bas de la pince V5, angle réel du socle). Proposé, rien
+de codé : (A, conseillé) contrôle à la règle SANS caméra : `piloter_bras2`, `n30`, puis `t0`, `t45`, `t-45`, marquer la table sous
+le milieu des mâchoires et mesurer côté / avant depuis l'axe du socle + hauteur du bas des mâchoires → dit si l'écart à droite
+vient du bras ou de la caméra, et de combien la hauteur est fausse ; (B) continuer avec `VISEE_COTE=1`. Demandé : à quel moment
+ça racle (prise, pose, départ), ce que « pas droit » veut dire (pion penché, tourné, ou à côté), et le haut du journal.
