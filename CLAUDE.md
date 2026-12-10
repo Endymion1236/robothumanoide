@@ -1316,3 +1316,14 @@ ECART = 40 : ouvertures de 70 à 80 mm, 4 prises tenues et 4 lâchers bons. Lign
 **10/12/2026, 17 h 54, Nicolas refait `regler_table_bras2` et ne comprend pas « de combien est-il EN AVANT de l'axe du socle » :**
 expliqué (distance tout droit devant le bras, du centre du plateau tournant jusqu'à la hauteur du marqueur 0) et question du
 programme complétée de deux lignes d'explication (`camera/regler_table.py`, texte seulement). Résultat du test au crayon (B8) : pas dit.
+**10/12/2026, 18 h 04, bras 2, journal de 21 poses + « j'ai repris les mesures mais ça ne change rien ».** (1) Le journal est une
+seule session, ouverte AVANT les nouvelles mesures de `regler_table_bras2` : le morpion lit les marqueurs au lancement, il faut le
+fermer et le relancer. (2) **L'écart de côté grandit régulièrement avec l'angle du socle vers la droite et se répète à 0,2° près**
+(+21° → +1,8° ; +26° → +2,7 / +2,9° ; +38° → +5,2 / +5,3° ; +56° → +7,6° ; centre 0 ; gauche +0,7 à +1,0°), que le socle arrive par
+un grand ou un petit mouvement. **Ma piste du plateau qui flotte sur le servo (B3, B7, B8) était fausse** : c'est un biais de
+géométrie, de cause inconnue (rectangle des marqueurs / caméra, ou géométrie du bras), donc apprenable. Les prises ratent à droite
+parce que `VISEE_COTE = 0`. Conseillé, sans code : **`VISEE_COTE=1`** dans `mes_reglages_bras2.txt`, relancer, A (borne de 6° par
+point). Le test au crayon n'est plus demandé. Leçon : avant d'accuser un jeu, vérifier que l'écart n'est pas RÉPÉTABLE (même
+chiffre deux fois au même endroit = biais, pas jeu) et le tracer en fonction de l'angle. Validé sur le bras dans ce journal : le
+point de transit (B5), ECART = 40 (17 prises tenues, lâchers bons). « J'en vois 2 » est revenu deux fois (après une prise ratée
+et après une pose au fond à gauche) : cause pas vue, capture à demander si ça se reproduit. Ligne B9.
