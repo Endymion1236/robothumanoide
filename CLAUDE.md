@@ -1150,3 +1150,11 @@ confection de la main ».** Dit en retour : les phalanges 2 et 3 à gorge profon
 base use encore l'élastique (coin de sortie de la rainure) → dessiner la paume maintenant, mais n'imprimer les 5 doigts qu'après
 un essai réussi du doigt corrigé (`x 20`). Rien de dessiné pour la main. Choix demandés avant tout dessin : taille, côté (droite /
 gauche) et bras, place des 5 SCS0009 (paume ou avant-bras), pouce (fixe en opposition ou mobile), fixation sur le poignet.
+**Choix de Nicolas pour la main (10/12/2026, 13 h 15)** : **servos dans la PAUME** ; **doigts = le doigt d'essai tel quel** (4 doigts
+identiques) ; **main DROITE sur le bras 2**, à la place de la pince V5 (fixation sur le palonnier de rotation, comme
+`poignet_base_pince_m3`) ; pour le pouce il a répondu **« j'ai 10 petits servos »** → compris, à confirmer : pouce qui plie ET
+s'écarte (6 servos). À vérifier : ces 10 servos sont-ils 10 SCS0009 (le dépôt n'en connaît que 5, plus 4 micro-servos MF90
+commandés pour la tête, qui ne vont PAS sur le bus). Mesures demandées AVANT de dessiner la paume : longueur du câble fixe du
+SCS0009, entraxe des trous des pattes (≈ 28 lu sur photo), poids d'un servo, vis M2 (longueurs sous tête, Ø de tête), carte de
+dérivation SCS-Y4-2012 (L × l × épaisseur). Contrainte vue d'avance : l'axe de chaque servo est en travers de son doigt (servo +
+poulie ≈ 49 mm de large pour des doigts espacés de ≈ 17,5) → servos décalés en profondeur dans la paume, à calculer.
