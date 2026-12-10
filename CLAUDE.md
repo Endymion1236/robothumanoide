@@ -1209,3 +1209,14 @@ enregistrés, écart moyen 22 mm avec les corrections d'avant (pire : 41 mm) ».
 passe) : la précision réelle se lira à la deuxième passe A, demandée. La pince V5 a donc pris et posé 10 fois un pion : premier
 essai réel de la V5 sur un objet (réétalonnage du milieu avec les mâchoires : supposé fait, pas confirmé). Réglages du bras 2
 (`mes_reglages_bras2.txt`) : pas dits, supposés à zéro. Ne rien régler avant les chiffres de la 2e passe (sens des écarts, côté).
+**10/12/2026, 15 h 25, journal de la 2e passe de visée du bras 2 (8 points, arrêt « objet hors de portée » après une pose en
+X −18, Y 434)** : écart moyen 20 mm (22 à la 1re passe) : l'apprentissage n'a PAS resserré la visée. Analyse en angle autour du
+socle : **les deux poses faites après une longue rotation directe vers la DROITE (socle +9 → +38° et −35 → +56°) arrivent 26 mm
+trop à droite (+4,4° et +3,9°)** ; les 5 poses où le socle finit par un petit retour de 6° (« pour revenir par la gauche ») sont à
+−2,4 … +1,4° ; la prise suivante à droite (socle à +60°) a raté et poussé le pion de 5 cm. En distance : +12 à +24 mm « plus loin »
+sur 6 poses (pince à 45°), ce que A apprend. Hypothèse (PAS vérifiée) : jeu en rotation au socle du bras 2, dont le moyeu est tenu
+par des M2,5 du coffret dans des trous filetés M3 (signalé le 07/12, « pour l'instant bien tenu »). Demandé AVANT toute autre
+passe et tout réglage : bras tenu sous tension, pousser la pince de côté à la main et mesurer le jeu en mm ; dire quelles vis
+tiennent le moyeu. Autres constats du journal, sans suite pour l'instant : à chaque pose « pas de contact senti » (pion lâché
+pince à 10 mm de la table par le calcul) ; à 3 prises « la pince est plus bas que prévu, le bras fléchit » ; la pince V5 serre le
+pion (largeur lue 40-41 mm, 20 % de force). Ligne B1 du suivi.
