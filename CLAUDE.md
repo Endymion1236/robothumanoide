@@ -1278,3 +1278,13 @@ rectangle des marqueurs (`objets.MARGE`) : la planche blanche y entre. Corrigé 
 du bas. Fonction essayée seule (4 points), pas sur le bras ; partie de morpion et tri inchangés (à étendre si un faux pion y gêne).
 Ligne B4 du suivi. Toujours sans réponse : jeu du socle à la main (B3), vis du moyeu.
 
+**10/12/2026, 17 h 25, bras 2, touche A : « les 10 points restants ne sont pas atteignables d'ici », alors que 3 points venaient
+d'être appris à 7 mm d'écart moyen** (rangée proche, prises à 60° puis 75° ; l'ancienne visée n'avait pas été effacée : 7 points
+chargés). Cause lue dans le code et le journal : pion pris à 75° près du robot, points restants à 45°, 15° d'écart admis pion en
+main, et le « relais » ne choisissait que des points déjà appris, tous sur la même rangée. Ajouté : **`Trieur.point_de_transit`**
+(`bras/trier.py`) : à défaut de relais, le pion est posé plus loin (ou plus près) sur la ligne socle → pion, là où la pince le
+reprendra avec une inclinaison plus proche de celle des points restants ; 3 transits au plus, non gardés dans `visee_reste`.
+Fonction essayée seule par le calcul ; la boucle entière n'a PAS été rejouée (pas de simulation de `apprendre_visee`) ni essayée
+sur le bras. Ligne B5 du suivi. Observation, non établie : l'écart de distance dépend de l'inclinaison (≈ +13 à +20 mm « plus
+loin » à 45°, ≈ 0 à 60°) → modèle de la pince V5 peut-être faux en longueur ; ne rien régler avant une passe complète.
+Toujours sans réponse : jeu du socle du bras 2 à la main et vis du moyeu (B3).
