@@ -1226,3 +1226,9 @@ pion (largeur lue 40-41 mm, 20 % de force). Ligne B1 du suivi.
 tolérance de 4 pas de `doigt_servo.aller` : pas de vrais blocages, rien changé au programme. Non expliqué : 16° de course de plus
 que le calcul (≈ 1,3 mm de fil). Pas dit : phalanges à gorge profonde montées ou non, élastique de 1 ou 1,5 mm, coin de la base
 repris ou non, usure de l'élastique après l'essai. Ligne D22 du suivi. Le jeu d'essai de la paume (P1) peut être imprimé.
+**Précisé par Nicolas (10/12/2026, 16 h 06) : cette endurance a été faite avec les phalanges 2 et 3 À GORGE PROFONDE, un élastique
+de 1 mm, et l'élastique n'est PAS effiloché après les 100 cycles.** La correction A (D21) est donc validée sur la pièce, et le
+doigt de référence pour la main est : `doigt_base_serre_elastique` + `doigt_phalange_1_tranchee` + `doigt_phalange_{2,3}_gorge_profonde`,
+un fil (bas) + un brin de 1 mm, poulie à trous traversants. Le coin de sortie de la rainure de la base n'use pas l'élastique sur
+100 cycles (repris à la lame ou non : pas dit) : à revoir seulement si l'usure revient. Condition posée à 13 h 10 remplie : le jeu
+d'essai de la paume (P1) peut être imprimé, puis les doigts de la main.
