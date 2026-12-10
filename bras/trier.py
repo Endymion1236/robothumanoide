@@ -106,6 +106,14 @@ REPOS = {'epaule': EP.REPOS, 'coude': 0.0, 'flexion': 0.0}
 # le contrôle des obstacles en tient compte). Nicolas, 26/11/2026 : avec + 30 mm, une mâchoire tombait sur le gros rond (il ne
 # restait que 15 à 20 mm de chaque côté pour l'erreur de visée) ; sa pince s'ouvre à 133 mm.
 MARGE_OUVERTURE, OUVERTURE_MAX = 55.0, 115.0
+MARGE_LACHER_MAX = 50.0         # mm : au lâcher, la pince ne s'ouvre pas de plus que cela au-delà de l'objet (réglage ECART)
+def regler_ecart(v):
+    """Réglage ECART de mes_reglages.txt (demande de Nicolas, 10/12/2026, pince V5 : « ça doit s'écarter un petit peu moins ») :
+    mm d'ouverture en plus de l'objet, à la prise et au lâcher. Borné de 20 à 55 ; 55 = comme avant."""
+    global MARGE_OUVERTURE, MARGE_LACHER_MAX
+    v = max(20.0, min(55.0, float(v if v is not None else 55.0)))
+    MARGE_OUVERTURE, MARGE_LACHER_MAX = v, min(50.0, v)
+    return v
 # La pince de Nicolas (V4, sans engrenages) a UNE MÂCHOIRE FIXE et une mâchoire mobile : l'objet serré n'est pas sur l'axe de
 # l'avant-bras, il est plaqué contre la mâchoire fixe. Le programme croyait la pince symétrique, d'où toute la journée du
 # 27/11/2026 : mâchoire de droite trop près à la prise, pion posé 2 cm à droite du point visé, mâchoire qui accroche en
@@ -785,6 +793,7 @@ class Trieur(Poste):
             # mâchoire fixe poussait le pion (Nicolas, 29/11/2026 : « il s'écarte, rebascule un peu à gauche et repose le pion
             # vers la gauche » ; 20 à 35 mm d'écart à gauche dans son journal). Le pion, lui, reste posé : il a glissé entre les mâchoires.
             self.p.monter_droit(relache=RELACHE_APPUI)
+        marge = min(marge, MARGE_LACHER_MAX)                                                    # réglage ECART
         self.ouvrir_a(largeur + marge)
         d = getattr(self, 'decale_lacher', DECALE_LACHER) if decale is None else decale
         # Ouverture trop juste : le pion restait COINCÉ EN TRAVERS entre les mâchoires et repartait avec la pince (parties de Nicolas :
@@ -1025,6 +1034,7 @@ def main():
         opts, texte = RG.charger(); print(texte)
         for k, v in opts.items(): setattr(a, k, v)
     C.AVANCE = float(getattr(a, 'avance', 0.0) or 0.0)                       # réglage AVANCE : voir correction.py
+    regler_ecart(getattr(a, 'ecart', None))
     globals().update(VISEE_COTE=bool(getattr(a, 'visee_cote', 0)) or '--visee-cote' in sys.argv)
     A.B.MARGE_TABLE = 20.0 + max(0.0, min(15.0, float(getattr(a, 'lever', 0.0) or 0.0)))   # réglage LEVER : garde au-dessus de la table (20 mm + LEVER, 15 au plus)
     reglage = T.charger()

@@ -1288,3 +1288,8 @@ Fonction essayée seule par le calcul ; la boucle entière n'a PAS été rejoué
 sur le bras. Ligne B5 du suivi. Observation, non établie : l'écart de distance dépend de l'inclinaison (≈ +13 à +20 mm « plus
 loin » à 45°, ≈ 0 à 60°) → modèle de la pince V5 peut-être faux en longueur ; ne rien régler avant une passe complète.
 Toujours sans réponse : jeu du socle du bras 2 à la main et vis du moyeu (B3).
+**10/12/2026, 17 h 31, bras 2, Nicolas : avant les corrections « ça marche pas mal », mais « ça doit s'écarter un petit peu moins,
+la pince ».** Ajouté : réglage **`ECART`** (`bras/reglages.py`, `trier.regler_ecart`) : mm d'ouverture en plus de l'objet, à la
+prise ET au lâcher, 20 à 55 (55 = comme avant ; au lâcher 50 au plus, comme avant). Conseillé : 40. Lecture du réglage vérifiée
+(pion de 40 : ouverture 95 → 80 à la prise), pas essayé sur le bras. Pas dit : si c'est la prise ou le lâcher qui gênait, et ce
+que la pince touchait. Rappel du 02/12 (bras 1, V4) : un pion lâché avec moins de ≈ 10 mm de marge restait coincé. Ligne B6.

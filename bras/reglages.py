@@ -27,6 +27,8 @@ REGLAGES = [
                                        'Le dessous des mâchoires touche encore ta pièce en posant derrière elle -> mets 25. Le pion lâché se couche -> baisse de 5.']),
     ('REHAUSSE', 'rehausse', 0.0, ['Le SOCLE du bras est posé ce nombre de mm PLUS HAUT que la table où sont les pions (0 = socle posé sur la table).',
                                   'Socle vissé sur une planche de 20 mm posée sur la table, plateau resté sur la table -> mets 20. Puis refais la visée (touche A).']),
+    ('ECART', 'ecart', 55.0, ['La pince s\'ouvre de ce nombre de mm DE PLUS que l\'objet, pour le prendre et pour le lâcher (20 à 55).',
+                             'Elle s\'écarte trop (elle touche ce qu\'il y a à côté) -> essaie 40, puis 30. Elle accroche le pion en descendant ou en remontant -> remonte de 10.']),
     ('DECALE_PRISE', 'decale_prise', 0.0, ['Retouche de la visée de prise, en mm vers la droite (négatif = vers la gauche). Laisse 0 en temps normal.']),
 ]
 
