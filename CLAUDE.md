@@ -1091,3 +1091,11 @@ complètement, « comme si quelque chose frottait », et l'élastique de 1 mm co
 Cause non établie. Demandé, un essai à la fois : l'endroit où l'élastique est usé (il désigne l'arête qui frotte), fil du bas
 détendu (le bout se redresse-t-il à fond ?), puis un brin de 1,5 mm peu tendu (les phalanges 2 et 3 `*_elastique15` sont faites
 pour lui). Rien redessiné avant ces réponses. Ligne D18 du suivi.
+**10/12/2026, 12 h 09, Nicolas : l'élastique s'use « avant la vis, sur la phalange de base ».** Relu au dessin
+(`doigt_base_serre_elastique`) : la rainure du dessus a son fond à z = 6, dans l'axe ; la vis du serre-élastique est à y = 5 (de
+côté) sur le talon à z = 2 → l'élastique sort de la rainure EN BIAIS et descend de 4 mm, plaqué contre le coin vertical de la
+paroi de la rainure à sa sortie, qui n'est PAS adouci (seule la rampe du fond et les arêtes du dessus le sont). Défaut de dessin
+probable, endroit exact à faire confirmer par Nicolas avant de redessiner. Proposé : (A) casser ce coin à la lame tout de suite ;
+(B) nouvelle base, élastique en ligne droite jusqu'à la vis, sortie arrondie (à calculer : insert au-dessus du canal du bas).
+Cela n'explique pas à lui seul la dernière phalange qui ne se redresse pas : essais « fil du bas détendu » et « 1,5 mm » toujours attendus.
+Leçon : un fil ou un élastique ne change jamais de direction sur une arête vive ; vérifier TOUT le trajet, ancrage compris.
