@@ -1293,3 +1293,13 @@ la pince ».** Ajouté : réglage **`ECART`** (`bras/reglages.py`, `trier.regler
 prise ET au lâcher, 20 à 55 (55 = comme avant ; au lâcher 50 au plus, comme avant). Conseillé : 40. Lecture du réglage vérifiée
 (pion de 40 : ouverture 95 → 80 à la prise), pas essayé sur le bras. Pas dit : si c'est la prise ou le lâcher qui gênait, et ce
 que la pince touchait. Rappel du 02/12 (bras 1, V4) : un pion lâché avec moins de ≈ 10 mm de marge restait coincé. Ligne B6.
+**10/12/2026, 17 h 39, bras 2, journal de visée (5 points, 15 mm d'écart moyen) + Nicolas : « ça n'arrive pas à prendre les objets
+sur la droite ».** Centre 3 et 8 mm, gauche +0,9° et +0,4° ; **à droite +4,0° (26 mm) après une rotation directe de 56°**, puis
+prise ratée à +41° (rotation directe de 41°). Quatrième journal avec le même chiffre (+4,4, +3,9, +4,9, +4,0°) : seules les grandes
+rotations directes vers la droite dépassent ; une directe de 18° donne +0,4°. Ajouté dans `Pointeur.aller` (`bras/aller_point.py`) :
+**toute rotation vers la droite de plus de 18° s'arrête 6° avant, puis finit doucement** (faux socle seulement). Ce correctif sert
+aussi de TEST : si les poses à droite tombent à ≈ 1°, c'est l'élan + du jeu au moyeu (réparation : vis M3) ; si elles restent à
++4°, l'erreur est propre au côté droit (marqueurs, géométrie) et il faudra refaire `regler_table_bras2`. Le contrôle du jeu à la
+main n'a toujours pas été fait (demandé 5 fois : ne plus le redemander tel quel, passer par ce test). Autre constat du journal :
+distance +16 / +17 mm « plus loin » à gauche pince à 45°, −7 à droite ; « pas de contact senti » à chaque pose (bas de pince à 18 mm).
+Son programme n'avait pas encore le réglage ECART (ouvertures de 87 à 92 mm). Ligne B7.
