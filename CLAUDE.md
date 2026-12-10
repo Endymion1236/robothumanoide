@@ -1132,3 +1132,13 @@ course (place entre les pièces mobiles), pas seulement son bras de levier et sa
 tension, température ; arrêt après 3 pliages bloqués de suite, si le servo chauffe ou par Ctrl+C ; compte rendu dans
 `main/rapports/endurance_doigt_….txt`, hors dépôt). Limite dite à Nicolas : le servo ne VOIT pas si le doigt revient droit (fil
 détendu) → le programme lui demande à la fin combien de retours ont raté. Essayé sur le faux servo seulement. Ligne D21 du suivi.
+**10/12/2026, 12 h 51, choix de Nicolas : correction A.** Dessiné (`main/generer_doigt.py`, prototype jamais imprimé) :
+**`doigt_phalange_2_gorge_profonde.stl` et `doigt_phalange_3_gorge_profonde.stl`** (les `_elastique15` de ces deux phalanges sont
+retirés) : gorge du dos de la languette creusée à `R_GORGE_PROFONDE` = 3,0 mm de l'axe, 1,75 mm de matière jusqu'au trou d'axe.
+Nouveau contrôle EN COUPE dans le plan des fils, sur tout le pliage : **2,19 mm sous le pont au plus juste** (à 66°), soit 1,19 mm
+au-dessus d'un élastique de 1 mm et 0,69 au-dessus du 1,5 mm ; le même contrôle retrouve le défaut de l'ancienne gorge (0,98 mm).
+Base à serre-élastique et phalange 1 à tranchée : fichiers identiques (vérifié), rien d'autre à réimprimer. Courses inchangées
+(−3 / 90°). Contrepartie par le calcul : bras de levier du rappel, charnière pliée, 4,7 → 3,5 mm aux charnières 2 et 3 (≈ 25 % de
+couple de rappel en moins) : à juger à l'essai, le bout doit revenir seul depuis le pliage complet. Coupe avant / après :
+`main/sortie/apercu_gorge_profonde.png` (`apercu_gorge_profonde.py`). Toujours à faire : coin de la sortie de rainure de la base
+(usure de l'élastique), repris à la lame ou base redessinée.

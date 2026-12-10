@@ -39,7 +39,8 @@ SUFFIXE = '_elastique15'
 #  2. un PASSAGE HAUT à la première articulation : l'élastique court dans une rainure sur le DESSUS de la base, passe PAR-DESSUS
 #     le pont de butée, et plonge dans le canal de la phalange 1 par une tranchée ouverte sur son dos. Doigt tendu, il tire à
 #     ≈ 8 mm de l'axe au lieu de 3,6. Le canal du haut de la base reste là : le passage bas (sous le pont) est toujours possible.
-NOMS = {'doigt_base': 'doigt_base_serre_elastique', 'doigt_phalange_1': 'doigt_phalange_1_tranchee'}   # les autres gardent SUFFIXE
+NOMS = {'doigt_base': 'doigt_base_serre_elastique', 'doigt_phalange_1': 'doigt_phalange_1_tranchee',
+        'doigt_phalange_2': 'doigt_phalange_2_gorge_profonde', 'doigt_phalange_3': 'doigt_phalange_3_gorge_profonde'}   # les autres gardent SUFFIXE
 BLOC_L, BLOC_Y1, Z_BLOC = 9.0, 10.0, 2.0  # talon derrière la base : 9 mm de long, élargi d'un côté jusqu'à y = +10, dessus à z = +2 (sous la sortie du canal du haut)
 X_VIS, Y_VIS = -L_BASE - BLOC_L / 2, 5.0  # vis M3 du serre-élastique : à côté du plan des fils (le fil du bas passe au milieu, dessous)
 INSERT_D, INSERT_P = 4.0, 7.5             # insert M3 de Nicolas (5,7 × Ø 4,6) ; trou de 7,5 : une M3 × 8 n'y touche pas le fond
@@ -75,15 +76,20 @@ R_L = R - BAISSE                          # rayon de la languette autour de l'ax
 # plus sur toute la course ; bras de levier du fil du bas : 3,1 à 4,7 mm, toujours dans le bon sens.
 A_BAS = 3.0                               # bouche du canal du bas : 3 mm DEVANT l'axe
 R_GORGE = 4.2                             # fond de la gorge du fil du haut, autour de l'axe
+# 10/12/2026, essai de Nicolas : la dernière phalange « reste pliée », un petit coup vers le haut la débloque. Pliée, l'élastique
+# enroulé sur cette gorge passe SOUS le pont de butée de la fourche (dessous à R_L + 0,15 = 5,15) : 0,95 mm de place pour un
+# élastique de 1 mm, rien pour le 1,5 mm. Aux charnières 2 et 3 la gorge est donc creusée jusqu'à 3,0 mm de l'axe.
+R_GORGE_PROFONDE = 3.0                    # fond de la gorge des phalanges 2 et 3 (élastique sous le pont)
+D_ELASTIQUE_MAX, JEU_SOUS_PONT = 1.5, 0.4 # le plus gros élastique de Nicolas, et la place libre exigée au-dessus de lui sous le pont
 L_GORGE, Z_DEGAGE = 1.8, 2.7              # largeur des gorges (fil de 0,28) ; sous l'axe, tout est dégagé en dessous de z = −2,7
-def languette():
+def languette(r_gorge=R_GORGE):
     """Bout arrière d'une phalange : une languette arrondie autour de l'axe (x = 0), dont le dessus est plat et abaissé, avec dans
     le plan des fils (au milieu, 1,8 mm de large) le dégagement du fil du bas et la gorge du fil du haut."""
     e, g, gh = EP_LANGUETTE / 2, L_GORGE / 2, L_GORGE_HAUT / 2
     m = cyl_y(0, 0, -e, e, 2 * R_L, 64) + box(0, -e, -R, R + 1.0, e, R_L)
     m -= box(-R_L - 1.5, -g, -R - 1, A_BAS, g, -Z_DEGAGE)                                            # fil du bas : libre sous l'axe, jusqu'à sa bouche
     m -= box(A_BAS - 0.1, -g, -R - 1, A_BAS + 1.0, g, -Z_FIL - D_FIL / 2 + 0.2)                      # lèvre du bas de la bouche adoucie : doigt plié, le fil y arrive par-dessous
-    m -= box(-R_L - 1.5, -gh, -Z_DEGAGE, -1.9, gh, R + 1) - cyl_y(0, 0, -e, e, 2 * R_GORGE, 64)       # élastique : gorge sur le dos, derrière l'axe
+    m -= box(-R_L - 1.5, -gh, -Z_DEGAGE, -1.9, gh, R + 1) - cyl_y(0, 0, -e, e, 2 * r_gorge, 64)       # élastique : gorge sur le dos, derrière l'axe
     return m - cyl_y(0, 0, -e - 1, e + 1, D_AXE_LIBRE, 32)
 
 def fourche(x):
@@ -140,9 +146,9 @@ def bouches(m, x_entree=None, x_fourche=None):
     if x_fourche is not None: m -= evase(x_fourche, -1, Z_FIL, D_HAUT)
     return m
 
-def phalange(L, dernier=False, tranchee=False):
+def phalange(L, dernier=False, tranchee=False, r_gorge=R_GORGE):
     corps0, corps1 = R + 1.0, (L - R * 0.6 if dernier else L - R - 3)
-    m = languette() + box(corps0, -LARGEUR / 2, -R, corps1, LARGEUR / 2, R)
+    m = languette(r_gorge) + box(corps0, -LARGEUR / 2, -R, corps1, LARGEUR / 2, R)
     m = chanfreins_languette(gouttiere(m, corps0), corps0)
     if tranchee:                                # passage haut : le dos du corps est ouvert jusqu'au canal, de la languette à X_TRANCHEE
         t, c = L_TRANCHEE / 2, CHANFREIN
@@ -180,7 +186,8 @@ def base():
                                  [(-L_BASE + 2.5, y, z) for y in (-g, g) for z in (R - RAINURE_P, R + 1)])   # entrée de la rainure adoucie, côté talon
     return m
 
-BASE, PHALANGES = base(), [phalange(L, k == 2, tranchee=(k == 0)) for k, L in enumerate(LONGUEURS)]
+# phalange 1 : son élastique passe PAR-DESSUS le pont de la base (tranchée), sa gorge ne sert pas et ne change pas
+BASE, PHALANGES = base(), [phalange(L, k == 2, tranchee=(k == 0), r_gorge=(R_GORGE if k == 0 else R_GORGE_PROFONDE)) for k, L in enumerate(LONGUEURS)]
 def doigt(angles):
     """Les 4 pièces en place pour 3 angles de pliage (degrés). Renvoie la liste des pièces."""
     pieces, m_tr = [BASE], []
@@ -251,6 +258,36 @@ if __name__ == '__main__':
     r['passage_haut_resume'] = {'levier doigt tendu (mm)': haut['0°']['bras de levier (mm)'], 'levier du passage bas (mm)': Z_FIL,
                                 'allongement de l\'élastique à cette articulation (mm)': round(haut['85°']['longueur pont → tranchée (mm)'] - haut['0°']['longueur pont → tranchée (mm)'], 1)}
     assert haut['0°']['bras de levier (mm)'] >= 1.8 * Z_FIL, 'le passage haut ne double pas le bras de levier doigt tendu'
+    # ---- Place de l'élastique SOUS le pont de butée, charnières 2 et 3 (10/12/2026) ----
+    # Coupe de la phalange dans le plan des fils (y = 0). Tout point de sa surface qui passe sous le pont pendant le pliage peut
+    # porter l'élastique : il faut au-dessus de lui le plus gros élastique + JEU_SOUS_PONT. (La phalange 1 passe par-dessus le pont.)
+    Z_PONT = R_L + 0.15
+    def place_sous_pont(ph, plie):
+        coupe = ph.rotate((-90, 0, 0)).slice(0.0).to_polygons()         # tourné autour de x : la coupe y = 0 devient un contour (x, z)
+        pts = []
+        for poly in coupe:
+            q = np.asarray(poly, float); q = np.vstack([q, q[:1]])
+            for a_, b_ in zip(q[:-1], q[1:]):
+                n_ = max(2, int(np.linalg.norm(b_ - a_) / 0.05))
+                pts.append(a_ + (b_ - a_) * np.linspace(0, 1, n_, endpoint=False)[:, None])
+        pts = np.vstack(pts); pts = pts[np.hypot(pts[:, 0], pts[:, 1]) < 6.5]      # autour de l'axe seulement
+        pire = (9.0, None)
+        for a in np.arange(0.0, plie + 0.01, 1.0):
+            t = math.radians(a); x = pts[:, 0] * math.cos(t) + pts[:, 1] * math.sin(t); z = -pts[:, 0] * math.sin(t) + pts[:, 1] * math.cos(t)
+            sous = (x >= 0.5) & (x <= 3.5) & (z > 0) & (z < Z_PONT)
+            if sous.any() and Z_PONT - z[sous].max() < pire[0]: pire = (float(Z_PONT - z[sous].max()), float(a))
+        return pire
+    r['place_de_l_elastique_sous_le_pont_mm'] = {}
+    for k in (1, 2):
+        place, angle = place_sous_pont(PHALANGES[k], plis[k])
+        ancienne, _ = place_sous_pont(phalange(LONGUEURS[k], k == 2), plis[k])
+        r['place_de_l_elastique_sous_le_pont_mm'][f'charnière {k + 1}'] = {'place au plus juste': round(place, 2), 'à (°)': angle, 'avec l\'ancienne gorge de 4,2': round(ancienne, 2),
+            'reste au-dessus d\'un élastique de 1,5': round(place - 1.5, 2), 'reste au-dessus d\'un élastique de 1': round(place - 1.0, 2)}
+        assert place >= D_ELASTIQUE_MAX + JEU_SOUS_PONT, f'charnière {k + 1} : {place:.2f} mm sous le pont à {angle}°, il en faut {D_ELASTIQUE_MAX + JEU_SOUS_PONT}'
+        assert ancienne < 1.0 + JEU_SOUS_PONT, 'le contrôle ne retrouve pas le défaut vu par Nicolas le 10/12/2026'
+    r['gorge_profonde'] = {'fond de la gorge → trou d\'axe (mm)': round(R_GORGE_PROFONDE - D_AXE_LIBRE / 2, 2),
+                           'bras de levier du rappel, charnière pliée (mm, élastique de 1)': [round(R_GORGE + 0.5, 1), '→', round(R_GORGE_PROFONDE + 0.5, 1)]}
+    assert R_GORGE_PROFONDE - D_AXE_LIBRE / 2 >= 1.5
     R_IMPR = [[1, 0, 0, 0], [0, 0, -1, 0], [0, 1, 0, LARGEUR / 2]]                 # couché sur le flanc : les trous des axes sont verticaux
     for nom, m in [('doigt_base', BASE)] + [(f'doigt_phalange_{k + 1}', p) for k, p in enumerate(PHALANGES)]:
         assert len(m.decompose()) == 1, f'{nom} en plusieurs morceaux'
