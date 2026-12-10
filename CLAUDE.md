@@ -1341,3 +1341,7 @@ programme n'attend pas un bras centré, MAIS la réponse « marqueur 0 à gauche
 la moitié de la largeur) ; une erreur là décale tout de côté du même nombre de mm, centre compris, or le centre tombe à 4 mm : ça
 n'explique donc pas seul l'écart de la droite. (b) se règle par `tester_socle_bras2`, commande `e`. Demandé : lequel des deux, et
 la valeur tapée pour « à gauche de l'axe ».
+**10/12/2026, 18 h 43, `regler_table_bras2` de Nicolas** : marqueur 0 (−205, +145), 1 (+195, +145), 2 (+195, +435), 3 (−205, +435) :
+rectangle PARFAIT de 400 × 290, donc les 4 mesures de contrôle n'ont sans doute pas été saisies (ligne « à N mm d'un rectangle
+parfait » pas collée ; dossier à jour ?). Avec 205 à gauche et 195 à droite, le programme croit le socle à 5 mm À DROITE du milieu,
+alors que Nicolas dit le bras « plus à gauche » : valeur « à gauche de l'axe » à faire remesurer à la règle. Rien de codé.
