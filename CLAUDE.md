@@ -1142,3 +1142,11 @@ Base à serre-élastique et phalange 1 à tranchée : fichiers identiques (véri
 couple de rappel en moins) : à juger à l'essai, le bout doit revenir seul depuis le pliage complet. Coupe avant / après :
 `main/sortie/apercu_gorge_profonde.png` (`apercu_gorge_profonde.py`). Toujours à faire : coin de la sortie de rainure de la base
 (usure de l'élastique), repris à la lame ou base redessinée.
+**10/12/2026, 13 h 07, Nicolas : « élastique 1 ou 1,5 ? »** → conseillé le **1 mm d'abord** avec les phalanges à gorge profonde (il
+redresse déjà le doigt, le servo plie contre lui à 35 %, 1,2 mm de marge sous le pont contre 0,7 pour le 1,5), pré-tension 3 mm ;
+le 1,5 seulement si le bout ne revient pas seul, puis `b` et `e` à refaire.
+**10/12/2026, 13 h 10, DÉCISION de Nicolas : « on sait que ça marche, ce sont juste les derniers réglages, on peut passer à la
+confection de la main ».** Dit en retour : les phalanges 2 et 3 à gorge profonde ne sont PAS encore imprimées ni essayées, et la
+base use encore l'élastique (coin de sortie de la rainure) → dessiner la paume maintenant, mais n'imprimer les 5 doigts qu'après
+un essai réussi du doigt corrigé (`x 20`). Rien de dessiné pour la main. Choix demandés avant tout dessin : taille, côté (droite /
+gauche) et bras, place des 5 SCS0009 (paume ou avant-bras), pouce (fixe en opposition ou mobile), fixation sur le poignet.
