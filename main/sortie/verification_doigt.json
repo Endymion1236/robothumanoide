@@ -23,7 +23,7 @@
   ]
  },
  "longueur_du_doigt_mm": 72.8,
- "masse_g": 23.9,
+ "masse_g": 23.8,
  "il_faut": [
   "3 morceaux de filament de 1,75 mm, de 14 mm de long (les axes)",
   "du fil de pêche tressé (canal du bas)",
@@ -76,10 +76,34 @@
   "levier du passage bas (mm)": 3.6,
   "allongement de l'élastique à cette articulation (mm)": 10.3
  },
+ "place_de_l_elastique_sous_le_pont_mm": {
+  "charnière 2": {
+   "place au plus juste": 2.19,
+   "à (°)": 66.0,
+   "avec l'ancienne gorge de 4,2": 0.98,
+   "reste au-dessus d'un élastique de 1,5": 0.69,
+   "reste au-dessus d'un élastique de 1": 1.19
+  },
+  "charnière 3": {
+   "place au plus juste": 2.19,
+   "à (°)": 66.0,
+   "avec l'ancienne gorge de 4,2": 0.98,
+   "reste au-dessus d'un élastique de 1,5": 0.69,
+   "reste au-dessus d'un élastique de 1": 1.19
+  }
+ },
+ "gorge_profonde": {
+  "fond de la gorge → trou d'axe (mm)": 1.75,
+  "bras de levier du rappel, charnière pliée (mm, élastique de 1)": [
+   4.7,
+   "→",
+   3.5
+  ]
+ },
  "stl": [
   "doigt_base_serre_elastique.stl",
   "doigt_phalange_1_tranchee.stl",
-  "doigt_phalange_2_elastique15.stl",
-  "doigt_phalange_3_elastique15.stl"
+  "doigt_phalange_2_gorge_profonde.stl",
+  "doigt_phalange_3_gorge_profonde.stl"
  ]
 }

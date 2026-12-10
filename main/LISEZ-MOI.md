@@ -16,7 +16,7 @@ n'est pas encore reçu ni mesuré.
 |---|---|
 | **`doigt_base_serre_elastique.stl`** | base du doigt — **version du 08/12/2026** : un talon derrière porte une vis M3 × 8 + rondelle (insert M3 long) qui pince l'élastique, plus de nœud ; rainure sur le dessus pour le passage haut. Imprimée DEBOUT sur ses pattes, sans support. Remplace `doigt_base_elastique15.stl` (jamais imprimée) |
 | **`doigt_phalange_1_tranchee.stl`** | phalange 1 (30 mm d'axe en axe) — **version du 08/12/2026** : son dos est ouvert en tranchée sur 6 mm, l'élastique y plonge après être passé PAR-DESSUS le pont de la base (levier de 8,5 mm doigt tendu au lieu de 3,6). Remplace `doigt_phalange_1_elastique15.stl` |
-| **`doigt_phalange_2_elastique15.stl`**, `_3_` | phalanges 2 et 3 (22 et 18 mm) — version à élastique de 1,5 mm (canal du haut élargi), inchangées |
+| **`doigt_phalange_2_gorge_profonde.stl`**, `_3_` | phalanges 2 et 3 (22 et 18 mm) — **version du 10/12/2026** : la gorge du dos de la languette est creusée jusqu'à 3 mm de l'axe (4,2 avant), pour que l'élastique passe sous le pont de butée quand la charnière est pliée (avant : 0,95 mm de place, la dernière phalange restait pliée). On les reconnaît à la gorge du milieu, derrière le trou d'axe : son fond est à 1,75 mm du trou (3 mm avant). Couchées sur le flanc, comme les précédentes. Prototype jamais imprimé. |
 | `doigt_base.stl`, `doigt_phalange_1.stl`, `_2`, `_3` | ANCIENNE version (deux fils de pêche), plus produite par `generer_doigt.py` |
 
 **Version à élastique de 1,5 mm (07/12/2026, prototype jamais imprimé)** : un fil de pêche dans le canal du BAS (il plie), un élastique de
