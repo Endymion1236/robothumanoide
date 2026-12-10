@@ -12,6 +12,8 @@ Commandes :
            te montrer dans quel sens il enroulera le fil (il lui faut ≈ 220° d'un seul côté : le milieu ne suffit pas)
   e        apprendre la course du doigt À ÉLASTIQUE (un seul fil, qui plie ; l'élastique rouvre) : monte le fil doigt TENDU,
            juste tendu sans tirer ; le servo cherche le côté où le doigt se plie, jusqu'à sa butée. « e 50 » : butée cherchée plus fort
+  x 100    essai d'endurance : 100 fois plié puis tendu, avec un compte rendu (rapports/endurance_doigt_….txt). Ctrl+C l'arrête.
+           Le servo ne VOIT pas si le doigt revient droit (le fil est détendu) : c'est toi qui comptes les retours ratés.
   t / p    doigt tendu / plié          a 50   aller à 50 % (0 = tendu, 100 = plié)       + / -   10 % de plus ou de moins
   r        relâcher (le doigt ne porte rien : il ne tombe pas)                                q   quitter
 La course apprise est gardée dans doigts.json (sur ton PC)."""
@@ -21,6 +23,8 @@ import doigt_servo as S
 from doigt_servo import ErreurDoigt, pas, degres
 
 REGLAGES = Path(__file__).with_name('doigts.json')
+RAPPORTS = Path(__file__).with_name('rapports')   # comptes rendus des essais d'endurance (sur ton PC)
+PAUSE_RETOUR = 0.6                         # secondes laissées à l'élastique pour rouvrir le doigt, entre deux pliages
 RECUL = 3.0                                # degrés : on s'arrête un peu avant chaque butée trouvée
 CHARGE_CONTACT = 350                       # sur 1000 : en apprenant la course, au-delà c'est la butée du doigt
 DEPART_ELASTIQUE = 70                      # pas : près d'un bout de course (≈ 20°), il reste ≈ 280° pour enrouler le fil
@@ -150,6 +154,38 @@ class Essai:
         self.dire(f'   Course apprise : tendu {p0}, plié {plie}, soit {degres(abs(plie - p0)):.0f}° (le calcul en prévoyait {COURSE_ATTENDUE:.0f}).')
         self.aller_pct(0)
 
+    def endurance(self, n=100):
+        """n cycles plié → tendu sur la course apprise. Note à chaque cycle la position atteinte, la force de tenue doigt plié, la
+        tension et la température ; s'arrête après 3 pliages bloqués de suite ou si le servo chauffe (verifier le refuse)."""
+        n = max(1, min(500, int(n))); t0, p0 = self.course(); e0 = self.m.etat(self.id); debut = time.time()
+        self.dire(f'   Endurance : {n} fois plié puis tendu ({degres(abs(p0 - t0)):.0f}° de course). Regarde le doigt et COMPTE les fois où il ne')
+        self.dire('   revient pas droit tout seul. Ctrl+C pour arrêter.')
+        lignes, bloques, suite, arret, fait = [], 0, 0, 'terminé', 0
+        try:
+            for k in range(1, n + 1):
+                pos, etat = self.m.aller(self.id, p0); time.sleep(0.3); e = self.m.etat(self.id)
+                manque = degres(abs(p0 - pos))
+                if etat != 'arrivé': bloques += 1; suite += 1
+                else: suite = 0
+                self.m.aller(self.id, t0); time.sleep(PAUSE_RETOUR); fait = k
+                lignes.append(f'{k:4d}  plié {etat:9s} à {manque:4.0f}° de la cible   tenue {abs(e["charge"]) / 10:3.0f} %   {e["tension"]:.1f} V   {e["temperature"]} °C')
+                if k % 10 == 0 or etat != 'arrivé': self.dire('   ' + lignes[-1])
+                if suite >= 3: arret = '3 pliages bloqués de suite'; break
+        except KeyboardInterrupt: arret = 'arrêté au clavier'
+        except ErreurDoigt as err: arret = f'arrêt de sécurité : {err}'
+        try: self.m.aller(self.id, t0)
+        except ErreurDoigt: pass
+        e1 = self.m.etat(self.id); duree = time.time() - debut
+        rates = self.demander(f'   {fait} cycles faits ({arret}). Combien de fois le doigt n\'est PAS revenu droit tout seul ? ').strip() or 'pas dit'
+        bilan = [f'Endurance du doigt, servo n° {self.id}, {time.strftime("%d/%m/%Y %H:%M")}', f'Course : tendu {t0}, plié {p0} ({degres(abs(p0 - t0)):.0f}°)',
+                 f'Cycles : {fait} sur {n} ({arret}), en {duree:.0f} s', f'Pliages bloqués avant la cible : {bloques}',
+                 f'Retours ratés comptés par Nicolas (le servo ne les voit pas) : {rates}',
+                 f'Température : {e0["temperature"]} → {e1["temperature"]} °C ; tension : {e0["tension"]:.1f} → {e1["tension"]:.1f} V', '']
+        RAPPORTS.mkdir(exist_ok=True); f = RAPPORTS / f'endurance_doigt_{time.strftime("%Y%m%d_%H%M%S")}.txt'
+        f.write_text('\n'.join(bilan + lignes) + '\n', encoding='utf-8')
+        for l in bilan[2:6]: self.dire('   ' + l)
+        self.dire(f'   Compte rendu : {f}')
+
     def info(self):
         e = self.m.etat(self.id); txt = f'   position {e["position"]} ({degres(e["position"]):.0f}°)'
         if self.id in self.reglages:
@@ -158,7 +194,7 @@ class Essai:
 
     def boucle(self):
         self.choisir(); self.pct = 0.0
-        self.dire('Commandes : i · n 22 · v · m · c (ou c 50 : butées cherchées plus fort) · b puis e (doigt à élastique) · t · p · a 50 · + · - · r · q')
+        self.dire('Commandes : i · n 22 · v · m · c (ou c 50 : butées cherchées plus fort) · b puis e (doigt à élastique) · t · p · a 50 · x 100 (endurance) · + · - · r · q')
         while True:
             mots = self.demander('> ').strip().lower().replace(',', '.').split()
             if not mots: continue
@@ -175,6 +211,7 @@ class Essai:
                 elif c == 'c': self.apprendre(float(mots[1]) if len(mots) == 2 else None)
                 elif c == 'b': self.bout_de_course()
                 elif c == 'e': self.apprendre_elastique(float(mots[1]) if len(mots) == 2 else None)
+                elif c == 'x': self.endurance(int(float(mots[1])) if len(mots) == 2 else 100)
                 elif c == 't': self.aller_pct(0)
                 elif c == 'p': self.aller_pct(100)
                 elif c == 'a' and len(mots) == 2: self.aller_pct(float(mots[1]))
