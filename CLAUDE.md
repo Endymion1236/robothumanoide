@@ -1355,3 +1355,11 @@ relancer le morpion, effacer `correction_point_bras2.json`, A, journal ; `VISEE_
 (Nicolas, sans journal ni chiffres). B10 améliore donc sans tout expliquer. Étape suivante déjà prévue, donnée : `VISEE_COTE=1`
 dans `mes_reglages_bras2.txt`, relancer, A deux fois (borne de 6° par point), puis le journal. Pas confirmé : visée effacée et
 morpion relancé avant cet essai. Rien de codé.
+**10/12/2026, 18 h 55, journal du bras 2 avec la table mesurée aux 4 marqueurs (7 poses, `VISEE_COTE = 0`, visée repartie de zéro)** :
+l'écart de côté à droite est **divisé par deux** : socle +56° → +3,7° (7,6 avant), +38° → +3,3° (5,2), +21° → +1,2° (1,8) ; gauche
++1,0 / +1,2°, centre −0,4 / −1,0°. Il reste régulier (≈ +3,5° à droite), de cause inconnue ; à 36 cm cela fait ≈ 20 mm, plus que
+les 15 mm de marge de chaque côté du pion (ouverture 70 pour 40) : d'où les 2 prises ratées à droite (socle +60° et +41°).
+Suite donnée : `VISEE_COTE=1` (la borne de 6° suffit maintenant), A deux fois, journal. Gêne répétée dans ce journal : « j'en
+vois 2 / 3 » (5 refus, 3 photos du fond refaites, dont une après une pose au fond à gauche) : cause pas vue, capture d'écran
+demandée au prochain refus. Distance : +8 à +17 mm « plus loin » au centre gauche pince à 45° ; à droite l'écart « plus près »
+vient de l'angle (rayon juste à 3 mm).
