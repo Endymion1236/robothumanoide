@@ -1335,3 +1335,9 @@ s'en sert (clé `coins` de `table*.json`, absente = rectangle comme avant). Essa
 mesuré : la ligne des marqueurs 0-1 parallèle à la planche (un biais uniforme, que la visée apprend). Ordre conseillé : refaire
 `regler_table_bras2`, fermer et relancer le morpion, effacer `correction_point_bras2.json`, A ; `VISEE_COTE=1` seulement si la
 droite reste fausse après cela. Ligne B10.
+**10/12/2026, 18 h 37, Nicolas : « le bras n'était pas centré, il était plus à gauche, ça peut jouer ? »** Sens à confirmer : (a) le
+socle n'est pas en face du milieu des marqueurs, ou (b) le bras au repos pointe à gauche. Répondu : (a) ne gêne pas en soi, le
+programme n'attend pas un bras centré, MAIS la réponse « marqueur 0 à gauche de l'axe du socle » doit être la vraie distance (pas
+la moitié de la largeur) ; une erreur là décale tout de côté du même nombre de mm, centre compris, or le centre tombe à 4 mm : ça
+n'explique donc pas seul l'écart de la droite. (b) se règle par `tester_socle_bras2`, commande `e`. Demandé : lequel des deux, et
+la valeur tapée pour « à gauche de l'axe ».
