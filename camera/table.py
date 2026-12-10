@@ -18,7 +18,19 @@ IDS = (0, 1, 2, 3)
 def coins_table(r):
     """Centres des 4 marqueurs dans le repère de la table (mm), d'après le réglage."""
     x0, y0, l, p = r['x0'], r['y0'], r['largeur'], r['profondeur']
+    c = r.get('coins')            # positions MESURÉES des marqueurs 2 et 3 (regler_table, 10/12/2026) : les marqueurs ne forment pas toujours un rectangle parfait
+    if c: return {0: (x0, y0), 1: (x0 + l, y0), 2: (x0 + c['2'][0], y0 + c['2'][1]), 3: (x0 + c['3'][0], y0 + c['3'][1])}
     return {0: (x0, y0), 1: (x0 + l, y0), 2: (x0 + l, y0 + p), 3: (x0, y0 + p)}
+
+def coins_mesures(l, p, cote_droit, d02, d13):
+    """Où sont VRAIMENT les marqueurs 2 et 3, par rapport au marqueur 0 (X le long de 0 → 1), d'après 5 distances de centre à
+    centre : l = 0-1, p = 0-3, cote_droit = 1-2, et les deux diagonales d02 = 0-2 et d13 = 1-3. Renvoie ((x2, y2), (x3, y3)) ou
+    lève ValueError si ces distances ne peuvent pas former une figure (erreur de mesure)."""
+    def croise(r0, r1):           # le point à r0 du marqueur 0 et à r1 du marqueur 1, du côté du fond
+        x = (r0 * r0 - r1 * r1 + l * l) / (2 * l); y2 = r0 * r0 - x * x
+        if y2 <= 0: raise ValueError('ces distances ne vont pas ensemble')
+        return x, math.sqrt(y2)
+    return croise(d02, cote_droit), croise(p, d13)
 
 def detecter(image):
     """Cherche les marqueurs dans une image. Renvoie {numéro: centre (x, y) en pixels} et {numéro: 4 coins}."""
