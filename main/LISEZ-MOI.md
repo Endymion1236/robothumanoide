@@ -211,5 +211,8 @@ de la base du doigt à la gorge « ferme » de la poulie du banc (`banc_doigt_po
 Visserie : 4 inserts + 4 M3 × 25 (capot), 4 inserts + 4 M3 × 8 (bloc des doigts, par les côtés), 4 inserts + 4 M3 × 8 (poignet),
 4 M3 de 5,3 fournies (palonnier), 4 inserts sous le cadre pour la future plaque de paume (pouce). Par doigt : comme sur le banc.
 Encombrement : 85 de large, 54 d'épais (dos à +37, paume à −17 ; les vis des fils descendent à −20), 108 mm du palonnier du poignet
-à l'axe des doigts. Pas encore dessinés : le pouce (2 servos), le rangement des câbles et des cartes de dérivation, le plan de montage.
+à l'axe des doigts. Pas encore dessinés : le pouce (2 servos), le rangement des câbles et des cartes de dérivation, le plan de montage de la main complète.
 Aperçu : `sortie/apercu_paume_pieces.png` (`apercu_paume_pieces.py`).
+
+**Plan de montage du jeu d'essai à un doigt : `sortie/plan_montage_essai_paume.pdf`** (`plan_montage_essai_paume.py`, page des pièces +
+8 étapes : inserts, doigt sur son bloc, bloc dans le cadre, servo, capot, poulie, fil, essai `b` / `e` / `x 20`). Copie dans `PLANS/07c`.

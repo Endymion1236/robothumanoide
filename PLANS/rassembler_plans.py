@@ -15,6 +15,7 @@ PLANS = [
     ('pince/sortie/plan_montage_pince_v5.pdf',            '06b_pince_V5_bras2_engrenages.pdf'),
     ('main/sortie/plan_montage_phalanges.pdf',            '07a_main_phalanges.pdf'),
     ('main/sortie/plan_montage_doigt.pdf',                '07b_main_banc_du_doigt.pdf'),
+    ('main/sortie/plan_montage_essai_paume.pdf',          '07c_main_paume_essai_un_doigt.pdf'),
     ('pince/sortie/plan_montage.pdf',                     'ancien_pince_V3.pdf'),
     ('pince/sortie/plan_montage_pince_echecs.pdf',        'ancien_pince_echecs_non_retenue.pdf'),
     ('camera/sortie/marqueurs_table.pdf',                 'a_imprimer_marqueurs_de_la_table.pdf'),
