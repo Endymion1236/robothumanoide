@@ -1112,3 +1112,9 @@ qui pend le détend) : c'est l'élastique de 1 mm qui ne porte pas le poids, ou 
 et lâcher (reste = frottement, retombe = élastique faible), puis retendre l'élastique par pas de 2 mm à la vis ou passer au
 1,5 mm, avec un `e` après chaque réglage pour vérifier que le servo plie encore. Rien redessiné. Ligne D20 du suivi.
 À garder pour la main : un doigt à l'horizontale doit porter son propre poids ; à calculer (masse des phalanges) avant de choisir l'élastique.
+**10/12/2026, 12 h 18, Nicolas : « je le débloque à la main, il se remet droit »** (et il y reste). Le retour incomplet du doigt
+n'est donc PAS un élastique de 1 mm trop faible : c'est un point de BLOCAGE, qu'il situe à la dernière phalange. Ne pas retendre
+l'élastique ni passer au 1,5 mm pour cela. Pistes à faire regarder, aucune établie : charnière du bout qui serre (axe en filament,
+languette dans sa fente, bavure), nœud de l'élastique qui sort du puits du bout et s'accroche au bord, fil du bas détendu qui se
+coince dans une bouche au retour. Demandé : plier la dernière phalange seule à la main et lâcher (revient-elle, où s'arrête-t-elle),
+et ce qu'il fait exactement pour « débloquer ». Rien redessiné avant. Ligne D20 du suivi.
