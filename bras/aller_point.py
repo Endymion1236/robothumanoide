@@ -78,6 +78,12 @@ class Pointeur:
         ici = degres(c.bus.etat(c.socle)['position'] - MILIEU)
         if RATTRAPAGE_SOCLE > 0 and prise['socle'] < ici - 1.0 and prise['socle'] - RATTRAPAGE_SOCLE >= -B.SOCLE_MAX:
             if not c._bouger([(c.socle, MILIEU + pas(prise['socle'] - RATTRAPAGE_SOCLE))], f"Socle à {prise['socle'] - RATTRAPAGE_SOCLE:+.0f}° (un peu plus loin, pour revenir par la gauche)"): self.vider(); return
+        # Bras 2, journaux de Nicolas du 10/12/2026 (quatre fois) : après une GRANDE rotation directe vers la droite (40 à 90° d'un
+        # trait) le pion arrive ≈ 4° trop à droite et la prise suivante rate ; après une petite (6 à 18°), +0,4 à +1,2° seulement.
+        # On finit donc aussi ces grandes rotations par les mêmes 6 derniers degrés, faits à part, après un arrêt.
+        elif RATTRAPAGE_SOCLE > 0 and prise['socle'] > ici + RATTRAPAGE_SOCLE + 12.0:
+            if not c._bouger([(c.socle, MILIEU + pas(prise['socle'] - RATTRAPAGE_SOCLE))], f"Socle à {prise['socle'] - RATTRAPAGE_SOCLE:+.0f}° (je m'arrête un peu avant, pour finir doucement)"): self.vider(); return
+            time.sleep(0.3)
         if not c._bouger([(c.socle, MILIEU + pas(prise['socle']))], f"Socle à {prise['socle']:+.0f}°"): self.vider(); return
         self.vider()
         if self.poser_bras(haut, 'Pince au-dessus du point'): self.prise, self.haut = prise, haut
