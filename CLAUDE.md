@@ -1099,3 +1099,9 @@ probable, endroit exact à faire confirmer par Nicolas avant de redessiner. Prop
 (B) nouvelle base, élastique en ligne droite jusqu'à la vis, sortie arrondie (à calculer : insert au-dessus du canal du bas).
 Cela n'explique pas à lui seul la dernière phalange qui ne se redresse pas : essais « fil du bas détendu » et « 1,5 mm » toujours attendus.
 Leçon : un fil ou un élastique ne change jamais de direction sur une arête vive ; vérifier TOUT le trajet, ancrage compris.
+**10/12/2026, 12 h 12 : premier apprentissage VALABLE du doigt à élastique** (Nicolas, `b` puis `e` au seuil normal de 35 %) : départ
+70, butée « plié » à **732 (+194°)**, course apprise **70 → 722, 191°** pour 221 prévus. L'arrêt est loin du bout de course du servo
+(85°) : c'est le doigt qui résiste. En 5,1 V et à 35 %, le SCS0009 fait donc 86 % de la course contre l'élastique. Il manque ≈ 30°
+(≈ 2,5 mm de fil) : pliage pas tout à fait fini (dernière phalange ?) ou course réelle plus courte, à départager par `e 50` puis
+`p` / `t` en regardant le bout du doigt. Pas dit : élastique de 1 ou 1,5 mm, coin de la base repris ou non, programme mis à jour ou
+non (le refus du bout de course n'a pas eu à jouer). Ligne D19 du suivi.
