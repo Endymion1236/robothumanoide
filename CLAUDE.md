@@ -1079,3 +1079,10 @@ Rien redessiné. Ligne D16 du suivi.
 **Confirmé par Nicolas (09/12/2026) : le doigt de la photo du 08/12 est bien monté avec `doigt_base_serre_elastique.stl` et
 `doigt_phalange_1_tranchee.stl`.** Ces deux prototypes sont donc imprimés et montés, et un seul brin de 1 mm redresse le doigt.
 Toujours attendus : les trois essais de D16 (fil du bas élastique décroché, pré-tension de 3 mm, `e` au servo).
+**10/12/2026, 12 h, nouveau doigt, `e 70` (Nicolas) : départ 506, « butée plié » à 1001 (+145°), course apprise 506 → 991, 142°
+pour 221.** Ce n'est PAS la butée du doigt : 1001 est à 6° du bout de course du servo, et parti du milieu il n'a que 150° d'un côté.
+**Erreur de ma consigne : j'avais écrit « `m` puis `e` » ; pour le doigt à élastique c'est « `b` puis `e` »** (`b` met le servo à
+la position 70, il reste ≈ 280°). L'essai ne dit donc rien de la force du servo face à l'élastique. Corrigé dans
+`main/tester_doigt.py` (faux servo seulement) : `e` refuse une butée à moins de 12° d'un bout de course (`MARGE_BOUT`), n'enregistre
+rien et dit de faire `b`. À refaire par Nicolas : vis du fil desserrée, `b`, fil retendu doigt droit, `e` puis `e 50` si besoin
+(il était à 70 % : demander ce que donnaient les seuils plus bas). Ligne D17 du suivi.

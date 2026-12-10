@@ -25,6 +25,7 @@ RECUL = 3.0                                # degrés : on s'arrête un peu avant
 CHARGE_CONTACT = 350                       # sur 1000 : en apprenant la course, au-delà c'est la butée du doigt
 DEPART_ELASTIQUE = 70                      # pas : près d'un bout de course (≈ 20°), il reste ≈ 280° pour enrouler le fil
 ESSAI_MOU = 30.0                           # degrés : doigt à élastique, côté où le fil se détend, on ne va pas plus loin sans demander
+MARGE_BOUT = 12.0                          # degrés : un arrêt plus près que ça du bout de course du servo n'est pas la butée du doigt (essai du 10/12/2026)
 COURSE_ATTENDUE = 221.0                    # degrés, par le calcul (generer_banc_doigt.py, doigt et poulie du 29/11/2026) ; jamais plus de 260 accepté
 
 def lire_reglages():
@@ -139,6 +140,10 @@ class Essai:
         sens, butee = trouve
         etendue = degres(abs(butee - p0))
         self.dire(f'   Butée « plié » trouvée à la position {butee} ({degres(butee - p0):+.0f}° depuis le départ).')
+        if min(butee, S.PAS_MAX - butee) < pas(MARGE_BOUT):
+            raise ErreurDoigt(f'arrêt à {degres(min(butee, S.PAS_MAX - butee)):.0f}° du bout de course du SERVO, après {etendue:.0f}° : ce n\'est pas la butée '
+                              f'du doigt, le servo n\'a plus de place pour enrouler (il lui faut ≈ {COURSE_ATTENDUE:.0f}°). Rien n\'est enregistré. Desserre '
+                              'la vis du fil sur la poulie, tape « b » (le servo va à son bout de course), retends le fil doigt droit, puis « e ».')
         if etendue < 60: raise ErreurDoigt(f'course de seulement {etendue:.0f}° : le doigt s\'arrête-t-il contre quelque chose ? (ou « e 50 » si l\'élastique force beaucoup)')
         plie = butee - sens * pas(RECUL)
         self.reglages[self.id] = {'tendu': int(p0), 'plie': int(plie), 'elastique': True}; ecrire_reglages(self.reglages)
