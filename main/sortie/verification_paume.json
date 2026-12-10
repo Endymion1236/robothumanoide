@@ -1,0 +1,66 @@
+{
+ "etat": "PROTOTYPE, aucune validation physique",
+ "main": {
+  "parois_des_logements_mm": {
+   "derrière": 2.0,
+   "devant": 3.0,
+   "poulie → cloison": 2.05
+  },
+  "vis_des_fils_plus_bas_point_z": -19.9,
+  "vis_du_capot": "4 × M3 × 25 : 8.0 mm dans la dalle (insert en haut du trou de 9)",
+  "encombrement_mm": {
+   "longueur derrière l'axe des doigts": 103.4,
+   "largeur": 84.6,
+   "épaisseur": 54.0,
+   "dos (z)": 37.0,
+   "paume (z)": -17.0
+  },
+  "plastique_cm3": {
+   "cadre": 55.9,
+   "bloc des doigts": 36.0,
+   "capot": 13.8
+  }
+ },
+ "poignet": {
+  "face du palonnier → axe des doigts (mm)": 107.8,
+  "vis": "4 × M3 de 5,3 (fournies) sur le palonnier, 4 × M3 × 8 dans les joues",
+  "prise dans le palonnier (mm)": 2.5
+ },
+ "essai_un_doigt": {
+  "parois_des_logements_mm": {
+   "derrière": 15.5,
+   "devant": 3.0,
+   "poulie → cloison": 2.05
+  },
+  "vis_des_fils_plus_bas_point_z": -19.9,
+  "vis_du_capot": "4 × M3 × 25 : 8.0 mm dans la dalle (insert en haut du trou de 9)",
+  "encombrement_mm": {
+   "longueur derrière l'axe des doigts": 95.4,
+   "largeur": 32.0,
+   "épaisseur": 54.0,
+   "dos (z)": 37.0,
+   "paume (z)": -17.0
+  },
+  "plastique_cm3": {
+   "cadre": 31.2,
+   "bloc des doigts": 10.2,
+   "capot": 7.2
+  }
+ },
+ "masse_estimee_g": {
+  "plastique de la paume": 64,
+  "4 doigts (3 phalanges chacun)": 25,
+  "4 poulies": 13,
+  "4 servos (6 g mesurés par Nicolas)": 24,
+  "total sans le pouce ni la visserie": 126
+ },
+ "stl": [
+  "main_cadre.stl (83 × 85 × 37 mm)",
+  "main_bloc_doigts.stl (48 × 78 × 14 mm)",
+  "main_capot.stl (54 × 85 × 17 mm)",
+  "main_adaptateur_poignet.stl (23 × 32 × 12 mm)",
+  "essai_cadre.stl (75 × 32 × 37 mm)",
+  "essai_bloc_doigt.stl (48 × 26 × 14 mm)",
+  "essai_capot.stl (54 × 32 × 17 mm)"
+ ]
+}
