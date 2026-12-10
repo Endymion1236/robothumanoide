@@ -1204,3 +1204,8 @@ pas la portée du bras 2 : le programme croyait TENIR un objet (touche S pressé
 donc l'inclinaison de 15° de cette prise, impossible si près. Remède donné : touche O, puis recliquer. Message du programme complété
 (« si la pince est vide, appuie sur O ») ; texte seulement, compilé, pas essayé sur le bras. Pas dit : la pince V5 a-t-elle été
 réétalonnée avec ses mâchoires (`e` à 68 mm) avant cet essai.
+**10/12/2026, 15 h 19 : PREMIÈRE visée apprise sur le bras 2 (Nicolas, `morpion_bras2`, touche A)** : « 10 points appris et
+enregistrés, écart moyen 22 mm avec les corrections d'avant (pire : 41 mm) ». C'est l'écart du bras 2 SANS correction (première
+passe) : la précision réelle se lira à la deuxième passe A, demandée. La pince V5 a donc pris et posé 10 fois un pion : premier
+essai réel de la V5 sur un objet (réétalonnage du milieu avec les mâchoires : supposé fait, pas confirmé). Réglages du bras 2
+(`mes_reglages_bras2.txt`) : pas dits, supposés à zéro. Ne rien régler avant les chiffres de la 2e passe (sens des écarts, côté).
