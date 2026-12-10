@@ -1220,3 +1220,9 @@ passe et tout réglage : bras tenu sous tension, pousser la pince de côté à l
 tiennent le moyeu. Autres constats du journal, sans suite pour l'instant : à chaque pose « pas de contact senti » (pion lâché
 pince à 10 mm de la table par le calcul) ; à 3 prises « la pince est plus bas que prévu, le bras fléchit » ; la pince V5 serre le
 pion (largeur lue 40-41 mm, 20 % de force). Ligne B1 du suivi.
+**10/12/2026, 16 h 01 : PREMIÈRE ENDURANCE RÉUSSIE du doigt à élastique (`x 100`, compte rendu de Nicolas)** : course apprise
+**70 → 880, 237°** (221 prévus ; 191 à midi), **100 cycles sur 100 en 752 s, 0 retour raté compté par Nicolas**, tenue doigt plié
+6 à 9 %, 20 → 24 °C, 4,9 V. Les 2 « pliages bloqués » (cycles 2 et 3) sont des arrêts à 1-2° de la cible, juste hors de la
+tolérance de 4 pas de `doigt_servo.aller` : pas de vrais blocages, rien changé au programme. Non expliqué : 16° de course de plus
+que le calcul (≈ 1,3 mm de fil). Pas dit : phalanges à gorge profonde montées ou non, élastique de 1 ou 1,5 mm, coin de la base
+repris ou non, usure de l'élastique après l'essai. Ligne D22 du suivi. Le jeu d'essai de la paume (P1) peut être imprimé.
