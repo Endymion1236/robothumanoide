@@ -1430,3 +1430,9 @@ tenues sur 24** sur les deux passes. C'est la référence du bras 2 : NE PLUS TO
 encore avec l'ancien programme (« Appui relâché de 4 mm » à chaque pose) : le correctif B13 reste à essayer. Reste : la rangée du
 fond est en limite de portée (pion posé en X −5, Y 424 puis « hors de portée » à la reprise ; 2 points non appris ; message « cases
 1, 3 hors de portée » au lancement, calculé visée vide : à relire au prochain lancement). Suite proposée : une partie (N).
+**11/12/2026, 16 h 45 : PREMIÈRE PARTIE COMPLÈTE de morpion au bras 2 (pince V5), match nul** (même session que la visée à 4 mm :
+ancien programme, APPUI 0, AVANCE 5, LEVER 8, VISEE_COTE 1, ECART 40). 3 poses de Câlin sur 4 coups : case 3 (fond droit, pince à
+30°, variante sans appui), case 9 (75°), case 4 (45°, ouverture réduite à 53 mm à cause des voisins) ; 4 prises tenues, aucun
+« Raté ». Case 2 refusée (« trop serré pour moi », son pion en 3 et la pièce de Nicolas en 5) : Nicolas a posé le pion. Après la
+pose en 4 : « le pion de la case 1 a disparu : remets-le » (pièce de Nicolas, juste derrière la case 4) : touchée par le bout
+des mâchoires ? pas établi, demandé. Réserve : 2 pions seulement au départ (« ma réserve est vide »). Ligne B14.
