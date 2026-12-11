@@ -1413,3 +1413,6 @@ défaut), LEVER inchangé ; A seulement après 3-4 prises bonnes. Ligne B12 du s
 **11/12/2026, 16 h 35, bras 2 : « avec 5 en avance, on est mieux »** (Nicolas ; APPUI 0, AVANCE 5 ; pas de journal ; pion au milieu
 des mâchoires ou non, raclage, visée effacée : pas dits). Suite donnée : si le pion n'est pas encore au milieu, monter par pas
 de 5 (10, puis 15), sinon garder 5 ; ensuite A deux fois et le journal. Ligne B12.
+**11/12/2026, 16 h 36, bras 2 : « le pion est tombé une fois vers le fond du plateau »** (APPUI 0, AVANCE 5 ; moment de la chute pas
+dit : au lâcher, au départ de la pince, ou en vol). Une seule fois : rien changé, demandé à quel moment il tombe et si ça se
+répète au fond. Si c'est au lâcher au fond : piste `APPUI` petit (4) plutôt que 0. Ligne B13.
