@@ -1384,3 +1384,8 @@ Hypothèse tirée du journal, PAS vérifiée sur le bras. Donné, sans code : `A
 avec des pions chassés), A deux fois. Côté droit dans ce journal : +24 mm à socle +36° alors que 13 mm étaient déjà corrigés
 (≈ +4,8° brut), puis une prise ratée : à rejuger APRÈS l'essai sans appui, le pion chassé fausse aussi le côté. « J'en vois 2 / 4 »
 encore au lancement (3 photos du fond). Si APPUI = 0 ne suffit pas : LEVER 15, puis mesurer la vraie hauteur des mâchoires. Ligne B11.
+**11/12/2026, 16 h 22, bras 2, Nicolas ajoute : « il prend les pions un peu en bout de pince ».** Lecture (pas vérifiée) : lié à B11 :
+les pions chassés à la pose sont vus « plus loin », la touche A apprend donc à viser PLUS PRÈS, à la prise comme à la pose → prise
+de plus en plus en bout (même mécanisme que le 30/11 sur le bras 1 : l'apprentissage ne voit pas la profondeur de prise). Dit :
+ne pas toucher à AVANCE maintenant ; d'abord `APPUI=0` + visée effacée ; regarder les 2-3 PREMIÈRES prises (visée vide) : si le
+pion est encore en bout, dire de combien de mm il manque jusqu'au fond des mâchoires → `AVANCE` de cette valeur, à l'essai suivant.
