@@ -16,6 +16,8 @@ on refait les copies avec `python PLANS/rassembler_plans.py`.
 | `06b_pince_V5_bras2_engrenages.pdf` | grande pince à engrenages V5, bras 2 (prototype) |
 | `07a_main_phalanges.pdf` | phalanges d'un doigt |
 | `07b_main_banc_du_doigt.pdf` | banc d'essai du doigt motorisé |
+| `07c_main_paume_essai_un_doigt.pdf` | jeu d'essai de la paume, un doigt |
+| `07d_main_complete_4_doigts.pdf` | main complète, 4 doigts, sur le bras 2 |
 | `ancien_pince_V3.pdf` | ancienne pince V3 (remplacée) |
 | `ancien_pince_echecs_non_retenue.pdf` | pince « échecs » (abandonnée le 06/12/2026) |
 | `a_imprimer_marqueurs_de_la_table.pdf` | marqueurs de la caméra, à imprimer pour la table |

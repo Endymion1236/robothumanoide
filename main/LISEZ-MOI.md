@@ -211,8 +211,15 @@ de la base du doigt à la gorge « ferme » de la poulie du banc (`banc_doigt_po
 Visserie : 4 inserts + 4 M3 × 25 (capot), 4 inserts + 4 M3 × 8 (bloc des doigts, par les côtés), 4 inserts + 4 M3 × 8 (poignet),
 4 M3 de 5,3 fournies (palonnier), 4 inserts sous le cadre pour la future plaque de paume (pouce). Par doigt : comme sur le banc.
 Encombrement : 85 de large, 54 d'épais (dos à +37, paume à −17 ; les vis des fils descendent à −20), 108 mm du palonnier du poignet
-à l'axe des doigts. Pas encore dessinés : le pouce (2 servos), le rangement des câbles et des cartes de dérivation, le plan de montage de la main complète.
+à l'axe des doigts. Pas encore dessinés : le pouce (2 servos), le rangement des câbles et des cartes de dérivation.
 Aperçu : `sortie/apercu_paume_pieces.png` (`apercu_paume_pieces.py`).
 
 **Plan de montage du jeu d'essai à un doigt : `sortie/plan_montage_essai_paume.pdf`** (`plan_montage_essai_paume.py`, page des pièces +
 8 étapes : inserts, doigt sur son bloc, bloc dans le cadre, servo, capot, poulie, fil, essai `b` / `e` / `x 20`). Copie dans `PLANS/07c`.
+
+**Plan de montage de la main complète (4 doigts) : `sortie/plan_montage_main.pdf`** (`plan_montage_main.py`, 11/12/2026, page des pièces +
+9 étapes : 16 inserts, 4 doigts sur le bloc, bloc dans le cadre, numéros des servos UN PAR UN (servo du banc passé en 26, puis
+22 index, 23 majeur, 24 annulaire, 25 auriculaire, comme prévu dans `tester_doigt.py`), servos et capot, palonniers et poulies,
+fils, essai de chaque doigt sur la table, main sur le poignet du bras 2 à la place de la pince V5). Copie dans `PLANS/07d`.
+PROTOTYPE jamais monté. Calcul : le fil du majeur passe à 2,3 mm de la poulie de l'annulaire. Non mesuré : sortie du câble du
+SCS0009 (patins du capot). Pas dessinés : pouce, rallonges et rangement des câbles de 15 cm.

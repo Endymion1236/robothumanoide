@@ -1459,3 +1459,10 @@ poulies : pas dit. Conséquence : les pistes « allure » de la note précédent
 éventuelle version 2, seulement si la main imprimée ne convient pas ; on monte et essaie celle-ci d'abord. Conseillé : un seul doigt
 dans `main_cadre` d'abord (mêmes cotes que le jeu d'essai), puis les trois autres. Pouce pas dessiné ; plan de montage de la main
 complète pas fait (seulement `plan_montage_essai_paume.pdf`).
+**11/12/2026 : plan de montage de la main complète** (demande de Nicolas : il a imprimé cadre, bloc des 4 doigts, capot, adaptateur
+du poignet, et a **4 SCS0009 libres**) : `main/sortie/plan_montage_main.pdf` (`main/plan_montage_main.py`, pièces + 9 étapes, copie
+`PLANS/07d_main_complete_4_doigts.pdf`). Numéros : servo du banc passé de 22 à **26**, puis **22 index, 23 majeur, 24 annulaire,
+25 auriculaire** (convention de `tester_doigt.py`, pouce 21 ; le « 23 » du plan d'essai à un doigt ne sert plus si on monte la main
+directement). Encore à imprimer : 12 phalanges (4 de chaque) et 4 poulies à trous traversants. Main sur le poignet du bras 2 à la place
+de la V5 : tant qu'elle y est, ni morpion ni tri sur le bras 2. PROTOTYPE jamais monté ; câbles de 15 cm (rallonges), pouce et
+sortie du câble du SCS0009 : toujours pas traités.
