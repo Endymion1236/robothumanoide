@@ -1416,3 +1416,11 @@ de 5 (10, puis 15), sinon garder 5 ; ensuite A deux fois et le journal. Ligne B1
 **11/12/2026, 16 h 36, bras 2 : « le pion est tombé une fois vers le fond du plateau »** (APPUI 0, AVANCE 5 ; moment de la chute pas
 dit : au lâcher, au départ de la pince, ou en vol). Une seule fois : rien changé, demandé à quel moment il tombe et si ça se
 répète au fond. Si c'est au lâcher au fond : piste `APPUI` petit (4) plutôt que 0. Ligne B13.
+**11/12/2026, 16 h 37, bras 2, journal de la 1re passe A (visée vide, APPUI 0, AVANCE 5, LEVER 8, VISEE_COTE 1)** : **12 prises tenues
+sur 12**, 11 points, écart moyen 11 mm (pire 26). Distance à 45° : +1 à +10 mm « plus loin » à gauche et au centre (24 à 38 avec
+APPUI 12) → l'appui chassait bien les pions (B11 confirmé). Reste le biais de côté à droite, brut : +3,8° (X +174 et +259), +2,0 /
++2,4° (X +70), avec 4 à 12 mm « plus près » ; gauche +1,3°, fond centre −1,6° : la 2e passe doit le corriger. Défaut trouvé dans le
+code : avec APPUI = 0, `lacher_doucement` remontait quand même de 4 mm (« Appui relâché de 4 mm ») avant d'ouvrir → pion lâché
+en l'air ; corrigé (pas de remontée si APPUI < 0,5), compilé seulement, pas essayé. La pose au fond (X 0, Y 420 : épaule +11°,
+coude −11°, bras allongé) est sans doute celle où le pion est tombé : à confirmer. Message « cases 1, 3 hors de portée » au
+lancement et « 2 points restants pas atteignables » : la rangée du fond est en limite avec AVANCE. Lignes B12, B13.
