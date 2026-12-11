@@ -1371,3 +1371,7 @@ de codé : (A, conseillé) contrôle à la règle SANS caméra : `piloter_bras2`
 le milieu des mâchoires et mesurer côté / avant depuis l'axe du socle + hauteur du bas des mâchoires → dit si l'écart à droite
 vient du bras ou de la caméra, et de combien la hauteur est fausse ; (B) continuer avec `VISEE_COTE=1`. Demandé : à quel moment
 ça racle (prise, pose, départ), ce que « pas droit » veut dire (pion penché, tourné, ou à côté), et le haut du journal.
+**11/12/2026, Nicolas : les pions du morpion du bras 2 sont posés DIRECTEMENT sur la table** (pas de plateau dessous). La hauteur de
+l'épaule du bras 2 dans `bras2.py` (199 = 179 + planche de 20) est donc comptée depuis la bonne surface ; `REHAUSSE` doit rester à 0
+dans `mes_reglages_bras2.txt` (sinon la planche compte deux fois). Le raclage du 10/12 ne vient donc pas d'un plateau oublié ; les
+179 mm restent jamais mesurés (contrôle à la règle proposé le 10/12).
