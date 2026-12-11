@@ -1375,3 +1375,12 @@ vient du bras ou de la caméra, et de combien la hauteur est fausse ; (B) contin
 l'épaule du bras 2 dans `bras2.py` (199 = 179 + planche de 20) est donc comptée depuis la bonne surface ; `REHAUSSE` doit rester à 0
 dans `mes_reglages_bras2.txt` (sinon la planche compte deux fois). Le raclage du 10/12 ne vient donc pas d'un plateau oublié ; les
 179 mm restent jamais mesurés (contrôle à la règle proposé le 10/12).
+**11/12/2026, 16 h 16, bras 2, journal de 11 poses (`VISEE_COTE = 1`, APPUI 12, LEVER 8, visée effacée avant) + Nicolas : « ça racle
+avec les mâchoires du bas et ça repousse les pions trop loin, donc ça ne parvient pas à les récupérer ».** Lu dans le journal :
+l'écart « plus loin » dépend de l'inclinaison de la pince : **75° → −3 à +7 mm ; 60° → +11 / +13 ; 45° → +24, +30, +38 mm** ; et à
+CHAQUE pose « pas de contact senti » : le bras 2 ne sent jamais la table (épaule plafonnée à 40 % ?), donc il descend toujours
+les 10 mm d'appui (bas de pince à 18 mm par le calcul, 28 à la prise) → pion écrasé et chassé vers l'avant, mâchoires qui raclent.
+Hypothèse tirée du journal, PAS vérifiée sur le bras. Donné, sans code : `APPUI=0` (un seul réglage), effacer la visée (apprise
+avec des pions chassés), A deux fois. Côté droit dans ce journal : +24 mm à socle +36° alors que 13 mm étaient déjà corrigés
+(≈ +4,8° brut), puis une prise ratée : à rejuger APRÈS l'essai sans appui, le pion chassé fausse aussi le côté. « J'en vois 2 / 4 »
+encore au lancement (3 photos du fond). Si APPUI = 0 ne suffit pas : LEVER 15, puis mesurer la vraie hauteur des mâchoires. Ligne B11.
