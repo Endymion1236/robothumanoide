@@ -1396,3 +1396,12 @@ V4), essai de 3-4 prises, puis **`LEVER=15`** seulement si ça racle encore. Rai
 pince de 7 mm fait glisser le pion d'environ 5 mm vers le BOUT des mâchoires (calcul simple, pas vérifié) → LEVER d'abord
 aggraverait la prise en bout. Si ces deux réglages finissent gros (comme 30 / 15 au bras 1), c'est le modèle de la pince V5
 (longueur, hauteur du bas des mâchoires) qui est faux : à mesurer plutôt que de garder des réglages. Demandé : la ligne « Réglages ».
+**CORRECTION du paragraphe précédent (journal reçu à 16 h 25)** : la ligne « Réglages » dit **APPUI = 12** : l'essai sans appui n'a
+PAS encore été fait, la remarque de Nicolas portait sur l'essai lancé avant mon conseil. Ne PAS lui faire régler AVANCE ni LEVER
+maintenant (conseil écrit ci-dessus, jamais envoyé). Ce journal est la **2e passe A avec `VISEE_COTE = 1`** : 9 points,
+**écart moyen 8 mm** (20 la veille), pire 19 mm au rond extérieur droit, +174 → 11 mm : la visée apprise corrige bien la pose,
+côté droit compris. Il montre aussi la cause de la prise en bout : **à chaque prise la pince vise 17 à 22 mm PLUS PRÈS que le
+pion vu** (vu Y 353 → saisi Y 336 ; 358 → 337 ; 324 → 305 ; 427 → 407) : c'est la correction de distance apprise sur des pions
+chassés à la pose, appliquée aussi à la prise. 3 prises ratées (socle +36°, +34° à 45°, et X −79, Y 405). Suite inchangée :
+`APPUI=0`, visée effacée, vérifier que la ligne « Réglages » affiche bien APPUI = 0, A deux fois. Leçon : lire la ligne
+« Réglages » du journal AVANT de conclure qu'un réglage a été essayé.
