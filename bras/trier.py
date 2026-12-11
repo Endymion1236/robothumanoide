@@ -787,12 +787,15 @@ class Trieur(Poste):
         tapis de la mâchoire de droite et la suivait (apprentissage de Nicolas : tous les pions posés 4 à 6 cm trop à droite,
         puis couchés). Ouverte vite, la mâchoire se décolle du pion avant qu'il ait bougé."""
         if appuyer:
-            self.p.appuyer(getattr(self, 'appui', 12.0))                                        # l'objet appuyé sur la table ne suit pas la mâchoire qui s'ouvre
+            appui = getattr(self, 'appui', 12.0)
+            self.p.appuyer(appui)                                                               # l'objet appuyé sur la table ne suit pas la mâchoire qui s'ouvre
             # Puis on relâche l'appui de 4 mm AVANT d'ouvrir : le bras, appuyé sur le pion, est bandé comme un ressort (il est
             # décalé de 5 cm de l'axe du socle : appuyer le tord de côté). À l'ouverture il se détendait vers la gauche et sa
             # mâchoire fixe poussait le pion (Nicolas, 29/11/2026 : « il s'écarte, rebascule un peu à gauche et repose le pion
             # vers la gauche » ; 20 à 35 mm d'écart à gauche dans son journal). Le pion, lui, reste posé : il a glissé entre les mâchoires.
-            self.p.monter_droit(relache=RELACHE_APPUI)
+            # Sans appui (APPUI = 0) il n'y a rien à relâcher : remonter de 4 mm soulevait le pion avant de le lâcher (journal de
+            # Nicolas du 11/12/2026, bras 2 : « Appui relâché de 4 mm » à chaque pose alors que APPUI = 0 ; un pion tombé au fond).
+            if appui >= 0.5: self.p.monter_droit(relache=RELACHE_APPUI)
         marge = min(marge, MARGE_LACHER_MAX)                                                    # réglage ECART
         self.ouvrir_a(largeur + marge)
         d = getattr(self, 'decale_lacher', DECALE_LACHER) if decale is None else decale
