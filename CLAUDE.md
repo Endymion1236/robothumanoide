@@ -1389,3 +1389,10 @@ les pions chassés à la pose sont vus « plus loin », la touche A apprend donc
 de plus en plus en bout (même mécanisme que le 30/11 sur le bras 1 : l'apprentissage ne voit pas la profondeur de prise). Dit :
 ne pas toucher à AVANCE maintenant ; d'abord `APPUI=0` + visée effacée ; regarder les 2-3 PREMIÈRES prises (visée vide) : si le
 pion est encore en bout, dire de combien de mm il manque jusqu'au fond des mâchoires → `AVANCE` de cette valeur, à l'essai suivant.
+**11/12/2026, 16 h 25, bras 2, retour de Nicolas après B11 (`APPUI = 0` supposé fait, pas de journal) : « ça racle encore un peu
+quand ça repart après avoir lâché, et c'est toujours en bout de pince ».** Mieux à la pose, donc, mais deux restes. Donné, un
+réglage à la fois et dans cet ordre : **`AVANCE=15`** (valeur de départ ESTIMÉE, pas calculée ; le bras 1 avait fini à 30 avec la
+V4), essai de 3-4 prises, puis **`LEVER=15`** seulement si ça racle encore. Raison de l'ordre : pince inclinée à 45°, relever la
+pince de 7 mm fait glisser le pion d'environ 5 mm vers le BOUT des mâchoires (calcul simple, pas vérifié) → LEVER d'abord
+aggraverait la prise en bout. Si ces deux réglages finissent gros (comme 30 / 15 au bras 1), c'est le modèle de la pince V5
+(longueur, hauteur du bas des mâchoires) qui est faux : à mesurer plutôt que de garder des réglages. Demandé : la ligne « Réglages ».
