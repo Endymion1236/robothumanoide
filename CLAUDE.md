@@ -1447,3 +1447,9 @@ jamais monté. Corrigé dans `cou/LISEZ-MOI.md` : la fourche se visse sur les di
 M2,5. Non vérifié, dit dans le plan : côté de sortie des câbles du servo dans la rainure. Pas dit par Nicolas : le cou est-il
 imprimé, quelle carte pour le cou. À faire ensuite (son accord donné) : programme à deux bras ; préalables de son côté : bras 1
 sur la planche, bloc 12 V 10 A câblé.
+**11/12/2026, choix de Nicolas pour la main : « simple à monter et à régler, qui ressemble à une main »** (après la question « est-ce
+le plus fin possible ? » ; paume dessinée : 85 × 54 mm, une main d'adulte ≈ 85 × 30). Servos dans l'avant-bras avec gaines ÉCARTÉS
+(frottements, fils qui varient avec le poignet). Pistes proposées, rien de dessiné, à reprendre APRÈS l'essai du jeu à un doigt :
+(1) poulie à une gorge (≈ −4 mm) ; (2) servos reculés vers le talon de la main / le poignet (`X_RANGS` de `generer_paume.py`, fil plus
+long mais toujours droit, sans traverser d'articulation) → bout de paume et doigts fins, épaisseur reportée là où l'avant-bras est
+épais de toute façon : gain à calculer ; (3) gant ou peluche (style poney peluche) pour l'allure, la mécanique restant dessous.
