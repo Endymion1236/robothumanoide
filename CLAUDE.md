@@ -1453,3 +1453,9 @@ le plus fin possible ? » ; paume dessinée : 85 × 54 mm, une main d'adulte ≈
 (1) poulie à une gorge (≈ −4 mm) ; (2) servos reculés vers le talon de la main / le poignet (`X_RANGS` de `generer_paume.py`, fil plus
 long mais toujours droit, sans traverser d'articulation) → bout de paume et doigts fins, épaisseur reportée là où l'avant-bras est
 épais de toute façon : gain à calculer ; (3) gant ou peluche (style poney peluche) pour l'allure, la mécanique restant dessous.
+**11/12/2026, Nicolas : « j'ai imprimé aussi tous les éléments de la main pour gagner du temps »** (en plus du jeu d'essai à un
+doigt). Supposé, à confirmer : `main_cadre`, `main_bloc_doigts`, `main_capot`, `main_adaptateur_poignet` ; doigts complets et
+poulies : pas dit. Conséquence : les pistes « allure » de la note précédente (poulie à une gorge, servos reculés) deviennent une
+éventuelle version 2, seulement si la main imprimée ne convient pas ; on monte et essaie celle-ci d'abord. Conseillé : un seul doigt
+dans `main_cadre` d'abord (mêmes cotes que le jeu d'essai), puis les trois autres. Pouce pas dessiné ; plan de montage de la main
+complète pas fait (seulement `plan_montage_essai_paume.pdf`).
