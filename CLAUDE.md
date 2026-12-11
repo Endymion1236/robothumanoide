@@ -1436,3 +1436,14 @@ ancien programme, APPUI 0, AVANCE 5, LEVER 8, VISEE_COTE 1, ECART 40). 3 poses d
 « Raté ». Case 2 refusée (« trop serré pour moi », son pion en 3 et la pièce de Nicolas en 5) : Nicolas a posé le pion. Après la
 pose en 4 : « le pion de la case 1 a disparu : remets-le » (pièce de Nicolas, juste derrière la case 4) : touchée par le bout
 des mâchoires ? pas établi, demandé. Réserve : 2 pions seulement au départ (« ma réserve est vide »). Ligne B14.
+**11/12/2026, 16 h 49, Nicolas : les vis du moyeu du socle du bras 2 sont remplacées par des M3 (« c'est fait » ; AVANT ou APRÈS la
+visée à 4 mm : pas dit → si après, `tester_socle_bras2`, commande `e`, puis A) ; la main (jeu d'essai de la paume) est EN COURS
+D'IMPRESSION ; « il manque le plan de montage du cou » ; « il va falloir faire les 2 bras ».** Fait : **plan de montage illustré du
+cou**, `cou/sortie/plan_montage_cou.pdf` (`cou/plan_montage_cou.py`, pièces + 8 étapes, copie `PLANS/08_cou.pdf`) : servos n° 7 et 8,
+socle de bras, 16 inserts, berceau sur le mur (bout court en haut), fourche sur le servo sur la table, servo glissé vers le mur +
+bride, plateau de tête puis bâti sur le socle, essais. Contrôlé par le calcul : chaque repère de vis tombe dans les trous des
+pièces, le servo avec sa fourche glisse dans le berceau déjà vissé, les 4 vis du pied restent accessibles tête montée. PROTOTYPE
+jamais monté. Corrigé dans `cou/LISEZ-MOI.md` : la fourche se visse sur les disques avec les petites vis M3 des sachets, pas des
+M2,5. Non vérifié, dit dans le plan : côté de sortie des câbles du servo dans la rainure. Pas dit par Nicolas : le cou est-il
+imprimé, quelle carte pour le cou. À faire ensuite (son accord donné) : programme à deux bras ; préalables de son côté : bras 1
+sur la planche, bloc 12 V 10 A câblé.
