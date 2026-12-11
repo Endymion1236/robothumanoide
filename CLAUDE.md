@@ -1405,3 +1405,8 @@ pion vu** (vu Y 353 → saisi Y 336 ; 358 → 337 ; 324 → 305 ; 427 → 407) :
 chassés à la pose, appliquée aussi à la prise. 3 prises ratées (socle +36°, +34° à 45°, et X −79, Y 405). Suite inchangée :
 `APPUI=0`, visée effacée, vérifier que la ligne « Réglages » affiche bien APPUI = 0, A deux fois. Leçon : lire la ligne
 « Réglages » du journal AVANT de conclure qu'un réglage a été essayé.
+**11/12/2026, 16 h 30, bras 2, Nicolas : « appui 0, mais les prises se font toujours en bout de pince et pas au milieu de la
+mâchoire »** (pas de journal ; visée effacée ou non, raclage, pions chassés : pas dits). Si la visée était effacée, la prise en
+bout ne vient pas de l'apprentissage mais du modèle (longueur de la pince V5 ou position de la table), jamais mesurés. Donné, un
+seul réglage : `AVANCE` = les mm qui manquent entre le pion et le milieu des mâchoires, mesurés par lui sur une prise (15 à
+défaut), LEVER inchangé ; A seulement après 3-4 prises bonnes. Ligne B12 du suivi.
