@@ -1410,3 +1410,6 @@ mâchoire »** (pas de journal ; visée effacée ou non, raclage, pions chassés
 bout ne vient pas de l'apprentissage mais du modèle (longueur de la pince V5 ou position de la table), jamais mesurés. Donné, un
 seul réglage : `AVANCE` = les mm qui manquent entre le pion et le milieu des mâchoires, mesurés par lui sur une prise (15 à
 défaut), LEVER inchangé ; A seulement après 3-4 prises bonnes. Ligne B12 du suivi.
+**11/12/2026, 16 h 35, bras 2 : « avec 5 en avance, on est mieux »** (Nicolas ; APPUI 0, AVANCE 5 ; pas de journal ; pion au milieu
+des mâchoires ou non, raclage, visée effacée : pas dits). Suite donnée : si le pion n'est pas encore au milieu, monter par pas
+de 5 (10, puis 15), sinon garder 5 ; ensuite A deux fois et le journal. Ligne B12.
