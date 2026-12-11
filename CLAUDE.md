@@ -1424,3 +1424,9 @@ code : avec APPUI = 0, `lacher_doucement` remontait quand même de 4 mm (« Appu
 en l'air ; corrigé (pas de remontée si APPUI < 0,5), compilé seulement, pas essayé. La pose au fond (X 0, Y 420 : épaule +11°,
 coude −11°, bras allongé) est sans doute celle où le pion est tombé : à confirmer. Message « cases 1, 3 hors de portée » au
 lancement et « 2 points restants pas atteignables » : la rangée du fond est en limite avec AVANCE. Lignes B12, B13.
+**11/12/2026, 16 h 42, bras 2, journal complet (APPUI 0, AVANCE 5, LEVER 8, VISEE_COTE 1, ECART 40) : 2e passe A = 12 points,
+écart moyen 4 mm, pire 7 mm** (2, 3, 4, 4, 2, 3, 2, 7, 4, 3, 5, 6), côté droit compris (X +259 → 7 mm, +174 → 5 mm) ; **24 prises
+tenues sur 24** sur les deux passes. C'est la référence du bras 2 : NE PLUS TOUCHER à ces réglages sans raison. Ce journal tournait
+encore avec l'ancien programme (« Appui relâché de 4 mm » à chaque pose) : le correctif B13 reste à essayer. Reste : la rangée du
+fond est en limite de portée (pion posé en X −5, Y 424 puis « hors de portée » à la reprise ; 2 points non appris ; message « cases
+1, 3 hors de portée » au lancement, calculé visée vide : à relire au prochain lancement). Suite proposée : une partie (N).
