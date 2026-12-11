@@ -1,6 +1,6 @@
 # Cou de Câlin (04/12/2026) — PROTOTYPE, jamais imprimé
 
-Aperçu : `sortie/apercu_cou.png`. Tout est vérifié par le calcul seulement (`python generer_cou.py` → `sortie/verification_cou.json`).
+Aperçu : `sortie/apercu_cou.png`. **Plan de montage illustré : `sortie/plan_montage_cou.pdf`** (`python plan_montage_cou.py`, copie `PLANS/08_cou.pdf`). Tout est vérifié par le calcul seulement (`python generer_cou.py` → `sortie/verification_cou.json`).
 
 ## Le principe : deux étages
 1. **Tourner** (« non » de la tête) : le **socle tournant du bras, tel quel** (dossier `socle/`, mêmes fichiers, à imprimer une fois
@@ -22,7 +22,7 @@ Aperçu : `sortie/apercu_cou.png`. Tout est vérifié par le calcul seulement (`
 ## Visserie
 - Bâti sur le plateau du socle : 4 vis M3 × 12 (dans les 4 inserts du plateau).
 - Berceau sur le mur : 4 vis M3 × 10 par-derrière le mur, 4 inserts M3 dans le berceau.
-- Fourche sur les deux disques du servo : 8 vis M2,5 (4 par disque), comme au coude.
+- Fourche sur les deux disques du servo : 8 petites vis M3 de 5,3 mm (celles des sachets des servos, 4 par disque). Les M2,5 du coffret ne prennent PAS dans les disques.
 - Les deux moitiés de la fourche entre elles : 2 vis M3 × 30, 2 inserts M3 dans la moitié basse.
 - Plateau de tête sur le bout de la fourche : 4 vis M3 × 10 à tête noyée, 4 inserts M3 en bout de fourche (2 par moitié).
 - Crâne sur le plateau : 4 inserts M3 dans le plateau, aux coins d'un rectangle de 48 × 58 mm.
