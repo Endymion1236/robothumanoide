@@ -1705,3 +1705,7 @@ enceinte), un hub USB 3 ALIMENTÉ (son propre bloc secteur) de 7 prises.
 **12/12/2026, décision de Nicolas : on attend le hub ALIMENTÉ de 7 prises pour les deux bras ensemble ; en attendant, tête et main**
 (une carte à la fois sur le PC, deux prises suffisent). Rappel : un hub NON alimenté n'a montré aucune carte (17 h 04), le Mobility
 Lab l'est aussi : ne pas compter dessus pour les cartes de servos.
+**12/12/2026 : `main/piloter_main.py` + `piloter_main.bat`** (demande de Nicolas : « un programme pour piloter la main et tous ses
+doigts ») : gestes (ouvre, poing, montre, pouce, v, compte N, coucou, honneur derrière une confirmation) et doigts un par un, tous
+les doigts bougent ensemble, doigt bloqué arrêté seul. Lit les courses de `doigts.json` apprises par `tester_doigt` (une par doigt,
+`b` puis `e`). Essayé sur 4 faux servos (dont un coincé à mi-course) seulement. Pouce : servo 21 « plier » seul ; servo « écarter » pas géré.
