@@ -1497,3 +1497,10 @@ unique qui attend le retour au repos : à faire dans le programme à deux bras (
 (50 manipulations, 10 parties sans intervention) : bon objectif avant de montrer Câlin au public, trop lourd comme préalable
 pour continuer ; le journal du programme note déjà case, angle et écart. Bras 1 : le diagnostic du socle (M8, jeu, dérive à
 gauche) n'est pas clos, d'accord ; à reprendre quand il sera revissé sur la planche (vis M3, `tester_socle`, `e`).
+**12/12/2026, photo de Nicolas : les DEUX bras sont vissés sur la planche, 450 mm entre les axes des socles** (pas 500 ; mesuré par
+Nicolas). Bras 1 (blanc / bleu, pince V4) à gauche vu de face, bras 2 (orange / gris, STS3095, pince V5) à droite. Marqueurs du
+plateau sur la table devant la planche ; lu sur la photo (à confirmer) : marqueur 0 devant le bras 1, marqueur 1 vers le bras 2.
+**Bras 1 maintenant rehaussé de 20 mm comme le bras 2** → `REHAUSSE=20` dans `mes_reglages.txt` (bras 1 seulement ; le bras 2 a ses
+199 mm dans `bras2.py`), table et visée du bras 1 à refaire. Portée ≈ 450 chacun à 450 d'écart : les bras SE TOUCHENT au milieu.
+Alimentation choisie par Nicolas pour commencer : **deux blocs, un par bras** (conseillé : LEICKE 10 A sur le bras 2 / STS3095,
+bloc 5 A sur le bras 1 ; jamais relier les + des deux blocs ; masses communes par l'USB du PC : normal).
