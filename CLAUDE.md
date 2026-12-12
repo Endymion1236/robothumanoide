@@ -1697,3 +1697,8 @@ copier le message ; essai de la carte du bras 1 en direct sur le PC. Cause toujo
 du bras 1 en direct sur le PC. Remède si confirmé : hub ALIMENTÉ, ou une prise du PC par carte. **La mise à jour du dossier de
 Nicolas ne passait pas** (il avait encore l'ancien `deux_bras.py` ; fichier envoyé à la main) : méthode de mise à jour à lui
 demander (GitHub Desktop, `git pull`, zip) ; il n'a donc peut-être pas non plus le `servos.py` de 16 h 45.
+**12/12/2026, prises USB du PC de Nicolas : une USB-A (« classique ») et une USB-C libres.** Il regardait un hub non alimenté
+Mobility Lab « Dock USB-C 100 W 8 en 1 » (3 USB-A, HDMI, réseau, SD ; rien d'acheté). Conseillé : il dépanne pour les deux bras
+(hub sur l'USB-C, cartes bras 1 / bras 2 / main dessus, webcam de la table en direct sur l'USB-A, jamais de chargeur branché sur
+sa prise de recharge pendant que les bras tournent : le hub se coupe une seconde) ; pour le robot complet (4 cartes, 2 webcams,
+enceinte), un hub USB 3 ALIMENTÉ (son propre bloc secteur) de 7 prises.
