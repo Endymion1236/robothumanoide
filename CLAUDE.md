@@ -1730,3 +1730,5 @@ contre le bord de la tôle, à côté du repère « 24V » : très probablement 
 cache (lecture de photo, pas vérifié). Conseillé : imprimante débranchée du secteur et plus remise sous tension, photos, support
 Prusa (garantie) ; ne rien réparer soi-même sur cette partie. Conséquence : plus d'impression possible (phalanges, poulies, cou)
 tant qu'elle n'est pas réparée.
+Dit par Nicolas (12/12/2026, après l'incendie) : **les 4 doigts de la main sont imprimés** (phalanges et poulies supposées comprises),
+2 montés ; il reprend le montage et l'apprentissage des courses (`n`, `b`, `e`) le 13/12. Imprimante : éteinte et débranchée.
