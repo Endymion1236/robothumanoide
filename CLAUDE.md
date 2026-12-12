@@ -1709,3 +1709,9 @@ Lab l'est aussi : ne pas compter dessus pour les cartes de servos.
 doigts ») : gestes (ouvre, poing, montre, pouce, v, compte N, coucou, honneur derrière une confirmation) et doigts un par un, tous
 les doigts bougent ensemble, doigt bloqué arrêté seul. Lit les courses de `doigts.json` apprises par `tester_doigt` (une par doigt,
 `b` puis `e`). Essayé sur 4 faux servos (dont un coincé à mi-course) seulement. Pouce : servo 21 « plier » seul ; servo « écarter » pas géré.
+**12/12/2026, 19 h 30-19 h 45, main : Nicolas a repris le servo du banc et monté un 2e servo** (doigts concernés et numéros donnés :
+pas dits ; rappelé 21 pouce, 22 index, 23 majeur, 24 annulaire, 25 auriculaire, servo neuf numéroté SEUL sur la carte, `n 23`).
+Journal de `tester_doigt` : `e 50` puis `e` partis du MILIEU (≈ 506) → arrêt à 1001, refusé à juste titre (« 6° du bout de course ») ;
+entre les deux il a fait `m` puis `c` (commandes du doigt à DEUX fils : course de 288°, refusée). Même erreur que le 10/12 à midi :
+il faut `b` AVANT `e`. Le message de refus le dit, mais il ne suffit pas : redit en 4 étapes. Piste, pas faite : que `e` propose
+lui-même d'aller au bout de course (« je fais `b` pour toi ? ») quand le départ est à plus de 30° de la position 70.
