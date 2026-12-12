@@ -1649,3 +1649,10 @@ n'utilise plus la distance apprise** (elle garde AVANCE et le côté appris), la
 sur le bras. Conseillé au bras 1 : `PRISE_DISTANCE=0`, rien d'autre. Si les prises ratent encore avec 0 : c'est le côté appris
 (VISEE_COTE) qui gêne la prise, à séparer de la même façon. Vu aussi dans ce journal : « je ne vois plus les 4 marqueurs » bras au
 repos (une fois), « j'en vois 4 / 2 / 1 » (9 photos du fond), « depuis mes 4 ronds bleus, 0 cases sur 9 » : toujours ouverts.
+**12/12/2026, 16 h 04, bras 1, journal « encore trop bas sur la fin » : la ligne « Réglages » dit `PRISE_DISTANCE = 1`** → le réglage
+n'a PAS été mis à 0, l'essai ne dit rien sur lui (programme à jour, valeur par défaut). Ce journal confirme pourtant la lecture, en
+distance au socle : prises à +30, +29, +33 mm (tenues), puis +42, +42 (tenues, largeur lue 25-26), puis **+53 mm : 4 ratées sur 5**
+(P6, P8, P9, P10 ; une tenue à 60°). Les poses arrivent de plus en plus « plus près » (0, 15, 9, 24, 14 mm) : **boucle qui
+s'emballe** : pion pris plus au fond → posé plus près → A apprend à viser plus loin → prise encore plus au fond. `PRISE_DISTANCE=0`
+coupe cette boucle (prise figée à AVANCE). Redit à Nicolas : mettre 0, EFFACER `correction_point.json` (points appris pendant
+l'emballement), A deux fois. Au lancement : « depuis mes 4 ronds bleus, 3 cases sur 9 » (0 avant), « case 1 hors de portée ».
