@@ -1529,3 +1529,15 @@ consigne de 11 h 10 : pour le bras 1 j'ai nommé `jouer_morpion.bat`, qui ne lit
 `morpion_pions.bat`** (seuls `morpion_pions`, `morpion_bras2`, `trier_pions`, `trier_bras2` passent `--reglages`). Vu aussi : un gros
 objet rond noir dans le champ (à droite de l'image) marqué « trop gros », et des faux objets (« Calin 15 », « Calin 9 », « Calin 1 »,
 « toi 33 ») sur une table sans pion → photo du fond à refaire (F) une fois le champ dégagé. Rien de codé.
+**12/12/2026, 11 h 36, bras 2, PREMIÈRE visée sur le plateau commun (journal ; PLATEAU_X 225, PLATEAU_Y 230, APPUI 0, AVANCE 5,
+LEVER 8, VISEE_COTE 1, ECART 40 ; programme à jour : plus de « Appui relâché de 4 mm »)** : 11 points sur 13, **11 prises tenues
+sur 11, aucun pion tombé, écart moyen 8 mm (pire 16)** avec les corrections D'AVANT (ancienne visée pas effacée, apprise à l'ancienne
+place : le journal le dit) ; 8 cases sur 9 apprises (toutes sauf la 3, fond à droite, hors de portée du bras 2 seul : prévu) et
+3 ronds de réserve (−13, 360), (87, 266), (−32, 228). Écarts surtout « plus près » de 5 à 8 mm, côté ± 2 à 8 mm : la 2e passe
+doit les resserrer. B13 (pas de remontée avant d'ouvrir avec APPUI 0) a donc tourné sur le bras sans chute : à confirmer sur une
+partie. À surveiller : « la pince est plus bas que prévu (27 mm) » à 5 prises à 45-60° (le bras fléchit) ; « j'en vois 2 / 3 »
+encore au lancement (5 photos du fond). **Anomalie au lancement : « depuis mes 4 ronds bleus, j'atteins au moins 0 cases sur 9 »**
+→ un rond inutilisable ; pas reproduit ici sans ses fichiers (avec une visée vide, tous les ronds servent 3 cases au moins) :
+sans doute l'ancienne visée. Par précaution, `emplacements` (plateau commun seulement) ne garde plus qu'un rond d'où le bras sert
+au moins 3 cases, et jamais un rond sur la planche (à plus de 20 mm derrière les marqueurs du bas) ; plateau par défaut : ronds
+identiques (vérifié). Calcul seulement. À relire au prochain lancement : la ligne « depuis mes N ronds bleus ».
