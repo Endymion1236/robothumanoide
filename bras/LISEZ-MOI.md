@@ -600,6 +600,40 @@ passe : 12 points appris, écart moyen 17 mm. Deuxième passe : 1 mm. Correction
 Limites : il faut que les corrections de départ permettent au moins de SAISIR l'objet (sinon : un point à la main dans
 `viser_camera`) ; un objet qui roule ou tombe fausse la mesure (au-delà de 9 cm d'écart, le point est refusé).
 
+## Morpion à DEUX bras — `bras1_assistant.bat` puis `morpion_deux_bras.bat` (12/12/2026, PROTOTYPE essayé avec de faux bras seulement)
+
+Les deux bras jouent ENSEMBLE contre toi. Une seule caméra, celle du programme du bras 2, qui mène la partie. Le programme du
+bras 1 n'a pas de caméra : il attend les ordres et « voit » par la caméra du bras 2.
+
+**Avant la première partie, chaque bras SEUL (l'autre hors tension) :**
+1. `regler_table_bras2.bat` puis `camera\regler_table.bat` : les mêmes 4 marqueurs, mesurés depuis chaque socle, sans bouger
+   les marqueurs entre les deux. Le programme en déduit où est un bras par rapport à l'autre.
+2. Réglages du plateau : `PLATEAU_X=225` et `PLATEAU_Y=230` dans `mes_reglages_bras2.txt`. Pour le bras 1, dans `mes_reglages.txt`,
+   `REHAUSSE=20` (le centre du plateau, lui, est envoyé par le bras 2).
+3. Visée de chaque bras : `morpion_bras2.bat` (bras 2), puis `morpion_pions.bat` (bras 1), touche A.
+
+**Une partie :**
+1. 12 V et USB des DEUX cartes branchés. Chaque programme trouve SA carte tout seul : celle où répond le servo n° 1 (bras 1) ou
+   n° 11 (bras 2).
+2. `bras1_assistant.bat`, attendre « J'attends le bras 2 ». Le bras 1 va au repos.
+3. `morpion_deux_bras.bat`. Il annonce où il voit le bras 1 (≈ 450 mm à droite, ≈ 0 devant). Un « ATTENTION : les deux réglages
+   de la table ne vont pas ensemble » veut dire qu'un des deux `regler_table` est à refaire.
+4. Table vide, les deux bras au repos : F. Puis des petits pions sur les ronds BLEUS (bras 2) et VERTS (bras 1), et N.
+
+**Qui joue ?** Pour chaque coup, le bras le plus proche de la case essaie d'abord. S'il ne peut pas (case trop loin, aucun pion
+attrapable sur SES ronds), l'autre bras essaie. Si aucun ne peut, Câlin demande de l'aide : tu poses le pion, puis J.
+
+**Sécurité :**
+- Un seul bras bouge à la fois. L'autre attend au repos et compte comme un obstacle haut autour de son socle.
+- ESPACE arrête AUSSI le bras 1, qui reste tenu.
+- Si le bras 1 s'arrête sur une erreur en gardant un pion en main, le bras 2 refuse de bouger. Regarde le bras 1, puis R : les
+  deux bras vont au repos.
+- Q ferme les deux programmes. Le bras 1 demande alors, dans SA fenêtre, de le tenir avant de couper la force.
+
+**Pas encore fait :** les deux bras en mouvement en même temps ; l'apprentissage de la visée à deux (A ne règle que le bras 2) ;
+le tri à deux ; passer un objet d'une pince à l'autre.
+Essai sans matériel : `python test_deux_bras.py`.
+
 ## Câlin joue au morpion — `jouer_morpion.bat` (26/11/2026, essayé en simulation seulement)
 
 La caméra lit le plateau, un petit programme qui connaît les règles choisit le coup (`morpion.py` : gratuit et immédiat, pas

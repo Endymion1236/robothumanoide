@@ -328,7 +328,7 @@ def regler_case(mm):
     M.RAYON_CASE = max(30.0, M.CASE / 2 - 6.0); LOIN_CASE_RESERVE = M.CASE / 2 + 40.0
     return M.CASE
 
-def emplacements(h_epaule, corrections, hauteur_pion=O.HAUTEUR_OBJETS, marqueurs=(), vue=None):
+def emplacements(h_epaule, corrections, hauteur_pion=O.HAUTEUR_OBJETS, marqueurs=(), vue=None, autres=()):
     """Où poser les pions de Câlin : pour chaque rond, la distance au socle d'où un pion atteint le plus de cases, MAIS jamais sur
     un marqueur, jamais hors de la vue de la caméra, jamais collé à un autre rond. Sans ces trois règles, la distance « idéale »
     changeait avec la visée apprise et les ronds extérieurs se sont retrouvés sur les marqueurs (capture de Nicolas, 29/11/2026) :
@@ -337,7 +337,8 @@ def emplacements(h_epaule, corrections, hauteur_pion=O.HAUTEUR_OBJETS, marqueurs
     Plateau partagé par deux bras (12/12/2026) : le plateau n'est plus droit devant le socle (réglages PLATEAU_X / PLATEAU_Y), un
     rond à l'angle habituel tomberait SUR les cases ou hors de la vue. Règle en plus : à LOIN_CASE_RESERVE mm au moins du centre de
     chaque case ; et si aucune distance ne convient dans la direction prévue, on tourne de 4° en 4° (90° au plus) jusqu'à en
-    trouver une. Plateau droit devant (réglage par défaut) : mêmes ronds qu'avant."""
+    trouver une. Plateau droit devant (réglage par défaut) : mêmes ronds qu'avant.
+    autres : ronds de l'AUTRE bras (morpion à deux bras), tenus à ECART_RESERVE comme les miens."""
     out = []
     cases = [M.centre_case(k) for k in range(9)]
     sens = -1.0 if M.CENTRE[0] < 0 else 1.0                    # plateau à gauche du bras : mêmes ronds, en miroir
@@ -351,7 +352,7 @@ def emplacements(h_epaule, corrections, hauteur_pion=O.HAUTEUR_OBJETS, marqueurs
                 for R in range(200 if da else 260, 451, 10):
                     pt = G.point_dans_direction(a2, R)
                     libre = min((math.hypot(pt[0] - x, pt[1] - y) for x, y in marqueurs), default=999.0)
-                    ok = (libre >= LOIN_MARQUEUR_RESERVE and all(math.hypot(pt[0] - x, pt[1] - y) >= ECART_RESERVE for x, y in out)
+                    ok = (libre >= LOIN_MARQUEUR_RESERVE and all(math.hypot(pt[0] - x, pt[1] - y) >= ECART_RESERVE for x, y in [*out, *autres])
                           and all(math.hypot(pt[0] - x, pt[1] - y) >= LOIN_CASE_RESERVE for x, y in cases)
                           and (vue is None or (vue[0] + 25 <= pt[0] <= vue[1] - 25 and vue[2] + 25 <= pt[1] <= vue[3] - 25))
                           and (not decale or pt[1] >= bas_table))           # plateau commun : jamais sur la planche des bras
@@ -372,7 +373,8 @@ def verifier_plateau(h_epaule, corrections):
         except G.HorsDePortee: hors.append(M.nom_case(k))
     return hors
 
-def main():
+def options(argv=None):
+    """Les options de la ligne de commande, puis (avec --reglages) celles du fichier de réglages."""
     ap = argparse.ArgumentParser(); ap.add_argument('--camera', type=int, default=1); ap.add_argument('--fenetre', type=int, default=700)
     ap.add_argument('--reglages', action='store_true', help='lire les réglages de la pince et des pions dans mes_reglages.txt (double-clic dessus pour les modifier)')
     ap.add_argument('--niveau', default='normal', choices=list(NIVEAUX.values()))
@@ -382,11 +384,16 @@ def main():
     ap.add_argument('--machoire-fixe', type=float, default=TR.MACHOIRE_FIXE, help='distance (mm) de la mâchoire FIXE à l\'axe du bras, positive à droite vu de derrière, négative à gauche, 0 = pince symétrique')
     ap.add_argument('--appui', type=float, default=12.0, help='avant de lâcher, la pince descend encore de ce nombre de mm au plus pour appuyer l\'objet sur la table (0 = aucun appui)')
     ap.add_argument('--muet', action='store_true', help='Câlin écrit ses phrases sans les dire')
-    ap.add_argument('--voix-pc', action='store_true', help='voix de Windows au lieu d\'ElevenLabs'); a = ap.parse_args()
+    ap.add_argument('--voix-pc', action='store_true', help='voix de Windows au lieu d\'ElevenLabs')
+    ap.add_argument('--port', default=None, help='port COM de la carte de servos (sinon : la première trouvée)'); a = ap.parse_args(argv)
     if a.reglages:                                                           # les valeurs du fichier remplacent celles par défaut
         import reglages as RG
         opts, texte = RG.charger(); print(texte)
         for k, v in opts.items(): setattr(a, k, v)
+    return a
+
+def appliquer_reglages(a):
+    """Les réglages qui valent pour tout le programme (pince, visée, plateau)."""
     C.AVANCE = float(getattr(a, 'avance', 0.0) or 0.0)                       # réglage AVANCE : voir correction.py
     globals()['OUV_LARGE'] = max(OUV_PION, 30.0 + TR.regler_ecart(getattr(a, 'ecart', None)))   # réglage ECART : 85 mm par défaut, comme avant
     TR.VISEE_COTE = bool(getattr(a, 'visee_cote', 0)) or '--visee-cote' in sys.argv
@@ -394,17 +401,26 @@ def main():
     A.B.MARGE_TABLE = 20.0 + max(0.0, min(15.0, float(getattr(a, 'lever', 0.0) or 0.0)))   # réglage LEVER : garde au-dessus de la table (20 mm + LEVER, 15 au plus)
     regler_case(getattr(a, 'case', M.CASE))                                  # réglage CASE : taille d'une case (avant le centre et les ronds)
     M.CENTRE = (float(getattr(a, 'plateau_x', M.CENTRE[0])), float(getattr(a, 'plateau_y', M.CENTRE[1])))   # réglages PLATEAU_X / PLATEAU_Y
+    return a
+
+def creer_joueur(a, p, reglage, classe=None):
+    """Le joueur, avec les réglages propres au bras (rehausse, lâcher, mâchoire fixe, pièces adverses)."""
+    p.c.hauteur += max(0.0, min(40.0, float(getattr(a, 'rehausse', 0.0) or 0.0)))   # réglage REHAUSSE : socle posé plus haut que la table des pions (planche), 40 mm au plus
+    t = (classe or Joueur)(p, reglage, a.hauteur, niveau=a.niveau)
+    t.decale_lacher = a.decale; t.decale_prise = a.decale_prise; t.appui = a.appui; TR.MACHOIRE_FIXE = a.machoire_fixe
+    t.hauteur_adverse = float(getattr(a, 'hauteur_adverse', O.HAUTEUR_OBJETS) or O.HAUTEUR_OBJETS)
+    return t
+
+def main():
+    a = appliquer_reglages(options())
     reglage = T.charger()
     if not reglage: print('Réglage de la table introuvable : lance d\'abord camera\\regler_table.bat'); return 1
     cam = cv2.VideoCapture(a.camera, cv2.CAP_DSHOW) if sys.platform == 'win32' else cv2.VideoCapture(a.camera)
     if not cam.isOpened(): print(f'Caméra n° {a.camera} introuvable : essaie --camera 0.'); return 1
     cam.set(cv2.CAP_PROP_FRAME_WIDTH, 1280); cam.set(cv2.CAP_PROP_FRAME_HEIGHT, 960)
-    try: p = A.Pointeur()
+    try: p = A.Pointeur(port=a.port)
     except ErreurServo as err: print('Impossible de commencer :', err); cam.release(); return 1
-    p.c.hauteur += max(0.0, min(40.0, float(getattr(a, 'rehausse', 0.0) or 0.0)))   # réglage REHAUSSE : socle posé plus haut que la table des pions (planche), 40 mm au plus
-    t = Joueur(p, reglage, a.hauteur, niveau=a.niveau)
-    t.decale_lacher = a.decale; t.decale_prise = a.decale_prise; t.appui = a.appui; TR.MACHOIRE_FIXE = a.machoire_fixe
-    t.hauteur_adverse = float(getattr(a, 'hauteur_adverse', O.HAUTEUR_OBJETS) or O.HAUTEUR_OBJETS)
+    t = creer_joueur(a, p, reglage)
     servies = [len(cases_servies(sp, p.c.hauteur, t.corrections, a.hauteur)) for sp in t.spots()]
     t.dire(f'Pions de {a.hauteur:.0f} mm de haut' + (' (prise au contact, pince raide)' if a.hauteur < TR.OBJET_BAS else '') + f' ; depuis mes {len(servies)} ronds bleus, j\'atteins au moins {min(servies)} cases sur 9.')
     if not a.muet: t.parole = CV.Parole(a.voix_pc)
