@@ -1702,3 +1702,6 @@ Mobility Lab « Dock USB-C 100 W 8 en 1 » (3 USB-A, HDMI, réseau, SD ; rien d'
 (hub sur l'USB-C, cartes bras 1 / bras 2 / main dessus, webcam de la table en direct sur l'USB-A, jamais de chargeur branché sur
 sa prise de recharge pendant que les bras tournent : le hub se coupe une seconde) ; pour le robot complet (4 cartes, 2 webcams,
 enceinte), un hub USB 3 ALIMENTÉ (son propre bloc secteur) de 7 prises.
+**12/12/2026, décision de Nicolas : on attend le hub ALIMENTÉ de 7 prises pour les deux bras ensemble ; en attendant, tête et main**
+(une carte à la fois sur le PC, deux prises suffisent). Rappel : un hub NON alimenté n'a montré aucune carte (17 h 04), le Mobility
+Lab l'est aussi : ne pas compter dessus pour les cartes de servos.
