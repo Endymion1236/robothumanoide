@@ -1574,3 +1574,11 @@ les 4 marqueurs pour ramener un pion de 40 mm à son pied ; vue plus en biais et
 Le décalage de 20 mm à droite à la prise est la correction de côté apprise (VISEE_COTE), valable avant. Demandé : de quel côté et
 de combien de mm la pince se ferme à côté du pion, une capture, la ligne « Réglages ». Conseillé : caméra remise le plus à l'aplomb
 possible du plateau, 4 marqueurs entiers, F, puis un essai ; ne rien régler ni effacer avant. Rien de codé.
+**12/12/2026, 15 h 10, capture + « elle va chercher complètement à droite ».** Lecture (à confirmer par Nicolas) : c'est le BRAS 1
+qui joue (ouverture 92 mm, visée décalée de 20 mm = mâchoire fixe ; bras du bas de l'image en mouvement), avec **`PLATEAU_X = 0`
+et l'ancienne table du bras 1** : le journal pose la case 9 en X +70, Y 280 (centre 0 / 350, cases de 70), les 4 ronds bleus sont
+ceux du plateau par défaut, et la grille tombe au milieu des marqueurs parce que `camera/table.json` date d'avant la planche
+(marqueur 0 à ≈ 200 à gauche de l'axe, alors qu'il est maintenant à ≈ 420). Le programme croit donc le bras 1 en face de la grille ;
+il est 225 mm plus à droite → la pince descend ≈ 22 cm à droite du pion. Ce n'est PAS la caméra (mon suspect de 15 h 07 était
+faux pour ce cas). Remède donné, sans code : `regler_table.bat` (bras 1), puis dans `mes_reglages.txt` REHAUSSE=20, PLATEAU_X=-225,
+PLATEAU_Y et CASE comme le bras 2, effacer `bras/correction_point.json`, `morpion_pions.bat`, F, A. Bras 2 hors tension pendant ce temps.
