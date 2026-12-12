@@ -1541,3 +1541,10 @@ encore au lancement (5 photos du fond). **Anomalie au lancement : « depuis mes 
 sans doute l'ancienne visée. Par précaution, `emplacements` (plateau commun seulement) ne garde plus qu'un rond d'où le bras sert
 au moins 3 cases, et jamais un rond sur la planche (à plus de 20 mm derrière les marqueurs du bas) ; plateau par défaut : ronds
 identiques (vérifié). Calcul seulement. À relire au prochain lancement : la ligne « depuis mes N ronds bleus ».
+**12/12/2026, 12 h 11, demande de Nicolas (« le plateau pourrait être plus grand ») : réglage `CASE` ajouté** (`reglages.py`,
+`jouer_morpion.regler_case` ; taille d'une case, 60 à 100 mm, 70 par défaut = rien ne change). En dépendent : `M.RAYON_CASE`
+(demi-case − 6, 30 au moins) et `LOIN_CASE_RESERVE` (demi-case + 40). Par le calcul, deux bras à 450 mm
+(`etude_deux_bras.py 450 --case 90`) : **cases de 90 mm (plateau de 27 cm) → 9 cases atteintes pour un centre à Y = 200 à 250 ;
+conseillé `CASE=90` et `PLATEAU_Y=240`** (rangée proche de 105 à 195 mm, la planche finit à 95) ; 100 mm passe mais colle à la
+planche, 110 non. Avec 90 il ne reste que 3 ronds de réserve par bras (visée vide, marqueur 0 à 20-60 mm de l'axe du bras 2).
+Calcul seulement, rien essayé sur le bras ; la visée (A) est à refaire après le changement, pour chaque bras.
