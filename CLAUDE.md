@@ -1511,3 +1511,12 @@ deux bras (marqueur 0 à ≈ 30 mm du bras 2, marqueur 1 à ≈ 20 mm du bras 1)
 la table et la visée du bras 2 (référence à 4 mm du 11/12) sont à refaire. Décision de méthode : le programme à deux bras ne
 demandera pas de mesure entre les bras ; il déduira la place de chaque bras de SON `regler_table` (les mêmes 4 marqueurs vus de
 chaque socle). Distance axe des socles → bord avant de la planche : pas encore dite (sert à juger si la rangée du fond est à portée).
+**12/12/2026 : 450 mm entre les axes (bras 2 décalé puis remis à 450), 95 mm de l'axe des socles au bord avant de la planche** →
+marqueurs du bas à Y ≈ 145, plateau de marqueurs de 145 à 435. Par le calcul (`etude_deux_bras.py 450`) : grille de morpion centrée à
+Y = 210-240 (9 cases, toutes atteintes par au moins un bras) ; centrée au milieu des marqueurs (Y ≈ 290) la rangée du fond sort de
+portée. Retenu : **grille à Y = 230**, donc PAS au milieu des marqueurs (rangée proche à Y 160, juste derrière les marqueurs du bas).
+Ajouté : réglages **`PLATEAU_X` / `PLATEAU_Y`** (`reglages.py`, défaut 0 / 350 = comme avant) lus par `jouer_morpion.py` (`M.CENTRE`) :
+**bras 2 : 225 / 230 ; bras 1 : −225 / 230**. Ronds de réserve (`emplacements`) : jamais à moins de 75 mm d'une case, jamais devant les
+marqueurs du bas (planche), direction tournée de 4° en 4° si besoin, miroir pour le bras 1, un rond abandonné plutôt que mal placé
+(le bras 1 n'en garde que 3 : peu de place côté extérieur dans la vue). Plateau par défaut : mêmes ronds qu'avant (vérifié par le
+calcul). Rien essayé sur le bras ; seul, chaque bras n'atteint qu'une partie des cases (message « hors de portée » attendu).
