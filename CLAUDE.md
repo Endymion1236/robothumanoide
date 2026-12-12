@@ -1582,3 +1582,11 @@ ceux du plateau par défaut, et la grille tombe au milieu des marqueurs parce qu
 il est 225 mm plus à droite → la pince descend ≈ 22 cm à droite du pion. Ce n'est PAS la caméra (mon suspect de 15 h 07 était
 faux pour ce cas). Remède donné, sans code : `regler_table.bat` (bras 1), puis dans `mes_reglages.txt` REHAUSSE=20, PLATEAU_X=-225,
 PLATEAU_Y et CASE comme le bras 2, effacer `bras/correction_point.json`, `morpion_pions.bat`, F, A. Bras 2 hors tension pendant ce temps.
+**12/12/2026, 15 h 20, bras 1 sur le plateau commun (journal ; REHAUSSE 20, PLATEAU_X −225, PLATEAU_Y 230, AVANCE 30, LEVER 15,
+APPUI 6, ECART 55, MACHOIRE_FIXE 32) : c'était bien le bras 1 ; « il prend toujours trop à droite, mais c'est mieux ».** 3 prises
+ratées de suite sur un pion vu en X −182 à −198, Y 330-343 (saisi 24-27 mm plus à droite : centrage normal de la mâchoire fixe,
+ouverture 101-108), pince à 45°, socle −17 / −19°. Écart restant en mm : pas dit (plus de 30 mm, puisque la pince ouverte ne
+l'attrape pas). Non dit : `correction_point.json` effacé ou non, valeurs tapées dans `regler_table`. Deux suspects, à départager
+à la règle : (1) la table du bras 1 (marqueur 0 « à 420 à gauche ») ; (2) le socle du bras 1 pas recentré depuis son montage sur la
+planche (`tester_socle.bat`, `e`). Test demandé : mesurer à la règle où est le pion par rapport à l'axe du bras 1 et comparer au
+« je prends l'objet en X …, Y … » du journal. Rien de codé.
