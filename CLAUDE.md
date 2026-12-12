@@ -1692,3 +1692,8 @@ des cartes : impossible de départager hub / 12 V / port occupé. Ajouté (`deux
 refus liste maintenant chaque port vu et son état (ouverte mais servo muet / déjà ouverte par un autre programme), ou dit
 « Windows ne voit AUCUNE carte : c'est l'USB ». Essayé par le calcul seulement (`test_deux_bras.py` passe). Demandé : relancer et
 copier le message ; essai de la carte du bras 1 en direct sur le PC. Cause toujours NON établie.
+**12/12/2026, 17 h 04, hub USB non alimenté : « Windows ne voit AUCUNE carte de servos »** (nouveau message, premier essai réel de
+`etat_des_cartes`). Aucun port série n'apparaît par le hub : c'est l'USB (hub ou câble), pas le 12 V ni le programme. Demandé : carte
+du bras 1 en direct sur le PC. Remède si confirmé : hub ALIMENTÉ, ou une prise du PC par carte. **La mise à jour du dossier de
+Nicolas ne passait pas** (il avait encore l'ancien `deux_bras.py` ; fichier envoyé à la main) : méthode de mise à jour à lui
+demander (GitHub Desktop, `git pull`, zip) ; il n'a donc peut-être pas non plus le `servos.py` de 16 h 45.
