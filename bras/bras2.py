@@ -90,9 +90,9 @@ def pour_bras2(texte):
 
 def main():
     quoi = sys.argv[1] if len(sys.argv) > 1 else ''
-    CAMERA = ('table', 'viser', 'trier', 'morpion')
+    CAMERA = ('table', 'viser', 'trier', 'morpion', 'morpion2')
     if quoi not in ('piloter', 'controle', 'protocole', 'butees', 'largeur') + CAMERA:
-        sys.exit('Usage : bras2.py piloter | controle | protocole | butees | largeur | table | viser | trier | morpion   (voir les lanceurs *_bras2.bat)')
+        sys.exit('Usage : bras2.py piloter | controle | protocole | butees | largeur | table | viser | trier | morpion | morpion2   (voir les lanceurs *_bras2.bat)')
     del sys.argv[1]
     B = installer(); installer_reglages()
     if quoi in CAMERA:
@@ -100,7 +100,8 @@ def main():
         print(f'Fichiers du bras 2 : {T.FICHIER.name} (marqueurs), correction_point{SUFFIXE}.json (visée), mes_reglages{SUFFIXE}.txt, bacs{SUFFIXE}.json.')
         if quoi != 'table' and not T.charger(): sys.exit('Les marqueurs ne sont pas encore repérés par rapport au socle du BRAS 2 : lance d\'abord regler_table_bras2.bat')
     print(f'=== BRAS 2 === servos {1 + DECALAGE} à {6 + DECALAGE} (affichés 1 à 6 : ajouter {DECALAGE}) · épaule plafonnée à {FORCE_EPAULE} % · pince V5 · épaule à {HAUTEUR:.0f} mm de la table')
-    print('Le bras 1 doit être HORS TENSION : rien n\'empêche encore les deux bras de se toucher.\n')
+    if quoi == 'morpion2': print('Morpion à DEUX bras : un seul bras bouge à la fois, l\'autre attend au repos (obstacle autour de son socle).\n')
+    else: print('Le bras 1 doit être HORS TENSION : rien n\'empêche encore les deux bras de se toucher.\n')
     try:
         if quoi == 'piloter': B.main()
         elif quoi == 'largeur':
@@ -112,6 +113,8 @@ def main():
         elif quoi == 'trier': return TR.main()
         elif quoi == 'morpion':
             import jouer_morpion; return jouer_morpion.main()
+        elif quoi == 'morpion2':                       # morpion à DEUX bras : le bras 2 a la caméra, bras1_assistant.bat tourne à côté
+            import morpion_deux_bras; return morpion_deux_bras.main()
         elif quoi == 'butees':
             import verifier_butees; verifier_butees.main()
         elif quoi == 'protocole':

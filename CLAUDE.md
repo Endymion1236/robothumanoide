@@ -1548,3 +1548,15 @@ identiques (vérifié). Calcul seulement. À relire au prochain lancement : la l
 conseillé `CASE=90` et `PLATEAU_Y=240`** (rangée proche de 105 à 195 mm, la planche finit à 95) ; 100 mm passe mais colle à la
 planche, 110 non. Avec 90 il ne reste que 3 ronds de réserve par bras (visée vide, marqueur 0 à 20-60 mm de l'axe du bras 2).
 Calcul seulement, rien essayé sur le bras ; la visée (A) est à refaire après le changement, pour chaque bras.
+**12/12/2026 : programme du morpion à DEUX bras écrit (demande de Nicolas ; PROTOTYPE, essayé avec de faux bras et une fausse caméra
+seulement, `bras/test_deux_bras.py`).** Deux programmes qui se parlent sur le PC (127.0.0.1:50707, une ligne JSON par message) :
+`bras1_assistant.bat` (bras 1, SANS caméra, lancé en premier ; ses réglages `mes_reglages.txt` et sa visée) et `morpion_deux_bras.bat`
+(`bras2.py morpion2` : caméra, partie, choix du bras ; il prête ses yeux au bras 1 en traduisant les objets dans son repère). Repère du
+bras 1 vu du bras 2 DÉDUIT des deux `regler_table` (mêmes 4 marqueurs, `deux_bras.depuis_tables`, alerte au-delà de 15 mm d'écart) :
+rien à mesurer entre les bras. Chaque carte est trouvée par le numéro de son socle (1 ou 11, simple « ping », rien ne bouge) ;
+`--port` reste possible. Centre du plateau : celui du bras 2 (PLATEAU_X/Y), envoyé au bras 1. Chaque bras a ses ronds (bleus bras 2,
+verts bras 1, tenus à 110 mm les uns des autres, `emplacements(autres=…)`). Choix du bras : le socle le plus proche de la case
+d'abord, l'autre s'il ne peut pas, sinon demande d'aide. Sécurité : un seul bras bouge, l'autre au repos = obstacle de 120 mm de
+rayon autour de son socle (`obstacle_au_repos`) ; ESPACE arrête les deux ; bras 1 en erreur pion en main → bras 2 bloqué jusqu'à R
+(les deux au repos). `jouer_morpion.main` découpé en `options` / `appliquer_reglages` / `creer_joueur` (même comportement seul,
+`--port` ajouté). Pas fait : visée à deux, mouvements simultanés, tri à deux, passage d'objet.
