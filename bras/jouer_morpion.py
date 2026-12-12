@@ -319,6 +319,15 @@ def cases_servies(pt, h_epaule, corrections, hauteur_pion=O.HAUTEUR_OBJETS):
 LOIN_MARQUEUR_RESERVE = 90.0                  # mm entre un rond bleu et le CENTRE d'un marqueur (la feuille fait ≈ 8 × 10 cm, plus le pion)
 LOIN_CASE_RESERVE = 75.0                      # mm entre un rond bleu et le centre d'une case (demi-case 35 + demi-pion + marge)
 ECART_RESERVE = 110.0                         # mm au moins entre deux ronds bleus (pince ouverte en allant chercher l'un, sans toucher l'autre)
+def regler_case(mm):
+    """Réglage CASE (demande de Nicolas, 12/12/2026 : « le plateau pourrait être plus grand ») : taille d'une case, 60 à 100 mm.
+    Ce qui en dépend suit : un pion compte dans une case jusqu'à 6 mm de son bord (30 mm du centre au moins, comme avant), et
+    un rond de réserve reste à une demi-case + 40 mm du centre de chaque case. À 70 mm : exactement les valeurs d'avant."""
+    global LOIN_CASE_RESERVE
+    M.CASE = max(60.0, min(100.0, float(mm or 70.0)))
+    M.RAYON_CASE = max(30.0, M.CASE / 2 - 6.0); LOIN_CASE_RESERVE = M.CASE / 2 + 40.0
+    return M.CASE
+
 def emplacements(h_epaule, corrections, hauteur_pion=O.HAUTEUR_OBJETS, marqueurs=(), vue=None):
     """Où poser les pions de Câlin : pour chaque rond, la distance au socle d'où un pion atteint le plus de cases, MAIS jamais sur
     un marqueur, jamais hors de la vue de la caméra, jamais collé à un autre rond. Sans ces trois règles, la distance « idéale »
@@ -383,6 +392,7 @@ def main():
     TR.VISEE_COTE = bool(getattr(a, 'visee_cote', 0)) or '--visee-cote' in sys.argv
     globals()['LEVE_HAUT'] = max(0.0, min(30.0, float(getattr(a, 'pose_haute', LEVE_HAUT))))   # réglage POSE_HAUTE : lâcher plus haut derrière une pièce (30 mm au plus)
     A.B.MARGE_TABLE = 20.0 + max(0.0, min(15.0, float(getattr(a, 'lever', 0.0) or 0.0)))   # réglage LEVER : garde au-dessus de la table (20 mm + LEVER, 15 au plus)
+    regler_case(getattr(a, 'case', M.CASE))                                  # réglage CASE : taille d'une case (avant le centre et les ronds)
     M.CENTRE = (float(getattr(a, 'plateau_x', M.CENTRE[0])), float(getattr(a, 'plateau_y', M.CENTRE[1])))   # réglages PLATEAU_X / PLATEAU_Y
     reglage = T.charger()
     if not reglage: print('Réglage de la table introuvable : lance d\'abord camera\\regler_table.bat'); return 1

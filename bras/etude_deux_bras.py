@@ -2,7 +2,7 @@
 Bras 2 à gauche (origine), bras 1 à droite à D mm (vu de derrière les bras), tous deux sur la planche (épaule à 199 mm).
 Pour chaque case : 2 = le bras 2 l'atteint, 1 = le bras 1, B = les deux, . = aucun. Une case compte si elle ET quatre points
 à 15 mm autour sont atteignables (marge). Réglages comptés : AVANCE 5 pour le bras 2 (V5), 30 pour le bras 1 (V4).
-Lancer : python etude_deux_bras.py [D] ..."""
+Lancer : python etude_deux_bras.py [D] ...   ou, pour d'autres cases que 70 mm : python etude_deux_bras.py 450 --case 90"""
 import math, sys
 import piloter_bras as B, geometrie as G
 B.regler_longueurs([1, 2, 3, 4, 5, 6]); H, CASE = 199.0, 70.0
@@ -23,7 +23,9 @@ def plateau(D, yc):
             g.append('B' if a and b else '2' if a else '1' if b else '.')
     return ' / '.join(''.join(g[i:i + 3]) for i in (0, 3, 6))
 if __name__ == '__main__':
-    for D in [float(a) for a in sys.argv[1:]] or [400.0, 450.0, 500.0]:
+    args = sys.argv[1:]
+    if '--case' in args: k = args.index('--case'); CASE = float(args[k + 1]); del args[k:k + 2]; print(f'Cases de {CASE:.0f} mm')
+    for D in [float(a) for a in args] or [400.0, 450.0, 500.0]:
         print(f'--- {D:.0f} mm entre les axes des deux socles (fond / milieu / près) ---')
         for yc in range(200, 341, 10):
             s = plateau(D, yc); print(f'  centre du plateau à Y = {yc} mm : {s}' + ('' if '.' not in s else f'   ← {s.count(".")} case(s) hors de portée'))

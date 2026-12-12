@@ -33,6 +33,8 @@ REGLAGES = [
                                     '0 = plateau droit devant le bras. Plateau commun aux deux bras : 225 pour le bras 2 (à gauche), -225 pour le bras 1 (à droite).']),
     ('PLATEAU_Y', 'plateau_y', 350.0, ['Morpion : centre du plateau, en mm DEVANT l\'axe du socle. 350 = un bras seul ; 230 = plateau commun aux deux bras.',
                                       'Après un changement : relance, regarde que la grille bleue tombe entre les marqueurs, puis refais la visée (touche A).']),
+    ('CASE', 'case', 70.0, ['Morpion : taille d\'une case en mm (60 à 100). 70 = plateau de 21 cm ; 90 = plateau de 27 cm, plus de place entre les pièces.',
+                           'Plateau commun aux deux bras avec des cases de 90 : mets aussi PLATEAU_Y=240. Puis refais la visée (touche A).']),
     ('DECALE_PRISE', 'decale_prise', 0.0, ['Retouche de la visée de prise, en mm vers la droite (négatif = vers la gauche). Laisse 0 en temps normal.']),
 ]
 
