@@ -1520,3 +1520,12 @@ Ajouté : réglages **`PLATEAU_X` / `PLATEAU_Y`** (`reglages.py`, défaut 0 / 35
 marqueurs du bas (planche), direction tournée de 4° en 4° si besoin, miroir pour le bras 1, un rond abandonné plutôt que mal placé
 (le bras 1 n'en garde que 3 : peu de place côté extérieur dans la vue). Plateau par défaut : mêmes ronds qu'avant (vérifié par le
 calcul). Rien essayé sur le bras ; seul, chaque bras n'atteint qu'une partie des cases (message « hors de portée » attendu).
+**12/12/2026, 11 h 23, capture du morpion (plateau commun)** : la grille est dessinée à l'ancienne place (droit devant le socle, à
+≈ 350 mm : lu sur l'image d'après les marqueurs), à cheval sur un marqueur du fond, avec « 4 ronds bleus » et « cases 1, 3 hors de
+portée » → **`PLATEAU_X` / `PLATEAU_Y` ne sont PAS pris en compte** dans cette session. D'après l'image (grille du côté gauche des
+marqueurs vu de derrière) c'est le bras 2, à confirmer. Causes possibles, à départager par la ligne « Réglages » de la fenêtre noire :
+dossier pas à jour, lignes pas encore mises à 225 / 230 dans `mes_reglages_bras2.txt`, ou lanceur sans réglages. **Erreur de ma
+consigne de 11 h 10 : pour le bras 1 j'ai nommé `jouer_morpion.bat`, qui ne lit PAS `mes_reglages.txt` ; le bon lanceur est
+`morpion_pions.bat`** (seuls `morpion_pions`, `morpion_bras2`, `trier_pions`, `trier_bras2` passent `--reglages`). Vu aussi : un gros
+objet rond noir dans le champ (à droite de l'image) marqué « trop gros », et des faux objets (« Calin 15 », « Calin 9 », « Calin 1 »,
+« toi 33 ») sur une table sans pion → photo du fond à refaire (F) une fois le champ dégagé. Rien de codé.
