@@ -1743,3 +1743,8 @@ pivotant autour d'un axe VERTICAL passant par la sortie de son fil (le fil ne ch
 2e SCS0009 au-dessus de la base (côté dos), pivot tenu des deux côtés. Limite dite : le pouce s'écarte dans le plan de la paume,
 il ne passe pas devant les doigts (pas de pince pouce-index). Toujours sans réponse : nombre de SCS0009 libres (il en faut 2).
 Imprimante en panne : rien ne presse, le pouce s'imprimera après la réparation (ou dans un FabLab).
+**12/12/2026, main, serre-élastique du bloc des doigts (Nicolas) : « la rondelle tombe avant qu'on puisse mettre l'élastique en
+dessous ».** Gêne de montage. Méthode donnée, aucune pièce changée : vis M3 × 8 + rondelle vissées D'ABORD de 2 tours dans l'insert
+(la rondelle ne peut plus tomber), élastique passé ensuite autour de la vis sous la rondelle, tendu, puis serrage. Pas dit : ce
+qu'il a fait à la place (« pas moyen de serrer autrement »). Si la gêne reste : ancrage à redessiner sans rondelle libre (fente +
+nœud, ou rondelle imprimée avec la pièce). Leçon : pas de petite pièce libre à tenir pendant qu'on tend un élastique. Ligne P2 du suivi.
