@@ -1466,3 +1466,17 @@ du poignet, et a **4 SCS0009 libres**) : `main/sortie/plan_montage_main.pdf` (`m
 directement). Encore à imprimer : 12 phalanges (4 de chaque) et 4 poulies à trous traversants. Main sur le poignet du bras 2 à la place
 de la V5 : tant qu'elle y est, ni morpion ni tri sur le bras 2. PROTOTYPE jamais monté ; câbles de 15 cm (rallonges), pouce et
 sortie du câble du SCS0009 : toujours pas traités.
+**12/12/2026, réponses de Nicolas pour le jeu à deux bras : le bras 1 sera À DROITE du bras 2 (vu de derrière les bras) ; on garde
+la pince V4 à mâchoire fixe sur le bras 1 « pour l'instant ».** Étude par le calcul (`bras/etude_deux_bras.py`, rien d'essayé) :
+avec le plateau actuel (centre à Y = 350 devant le socle) posé au milieu des deux bras, la rangée du fond est hors de portée des
+DEUX bras. À 500 mm entre les axes, les 9 cases sont atteignables (avec 15 mm de marge) si le centre du plateau est à
+**Y = 200 à 250 mm de la ligne des socles** (au lieu de 350) : colonne de gauche = bras 2, colonne de droite = bras 1, colonne
+du milieu et rangée proche = les deux. Retenu pour proposer : **500 mm entre les axes, centre du plateau à Y = 230** (rangées à
+300, 230, 160). 450 mm marche aussi (Y = 200 à 270). À demander avant de coder : distance de l'axe des socles au bord AVANT de
+la planche (la rangée proche à Y = 160 et les marqueurs doivent tenir devant). Architecture prévue du programme (PAS écrite) :
+les programmes actuels gardent tout dans des variables de module (bus traduit, `G.DECALAGE_BRAS`, `C.AVANCE`, réglages de
+`trier`) → deux bras dans UN programme = tout réécrire ; à la place, un programme MAÎTRE (caméra, partie, bras 2) et un programme
+du bras 1 SANS caméra, lancé à côté, qui reçoit « prends le pion en (x, y), pose-le en (x, y), voici les pièces » et répond ;
+un seul bras bouge à la fois, l'autre au repos ; chaque carte de servos désignée par son port COM (aujourd'hui `trouver_port`
+prend la première carte trouvée). `M.CENTRE` du morpion (0, 350) devra devenir réglable. Visée du bras 1 : apprise seul, comme
+aujourd'hui.
