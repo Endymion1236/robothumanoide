@@ -1618,3 +1618,12 @@ confirmer). Le diagnostic « socle ≈ 5° à droite » de 15 h 33 est donc conf
 `DECALE_PRISE` remis à 0, `correction_point.json` effacé, prises tenues ou non. Demandé : le journal d'une passe A (deux passes),
 avec la ligne « Réglages ». Ensuite seulement : `garder_reference`, puis l'essai à deux bras (`bras1_assistant.bat` puis
 `morpion_deux_bras.bat`).
+**12/12/2026, 15 h 41, bras 1, PREMIÈRE passe A sur le plateau commun après recentrage du socle (journal ; DECALE_PRISE 0, REHAUSSE 20,
+PLATEAU_X −225, PLATEAU_Y 230, AVANCE 30, LEVER 15, APPUI 6, ECART 55, visée vide)** : **8 prises tenues sur 8** (largeur lue
+25-28 mm), 7 points appris, écart moyen 18 mm (3, 8, 19, 16, 24, 19, 37). Écarts surtout « à droite » : 0 à +3,9° selon le point
+(≈ +2,4° à X +66 / Y 374 et X −155 / Y 300, +3,9° à X −225 / Y 230 et X −155 / Y 230), et 4 à 9 mm « plus près » ; une pose à 60°
+(X +74, Y 260) arrive 37 mm plus près. C'est la passe SANS correction : la 2e passe (VISEE_COTE = 1, borne de 6°) doit l'absorber ;
+s'il reste ≈ +3° partout après elle, refaire `tester_socle`, `e` plus soigneusement. Arrêt après une pose en (−155, 160), près de la
+planche : « j'en vois 2 » (fantôme probable côté planche / marqueurs du bas, capture pas vue). « Pas de contact senti » à chaque
+pose (bas de pince à 31 mm par le calcul) : rien changé. Dit à Nicolas : ne toucher à aucun réglage, pion seul (F si besoin), A
+pour finir les 6 points, puis A une 2e fois et le journal.
