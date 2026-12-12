@@ -67,30 +67,51 @@ def ordre_des_bras(case_xy, socles):
     return sorted(socles, key=lambda n: math.hypot(case_xy[0] - socles[n][0], case_xy[1] - socles[n][1]))
 
 # ---------- quelle carte de servos est celle de quel bras ----------
-def cartes_qui_repondent(ident):
-    """Les ports COM où un servo de numéro `ident` répond (1 = socle du bras 1, 11 = socle du bras 2). Un port déjà ouvert par
-    l'autre programme est sauté. Rien ne bouge : on ne fait que demander « es-tu là ? » au servo."""
+def etat_des_cartes(ident):
+    """Pour chaque port qui ressemble à une carte de servos : (port, état), état = 'repond', 'muette' (port ouvert, le servo
+    `ident` ne répond pas) ou 'occupee' (port déjà pris par un autre programme). Rien ne bouge : simple « es-tu là ? »."""
     import serial.tools.list_ports
     from scservo_sdk import PortHandler, sms_sts, COMM_SUCCESS
-    trouves = []
+    etats = []
     for p in serial.tools.list_ports.comports():
         if not ('CH34' in (p.description or '') or p.vid == 0x1A86 or 'USB' in (p.description or '').upper()): continue
         ph = PortHandler(p.device)
         try:
-            if not ph.openPort(): continue
-        except Exception: continue
+            if not ph.openPort(): etats.append((p.device, 'occupee')); continue
+        except Exception: etats.append((p.device, 'occupee')); continue
+        etat = 'muette'
         try:
-            if ph.setBaudRate(1_000_000) and sms_sts(ph).ping(ident)[1] == COMM_SUCCESS: trouves.append(p.device)
+            if ph.setBaudRate(1_000_000) and sms_sts(ph).ping(ident)[1] == COMM_SUCCESS: etat = 'repond'
         except Exception: pass
         finally: ph.closePort()
-    return trouves
+        etats.append((p.device, etat))
+    return etats
+
+def cartes_qui_repondent(ident):
+    """Les ports COM où un servo de numéro `ident` répond (1 = socle du bras 1, 11 = socle du bras 2)."""
+    return [port for port, etat in etat_des_cartes(ident) if etat == 'repond']
+
+def message_aucune_carte(ident_socle, nom, etats):
+    """Ce qu'on dit à Nicolas quand le socle d'un bras ne répond nulle part : ce que Windows voit, et où chercher."""
+    if not etats:
+        return (f'Windows ne voit AUCUNE carte de servos : ce n\'est pas le 12 V, c\'est l\'USB (hub, câble). Branche la carte du '
+                f'{nom} directement sur une prise du PC, sans le hub, et relance.')
+    vu = ', '.join(f'{port} ({"déjà ouverte par un autre programme" if e == "occupee" else "ouverte, mais le servo ne répond pas"})'
+                   for port, e in etats)
+    suite = []
+    if any(e == 'occupee' for _, e in etats): suite.append('ferme les autres fenêtres noires et FD')
+    if any(e == 'muette' for _, e in etats):
+        suite.append(f'vérifie le 12 V du {nom} et le câble du servo n° {ident_socle} sur sa carte ; si le 12 V est bon, '
+                     f'branche cette carte directement sur le PC, sans le hub')
+    return (f'Aucune carte ne répond pour le {nom} (servo n° {ident_socle}). Cartes vues par Windows : {vu}. À faire : '
+            + ' ; '.join(suite) + '.')
 
 def port_du_bras(ident_socle, nom):
     """Le port de la carte d'un bras, reconnu au numéro de son socle. Message clair si zéro ou plusieurs cartes répondent."""
-    t = cartes_qui_repondent(ident_socle)
+    etats = etat_des_cartes(ident_socle)
+    t = [port for port, e in etats if e == 'repond']
     if len(t) == 1: return t[0]
-    if not t: raise RuntimeError(f'Aucune carte ne répond pour le {nom} (servo n° {ident_socle}) : 12 V et câble USB de SA carte ? '
-                                 f'FD et les autres programmes du {nom} sont-ils fermés ?')
+    if not t: raise RuntimeError(message_aucune_carte(ident_socle, nom, etats))
     raise RuntimeError(f'Plusieurs cartes ont un servo n° {ident_socle} ({", ".join(t)}) : un servo neuf (n° 1) est-il branché sur la '
                        f'carte de l\'autre bras ? Débranche-le (12 V coupé) avant de relancer.')
 

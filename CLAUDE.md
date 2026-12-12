@@ -1686,3 +1686,9 @@ le n° 1 → y débrancher l'USB des autres cartes (dit dans le message). Autres
 Gestionnaire de périphériques : hub qui ne fournit pas assez (les cartes Waveshare tirent leur logique de l'USB ; la webcam y
 est-elle aussi ?), 12 V d'un bras éteint, ports COM renumérotés. Rappel fait : deux bras sous tension = seulement avec
 `bras1_assistant` + `morpion_deux_bras`, jamais deux programmes à un bras en même temps.
+**12/12/2026, 16 h 54, bras 1 par le hub non alimenté : « Aucune carte ne répond pour le bras 1 (servo n° 1) »** (message de
+`deux_bras.port_du_bras`, donc `bras1_assistant.bat` ; réglages du bras 1 bien lus). Le message ne disait pas si Windows voyait
+des cartes : impossible de départager hub / 12 V / port occupé. Ajouté (`deux_bras.etat_des_cartes`, `message_aucune_carte`) : le
+refus liste maintenant chaque port vu et son état (ouverte mais servo muet / déjà ouverte par un autre programme), ou dit
+« Windows ne voit AUCUNE carte : c'est l'USB ». Essayé par le calcul seulement (`test_deux_bras.py` passe). Demandé : relancer et
+copier le message ; essai de la carte du bras 1 en direct sur le PC. Cause toujours NON établie.
