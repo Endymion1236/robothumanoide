@@ -29,6 +29,10 @@ REGLAGES = [
                                   'Socle vissé sur une planche de 20 mm posée sur la table, plateau resté sur la table -> mets 20. Puis refais la visée (touche A).']),
     ('ECART', 'ecart', 55.0, ['La pince s\'ouvre de ce nombre de mm DE PLUS que l\'objet, pour le prendre et pour le lâcher (20 à 55).',
                              'Elle s\'écarte trop (elle touche ce qu\'il y a à côté) -> essaie 40, puis 30. Elle accroche le pion en descendant ou en remontant -> remonte de 10.']),
+    ('PLATEAU_X', 'plateau_x', 0.0, ['Morpion : centre du plateau (case du milieu), en mm À DROITE de l\'axe du socle, vu de derrière le bras (négatif = à gauche).',
+                                    '0 = plateau droit devant le bras. Plateau commun aux deux bras : 225 pour le bras 2 (à gauche), -225 pour le bras 1 (à droite).']),
+    ('PLATEAU_Y', 'plateau_y', 350.0, ['Morpion : centre du plateau, en mm DEVANT l\'axe du socle. 350 = un bras seul ; 230 = plateau commun aux deux bras.',
+                                      'Après un changement : relance, regarde que la grille bleue tombe entre les marqueurs, puis refais la visée (touche A).']),
     ('DECALE_PRISE', 'decale_prise', 0.0, ['Retouche de la visée de prise, en mm vers la droite (négatif = vers la gauche). Laisse 0 en temps normal.']),
 ]
 

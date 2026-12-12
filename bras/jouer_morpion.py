@@ -204,7 +204,7 @@ class Joueur(TR.Trieur):
         if getattr(self, '_spots', None) is None:
             r = self.reglage; m = O.MARGE
             self._spots = emplacements(self.p.c.hauteur, self.corrections, self.hauteur, list(T.coins_table(r).values()),
-                                       (r['x0'] - m, r['x0'] + r['largeur'] + m, r['y0'] - m, r['y0'] + r['profondeur'] + m))
+                                       (r['x0'] - m, r['x0'] + r['largeur'] + m, r['y0'] + 5, r['y0'] + r['profondeur'] + m))   # jamais devant les marqueurs du bas : c'est la planche des bras (12/12/2026)
         return self._spots
 
     def plan_du_coup(self, reserve, objets, cible):
@@ -317,23 +317,38 @@ def cases_servies(pt, h_epaule, corrections, hauteur_pion=O.HAUTEUR_OBJETS):
     return cases
 
 LOIN_MARQUEUR_RESERVE = 90.0                  # mm entre un rond bleu et le CENTRE d'un marqueur (la feuille fait ≈ 8 × 10 cm, plus le pion)
+LOIN_CASE_RESERVE = 75.0                      # mm entre un rond bleu et le centre d'une case (demi-case 35 + demi-pion + marge)
 ECART_RESERVE = 110.0                         # mm au moins entre deux ronds bleus (pince ouverte en allant chercher l'un, sans toucher l'autre)
 def emplacements(h_epaule, corrections, hauteur_pion=O.HAUTEUR_OBJETS, marqueurs=(), vue=None):
     """Où poser les pions de Câlin : pour chaque rond, la distance au socle d'où un pion atteint le plus de cases, MAIS jamais sur
     un marqueur, jamais hors de la vue de la caméra, jamais collé à un autre rond. Sans ces trois règles, la distance « idéale »
     changeait avec la visée apprise et les ronds extérieurs se sont retrouvés sur les marqueurs (capture de Nicolas, 29/11/2026) :
     la caméra n'y voit pas un pion, et l'apprentissage ne pouvait rien y mesurer.
-    marqueurs : centres des marqueurs (mm) ; vue : (x mini, x maxi, y mini, y maxi) de ce que la caméra regarde."""
+    marqueurs : centres des marqueurs (mm) ; vue : (x mini, x maxi, y mini, y maxi) de ce que la caméra regarde.
+    Plateau partagé par deux bras (12/12/2026) : le plateau n'est plus droit devant le socle (réglages PLATEAU_X / PLATEAU_Y), un
+    rond à l'angle habituel tomberait SUR les cases ou hors de la vue. Règle en plus : à LOIN_CASE_RESERVE mm au moins du centre de
+    chaque case ; et si aucune distance ne convient dans la direction prévue, on tourne de 4° en 4° (90° au plus) jusqu'à en
+    trouver une. Plateau droit devant (réglage par défaut) : mêmes ronds qu'avant."""
     out = []
-    for a, pref in RESERVE:
+    cases = [M.centre_case(k) for k in range(9)]
+    sens = -1.0 if M.CENTRE[0] < 0 else 1.0                    # plateau à gauche du bras : mêmes ronds, en miroir
+    for a, pref in ((sens * a, pref) for a, pref in RESERVE):
         notes = []
-        for R in range(260, 451, 10):
-            pt = G.point_dans_direction(a, R)
-            libre = min((math.hypot(pt[0] - x, pt[1] - y) for x, y in marqueurs), default=999.0)
-            ok = (libre >= LOIN_MARQUEUR_RESERVE and all(math.hypot(pt[0] - x, pt[1] - y) >= ECART_RESERVE for x, y in out)
-                  and (vue is None or (vue[0] + 25 <= pt[0] <= vue[1] - 25 and vue[2] + 25 <= pt[1] <= vue[3] - 25)))
-            notes.append((ok, len(cases_servies(pt, h_epaule, corrections, hauteur_pion)) if ok else min(libre, 200.0), -abs(R - pref), R))
-        out.append(G.point_dans_direction(a, max(notes)[3]))      # aucune distance permise : la plus éloignée des marqueurs
+        for da in range(0, 91, 4):
+            for a2 in sorted({a + da, a - da}):
+                for R in range(200 if da else 260, 451, 10):
+                    pt = G.point_dans_direction(a2, R)
+                    libre = min((math.hypot(pt[0] - x, pt[1] - y) for x, y in marqueurs), default=999.0)
+                    ok = (libre >= LOIN_MARQUEUR_RESERVE and all(math.hypot(pt[0] - x, pt[1] - y) >= ECART_RESERVE for x, y in out)
+                          and all(math.hypot(pt[0] - x, pt[1] - y) >= LOIN_CASE_RESERVE for x, y in cases)
+                          and (vue is None or (vue[0] + 25 <= pt[0] <= vue[1] - 25 and vue[2] + 25 <= pt[1] <= vue[3] - 25)))
+                    n_cases = len(cases_servies(pt, h_epaule, corrections, hauteur_pion)) if ok else 0
+                    ok = ok and (da == 0 or n_cases >= 3)              # rond déplacé : seulement là d'où le bras sert au moins 3 cases
+                    notes.append((ok, -da if ok else 0, n_cases if ok else min(libre, 200.0), -abs(R - pref), a2, R))
+            if max(notes)[0]: break                                # direction la plus proche de celle prévue qui convient
+        n = max(notes)
+        if not n[0] and M.CENTRE[0] != 0 and len(out) >= 2: continue   # plateau décalé : pas de rond plutôt qu'un rond sur une case ou hors de vue
+        out.append(G.point_dans_direction(n[4], n[5]))             # rien de permis : le point le plus éloigné des marqueurs
     return out
 
 def verifier_plateau(h_epaule, corrections):
@@ -364,6 +379,7 @@ def main():
     TR.VISEE_COTE = bool(getattr(a, 'visee_cote', 0)) or '--visee-cote' in sys.argv
     globals()['LEVE_HAUT'] = max(0.0, min(30.0, float(getattr(a, 'pose_haute', LEVE_HAUT))))   # réglage POSE_HAUTE : lâcher plus haut derrière une pièce (30 mm au plus)
     A.B.MARGE_TABLE = 20.0 + max(0.0, min(15.0, float(getattr(a, 'lever', 0.0) or 0.0)))   # réglage LEVER : garde au-dessus de la table (20 mm + LEVER, 15 au plus)
+    M.CENTRE = (float(getattr(a, 'plateau_x', M.CENTRE[0])), float(getattr(a, 'plateau_y', M.CENTRE[1])))   # réglages PLATEAU_X / PLATEAU_Y
     reglage = T.charger()
     if not reglage: print('Réglage de la table introuvable : lance d\'abord camera\\regler_table.bat'); return 1
     cam = cv2.VideoCapture(a.camera, cv2.CAP_DSHOW) if sys.platform == 'win32' else cv2.VideoCapture(a.camera)
