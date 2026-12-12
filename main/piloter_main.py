@@ -68,6 +68,7 @@ class MainEntiere:
             if nom not in self.doigts: continue
             i, c = self.cible(nom, pct); self.m.verifier(i); cibles[i] = (nom, c)
         for i, (nom, c) in cibles.items():
+            self.m.tenir(i)                               # après « relâcher », le servo doit reprendre sa force avant de recevoir un ordre
             res, _ = self.m.p.WritePos(i, c, 0, S.VITESSE); self.m._ok(res, f'ordre au {nom}')
         restants, trop, bloques, debut = dict(cibles), {}, [], time.time()
         while restants and time.time() - debut < delai:
