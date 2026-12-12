@@ -1560,3 +1560,10 @@ d'abord, l'autre s'il ne peut pas, sinon demande d'aide. Sécurité : un seul br
 rayon autour de son socle (`obstacle_au_repos`) ; ESPACE arrête les deux ; bras 1 en erreur pion en main → bras 2 bloqué jusqu'à R
 (les deux au repos). `jouer_morpion.main` découpé en `options` / `appliquer_reglages` / `creer_joueur` (même comportement seul,
 `--port` ajouté). Pas fait : visée à deux, mouvements simultanés, tri à deux, passage d'objet.
+**12/12/2026, 14 h 45, Nicolas a dû TOURNER la caméra** (capture du morpion du bras 2) : la planche est maintenant à gauche de l'image,
+debout, et occupe avec les bras ≈ 40 % de la vue ; les 4 marqueurs sont vus (grille dessinée, centrée entre les marqueurs du bas),
+mais deux d'entre eux sont au bord bas de l'image (l'un coupé par le bord ou par le texte). Lu sur l'image : cases encore de
+≈ 70 mm (réglage `CASE=90` pas encore mis, ou dossier pas à jour) ; 4 ronds de réserve côté bras 2 (haut de l'image). Dit à
+Nicolas : tourner la caméra ne gêne pas le programme (tout est repéré par les marqueurs), mais il faut les 4 marqueurs ENTIERS
+avec de la marge, la photo du fond refaite (F), et une passe A de contrôle (pions de 40 mm vus sous un autre angle). Pour deux
+bras : la vue doit montrer aussi la table de chaque côté des marqueurs (réserves du bras 1 en bas de l'image). Rien de codé.
