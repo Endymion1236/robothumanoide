@@ -1656,3 +1656,13 @@ distance au socle : prises à +30, +29, +33 mm (tenues), puis +42, +42 (tenues, 
 s'emballe** : pion pris plus au fond → posé plus près → A apprend à viser plus loin → prise encore plus au fond. `PRISE_DISTANCE=0`
 coupe cette boucle (prise figée à AVANCE). Redit à Nicolas : mettre 0, EFFACER `correction_point.json` (points appris pendant
 l'emballement), A deux fois. Au lancement : « depuis mes 4 ronds bleus, 3 cases sur 9 » (0 avant), « case 1 hors de portée ».
+**12/12/2026, 16 h 25, bras 1, PREMIER essai réel de `PRISE_DISTANCE = 0` (journal, visée effacée, autres réglages inchangés) : la
+boucle est coupée.** Une fois le 1er point appris : **12 prises tenues sur 12**, toutes visées à +30 mm du pion vu (AVANCE seule,
+vérifié en distance au socle), 11 points appris, écarts 6, 9, 1, 4, 6, 8, 21, 8, 9, 3, 13, 11 mm (**moyenne 8 mm**, pire 21 à
+X −155 / Y 230, pose à 60° après une prise à 45°), sans dérive d'un point au suivant. Avant tout apprentissage, 2 prises ratées
+sur 3 (visée vide, socle −24° et −19°, pion poussé ≈ 35 mm à droite et 15 plus loin à chaque fois) : le côté BRUT du bras 1 est
+limite (pose brute ≈ 10 mm à droite) ; dès que le côté est appris la prise vise ≈ 13 mm plus à gauche et tient. Donc au bras 1 :
+garder `PRISE_DISTANCE=0` ET `VISEE_COTE=1`, ne pas effacer la visée sans raison. Reste : 1 point non atteignable, « case 1 hors
+de portée » (attendu, bras 1 seul), « j'en vois 7 / 3 / 2 / 1 » (11 photos du fond), « je ne vois plus les 4 marqueurs » une fois
+bras au repos après une pose en (−295, 160) (pion ou bras devant un marqueur ? pas vu). Suite : A une 2e fois (mesure avec la
+visée apprise), `garder_reference`, puis l'essai à deux bras.
