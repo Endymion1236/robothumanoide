@@ -2,7 +2,7 @@
 PROTOTYPE : vérifié par le calcul, rien n'est imprimé ni monté.
 
 Choix de Nicolas (10/12/2026) : servos SCS0009 dans la paume, doigts = le doigt d'essai tel quel (un fil qui plie + un élastique),
-main droite sur le bras 2, paume « large » acceptée.
+main droite sur le bras 2 (devenue main GAUCHE le 12/12/2026 : mêmes pièces, l'index est le doigt côté −Y, cadre étroit ; voir plan_montage_main.py), paume « large » acceptée.
 
 Principe : un servo DEBOUT derrière chaque doigt, axe perpendiculaire à la paume, corps du côté du DOS de la main. Sa poulie (celle
 du banc, à trous traversants, sans changement) tourne à plat sous le servo ; le fil du bas sort de la base du doigt et va TOUT DROIT

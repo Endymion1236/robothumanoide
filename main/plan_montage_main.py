@@ -16,8 +16,10 @@ C = {'cadre': '#7fb069', 'bloc': '#c9a35a', 'capot': '#9b6fd0', 'adapt': '#4a90c
 GRIS, GS, NOIR = PM.GRIS, PM.GRIS_SERVO, PM.NOIR
 T = lambda m, d: m.translate(d)
 M = G.Main(G.Y_MAIN, [0, 1, 0, 1], poignet=True)
-NOMS = ['index', 'majeur', 'annulaire', 'auriculaire']
-NUMS = [22, 23, 24, 25]                                  # numérotation déjà prévue dans tester_doigt.py (pouce 21)
+# MAIN GAUCHE (bras 2 = bras gauche du robot, Nicolas 12/12/2026) : les 4 doigts sont identiques, seuls les noms changent :
+# l'index est du côté ÉTROIT du cadre (où viendra le pouce), l'auriculaire du côté large.
+NOMS = ['auriculaire', 'annulaire', 'majeur', 'index']
+NUMS = [25, 24, 23, 22]                                  # numérotation déjà prévue dans tester_doigt.py (pouce 21)
 N = len(M.ys)
 CADRE, BLOC, CAPOT, ADAPT = M.cadre(), M.bloc_doigts(), M.capot(), M.adaptateur()
 SERVOS = M.servos()
@@ -108,7 +110,7 @@ def e1(fig):
        'Repère chaque fil avec un bout de ruban : I, M, A, O (index, majeur, annulaire, auriculaire). Ils se ressemblent tous une fois sous la paume.',
        [(C['bloc'], 'bloc des doigts'), (C['ph'][0], 'phalanges'), (C['fil'], 'fil (il plie)'), (C['elastique'], 'élastique (il rouvre)')])
 def e2(fig):
-    a1, a2 = PM.panneaux(fig, 2, ['A. Un doigt à la fois (ici l\'index)', 'B. Les 4 doigts : fil dessous, élastique dessus'])
+    a1, a2 = PM.panneaux(fig, 2, ['A. Un doigt à la fois (ici l\'auriculaire)', 'B. Les 4 doigts : fil dessous, élastique dessus'])
     pcs = [(BLOC, C['bloc'])] + [(T(p, (14 * (j + 1), 0, 0)), c) for j, (p, c) in enumerate(doigts(seuls=[0]))] + doigts(gris=True, seuls=[1, 2, 3])
     PM.dessiner(a1, pcs, vue=(28, 118), marge=0.62)
     pcs = [(BLOC, C['bloc'])] + doigts() + elastiques() + fils(complet=False) + [(vis_z(x, y, z + 1.0, 4), NOIR) for x, y, z in VIS_EL]
@@ -120,7 +122,7 @@ def e2(fig):
 @etape('Le bloc entre les deux joues du cadre', ['le cadre, le bloc avec ses 4 doigts', '4 vis M3 × 8'],
        ['Tiens le cadre le dos vers le haut. Glisse le bloc entre les deux joues, les talons contre la cloison, les doigts vers l\'extérieur.',
         'Chaque fil passe dans SA fente de la cloison (elles sont ouvertes du côté paume) et arrive sous la dalle.',
-        'L\'index est du côté où le cadre est le plus large (il y a la place de sa poulie). L\'auriculaire, de l\'autre.',
+        'MAIN GAUCHE : l\'index est du côté où le cadre est le plus ÉTROIT (c\'est là que viendra le pouce). L\'auriculaire est du côté large.',
         'Aligne les trous : 2 vis M3 × 8 par côté, à travers les joues, dans les inserts du bloc.',
         'Vérifie : les 4 doigts plient vers la PAUME (côté opposé aux logements des servos), sans rien toucher.'],
        'Si le bloc force entre les joues, ne tape pas dessus : dis-moi de combien il manque (0,15 mm de jeu par côté au dessin).',
@@ -152,8 +154,8 @@ def e4(fig):
     PM.etiquette(ax, (XA, YA, G.z_h(B.H_AXE)), 'axe doré', (80, -60)); PM.etiquette(ax, (XA - 20, YA, G.z_h(B.H_PATTE0)), 'pattes', (-110, -30))
 
 @etape('Les 4 servos descendent par le dos, le capot les tient', ['les 4 servos numérotés', 'le capot', '4 vis M3 × 25'],
-       ['Cadre le dos vers le haut. Chaque servo va derrière SON doigt : 22 derrière l\'index, 23 le majeur, 24 l\'annulaire, 25 l\'auriculaire.',
-        'Les logements sont sur 2 rangées : index et annulaire près des doigts, majeur et auriculaire plus loin (les poulies sont trop larges pour 4 de front).',
+       ['Cadre le dos vers le haut. Chaque servo va derrière SON doigt : 22 derrière l\'index (côté ÉTROIT), 23 le majeur, 24 l\'annulaire, 25 l\'auriculaire (côté large).',
+        'Les logements sont sur 2 rangées : auriculaire et majeur près des doigts, annulaire et index plus loin (les poulies sont trop larges pour 4 de front).',
         'Axe doré vers le BAS, le bout où est l\'axe du côté des DOIGTS. Les 2 pattes se posent au fond du logement.',
         'Couche les 4 câbles vers le mur arrière, entre les colonnes, sans les croiser sous les patins.',
         'Pose le capot (4 patins sur les 4 servos), 4 vis M3 × 25, serrées en croix sans forcer : plus aucun servo ne bouge.'],
