@@ -223,3 +223,10 @@ Aperçu : `sortie/apercu_paume_pieces.png` (`apercu_paume_pieces.py`).
 fils, essai de chaque doigt sur la table, main sur le poignet du bras 2 à la place de la pince V5). Copie dans `PLANS/07d`.
 PROTOTYPE jamais monté. Calcul : le fil du majeur passe à 2,3 mm de la poulie de l'annulaire. Non mesuré : sortie du câble du
 SCS0009 (patins du capot). Pas dessinés : pouce, rallonges et rangement des câbles de 15 cm.
+
+**Piloter la main entière : `piloter_main.bat`** (`piloter_main.py`, 12/12/2026, **essayé sur des servos simulés seulement**). Chaque doigt
+apprend d'abord sa course UN PAR UN avec `tester_doigt.bat` (`b` puis `e`) ; ce programme lit `doigts.json` et ne bouge que les doigts
+prêts. Commandes : `i` état, `ouvre`, `poing`, `index p` / `index t` / `index 50` (un doigt), `montre`, `pouce` (pouce levé), `v`,
+`compte 3`, `coucou` (vague des doigts, 3 fois), `honneur` (demande « oui » : des enfants au club), `r` relâcher, `q` quitter. Tous les
+doigts partent ensemble ; un doigt qui force (fil coincé) s'arrête et tient sa place, les autres continuent. Le pouce ne bouge que
+s'il a son servo n° 21 et sa course ; son 2e servo (écarter) n'est pas encore géré.
