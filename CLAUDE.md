@@ -1613,3 +1613,8 @@ Les 3 prises suivantes ont raté parce que la correction de côté tout juste ap
 bras perpendiculaire à la planche), puis `DECALE_PRISE=0`, effacer `correction_point.json` (1 point faux appris), F, A.
 Leçon : `DECALE_PRISE` ne retouche que la prise ; un écart qui touche aussi la pose est un défaut d'angle ou de table, à corriger
 à la source. Et une pose ratée de (côté, distance) proportionnels à (Y, −X) = rotation du socle.
+**12/12/2026, 15 h 38, bras 1 : « beaucoup [mieux] avec socle recentré »** (Nicolas, sans journal ; compris « beaucoup mieux », à
+confirmer). Le diagnostic « socle ≈ 5° à droite » de 15 h 33 est donc confirmé par le geste (`tester_socle.bat`, `e`). Pas dit :
+`DECALE_PRISE` remis à 0, `correction_point.json` effacé, prises tenues ou non. Demandé : le journal d'une passe A (deux passes),
+avec la ligne « Réglages ». Ensuite seulement : `garder_reference`, puis l'essai à deux bras (`bras1_assistant.bat` puis
+`morpion_deux_bras.bat`).
