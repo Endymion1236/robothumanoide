@@ -1724,3 +1724,9 @@ Essayé : la logique (`Pilote`) sur 4 faux servos (gestes, réglette, file plein
 **la fenêtre elle-même n'a PAS été ouverte** (pas de tkinter dans la session), ni rien essayé sur la vraie main.
 Corrigé au passage dans `piloter_main.poser` : `tenir` avant chaque ordre (sur le faux servo, un geste après « relâcher » ne
 bougeait plus ; comportement du vrai SCS0009 après relâchement : jamais vérifié).
+**12/12/2026 au soir : 2 doigts de la main montés** (Nicolas : « je pense que ça va marcher » ; numéros et courses apprises : pas dits).
+**Le même soir, l'IMPRIMANTE (Prusa Core One) a pris feu** (photos) : pièce noire brûlée et fondue au coin arrière du plateau,
+contre le bord de la tôle, à côté du repère « 24V » : très probablement le connecteur d'alimentation du plateau chauffant et son
+cache (lecture de photo, pas vérifié). Conseillé : imprimante débranchée du secteur et plus remise sous tension, photos, support
+Prusa (garantie) ; ne rien réparer soi-même sur cette partie. Conséquence : plus d'impression possible (phalanges, poulies, cou)
+tant qu'elle n'est pas réparée.
