@@ -15,6 +15,10 @@ FICHIER = Path(__file__).with_name('correction_point.json')
 # ou à leur bout. Tenu au bout, il est aussi posé depuis le bout : il arrive pile, et rien ne signale que la prise est trop
 # courte (Nicolas, 30/11/2026 : « elle prend le pion avec le haut des mâchoires, donc au bout d'un moment ça sort »).
 AVANCE = 0.0
+# Réglage PRISE_DISTANCE (12/12/2026, bras 1 sur le plateau commun) : à 0, la PRISE n'utilise plus la distance apprise par la touche A
+# (elle garde AVANCE et le côté appris). L'écart de distance vu à la pose n'est pas forcément vrai à la prise : appliqué aux
+# deux, il a reculé la prise de 30 à 38 mm ; pince inclinée, le pion n'était plus tenu que par le bord bas des mâchoires.
+DISTANCE_A_LA_PRISE = True
 PORTEE = 60.0      # mm : en dessous de cette distance, un point appris compte presque seul ; plus loin, on fait la moyenne des voisins
 
 def polaire(X, Y): return math.hypot(X, Y), math.atan2(X, Y)                 # distance au socle, angle (0 = droit devant, + = à droite)
@@ -33,6 +37,11 @@ def corriger(X, Y, points):
     poids = [1.0 / ((p['X'] - X) ** 2 + (p['Y'] - Y) ** 2 + PORTEE ** 2) for p in points]; total = sum(poids)
     dr = sum(w * p['dr'] for w, p in zip(poids, points)) / total; da = sum(w * p['da'] for w, p in zip(poids, points)) / total
     r, a = polaire(X, Y); return cartesien(r + dr + AVANCE, a + da)
+
+def corriger_prise(X, Y, points):
+    """Comme corriger, pour SAISIR un objet vu en (X, Y) : sans la distance apprise si DISTANCE_A_LA_PRISE est faux."""
+    if DISTANCE_A_LA_PRISE or not points: return corriger(X, Y, points)
+    return corriger(X, Y, [dict(p, dr=0.0) for p in points])
 
 def charger():
     try: pts = json.loads(FICHIER.read_text(encoding='utf-8'))

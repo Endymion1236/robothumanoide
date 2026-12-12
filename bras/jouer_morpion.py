@@ -217,7 +217,7 @@ class Joueur(TR.Trieur):
             except G.HorsDePortee: return None
         self.blocage = 'prise'                                                   # ce qui manque quand aucun coup n'est possible : attraper un pion, ou le poser
         for o in reserve:
-            visee = TR.a_droite(C.corriger(o['X'], o['Y'], self.corrections), getattr(self, 'decale_prise', 0.0) + TR.cote_prise(OUV_LARGE)); obs = self.obstacles(objets, o)
+            visee = TR.a_droite(C.corriger_prise(o['X'], o['Y'], self.corrections), getattr(self, 'decale_prise', 0.0) + TR.cote_prise(OUV_LARGE)); obs = self.obstacles(objets, o)
             for ip in inclinaisons_de_prise(self.hauteur):
                 pr = possible(visee, ip)
                 if not pr: continue
@@ -394,6 +394,7 @@ def options(argv=None):
 
 def appliquer_reglages(a):
     """Les réglages qui valent pour tout le programme (pince, visée, plateau)."""
+    C.DISTANCE_A_LA_PRISE = bool(getattr(a, 'prise_distance', 1.0))          # réglage PRISE_DISTANCE : voir correction.py
     C.AVANCE = float(getattr(a, 'avance', 0.0) or 0.0)                       # réglage AVANCE : voir correction.py
     globals()['OUV_LARGE'] = max(OUV_PION, 30.0 + TR.regler_ecart(getattr(a, 'ecart', None)))   # réglage ECART : 85 mm par défaut, comme avant
     TR.VISEE_COTE = bool(getattr(a, 'visee_cote', 0)) or '--visee-cote' in sys.argv

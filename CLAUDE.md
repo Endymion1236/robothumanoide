@@ -1638,3 +1638,14 @@ le journal. Piste si confirmé : ne pas appliquer à la prise la correction de d
 Précisé par Nicolas (12/12/2026, 15 h 45) : à la 2e passe du bras 1, le pion est tenu **« par le bas des pinces »** (bord inférieur
 des mâchoires, côté table), puis lâché. Pince inclinée à 45-60°, le bas des mâchoires est aussi leur bout : pion trop peu engagé,
 ou pince trop haute ; les deux restent possibles. Journal de la 2e passe toujours attendu avant tout réglage ou code.
+**12/12/2026, 15 h 49, journal de la 2e passe du bras 1 (mêmes réglages).** Lu, en distance au socle : les prises qui TIENNENT visent
+30 mm plus loin que le pion vu (= AVANCE, 10 prises sur 10 dans les deux journaux) ; dès qu'un point est appris (pose arrivée
+11 mm à droite, ≈ 8 mm plus près), la prise suivante vise **38 mm plus loin** et 11 mm plus à gauche → 2 prises ratées de suite
+(pince à 45° puis 60°), et le pion est TRAÎNÉ de 44 mm vers le robot (vu en Y 297, revu en Y 253) : il est accroché par le bord
+bas des mâchoires, comme le dit Nicolas. Lecture (cohérente, pas prouvée : distance et côté changent en même temps) : pince
+inclinée, 8 mm plus loin = le pion se retrouve là où le bord bas des mâchoires est plus haut. Ajouté : réglage
+**`PRISE_DISTANCE`** (`correction.DISTANCE_A_LA_PRISE`, `corriger_prise`) : 1 = comme avant (défaut, bras 2 inchangé) ; **0 = la prise
+n'utilise plus la distance apprise** (elle garde AVANCE et le côté appris), la pose est inchangée. Calcul seulement, pas essayé
+sur le bras. Conseillé au bras 1 : `PRISE_DISTANCE=0`, rien d'autre. Si les prises ratent encore avec 0 : c'est le côté appris
+(VISEE_COTE) qui gêne la prise, à séparer de la même façon. Vu aussi dans ce journal : « je ne vois plus les 4 marqueurs » bras au
+repos (une fois), « j'en vois 4 / 2 / 1 » (9 photos du fond), « depuis mes 4 ronds bleus, 0 cases sur 9 » : toujours ouverts.
