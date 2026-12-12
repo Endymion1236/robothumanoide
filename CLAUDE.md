@@ -1751,3 +1751,7 @@ nœud, ou rondelle imprimée avec la pièce). Leçon : pas de petite pièce libr
 Suite (Nicolas, 12/12/2026 au soir) : il a serré **sans rondelle, élastique noué autour de la vis** : « pour le 3 ça marche, pour
 le 4 non » (compris : 3e et 4e doigts montés ; ce qui ne marche pas au 4 : pas dit, demandé) ; il réessaiera avec les rondelles.
 Dit en retour : sans rondelle la tête de vis seule pince mal et peut couper l'élastique : à surveiller sur le doigt 3 (`x 20`).
+Suite (Nicolas, 12/12/2026) : **« la rondelle colle au sol et impossible de glisser l'élastique »** : ma méthode « vis + rondelle
+engagées de 2 tours d'abord » était fausse (la rondelle descend le long de la vis et se plaque sur le plastique). Donné à la place :
+enrouler l'élastique d'un tour autour de la vis, sous la rondelle, vis EN MAIN, puis visser le tout ; ou main tenue de côté / à
+l'envers pour que la rondelle décolle. À l'essai. Si ça reste pénible : ancrage à redessiner (imprimante en panne : pas pressé).
