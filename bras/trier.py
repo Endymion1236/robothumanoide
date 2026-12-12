@@ -219,7 +219,7 @@ class Trieur(Poste):
     def portee(self, o):
         """'' si le bras peut prendre l'objet (correction de visée comprise), sinon ce qu'il faut faire, en clair."""
         try:
-            v = C.corriger(o['X'], o['Y'], self.corrections); G.choisir_inclinaison(*v, self.p.c.hauteur); return ''
+            v = C.corriger_prise(o['X'], o['Y'], self.corrections); G.choisir_inclinaison(*v, self.p.c.hauteur); return ''
         except G.HorsDePortee:
             if getattr(self, '_zone', None) is None: self._zone = G.zone_toutes(self.p.c.hauteur)      # calcul long : une fois
             d = math.hypot(*v); mini, maxi = self._zone
@@ -469,7 +469,7 @@ class Trieur(Poste):
                 if tenu_en_main: depuis, incl_o = tenu_en_main[0], tenu_en_main[1]
                 else:
                     depuis = vu_avant = (o['X'], o['Y'])
-                    visee = a_droite(C.corriger(o['X'], o['Y'], actuelles), getattr(self, 'decale_prise', 0.0) + cote_prise(ouverture_prise(o)))
+                    visee = a_droite(C.corriger_prise(o['X'], o['Y'], actuelles), getattr(self, 'decale_prise', 0.0) + cote_prise(ouverture_prise(o)))
                     try: incl_o = G.choisir_inclinaison(*visee, h)[0]
                     except G.HorsDePortee: raise ErreurServo('l\'objet est hors de portée : mets-le vers le milieu de la table, puis A')
                 cands = []
@@ -634,7 +634,7 @@ class Trieur(Poste):
 
     def libre_pour_prendre(self, o, objets):
         """(None, plan) si le geste de prise ne heurte rien ; (obstacle, None) sinon ; (None, None) si hors de portée."""
-        visee = C.corriger(o['X'], o['Y'], self.corrections)
+        visee = C.corriger_prise(o['X'], o['Y'], self.corrections)
         try: incl, prise, haut = G.choisir_inclinaison(*visee, self.p.c.hauteur)
         except G.HorsDePortee: return None, None
         rl = roulis_pour(o, incl, prise['socle']) if self.p.c.poignet else 0.0
@@ -666,7 +666,7 @@ class Trieur(Poste):
         if self.rap:
             n = self.rap.nouvel_essai(o); self.rap.note(longueur_vue=o['longueur']); self.rap.photo(f'objet_{n:02d}_avant', self.image, self.annoter(self.image, o))
         if voisin < ECART_MIN: self.dire(f'Attention : l\'objet en X {o["X"]:+.0f} Y {o["Y"]:.0f} a un voisin à {voisin:.0f} mm, la pince pourrait le toucher.')
-        visee = a_droite(C.corriger(o['X'], o['Y'], self.corrections), getattr(self, 'decale_prise', 0.0) + cote_prise(ouverture_prise(o)))
+        visee = a_droite(C.corriger_prise(o['X'], o['Y'], self.corrections), getattr(self, 'decale_prise', 0.0) + cote_prise(ouverture_prise(o)))
         self.dire(f'Je prends l\'objet en X {o["X"]:+.0f}, Y {o["Y"]:.0f} (vu {o["largeur"]:.0f} mm de large).')
         bas = self.hauteur < OBJET_BAS; raide = None
         if bas:                                   # objet bas : pince la plus raide possible (−90°, sinon −75°, sinon −60°), puis descente au contact
@@ -1036,6 +1036,7 @@ def main():
         import reglages as RG
         opts, texte = RG.charger(); print(texte)
         for k, v in opts.items(): setattr(a, k, v)
+    C.DISTANCE_A_LA_PRISE = bool(getattr(a, 'prise_distance', 1.0))          # réglage PRISE_DISTANCE : voir correction.py
     C.AVANCE = float(getattr(a, 'avance', 0.0) or 0.0)                       # réglage AVANCE : voir correction.py
     regler_ecart(getattr(a, 'ecart', None))
     globals().update(VISEE_COTE=bool(getattr(a, 'visee_cote', 0)) or '--visee-cote' in sys.argv)

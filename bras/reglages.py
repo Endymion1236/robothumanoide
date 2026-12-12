@@ -23,6 +23,8 @@ REGLAGES = [
                             'Le bout des mâchoires touche ou frotte la table quand la pince descend -> mets 5, puis 8. Le pion est pris trop haut -> reviens vers 0.']),
     ('VISEE_COTE', 'visee_cote', 0.0, ['0 = l\'apprentissage (touche A) ne corrige que la distance. 1 = il corrige aussi le CÔTÉ (gauche / droite).',
                                       'À mettre à 1 quand les pions arrivent toujours du même côté de leur case ; à remettre à 0 si la visée se dégrade.']),
+    ('PRISE_DISTANCE', 'prise_distance', 1.0, ['1 = pour SAISIR un pion, la pince utilise la distance apprise par la touche A (comme avant).',
+                                              '0 = elle ne l\'utilise que pour POSER. À mettre à 0 si, après A, les pions sont pris par le bord bas des mâchoires et lâchés.']),
     ('POSE_HAUTE', 'pose_haute', 15.0, ['Morpion : quand la pince passerait trop bas au-dessus d\'une de tes pièces, le pion est lâché ce nombre de mm PLUS HAUT.',
                                        'Le dessous des mâchoires touche encore ta pièce en posant derrière elle -> mets 25. Le pion lâché se couche -> baisse de 5.']),
     ('REHAUSSE', 'rehausse', 0.0, ['Le SOCLE du bras est posé ce nombre de mm PLUS HAUT que la table où sont les pions (0 = socle posé sur la table).',
