@@ -25,8 +25,11 @@ def est_petit(o):
 LIGNES = [(0, 1, 2), (3, 4, 5), (6, 7, 8), (0, 3, 6), (1, 4, 7), (2, 5, 8), (0, 4, 8), (2, 4, 6)]
 VIDE, CALIN, NICOLAS = '', 'C', 'N'
 
-def centre_case(k, centre=CENTRE):
-    """Le centre de la case k (0 à 8 ; 0 = au fond à gauche) sur la table."""
+def centre_case(k, centre=None):
+    """Le centre de la case k (0 à 8 ; 0 = au fond à gauche) sur la table. Sans `centre`, c'est CENTRE lu AU MOMENT DE L'APPEL :
+    avant le 12/12/2026 la valeur par défaut était figée au chargement, et changer CENTRE (plateau partagé par deux bras) ne
+    déplaçait pas les cases (relevé par l'audit du 12/12/2026)."""
+    if centre is None: centre = CENTRE
     ligne, col = divmod(k, 3)
     return centre[0] + (col - 1) * CASE, centre[1] + (1 - ligne) * CASE
 def nom_case(k): return str(k + 1)
@@ -64,7 +67,7 @@ def choisir_coup(g, niveau='normal', hasard=random):
     return hasard.choice([k for k, v in notes.items() if v == meilleur])
 
 RAYON_RESERVE = 35.0                          # un objet à moins de 35 mm d'un rond bleu est un pion de Câlin, quelle que soit sa largeur vue
-def lire_plateau(objets, centre=CENTRE, spots=(), connue=None):
+def lire_plateau(objets, centre=None, spots=(), connue=None):
     """Ce que la caméra voit : (grille de 9 cases, réserve). Un objet à moins de 30 mm du centre d'une case est un pion posé.
     À qui est-il ? Pendant une partie (`connue` = la grille que Câlin a en tête), on ne se fie plus à la largeur vue : une case
     déjà occupée garde son propriétaire, et un pion apparu dans une case vide est celui de Nicolas (Câlin sait où il a posé les
@@ -72,6 +75,7 @@ def lire_plateau(objets, centre=CENTRE, spots=(), connue=None):
     La réserve de Câlin : tout objet posé sur un de ses ronds bleus (`spots`), même si la caméra le voit trop large — sur les
     côtés de la table, loin de la caméra, un petit rond penche et paraît gros (Nicolas, 27/11/2026 : « il a beaucoup de mal à
     reconnaître les pions sur le côté ») — Rien d'autre : un objet posé ailleurs (ou le fantôme d'un pion resté sur la photo du fond) est ignoré. Sans `spots` : tout PETIT objet hors du plateau. Deux pions dans une case : '?'."""
+    if centre is None: centre = CENTRE
     g, reserve = [VIDE] * 9, []
     for o in objets:
         k = min(range(9), key=lambda c: math.hypot(o['X'] - centre_case(c, centre)[0], o['Y'] - centre_case(c, centre)[1]))

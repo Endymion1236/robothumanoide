@@ -1480,3 +1480,20 @@ du bras 1 SANS caméra, lancé à côté, qui reçoit « prends le pion en (x, y
 un seul bras bouge à la fois, l'autre au repos ; chaque carte de servos désignée par son port COM (aujourd'hui `trouver_port`
 prend la première carte trouvée). `M.CENTRE` du morpion (0, 350) devra devenir réglable. Visée du bras 1 : apprise seul, comme
 aujourd'hui.
+**12/12/2026, audit `AUDIT_CHATGPT_2026-12-12.md` (déposé par Nicolas), confronté à mes calculs.** D'accord, et corrigé :
+(1) `morpion.centre_case` et `lire_plateau` figeaient `CENTRE` au chargement → ils le lisent maintenant à chaque appel (essayé
+par le calcul aux centres (0, 350), (225, 230), (250, 230)) ; (2) ma phrase « colonne du milieu = les deux bras » était fausse à
+500 mm : la case du fond au milieu n'y est atteinte que par le bras 2 ; (3) **entraxe : 450 mm plutôt que 500** : recalculé avec
+des marges de 25 et 35 mm au lieu de 15, 450 garde les 9 cases de Y = 210 à 250, alors que 500 perd une case à Y = 250 dès 25 mm
+de marge ; 7 cases communes au lieu de 5 à Y = 230. Crainte de l'audit « le rapprochement gêne les coudes » vérifiée par le
+calcul pour le cas prévu (un bras joue, l'autre AU REPOS, épaule 80°) : au plus juste 111 mm entre les deux bras à 450 (case
+proche à droite jouée par le bras 2), 127 à 500 → pas un obstacle. NON calculé : deux bras en mouvement ensemble, trajets
+complets, réserves (chaque bras atteint par le calcul une bande de son côté extérieur, Y 150-300), champ de la caméra
+(≈ 95 cm de large si les réserves sont dehors : à vérifier avec la C270). **Proposé à Nicolas, pas décidé : 450 mm, centre du
+plateau à (225, 230).** (4) Garder une copie des réglages qui marchent : `bras\garder_reference_bras2.bat`
+(`garder_reference.py`, copie datée dans `bras/references/`, hors dépôt ; essayé sur Linux, le .bat pas essayé). (5) B13 à
+essayer SEUL, réglages inchangés, avant tout autre changement. (6) Ports COM explicites par bras, refus si identiques, arbitre
+unique qui attend le retour au repos : à faire dans le programme à deux bras (pas écrit). Nuance sur la validation demandée
+(50 manipulations, 10 parties sans intervention) : bon objectif avant de montrer Câlin au public, trop lourd comme préalable
+pour continuer ; le journal du programme note déjà case, angle et écart. Bras 1 : le diagnostic du socle (M8, jeu, dérive à
+gauche) n'est pas clos, d'accord ; à reprendre quand il sera revissé sur la planche (vis M3, `tester_socle`, `e`).
