@@ -1635,3 +1635,6 @@ attendu ne colle pas d'emblée (poses arrivées « plus près » → visée plus
 des mâchoires ou bas des mâchoires : à faire préciser. Demandé : le journal de cette 2e passe (pion vu / « pour saisir en ») et ce
 que « bas » désigne. Donné pour revenir à l'état qui marchait : effacer `bras/correction_point.json`. Ne rien régler ni coder avant
 le journal. Piste si confirmé : ne pas appliquer à la prise la correction de distance apprise à la pose (ou l'apprendre à part).
+Précisé par Nicolas (12/12/2026, 15 h 45) : à la 2e passe du bras 1, le pion est tenu **« par le bas des pinces »** (bord inférieur
+des mâchoires, côté table), puis lâché. Pince inclinée à 45-60°, le bas des mâchoires est aussi leur bout : pion trop peu engagé,
+ou pince trop haute ; les deux restent possibles. Journal de la 2e passe toujours attendu avant tout réglage ou code.
