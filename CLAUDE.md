@@ -1627,3 +1627,11 @@ s'il reste ≈ +3° partout après elle, refaire `tester_socle`, `e` plus soigne
 planche : « j'en vois 2 » (fantôme probable côté planche / marqueurs du bas, capture pas vue). « Pas de contact senti » à chaque
 pose (bas de pince à 31 mm par le calcul) : rien changé. Dit à Nicolas : ne toucher à aucun réglage, pion seul (F si besoin), A
 pour finir les 6 points, puis A une 2e fois et le journal.
+**12/12/2026, 15 h 43, bras 1, 2e passe A sur le plateau commun : « moins bien, il les prend trop en bas de pince et les lâche »**
+(Nicolas, pas de journal). Ma prévision (« la 2e passe absorbe l'écart ») était fausse pour la PRISE : la 1re passe tenait 8 pions
+sur 8 visée vide, la visée apprise dégrade donc la prise. Cause NON établie : la correction de distance apprise à la pose
+s'applique aussi à la prise (limite connue depuis le 30/11 : l'apprentissage ne voit pas la profondeur de prise), mais le sens
+attendu ne colle pas d'emblée (poses arrivées « plus près » → visée plus loin → pion plutôt au fond) ; « en bas de pince » = bout
+des mâchoires ou bas des mâchoires : à faire préciser. Demandé : le journal de cette 2e passe (pion vu / « pour saisir en ») et ce
+que « bas » désigne. Donné pour revenir à l'état qui marchait : effacer `bras/correction_point.json`. Ne rien régler ni coder avant
+le journal. Piste si confirmé : ne pas appliquer à la prise la correction de distance apprise à la pose (ou l'apprendre à part).
