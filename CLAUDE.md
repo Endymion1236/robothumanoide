@@ -1567,3 +1567,10 @@ mais deux d'entre eux sont au bord bas de l'image (l'un coupé par le bord ou pa
 Nicolas : tourner la caméra ne gêne pas le programme (tout est repéré par les marqueurs), mais il faut les 4 marqueurs ENTIERS
 avec de la marge, la photo du fond refaite (F), et une passe A de contrôle (pions de 40 mm vus sous un autre angle). Pour deux
 bras : la vue doit montrer aussi la table de chaque côté des marqueurs (réserves du bras 1 en bas de l'image). Rien de codé.
+**12/12/2026, 15 h 07, bras 2, après la caméra tournée : « il vise n'importe où »** (bout de journal : pion vu en X +24, Y 314, saisi en
+X +44, Y 313, pince à 60°, 3 fois de suite « fermée jusqu'au bout : rien entre les doigts »). Cause NON établie. Suspect n° 1 : la
+caméra (c'est la seule chose changée depuis la visée à 8 mm de 11 h 36) : `camera/objets.py` calcule la place de la caméra d'après
+les 4 marqueurs pour ramener un pion de 40 mm à son pied ; vue plus en biais et marqueurs au bord de l'image → pied mal placé.
+Le décalage de 20 mm à droite à la prise est la correction de côté apprise (VISEE_COTE), valable avant. Demandé : de quel côté et
+de combien de mm la pince se ferme à côté du pion, une capture, la ligne « Réglages ». Conseillé : caméra remise le plus à l'aplomb
+possible du plateau, 4 marqueurs entiers, F, puis un essai ; ne rien régler ni effacer avant. Rien de codé.
