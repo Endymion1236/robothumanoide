@@ -1666,3 +1666,13 @@ garder `PRISE_DISTANCE=0` ET `VISEE_COTE=1`, ne pas effacer la visée sans raiso
 de portée » (attendu, bras 1 seul), « j'en vois 7 / 3 / 2 / 1 » (11 photos du fond), « je ne vois plus les 4 marqueurs » une fois
 bras au repos après une pose en (−295, 160) (pion ou bras devant un marqueur ? pas vu). Suite : A une 2e fois (mesure avec la
 visée apprise), `garder_reference`, puis l'essai à deux bras.
+**12/12/2026, 16 h 38, bras 1, 2e passe A avec `PRISE_DISTANCE = 0` (journal en deux morceaux, visée de 16 h 25 gardée)** : 12 poses,
+écarts 5, 7, 4, 7, 9, 20, 2, 5, 4, 11, 5, 7 mm → **moyenne 7 mm** (pire 20 mm, « à gauche », en X −225 / Y 300) ; **12 prises tenues
+sur 14**, toutes visées à +30 / +31 mm du pion (pas de dérive). Les 2 ratées sont au même endroit, côté gauche (pion vu en
+X −299 / Y 224, socle −44°, et X −245 / Y 298, socle −30°), pince ouverte à 105 et 101 mm, visée ≈ 15 mm à droite du pion (7 mm
+ailleurs), et sans le message « plus bas que prévu » qu'ont presque toutes les prises tenues : cause NON établie, ne rien régler
+sur 2 cas. Le bras 1 est au niveau du bras 2 à sa première visée du plateau commun (8 mm). **Nouveau point bloquant, vu 3 fois
+aujourd'hui : « je ne vois plus les 4 marqueurs, bras au repos »** puis une vingtaine de « il faut voir les 4 marqueurs pour
+prendre le fond » : un marqueur est en limite (bord de l'image depuis que la caméra est tournée, ou caché par le bras 1 au repos :
+le marqueur 1 est à ≈ 20 mm de son axe, 50 mm devant la planche). Pas vu sur image : capture demandée, bras 1 au repos. À régler
+AVANT l'essai à deux bras. Bras 2 : pas re-contrôlé depuis que la caméra a été tournée (14 h 45).
