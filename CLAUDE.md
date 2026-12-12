@@ -1732,3 +1732,14 @@ Prusa (garantie) ; ne rien réparer soi-même sur cette partie. Conséquence : p
 tant qu'elle n'est pas réparée.
 Dit par Nicolas (12/12/2026, après l'incendie) : **les 4 doigts de la main sont imprimés** (phalanges et poulies supposées comprises),
 2 montés ; il reprend le montage et l'apprentissage des courses (`n`, `b`, `e`) le 13/12. Imprimante : éteinte et débranchée.
+**12/12/2026, décision de Nicolas : pouce « A » (un doigt comme les autres + un 2e servo qui l'écarte) et « bras 2 à gauche »** →
+le bras 2 est le bras GAUCHE du robot (vu de derrière, le bras 1 est à sa droite) : **la main devient une main GAUCHE**. Pièces
+imprimées inchangées (4 doigts identiques) ; seuls les noms changent : **l'index est le doigt du côté ÉTROIT du cadre (−Y, où viendra
+le pouce), l'auriculaire du côté large** ; numéros 22 index … 25 auriculaire gardés (programmes inchangés). `plan_montage_main.pdf`
+refait en ce sens (rangées : auriculaire et majeur près des doigts, annulaire et index plus loin). Repère de `generer_paume.py`
+inchangé (index du plan d'origine en +Y). Pouce : rien de dessiné ; principe proposé à Nicolas (à valider) : un 5e emplacement
+le long du flanc étroit, reculé d'environ 2 cm, servo de pliage debout comme les autres (fil tout droit), et la base du pouce
+pivotant autour d'un axe VERTICAL passant par la sortie de son fil (le fil ne change pas de longueur quand le pouce s'écarte),
+2e SCS0009 au-dessus de la base (côté dos), pivot tenu des deux côtés. Limite dite : le pouce s'écarte dans le plan de la paume,
+il ne passe pas devant les doigts (pas de pince pouce-index). Toujours sans réponse : nombre de SCS0009 libres (il en faut 2).
+Imprimante en panne : rien ne presse, le pouce s'imprimera après la réparation (ou dans un FabLab).
