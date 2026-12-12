@@ -1715,3 +1715,12 @@ Journal de `tester_doigt` : `e 50` puis `e` partis du MILIEU (≈ 506) → arrê
 entre les deux il a fait `m` puis `c` (commandes du doigt à DEUX fils : course de 288°, refusée). Même erreur que le 10/12 à midi :
 il faut `b` AVANT `e`. Le message de refus le dit, mais il ne suffit pas : redit en 4 étapes. Piste, pas faite : que `e` propose
 lui-même d'aller au bout de course (« je fais `b` pour toi ? ») quand le départ est à plus de 30° de la position 70.
+**12/12/2026, 19 h 50, demande de Nicolas : « les mains, tu fais une appli avec ».** Fait : **`main/controle_main.py` + `controle_main.bat`**
+(fenêtre tkinter, comme `controle_bras`) : boutons Main ouverte / Poing / Montre du doigt / Pouce levé / V / Coucou, Compter 0 à 5,
+une réglette par doigt (l'ordre part quand on la lâche), lecture de chaque doigt (% plié, force, °C), gros bouton RELÂCHER TOUT
+(vide la file, interrompt un coucou entre deux mouvements), doigt d'honneur derrière un petit bouton « … » et une confirmation.
+Option `--essai` : 4 faux doigts, pour voir la fenêtre sans matériel. Les gestes tournent dans un fil à part (`Pilote`).
+Essayé : la logique (`Pilote`) sur 4 faux servos (gestes, réglette, file pleine, coucou interrompu en 0,4 s, doigt coincé) ;
+**la fenêtre elle-même n'a PAS été ouverte** (pas de tkinter dans la session), ni rien essayé sur la vraie main.
+Corrigé au passage dans `piloter_main.poser` : `tenir` avant chaque ordre (sur le faux servo, un geste après « relâcher » ne
+bougeait plus ; comportement du vrai SCS0009 après relâchement : jamais vérifié).
