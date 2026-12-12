@@ -1590,3 +1590,14 @@ l'attrape pas). Non dit : `correction_point.json` effacé ou non, valeurs tapée
 à la règle : (1) la table du bras 1 (marqueur 0 « à 420 à gauche ») ; (2) le socle du bras 1 pas recentré depuis son montage sur la
 planche (`tester_socle.bat`, `e`). Test demandé : mesurer à la règle où est le pion par rapport à l'axe du bras 1 et comparer au
 « je prends l'objet en X …, Y … » du journal. Rien de codé.
+**12/12/2026, 15 h 25, bras 1, plateau commun, visée EFFACÉE (lu dans le journal : la prise vise maintenant 31-34 mm plus loin que
+le pion vu = AVANCE 30 brut, et ≈ 22 mm à droite en travers = centrage de la mâchoire fixe ; au journal de 15 h 20 une ancienne
+correction « plus près » d'environ 43 mm était encore appliquée) : « c'est mieux, mais encore 1 cm trop à droite ».** 3 prises
+ratées (« fermée jusqu'au bout »), pince à 45° et 60°, ouverture 85-98 mm, socle −14 à −24°. Par le calcul, 1 cm de côté ne suffit
+PAS à faire rater une pince ouverte à 95 mm (le pion reste entre les mâchoires) : il y a sans doute aussi un écart en profondeur ou
+en hauteur (AVANCE 30 / LEVER 15 réglés avant la planche, bras maintenant rehaussé de 20 mm). Non établi. Donné : UN réglage,
+`DECALE_PRISE=-10` (existe déjà : retouche de la prise, mm vers la droite, négatif = gauche), et demandé ce que fait le pion quand
+la pince se ferme (pas touché, poussé, renversé ; au fond, au milieu ou au bout des mâchoires ; mâchoires au-dessus du pion ?).
+`viser_camera.bat` (bras 1) ne lit pas `mes_reglages.txt` (pas de REHAUSSE) : ne pas l'utiliser pour le point à la main sur la planche.
+Au lancement : « depuis mes 4 ronds bleus, j'atteins au moins 0 cases sur 9 » et « case 1 hors de portée » (bras 1 seul : attendu
+pour la case 1 ; le « 0 cases » reste à comprendre, mon filtre des ronds du 12/12 ne l'a pas supprimé pour le bras 1). Rien de codé.
