@@ -1504,3 +1504,10 @@ plateau sur la table devant la planche ; lu sur la photo (à confirmer) : marque
 199 mm dans `bras2.py`), table et visée du bras 1 à refaire. Portée ≈ 450 chacun à 450 d'écart : les bras SE TOUCHENT au milieu.
 Alimentation choisie par Nicolas pour commencer : **deux blocs, un par bras** (conseillé : LEICKE 10 A sur le bras 2 / STS3095,
 bloc 5 A sur le bras 1 ; jamais relier les + des deux blocs ; masses communes par l'USB du PC : normal).
+**12/12/2026, plateau commun aux deux bras (mesuré par Nicolas)** : centre du marqueur 0 à **420 mm « à droite » de l'axe du bras 1**
+(compris : vu de DEVANT les bras, donc vers le bras 2 ; vu de derrière, comme le demande `regler_table`, c'est 420 « à gauche » : à
+confirmer) et **50 mm devant le bord de la planche**. Avec 450 mm entre les axes, le plateau de 400 serait presque centré entre les
+deux bras (marqueur 0 à ≈ 30 mm du bras 2, marqueur 1 à ≈ 20 mm du bras 1). **Nicolas a ensuite DÉCALÉ le bras 2** (de combien : pas dit) →
+la table et la visée du bras 2 (référence à 4 mm du 11/12) sont à refaire. Décision de méthode : le programme à deux bras ne
+demandera pas de mesure entre les bras ; il déduira la place de chaque bras de SON `regler_table` (les mêmes 4 marqueurs vus de
+chaque socle). Distance axe des socles → bord avant de la planche : pas encore dite (sert à juger si la rangée du fond est à portée).
