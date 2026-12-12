@@ -42,7 +42,7 @@ class BusBras2(servos.Bus):
 
 def installer():
     """À appeler AVANT d'importer les programmes du bras : ils prennent alors le bus traduit et les réglages du bras 2."""
-    servos.Bus = BusBras2
+    servos.Bus = BusBras2; servos.SOCLE = 1 + DECALAGE          # sa carte se reconnaît à son socle (n° 11)
     import test_epaule as E, test_pince as P, piloter_bras as B, test_flexion as TF, test_pince_v5 as V
     ici = Path(__file__)
     E.SENS = ici.with_name(f'sens_epaule_{2 + DECALAGE}.json'); E.FORCE = FORCE_EPAULE
