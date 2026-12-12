@@ -1748,3 +1748,6 @@ dessous ».** Gêne de montage. Méthode donnée, aucune pièce changée : vis M
 (la rondelle ne peut plus tomber), élastique passé ensuite autour de la vis sous la rondelle, tendu, puis serrage. Pas dit : ce
 qu'il a fait à la place (« pas moyen de serrer autrement »). Si la gêne reste : ancrage à redessiner sans rondelle libre (fente +
 nœud, ou rondelle imprimée avec la pièce). Leçon : pas de petite pièce libre à tenir pendant qu'on tend un élastique. Ligne P2 du suivi.
+Suite (Nicolas, 12/12/2026 au soir) : il a serré **sans rondelle, élastique noué autour de la vis** : « pour le 3 ça marche, pour
+le 4 non » (compris : 3e et 4e doigts montés ; ce qui ne marche pas au 4 : pas dit, demandé) ; il réessaiera avec les rondelles.
+Dit en retour : sans rondelle la tête de vis seule pince mal et peut couper l'élastique : à surveiller sur le doigt 3 (`x 20`).
