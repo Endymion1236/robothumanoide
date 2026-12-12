@@ -1676,3 +1676,13 @@ aujourd'hui : « je ne vois plus les 4 marqueurs, bras au repos »** puis une vi
 prendre le fond » : un marqueur est en limite (bord de l'image depuis que la caméra est tournée, ou caché par le bras 1 au repos :
 le marqueur 1 est à ≈ 20 mm de son axe, 50 mm devant la planche). Pas vu sur image : capture demandée, bras 1 au repos. À régler
 AVANT l'essai à deux bras. Bras 2 : pas re-contrôlé depuis que la caméra a été tournée (14 h 45).
+**12/12/2026, 16 h 45, Nicolas : « j'ai branché les 2 bras sur un hub non alimenté, ça ne retrouve ni l'un ni l'autre »** (programme
+lancé et message exact : pas dits). Défaut trouvé dans le code, cause possible (pas confirmée) : `servos.trouver_port` ouvrait la
+PREMIÈRE carte CH34 trouvée ; avec plusieurs cartes branchées (bras 1, bras 2, peut-être la main) un programme à un bras tombait sur
+la carte d'un autre et n'y trouvait pas ses servos. Corrigé : `servos.SOCLE` (1 ; `bras2.py` met 11) et `trouver_port` qui, s'il y a
+plusieurs cartes, garde celle où ce socle répond (simple ping, rien ne bouge) et refuse avec un message clair si aucune ne répond.
+Essayé avec de fausses cartes seulement. Limite : les essais d'une seule articulation (`tester_…_bras2`, cou) cherchent toujours
+le n° 1 → y débrancher l'USB des autres cartes (dit dans le message). Autres causes possibles, à départager par le message et le
+Gestionnaire de périphériques : hub qui ne fournit pas assez (les cartes Waveshare tirent leur logique de l'USB ; la webcam y
+est-elle aussi ?), 12 V d'un bras éteint, ports COM renumérotés. Rappel fait : deux bras sous tension = seulement avec
+`bras1_assistant` + `morpion_deux_bras`, jamais deux programmes à un bras en même temps.

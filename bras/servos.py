@@ -31,12 +31,32 @@ def numero_socle(trouves):
 class ErreurServo(Exception):
     pass
 
-def trouver_port():
-    """Port COM de la carte Waveshare (puce CH343), sinon le premier port USB série."""
+SOCLE = 1          # numéro du servo du socle du bras que ce programme pilote (bras2.py met 11) : sert à reconnaître SA carte
+
+def _repond(port, ident):
+    """Vrai si un servo n° `ident` répond sur ce port. Rien ne bouge : simple « es-tu là ? ». Port occupé ou muet : Faux."""
+    ph = PortHandler(port)
+    try:
+        if not ph.openPort(): return False
+    except Exception: return False
+    try: return bool(ph.setBaudRate(1_000_000) and sms_sts(ph).ping(ident)[1] == COMM_SUCCESS)
+    except Exception: return False
+    finally: ph.closePort()
+
+def trouver_port(repond=_repond):
+    """Port COM de la carte Waveshare (puce CH343), sinon le premier port USB série. S'il y a PLUSIEURS cartes branchées
+    (deux bras, la main : cas du 12/12/2026, où la première carte trouvée n'était pas la bonne), on garde celle où le socle
+    de CE bras (SOCLE) répond ; si aucune ne répond, on le dit au lieu d'en ouvrir une au hasard."""
     ports = list(serial.tools.list_ports.comports())
-    for p in ports:
-        if 'CH34' in (p.description or '') or p.vid == 0x1A86:
-            return p.device
+    cartes = [p.device for p in ports if 'CH34' in (p.description or '') or p.vid == 0x1A86]
+    if len(cartes) == 1: return cartes[0]
+    if len(cartes) > 1:
+        bonnes = [c for c in cartes if repond(c, SOCLE)]
+        if bonnes: return bonnes[0]
+        raise ErreurServo(f'{len(cartes)} cartes de servos sont branchées ({", ".join(cartes)}) mais le servo n° {SOCLE} ne répond '
+                          f'sur aucune : le 12 V de CE bras est-il allumé ? son câble USB bien enfoncé ? un autre programme '
+                          f'(FD, une autre fenêtre noire) tient-il déjà sa carte ? Pour un essai d\'une seule articulation (tester_…), '
+                          f'débranche l\'USB des autres cartes.')
     usb = [p for p in ports if 'USB' in (p.description or '').upper()]
     if usb:
         return usb[0].device
