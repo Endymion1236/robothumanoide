@@ -1601,3 +1601,15 @@ la pince se ferme (pas touché, poussé, renversé ; au fond, au milieu ou au bo
 `viser_camera.bat` (bras 1) ne lit pas `mes_reglages.txt` (pas de REHAUSSE) : ne pas l'utiliser pour le point à la main sur la planche.
 Au lancement : « depuis mes 4 ronds bleus, j'atteins au moins 0 cases sur 9 » et « case 1 hors de portée » (bras 1 seul : attendu
 pour la case 1 ; le « 0 cases » reste à comprendre, mon filtre des ronds du 12/12 ne l'a pas supprimé pour le bras 1). Rien de codé.
+**12/12/2026, 15 h 33, bras 1, plateau commun : « à −60 il a attrapé une fois » (Nicolas a mis `DECALE_PRISE = -60`, pas −10).**
+Journal : 1re prise tenue (pion vu X −214, Y 310, saisi X −267 ; largeur lue 27 mm = pion rond de 28), puis pose visée en
+(−225, 300) → **arrivée en (−194, 316) : 31 mm à droite, 16 mm plus loin**. Par le calcul, c'est exactement une ROTATION de ≈ +5°
+vers la droite autour du socle (5,3° × (300, 225) mm = +28, +21) et pas un décalage de la table (qui donnerait 31 mm de côté et
+0 en distance). Lecture, à confirmer sur le bras : **le socle du bras 1 pointe ≈ 5° à droite de ce que le programme croit**
+(plateau jamais recentré depuis le montage sur la planche et le changement de vis ; M8 pas clos). Cela explique aussi les prises
+ratées sans retouche (pion à ≈ 53 mm à gauche de l'axe réel, sur la mâchoire mobile ouverte à 97) et le « 1 cm » vu à l'œil.
+Les 3 prises suivantes ont raté parce que la correction de côté tout juste apprise (≈ −30 mm, VISEE_COTE = 1) s'est AJOUTÉE aux
+−60 (saisie 86 mm à gauche du pion vu). Remède donné, sans code : `bras\tester_socle.bat`, commande `e` (plateau aligné à la main,
+bras perpendiculaire à la planche), puis `DECALE_PRISE=0`, effacer `correction_point.json` (1 point faux appris), F, A.
+Leçon : `DECALE_PRISE` ne retouche que la prise ; un écart qui touche aussi la pose est un défaut d'angle ou de table, à corriger
+à la source. Et une pose ratée de (côté, distance) proportionnels à (Y, −X) = rotation du socle.
