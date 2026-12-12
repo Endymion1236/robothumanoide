@@ -332,6 +332,9 @@ def emplacements(h_epaule, corrections, hauteur_pion=O.HAUTEUR_OBJETS, marqueurs
     out = []
     cases = [M.centre_case(k) for k in range(9)]
     sens = -1.0 if M.CENTRE[0] < 0 else 1.0                    # plateau à gauche du bras : mêmes ronds, en miroir
+    # Plateau commun aux deux bras : un rond ne va ni sur la planche (derrière les marqueurs du bas) ni là d'où aucune case n'est
+    # servie. Journal de Nicolas du 12/12/2026 : « depuis mes 4 ronds bleus, j'atteins au moins 0 cases sur 9 », un rond inutilisable.
+    decale = M.CENTRE[0] != 0; bas_table = min((y for _, y in marqueurs), default=0.0) - 20.0
     for a, pref in ((sens * a, pref) for a, pref in RESERVE):
         notes = []
         for da in range(0, 91, 4):
@@ -341,13 +344,14 @@ def emplacements(h_epaule, corrections, hauteur_pion=O.HAUTEUR_OBJETS, marqueurs
                     libre = min((math.hypot(pt[0] - x, pt[1] - y) for x, y in marqueurs), default=999.0)
                     ok = (libre >= LOIN_MARQUEUR_RESERVE and all(math.hypot(pt[0] - x, pt[1] - y) >= ECART_RESERVE for x, y in out)
                           and all(math.hypot(pt[0] - x, pt[1] - y) >= LOIN_CASE_RESERVE for x, y in cases)
-                          and (vue is None or (vue[0] + 25 <= pt[0] <= vue[1] - 25 and vue[2] + 25 <= pt[1] <= vue[3] - 25)))
+                          and (vue is None or (vue[0] + 25 <= pt[0] <= vue[1] - 25 and vue[2] + 25 <= pt[1] <= vue[3] - 25))
+                          and (not decale or pt[1] >= bas_table))           # plateau commun : jamais sur la planche des bras
                     n_cases = len(cases_servies(pt, h_epaule, corrections, hauteur_pion)) if ok else 0
-                    ok = ok and (da == 0 or n_cases >= 3)              # rond déplacé : seulement là d'où le bras sert au moins 3 cases
+                    ok = ok and ((da == 0 and not decale) or n_cases >= 3)   # rond déplacé, ou plateau commun : seulement là d'où le bras sert au moins 3 cases
                     notes.append((ok, -da if ok else 0, n_cases if ok else min(libre, 200.0), -abs(R - pref), a2, R))
             if max(notes)[0]: break                                # direction la plus proche de celle prévue qui convient
         n = max(notes)
-        if not n[0] and M.CENTRE[0] != 0 and len(out) >= 2: continue   # plateau décalé : pas de rond plutôt qu'un rond sur une case ou hors de vue
+        if not n[0] and decale: continue   # plateau décalé : pas de rond plutôt qu'un rond sur une case ou hors de vue
         out.append(G.point_dans_direction(n[4], n[5]))             # rien de permis : le point le plus éloigné des marqueurs
     return out
 
