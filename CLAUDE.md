@@ -1776,3 +1776,11 @@ tkinter ; **la vraie fenêtre n'a toujours jamais été ouverte** (pas de tkinte
 À demander au retour : course apprise de chaque doigt (la fenêtre l'affiche ; 221° prévus, 237° sur le doigt de référence).
 **13/12/2026, main à 4 doigts (Nicolas) : « la plupart des doigts, à part le 1, ne vont pas jusqu'au bout ».** Pas dit : pliage ou retour, quel doigt est « le 1 », courses apprises (une bonne course fait 190 à 240°). Cause non établie. Ordre de diagnostic redonné, un doigt à la fois : `b` puis `e` et lecture de la course ; élastique ramené à 3 mm de pré-tension ; trajet et serrage du fil du bas ; doigt plié à la main fil décroché ; `e 50` (jamais 80) ; tension affichée (4 servos sur le convertisseur 5 V 3 A). Rien de codé ni de redessiné. Ligne P3 du suivi.
 Suite (Nicolas, 13/12/2026) : sur les doigts qui ne vont pas au bout, **le fil fait 3 ou 4 tours de poulie, va « par la gorge direct » à la vis, sans passer par le trou rond traversant**. Cause très probable (pas encore vérifiée par un essai) : même défaut que le 04/12, le fil monte en biais de la gorge à la vis et sort de sa gorge sous tension ; les tours empilés changent aussi le diamètre. Demandé : remonter comme le plan (demi-tour dans la gorge, trou rond, fente, vis), puis `b` et `e` ; dire comment le doigt 1 est monté. Ligne P3.
+**13/12/2026, pouce : Nicolas a 6 SCS0009 neufs de reste** (en plus des 4 des doigts et de celui du banc : compris ainsi, à
+confirmer s'il y a un doute). Il en faut 2 pour le pouce → 4 de rechange. Question de Nicolas : « pincer avec le pouce, ce serait
+possible ? » → proposé et conseillé (il hésitait, « je ne sais pas si ce serait bien ») : **pouce qui TOURNE pour pincer** au lieu
+du pivot vertical du 12/12 : même doigt, mêmes 2 servos, mais le 2e servo fait pivoter la base du pouce autour d'un axe dans la
+LONGUEUR de la main, le long du trajet du fil de pliage (le fil ne change pas de longueur en tournant) ; pouce à plat contre
+l'index = gestes, tourné face à l'index = pince douce, objets légers seulement (servo contre élastique). Point à vérifier par le
+calcul AVANT de dessiner : les bouts du pouce et de l'index se rencontrent (longueur, recul, angle). Rien de dessiné ; ordre convenu :
+montage et courses des 4 doigts d'abord, pouce ensuite (imprimante en panne). Numéro proposé pour le servo qui fait tourner : 20.
