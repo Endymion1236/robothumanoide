@@ -1755,3 +1755,10 @@ Suite (Nicolas, 12/12/2026) : **« la rondelle colle au sol et impossible de gli
 engagées de 2 tours d'abord » était fausse (la rondelle descend le long de la vis et se plaque sur le plastique). Donné à la place :
 enrouler l'élastique d'un tour autour de la vis, sous la rondelle, vis EN MAIN, puis visser le tout ; ou main tenue de côté / à
 l'envers pour que la rondelle décolle. À l'essai. Si ça reste pénible : ancrage à redessiner (imprimante en panne : pas pressé).
+**13/12/2026, 20 h 18, Nicolas : « un programme qui permet de régler chaque doigt, car là il faut que je débranche tout à chaque
+fois ».** `tester_doigt` savait déjà choisir parmi plusieurs servos, mais seulement au lancement et par leur numéro. Ajouté
+(`main/tester_doigt.py`, 3 faux servos seulement) : au lancement, la liste des doigts branchés avec « course apprise / PAS apprise »,
+choix par le NOM (« majeur », « maj ») ou le numéro ; commande **`d`** (liste) et **`d majeur`** / `d 23` (passer à un autre doigt
+sans quitter ni débrancher, les autres restent où ils sont) ; en quittant, TOUS les doigts sont relâchés. Reste vrai et dit à
+Nicolas : un servo NEUF (n° 1) se numérote seul sur la carte, une seule fois ; ensuite plus rien à débrancher. Pas dit par lui :
+pourquoi il débranchait (servos pas encore numérotés ? question du programme pas comprise ?), combien de doigts sont montés.
