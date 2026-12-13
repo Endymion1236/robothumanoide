@@ -1762,3 +1762,15 @@ choix par le NOM (« majeur », « maj ») ou le numéro ; commande **`d`** (lis
 sans quitter ni débrancher, les autres restent où ils sont) ; en quittant, TOUS les doigts sont relâchés. Reste vrai et dit à
 Nicolas : un servo NEUF (n° 1) se numérote seul sur la carte, une seule fois ; ensuite plus rien à débrancher. Pas dit par lui :
 pourquoi il débranchait (servos pas encore numérotés ? question du programme pas comprise ?), combien de doigts sont montés.
+**13/12/2026, 23 h 04, Nicolas : « la plupart des doigts ne plient pas à fond ; un programme pour tester chaque doigt sur la même
+appli ».** Cause du pliage incomplet NON établie (pistes : butée conclue à 35 % avant la fin du pli, élastique trop tendu, fil mou
+au départ, servo en 5,1 V ; combien de doigts, quelles courses apprises : pas dit). Ajouté dans `main/controle_main.py` un panneau
+**« Régler un doigt »** à droite de la fenêtre (c'est `tester_doigt` avec des boutons, `Pilote.regler`) : choix du doigt parmi les
+servos branchés, Tendre / Plier / 10 allers-retours, **Plier 5° de PLUS / de MOINS** (`Essai.retoucher_plie` : le doigt y va d'abord,
+la nouvelle position « plié » n'est gardée dans `doigts.json` que s'il y arrive sans se bloquer ; aussi `pp` / `pm` dans
+`tester_doigt`), Bout de course (`b`), Apprendre (`e`), Apprendre plus fort (`e 50`). Les questions du réglage s'affichent en
+boîtes de dialogue ; RELÂCHER TOUT interrompt aussi un apprentissage ; la fenêtre s'ouvre même si aucun doigt n'a de course ;
+`--essai` n'écrit plus jamais dans le vrai `doigts.json` (fichier provisoire). Essayé : la logique sur 4 faux servos (retouche
+gardée, retouche refusée à la butée, b + e, allers-retours interrompus en 1,4 s) et la construction de la fenêtre avec un FAUX
+tkinter ; **la vraie fenêtre n'a toujours jamais été ouverte** (pas de tkinter dans la session), rien essayé sur la main.
+À demander au retour : course apprise de chaque doigt (la fenêtre l'affiche ; 221° prévus, 237° sur le doigt de référence).

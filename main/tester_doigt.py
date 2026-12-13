@@ -15,6 +15,7 @@ Commandes :
            juste tendu sans tirer ; le servo cherche le côté où le doigt se plie, jusqu'à sa butée. « e 50 » : butée cherchée plus fort
   x 100    essai d'endurance : 100 fois plié puis tendu, avec un compte rendu (rapports/endurance_doigt_….txt). Ctrl+C l'arrête.
            Le servo ne VOIT pas si le doigt revient droit (le fil est détendu) : c'est toi qui comptes les retours ratés.
+  pp / pm  il ne plie pas à fond : « pp » déplace la position plié de 5° de plus, « pm » de 5° de moins (gardé s'il y arrive)
   t / p    doigt tendu / plié          a 50   aller à 50 % (0 = tendu, 100 = plié)       + / -   10 % de plus ou de moins
   r        relâcher (le doigt ne porte rien : il ne tombe pas)                                q   quitter
 La course apprise est gardée dans doigts.json (sur ton PC)."""
@@ -84,7 +85,7 @@ class Essai:
 
     def course(self):
         r = self.reglages.get(self.id)
-        if not r: raise ErreurDoigt('course pas encore apprise : commande « c »')
+        if not r: raise ErreurDoigt('course pas encore apprise : « b » (bout de course), fil monté doigt droit, puis « e » (apprendre)')
         return r['tendu'], r['plie']
 
     def aller_pct(self, pct):
@@ -93,6 +94,22 @@ class Essai:
         fait = max(0.0, 100 * (pos - t) / (p - t))
         self.dire(f'   {pct:.0f} % demandé → {fait:.0f} % ({etat})' + ('  : le doigt est bloqué, il tient sa place' if etat == 'bloqué' else ''))
         self.pct = fait
+
+    def retoucher_plie(self, d):
+        """Doigt qui ne plie pas à fond (ou qui force en bout de pliage) : déplace la position « plié » de d degrés (+ = plie
+        plus). Le doigt y va D'ABORD ; la nouvelle position n'est gardée que s'il y arrive sans se bloquer."""
+        t, p = self.course(); sens = 1 if p > t else -1
+        n = p + sens * pas(d)
+        if min(n, S.PAS_MAX - n) < pas(MARGE_BOUT):
+            raise ErreurDoigt('le servo est au bout de sa propre course : il ne peut pas enrouler plus. Desserre la vis du fil, « b », retends le fil doigt droit, puis « e ».')
+        if not pas(60) <= abs(n - t) <= pas(260): raise ErreurDoigt(f'la course ferait {degres(abs(n - t)):.0f}° : hors de 60 à 260°, je ne touche à rien')
+        pos, etat = self.m.aller(self.id, n)
+        if etat != 'arrivé':
+            self.m.aller(self.id, p)
+            raise ErreurDoigt(f'le doigt force avant d\'y arriver ({etat} à {degres(abs(n - pos)):.0f}° de la cible) : il est à sa vraie butée, ou quelque chose '
+                              'le gêne. Je garde l\'ancienne position « plié » et j\'y reviens.')
+        self.reglages[self.id] = dict(self.reglages[self.id], plie=int(n)); ecrire_reglages(self.reglages); self.pct = 100.0
+        self.dire(f'   Position « plié » déplacée de {d:+.0f}° et gardée : course de {degres(abs(n - t)):.0f}° (tendu {t}, plié {n}).')
 
     def petit_essai(self):
         p0 = self.m.position(self.id)
@@ -245,6 +262,7 @@ class Essai:
                 elif c == 'b': self.bout_de_course()
                 elif c == 'e': self.apprendre_elastique(float(mots[1]) if len(mots) == 2 else None)
                 elif c == 'x': self.endurance(int(float(mots[1])) if len(mots) == 2 else 100)
+                elif c in ('pp', 'pm'): self.retoucher_plie(5 if c == 'pp' else -5)
                 elif c == 't': self.aller_pct(0)
                 elif c == 'p': self.aller_pct(100)
                 elif c == 'a' and len(mots) == 2: self.aller_pct(float(mots[1]))

@@ -43,19 +43,23 @@ def lire_reglages():
     except Exception: return {}
 
 class MainEntiere:
-    def __init__(self, carte, dire=print, demander=input):
+    def __init__(self, carte, dire=print, demander=input, vide_admis=False):
         self.m, self.dire, self.demander = carte, dire, demander
+        self.recharger()
+        absents = [f'{n} ({S.NUMEROS_DOIGTS[n]})' for n in ORDRE if n not in self.doigts]
+        sans_course = [n for n in ORDRE if S.NUMEROS_DOIGTS[n] in carte.ids and n not in self.doigts]
+        self.dire('Doigts prêts : ' + (', '.join(f'{n} ({v[0]})' for n, v in self.doigts.items()) or 'AUCUN'))
+        if sans_course: self.dire('Servos vus mais course pas apprise (« b » puis « e ») : ' + ', '.join(sans_course))
+        if absents: self.dire('Absents ou pas prêts : ' + ', '.join(absents) + ' : ils ne bougeront pas.')
+        if not self.doigts and not vide_admis: raise ErreurDoigt('aucun doigt prêt : apprends d\'abord la course de chaque doigt avec tester_doigt.bat')
+
+    def recharger(self):
+        """Relit doigts.json : à refaire quand une course vient d'être apprise ou retouchée (fenêtre de réglage)."""
         r = lire_reglages()
         self.doigts = {}                          # nom → (numéro, tendu, plié)
         for nom in ORDRE:
             i = S.NUMEROS_DOIGTS[nom]
-            if i in carte.ids and i in r: self.doigts[nom] = (i, r[i]['tendu'], r[i]['plie'])
-        absents = [f'{n} ({S.NUMEROS_DOIGTS[n]})' for n in ORDRE if n not in self.doigts]
-        sans_course = [n for n in ORDRE if S.NUMEROS_DOIGTS[n] in carte.ids and n not in self.doigts]
-        self.dire('Doigts prêts : ' + (', '.join(f'{n} ({v[0]})' for n, v in self.doigts.items()) or 'AUCUN'))
-        if sans_course: self.dire('Servos vus mais course pas apprise (tester_doigt.bat, « b » puis « e ») : ' + ', '.join(sans_course))
-        if absents: self.dire('Absents ou pas prêts : ' + ', '.join(absents) + ' : ils ne bougeront pas.')
-        if not self.doigts: raise ErreurDoigt('aucun doigt prêt : apprends d\'abord la course de chaque doigt avec tester_doigt.bat')
+            if i in self.m.ids and i in r: self.doigts[nom] = (i, r[i]['tendu'], r[i]['plie'])
 
     def cible(self, nom, pct):
         i, t, p = self.doigts[nom]; pct = max(0.0, min(100.0, pct))
