@@ -2,6 +2,7 @@
 
 Lancer : tester_doigt.bat (FD fermé ; carte de la main branchée en USB et alimentée en 6 V, ou 5 V pour un premier essai).
 Commandes :
+  d        la liste des doigts branchés ; « d majeur » (ou « d 23 ») : régler un AUTRE doigt, sans rien débrancher ni quitter
   i        état du servo : position, charge, tension, température
   n 22     donner un autre numéro au servo (les doigts : pouce 21, index 22, majeur 23, annulaire 24, auriculaire 25)
   v        petit mouvement d'essai, SANS fil monté : ± 20° autour de la position actuelle
@@ -42,17 +43,44 @@ class Essai:
         self.m, self.demander, self.dire = main, demander, dire
         self.reglages = lire_reglages(); self.id = None
 
+    def nom(self, i):
+        noms = {v: k for k, v in S.NUMEROS_DOIGTS.items()}
+        return f'{noms[i]} (n° {i})' if i in noms else f'servo n° {i}'
+
+    def liste(self):
+        """Les servos branchés sur la carte, avec leur doigt et ce qui est déjà appris."""
+        for i in self.m.ids:
+            r = self.reglages.get(i)
+            self.dire(f'   {"→" if i == self.id else " "} {self.nom(i):<22} ' + (f'course apprise ({abs(degres(r["plie"] - r["tendu"])):.0f}°)' if r else 'course PAS apprise'))
+
+    def trouver(self, texte):
+        """Un doigt donné par son nom (« majeur », ou le début : « maj ») ou par son numéro. None si rien ne correspond."""
+        texte = texte.strip().lower()
+        if texte.isdigit(): return int(texte) if int(texte) in self.m.ids else None
+        for nom, i in S.NUMEROS_DOIGTS.items():
+            if texte and nom.startswith(texte) and i in self.m.ids: return i
+        return None
+
+    def prendre(self, i):
+        """Passe au doigt n° i SANS rien débrancher : les autres doigts restent où ils sont."""
+        self.id, self.pct = i, 0.0
+        e = self.m.etat(i)
+        if i in self.reglages:                             # « + » et « - » repartent de là où le doigt est vraiment
+            t, p = self.reglages[i]['tendu'], self.reglages[i]['plie']
+            self.pct = max(0.0, min(100.0, 100 * (e['position'] - t) / (p - t)))
+        self.dire(f'Je règle maintenant : {self.nom(i)}, position {e["position"]} ({degres(e["position"]):.0f}°), {e["tension"]:.1f} V, {e["temperature"]} °C.')
+        self.m.verifier(i)
+        if i not in self.reglages: self.dire('   Course pas encore apprise : « b » (le servo va au bout de sa course), monte le fil doigt droit, puis « e ».')
+
     def choisir(self):
         ids = self.m.ids
         if not ids: raise ErreurDoigt('aucun servo ne répond sur la carte de la main')
-        if len(ids) == 1: self.id = ids[0]
-        else:
-            rep = self.demander(f'Servos trouvés : {ids}. Lequel essayer ? ').strip()
-            self.id = int(rep) if rep.isdigit() and int(rep) in ids else ids[0]
-        e = self.m.etat(self.id)
-        self.dire(f'Servo n° {self.id} : position {e["position"]} ({degres(e["position"]):.0f}°), {e["tension"]:.1f} V, {e["temperature"]} °C.')
-        self.m.verifier(self.id)
-        if self.id not in self.reglages: self.dire('Course du doigt pas encore apprise : monte les fils (voir le plan), puis « c ».')
+        if len(ids) == 1: return self.prendre(ids[0])
+        self.dire('Doigts branchés :'); self.liste()
+        while True:
+            i = self.trouver(self.demander('Lequel régler ? (son nom ou son numéro) '))
+            if i is not None: return self.prendre(i)
+            self.dire('   Je ne le trouve pas sur la carte. Exemples : index, majeur, 24.')
 
     def course(self):
         r = self.reglages.get(self.id)
@@ -193,8 +221,8 @@ class Essai:
         self.dire(txt + f', charge {e["charge"] / 10:.0f} %, {e["tension"]:.1f} V, {e["temperature"]} °C')
 
     def boucle(self):
-        self.choisir(); self.pct = 0.0
-        self.dire('Commandes : i · n 22 · v · m · c (ou c 50 : butées cherchées plus fort) · b puis e (doigt à élastique) · t · p · a 50 · x 100 (endurance) · + · - · r · q')
+        self.pct = 0.0; self.choisir()
+        self.dire('Commandes : d (liste des doigts) · d majeur (changer de doigt) · i · n 22 · v · m · c (ou c 50 : butées cherchées plus fort) · b puis e (doigt à élastique) · t · p · a 50 · x 100 (endurance) · + · - · r · q')
         while True:
             mots = self.demander('> ').strip().lower().replace(',', '.').split()
             if not mots: continue
@@ -202,6 +230,11 @@ class Essai:
                 c = mots[0]
                 if c == 'q': break
                 elif c == 'i': self.info()
+                elif c == 'd' and len(mots) == 1: self.liste()
+                elif c == 'd':
+                    i = self.trouver(mots[1])
+                    if i is None: self.dire('   Je ne le trouve pas sur la carte. Tape « d » pour voir la liste.')
+                    else: self.prendre(i)
                 elif c == 'n' and len(mots) == 2:
                     ancien = self.id; self.m.changer_numero(ancien, int(mots[1])); self.id = int(mots[1])
                     if ancien in self.reglages: self.reglages[self.id] = self.reglages.pop(ancien); ecrire_reglages(self.reglages)
@@ -231,7 +264,7 @@ def main():
     except ErreurDoigt as err: print('Arrêt :', err)
     except KeyboardInterrupt: print('\nInterrompu.')
     try:
-        if e.id is not None: m.relacher(e.id)
+        for i in m.ids: m.relacher(i)                    # tous les doigts, pas seulement le dernier réglé
     except ErreurDoigt: pass
     m.fermer(); print('Au revoir.'); return 0
 
