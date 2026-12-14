@@ -5,7 +5,7 @@ Pièces :
   - tete_coque.stl       : la boîte du crâne (160 × 120 × 150), ouverte à l'arrière. S'imprime LA FACE SUR LE PLATEAU, sans support.
                            Fond vissé sur le plateau de tête du cou (4 vis M3 × 10), 2 logements de micro-servo MF90 dans le toit
                            (oreilles), 2 trous d'œil, fenêtre de la webcam, 4 bossages à insert pour le futur support de webcam,
-                           4 trous + un passage de câble pour le futur museau, 4 bossages à insert pour le dos.
+                           3 trous + un passage de câble pour le museau, 4 bossages à insert pour le dos.
   - tete_dos.stl         : le cadre arrière (4 vis M3 × 8), avec une grande fenêtre d'accès et une encoche pour les câbles.
   - tete_oeil_coupelle.stl (× 2) : coupelle qui porte un anneau de LED, glissée par l'intérieur dans le trou d'œil (2 vis M3 × 10 + écrous frein).
   - tete_oeil_pupille.stl  (× 2) : disque noir vissé au centre (M3 × 10 + écrou frein) qui serre l'anneau par son bord intérieur.
@@ -44,7 +44,7 @@ D_COUPE_INT = ANNEAU_DE + 2 * JEU_ANNEAU; D_COUPE_EXT = D_COUPE_INT + 3.2; D_TRO
 R_VIS_OEIL = 32.0                                            # les 2 vis de la coupelle, au-dessus et au-dessous de l'œil
 FENETRE = (78.0, 22.0, 110.0)                                # fenêtre de la webcam : largeur, hauteur, hauteur du centre (plus petite que le corps : il s'appuie autour)
 BOSS_CAM = [(47.0, 111.0), (-47.0, 111.0), (30.0, 132.0), (-30.0, 132.0)]     # 4 inserts M3 pour le futur support de webcam
-TROUS_MUSEAU = [(28.0, 12.0), (-28.0, 12.0), (12.0, 36.0), (-12.0, 36.0)]; CABLE_MUSEAU = (0.0, 22.0, 12.0)
+TROUS_MUSEAU = [(12.0, 40.5), (-12.0, 40.5), (-3.5, 29.0)]; CABLE_MUSEAU = (-13.0, 29.2, 12.0)   # 3 vis M3 × 8 du museau (generer_museau_oreilles.py) et le câble du servo de mâchoire
 X_SERVO, Y_SERVO = -15.0, 40.0                               # milieu du boîtier du servo d'oreille
 JEU_SERVO = 0.5
 BOSS_DOS = [(s * 67.7, z) for s in (1, -1) for z in (12.3, HAUT - 12.3)]      # 4 bossages du dos, dans les coins
