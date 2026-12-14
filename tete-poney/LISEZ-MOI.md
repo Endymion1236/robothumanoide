@@ -101,3 +101,20 @@ Non mesuré : le champ de la webcam (le bout du nez peut entrer en bas de l'imag
 **Non mesuré, contourné par des fentes** : largeur des bras de la croix du MF90 (7 mm supposés au plus), place de ses trous, tête des vis Ø 1,6.
 La coque a changé avec ce museau (3 inserts au lieu de 4 trous) : imprimer la `tete_coque.stl` de cette date.
 Reste à dessiner : support de la carte ESP32 (77,2 × 62,7 × 19,1 mm ; ses 4 trous ne sont pas mesurés), dômes des yeux.
+
+## Crâne « cheval » (14/12/2026) : PROTOTYPE, jamais imprimé
+
+Choix de Nicolas : webcam DEBOUT, carte ESP32 au pied du cou (pas dans la tête), yeux tournés vers l'avant.
+Générateur : `generer_crane_cheval.py` ; aperçu : `sortie/apercu_tete_cheval.png` (`apercu_tete_cheval.py`).
+
+| Fichier | Nombre | Ce que c'est |
+|---|---|---|
+| `tete_crane_cheval.stl` | 1 | coque arrondie 156 × 120 × 150 mm ; s'imprime la FACE sur le plateau, sans support |
+| `tete_dos_cheval.stl` | 1 | couvercle arrière, 4 vis M3 × 8 |
+| `tete_bride_webcam_debout.stl` | 2 | barrettes qui plaquent la webcam debout contre la face, 2 vis M3 × 25 chacune |
+
+Museau, mâchoire, oreilles, coupelles et pupilles des yeux : fichiers inchangés. L'ancien crâne en boîte (`tete_coque.stl`,
+`tete_dos.stl`, `tete_bride_webcam.stl`) ne sert plus si cette forme est retenue.
+Les yeux sont sur deux pans coupés à 45° (c'est la pente maximale sans support) ; centres à 111 mm l'un de l'autre.
+Non vérifié : ce que voit la webcam par sa fente de 22 mm (image tournée d'un quart de tour, à redresser dans le programme) ;
+le micro du bas de la webcam est caché derrière la face.
