@@ -1,0 +1,68 @@
+{
+ "etat": "PROTOTYPE, jamais imprimé (14/12/2026)",
+ "pieces": {
+  "tete_crane_cheval": {
+   "nombre": 1,
+   "grammes_plein": 256.5,
+   "taille": [
+    120.0,
+    156.0,
+    150.0
+   ]
+  },
+  "tete_dos_cheval": {
+   "nombre": 1,
+   "grammes_plein": 20.6,
+   "taille": [
+    2.0,
+    130.2,
+    143.5
+   ]
+  },
+  "tete_bride_webcam_debout": {
+   "nombre": 2,
+   "grammes_plein": 4.0,
+   "taille": [
+    20.1,
+    57.0,
+    9.0
+   ]
+  }
+ },
+ "porte_a_faux_mm2": 520.6,
+ "porte_a_faux_ou": [
+  [
+   -26.5,
+   -15.9,
+   146.0
+  ],
+  [
+   -26.5,
+   20.1,
+   146.0
+  ],
+  [
+   -26.5,
+   15.6,
+   148.0
+  ],
+  [
+   -26.5,
+   -20.6,
+   148.0
+  ]
+ ],
+ "poids": {
+  "imprime_plein_g": 383,
+  "avec_webcam_et_3_servos_g": 507
+ },
+ "yeux": {
+  "tournes_de_deg": 45,
+  "ecart_des_centres_mm": 111.0
+ },
+ "non_verifie": [
+  "champ de la webcam debout derrière sa fente de 22 mm (image tournée d'un quart de tour, à corriger dans le programme)",
+  "le micro du bas de la webcam est derrière la face",
+  "croix du MF90 (fentes)"
+ ]
+}
