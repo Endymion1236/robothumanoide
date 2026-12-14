@@ -46,3 +46,32 @@ Tourner la tête vers la personne qui parle ou un visage reconnu, faire oui / no
 2. Choisir caméra, anneaux de LED, haut-parleur, micro (mesures exactes avant de dessiner).
 3. Dessiner le crâne en deux coques (dessus, dessous) avec les supports intérieurs, le cou et les oreilles.
 4. Patron de l'habillage pour la couturière, tiré de la forme du crâne.
+
+## Crâne V1 (14/12/2026) : PROTOTYPE, jamais imprimé
+
+Dessiné d'après la maquette `sortie/apercu_implantation.png`, validée par Nicolas. Générateur : `generer_crane.py`
+(contrôles dans `sortie/verification_crane.json`), aperçu : `sortie/apercu_crane.png` (`apercu_crane.py`).
+
+| Fichier | Nombre | Rôle | Impression |
+|---|---|---|---|
+| `tete_coque.stl` | 1 | la boîte du crâne, 160 × 120 × 150, ouverte à l'arrière | **la face sur le plateau**, sans support |
+| `tete_dos.stl` | 1 | cadre arrière, grande fenêtre d'accès, encoche des câbles | à plat |
+| `tete_oeil_coupelle.stl` | 2 | porte un anneau de LED, glissée par l'intérieur dans le trou d'œil | le fond sur le plateau |
+| `tete_oeil_pupille.stl` | 2 | disque (en noir) qui serre l'anneau par son bord intérieur | à plat |
+
+Visserie : 4 vis M3 × 10 (crâne sur le plateau de tête du cou, serrées par 4 trous de clé dans le toit), 8 inserts M3
+(4 pour le dos, 4 pour le futur support de webcam), 4 vis M3 × 8 (dos), 6 vis M3 × 10 + 6 écrous frein (yeux),
+4 vis Ø 1,6 des sachets des MF90 (2 par servo d'oreille).
+
+Vérifié par le calcul : trous du fond en face des inserts du plateau de tête, micro-servos d'oreille qui descendent par le
+toit et dont les pattes portent, anneau dans sa coupelle, coupelle dans son trou, volume de la webcam libre, aucun contact
+avec le cou de −40 à +40°, pas de porte-à-faux hors de petits ponts.
+
+**Pas encore dessinés** (il manque des mesures) : le support de la webcam (profondeur de la pince, sortie du câble, forme de
+l'arrière du corps), le museau et la mâchoire, le support de l'ESP32 (carte jamais mesurée), les oreilles, les dômes des yeux.
+
+**Non vérifié, à contrôler à l'essai** : épaisseur du circuit de l'anneau de LED et place exacte des LED sur la couronne (la
+pupille recouvre le bord intérieur de 0,65 mm : elle peut toucher le coin des LED) ; tête des vis Ø 1,6 des servos.
+
+Poids : 278 g de pièces imprimées (calcul, plein) + webcam 88 g + 4 servos 48 g = 414 g, avant museau, oreilles, LED, ESP32,
+câbles et tissu. Le cou était calculé pour 500 g (14 % du couple) : la tête complète dépassera sans doute 500 g.
