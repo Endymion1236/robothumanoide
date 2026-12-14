@@ -40,6 +40,16 @@
     37.2,
     1.6
    ]
+  },
+  "tete_bride_webcam": {
+   "nombre": 1,
+   "volume_cm3": 6.0,
+   "grammes_plein": 8,
+   "taille": [
+    20.1,
+    103.0,
+    21.0
+   ]
   }
  },
  "porte_a_faux_coque_mm2": 287.6,
@@ -66,10 +76,10 @@
   ]
  ],
  "poids": {
-  "pieces_imprimees_g": 278,
+  "pieces_imprimees_g": 286,
   "webcam_g": 88,
   "quatre_MF90_g": 48,
-  "total_connu_g": 414,
+  "total_connu_g": 422,
   "prevu_au_cou_g": 500,
   "reste_a_peser": "anneaux de LED, ESP32, câbles, museau, oreilles, tissu"
  },
