@@ -1784,3 +1784,4 @@ LONGUEUR de la main, le long du trajet du fil de pliage (le fil ne change pas de
 l'index = gestes, tourné face à l'index = pince douce, objets légers seulement (servo contre élastique). Point à vérifier par le
 calcul AVANT de dessiner : les bouts du pouce et de l'index se rencontrent (longueur, recul, angle). Rien de dessiné ; ordre convenu :
 montage et courses des 4 doigts d'abord, pouce ensuite (imprimante en panne). Numéro proposé pour le servo qui fait tourner : 20.
+Suite (Nicolas, 14/12/2026) : fils remontés, **« ok, ça fonctionne pas mal »** (quels doigts, quelles courses : pas dits ; la cause « fil hors du trou rond » est donc probable, pas encore chiffrée). Il demande un protocole à m'envoyer : donné `tester_doigt`, pour chaque doigt `d <nom>`, `b`, `e`, puis `x 20` ; attendus : la ligne « course apprise » de chaque doigt et les comptes rendus `main/rapports/endurance_doigt_….txt`. Ligne P3.
