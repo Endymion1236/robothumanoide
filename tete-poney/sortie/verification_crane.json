@@ -1,0 +1,84 @@
+{
+ "etat": "PROTOTYPE, jamais imprimé (14/12/2026). Webcam, museau, ESP32, oreilles : pas dessinés.",
+ "pieces": {
+  "tete_coque": {
+   "nombre": 1,
+   "volume_cm3": 177.3,
+   "grammes_plein": 225,
+   "taille": [
+    120.0,
+    160.0,
+    150.0
+   ]
+  },
+  "tete_dos": {
+   "nombre": 1,
+   "volume_cm3": 25.8,
+   "grammes_plein": 33,
+   "taille": [
+    2.0,
+    160.0,
+    150.0
+   ]
+  },
+  "tete_oeil_coupelle": {
+   "nombre": 2,
+   "volume_cm3": 6.2,
+   "grammes_plein": 8,
+   "taille": [
+    74.0,
+    53.6,
+    5.2
+   ]
+  },
+  "tete_oeil_pupille": {
+   "nombre": 2,
+   "volume_cm3": 1.7,
+   "grammes_plein": 2,
+   "taille": [
+    37.2,
+    37.2,
+    1.6
+   ]
+  }
+ },
+ "porte_a_faux_coque_mm2": 287.6,
+ "plus_grands_porte_a_faux": [
+  [
+   -26.5,
+   -42.1,
+   148.0
+  ],
+  [
+   -26.5,
+   -37.9,
+   146.0
+  ],
+  [
+   -26.5,
+   42.1,
+   146.0
+  ],
+  [
+   -26.5,
+   37.9,
+   148.0
+  ]
+ ],
+ "poids": {
+  "pieces_imprimees_g": 278,
+  "webcam_g": 88,
+  "quatre_MF90_g": 48,
+  "total_connu_g": 414,
+  "prevu_au_cou_g": 500,
+  "reste_a_peser": "anneaux de LED, ESP32, câbles, museau, oreilles, tissu"
+ },
+ "controles": [
+  "trous du fond en face des inserts du plateau de tête, clé par le toit",
+  "servos d'oreille : logement, appui des pattes, pas de contact",
+  "yeux : anneau dans la coupelle, coupelle dans son trou, vis",
+  "webcam : volume réservé libre",
+  "cou : aucun contact de −40 à +40°",
+  "porte-à-faux de la coque"
+ ]
+}
