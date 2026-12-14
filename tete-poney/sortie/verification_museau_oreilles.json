@@ -3,43 +3,45 @@
  "pieces": {
   "tete_museau": {
    "nombre": 1,
-   "grammes_plein": 19.8,
+   "grammes_plein": 39.4,
    "taille": [
-    68.0,
-    56.0,
-    24.0
+    123.0,
+    60.0,
+    64.0
    ]
   },
   "tete_machoire": {
    "nombre": 1,
-   "grammes_plein": 13.4,
+   "grammes_plein": 20.9,
    "taille": [
-    61.5,
+    104.5,
     48.0,
     27.8
    ]
   },
   "tete_oreille": {
    "nombre": 2,
-   "grammes_plein": 9.0,
+   "grammes_plein": 8.7,
    "taille": [
-    36.0,
-    36.0,
-    62.0
+    32.0,
+    32.0,
+    66.0
    ]
   }
  },
+ "menton_bouche_ouverte_sous_le_plateau_de_tete_mm": 23.6,
  "machoire": {
   "ouverture_controlee_deg": 22.0,
   "butee_conseillee_deg": 20,
-  "menton_descend_de_mm": 15.7
+  "menton_descend_de_mm": 30.4
  },
  "porte_a_faux_mm2": {
   "tete_machoire": 52.3,
-  "tete_oreille": 4.1,
-  "tete_museau": 124.7
+  "tete_oreille": 32.8,
+  "tete_museau": 201.3
  },
  "non_mesure": [
+  "champ de la webcam (le bout du nez peut entrer en bas de l'image)",
   "largeur des bras de la croix du MF90 (7 mm supposés au plus)",
   "place des trous de la croix (fentes)",
   "tête des vis Ø 1,6"

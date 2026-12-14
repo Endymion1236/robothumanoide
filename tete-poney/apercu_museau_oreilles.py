@@ -14,10 +14,10 @@ def tete(angle):
 if __name__ == '__main__':
     fig = plt.figure(figsize=(16.5, 9.5)); fig.patch.set_facecolor('white')
     fig.suptitle('Tête de Câlin : museau, mâchoire et oreilles. PROTOTYPES jamais imprimés', fontsize=15, weight='bold')
-    a1 = fig.add_subplot(1, 3, 1, projection='3d'); PM.dessiner(a1, tete(0), vue=(16, -40), marge=1.05); a1.set_title('Bouche fermée', fontsize=13, weight='bold')
-    PM.etiquette(a1, (M.X_NEZ, 0, 45), 'museau (3 vis M3 × 8)', (50, 80)); PM.etiquette(a1, (M.X_MENTON, 0, 12), 'mâchoire', (60, -60))
+    a1 = fig.add_subplot(1, 3, 1, projection='3d'); PM.dessiner(a1, tete(0), vue=(14, -48), marge=1.0); a1.set_title('Bouche fermée', fontsize=13, weight='bold')
+    PM.etiquette(a1, (M.X_NEZ, 0, 45), 'museau', (50, 80)); PM.etiquette(a1, (M.X_MENTON, 0, 12), 'mâchoire', (60, -60))
     PM.etiquette(a1, (G.X_SERVO, -G.Y_SERVO, G.HAUT + 50), 'oreille, vissée sur la croix\ndu micro-servo', (60, 90))
-    a2 = fig.add_subplot(1, 3, 2, projection='3d'); PM.dessiner(a2, tete(20), vue=(8, -75), marge=1.05); a2.set_title('Bouche ouverte de 20° (butée conseillée)', fontsize=13, weight='bold')
+    a2 = fig.add_subplot(1, 3, 2, projection='3d'); PM.dessiner(a2, tete(20), vue=(2, -90), marge=1.05); a2.set_title('De profil, bouche ouverte de 20°', fontsize=13, weight='bold')
     a3 = fig.add_subplot(1, 3, 3, projection='3d')
     PM.dessiner(a3, [(M.MUSEAU, C['museau']), (M.servo_machoire(), C['servo']), (M.croix(0), C['croix']), (M.ouvrir(M.MACHOIRE, 0).translate((0, 0, -38)), C['machoire'])], vue=(-28, -60), marge=1.0)
     a3.set_title('Vu de dessous, mâchoire descendue :\nle micro-servo est vissé sur une cloison du museau', fontsize=13, weight='bold')
