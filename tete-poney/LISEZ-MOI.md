@@ -58,6 +58,7 @@ Dessiné d'après la maquette `sortie/apercu_implantation.png`, validée par Nic
 | `tete_dos.stl` | 1 | cadre arrière, grande fenêtre d'accès, encoche des câbles | à plat |
 | `tete_oeil_coupelle.stl` | 2 | porte un anneau de LED, glissée par l'intérieur dans le trou d'œil | le fond sur le plateau |
 | `tete_oeil_pupille.stl` | 2 | disque (en noir) qui serre l'anneau par son bord intérieur | à plat |
+| `tete_bride_webcam.stl` | 1 | cadre vissé derrière la webcam (2 vis M3 × 25), le câble passe entre ses deux lisses | les lisses sur le plateau |
 
 Visserie : 4 vis M3 × 10 (crâne sur le plateau de tête du cou, serrées par 4 trous de clé dans le toit), 8 inserts M3
 (4 pour le dos, 4 pour le futur support de webcam), 4 vis M3 × 8 (dos), 6 vis M3 × 10 + 6 écrous frein (yeux),
@@ -67,11 +68,13 @@ Vérifié par le calcul : trous du fond en face des inserts du plateau de tête,
 toit et dont les pattes portent, anneau dans sa coupelle, coupelle dans son trou, volume de la webcam libre, aucun contact
 avec le cou de −40 à +40°, pas de porte-à-faux hors de petits ponts.
 
-**Pas encore dessinés** (il manque des mesures) : le support de la webcam (profondeur de la pince, sortie du câble, forme de
-l'arrière du corps), le museau et la mâchoire, le support de l'ESP32 (carte jamais mesurée), les oreilles, les dômes des yeux.
+**Pas encore dessinés** (il manque des mesures) : le museau et la mâchoire, le support de l'ESP32 (carte jamais mesurée), les oreilles, les dômes des yeux.
 
 **Non vérifié, à contrôler à l'essai** : épaisseur du circuit de l'anneau de LED et place exacte des LED sur la couronne (la
 pupille recouvre le bord intérieur de 0,65 mm : elle peut toucher le coin des LED) ; tête des vis Ø 1,6 des servos.
 
-Poids : 278 g de pièces imprimées (calcul, plein) + webcam 88 g + 4 servos 48 g = 414 g, avant museau, oreilles, LED, ESP32,
+Webcam : montée TÊTE EN BAS (pince au-dessus du corps, 48 mm de profondeur mesurés), corps plaqué autour de la fenêtre par la
+bride ; l'arrière du corps est supposé plat sur ± 10 mm autour du milieu (vu sur photo, pas mesuré) : mousse à prévoir sinon.
+
+Poids : 286 g de pièces imprimées (calcul, plein) + webcam 88 g + 4 servos 48 g = 422 g, avant museau, oreilles, LED, ESP32,
 câbles et tissu. Le cou était calculé pour 500 g (14 % du couple) : la tête complète dépassera sans doute 500 g.

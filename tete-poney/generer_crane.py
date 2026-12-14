@@ -9,7 +9,8 @@ Pièces :
   - tete_dos.stl         : le cadre arrière (4 vis M3 × 8), avec une grande fenêtre d'accès et une encoche pour les câbles.
   - tete_oeil_coupelle.stl (× 2) : coupelle qui porte un anneau de LED, glissée par l'intérieur dans le trou d'œil (2 vis M3 × 10 + écrous frein).
   - tete_oeil_pupille.stl  (× 2) : disque noir vissé au centre (M3 × 10 + écrou frein) qui serre l'anneau par son bord intérieur.
-PAS dessinés (cotes manquantes) : le support de la webcam (profondeur de la pince, sortie du câble), le museau et la mâchoire,
+  - tete_bride_webcam.stl  : cadre vissé derrière la webcam (2 vis M3 × 25) : il plaque son corps contre la face, autour de la fenêtre.
+PAS dessinés (cotes manquantes) : le museau et la mâchoire,
 le support de l'ESP32 (carte jamais mesurée), les oreilles elles-mêmes, les dômes des yeux.
 Repère : X vers l'avant, Y vers la gauche, Z vers le haut ; origine au centre du dessus du plateau de tête du cou.
 
@@ -30,7 +31,7 @@ MF90_L, MF90_l, MF90_H = 22.4, 11.9, 22.1                    # boîtier du micro
 MF90_PATTES, MF90_EP_PATTE, MF90_SOUS_PATTES = 32.1, 2.5, 15.4
 MF90_ENTRAXE, MF90_CROIX, MF90_AXE = 27.1, 15.2, 4.5         # trous des pattes ; dessus de la croix au-dessus du dessous des pattes ; axe → bout
 VIS_SERVO_D = 1.6                                            # vis longues du sachet (8,8 mm tête comprise)
-WEBCAM = (81.5, 23.6, 25.8); WEBCAM_HT, PINCE_L, PINCE_P = 45.8, 42.4, 42.0   # corps (long, épais, haut), hauteur avec la pince, pince (profondeur : supposée)
+WEBCAM = (81.5, 23.6, 25.8); WEBCAM_HT, PINCE_L, PINCE_P = 45.8, 42.4, 48.0   # corps (long, épais, haut), hauteur avec la pince, pince (largeur, profondeur mesurée le 14/12/2026)
 TROUS_PLATEAU = C.TROUS_TETE                                 # 4 inserts M3 du plateau de tête : rectangle de 48 × 58
 # ---------------- Cotes CHOISIES ----------------
 LARG, PROF, HAUT, RAYON = 160.0, 120.0, 150.0, 30.0          # validé par Nicolas le 14/12/2026
@@ -128,11 +129,26 @@ def webcam():
     """Volume réservé : corps derrière la fenêtre, pince au-dessus (webcam tête en bas, image retournée par le programme)."""
     l, e, h = WEBCAM; z0 = FENETRE[2] - h / 2
     return box(XI - e, -l / 2, z0, XI, l / 2, z0 + h) + box(XI - PINCE_P, -PINCE_L / 2, z0 + h, XI, PINCE_L / 2, z0 + WEBCAM_HT)
+JEU_CAM, EP_BRIDE, H_BOSS_CAM = 0.5, 3.0, 7.0
+def bride_webcam():
+    """Cadre qui plaque le corps de la webcam contre la face : 2 lisses derrière le corps (le câble passe entre elles),
+    2 pieds vissés dans les 2 bossages du bas (M3 × 25). S'imprime les lisses sur le plateau, pieds vers le haut."""
+    zc = FENETRE[2]; xa = XI - WEBCAM[1] - JEU_CAM                      # plan arrière du corps
+    m = None
+    for s in (1, -1):
+        lisse = box(xa - EP_BRIDE, -51, zc + s * 7.5 - 3, xa, 51, zc + s * 7.5 + 3)             # de 4,5 à 10,5 mm du milieu : 9 mm libres pour le câble
+        pied = cyl_x(s * BOSS_CAM[0][0], BOSS_CAM[0][1], xa - EP_BRIDE, XI - H_BOSS_CAM, 9.0)
+        joue = box(xa - EP_BRIDE, s * 47 - 4.5, zc - 10.5, xa, s * 47 + 4.5, zc + 10.5)
+        for x in (lisse, pied, joue): m = x if m is None else m + x
+    for s in (1, -1): m -= cyl_x(s * BOSS_CAM[0][0], BOSS_CAM[0][1], xa - EP_BRIDE - 0.1, XI, 3.4)
+    return m
 def porte_a_faux(m):
     """Surface (mm²) tournée vers le plateau d'impression à moins de 40° de l'horizontale, hors plateau. Impression face en bas : le bas = +X."""
     t = mesh(m); n = t.face_normals; c = t.triangles_center
     k = (n[:, 0] > math.cos(math.radians(40))) & (c[:, 0] < XF - 0.05)
     return float(t.area_faces[k].sum()), [[round(float(v), 1) for v in p] for p in c[k][np.argsort(-t.area_faces[k])[:4]]]
+
+BRIDE_CAM = bride_webcam()
 
 if __name__ == '__main__':
     v = lambda a, b: (a ^ b).volume()
@@ -170,6 +186,12 @@ if __name__ == '__main__':
     # 4. la webcam (volume réservé) tient dans le crâne ; sa fenêtre est plus petite que son corps
     assert v(webcam(), COQUE) < 0.05, 'la webcam et sa pince touchent la coque'
     assert FENETRE[0] < WEBCAM[0] - 2 and FENETRE[1] < WEBCAM[2] - 2
+    assert v(BRIDE_CAM, COQUE) < 0.05 and v(BRIDE_CAM, webcam()) < 0.05, 'la bride de la webcam touche la coque ou la webcam'
+    assert v(BRIDE_CAM.translate((JEU_CAM + 0.3, 0, 0)), webcam()) > 20, 'la bride n\'appuie pas sur le corps de la webcam'
+    for s in (1, -1):
+        assert v(BRIDE_CAM, en_place(COUPELLE, s).translate((-EP_FOND_OEIL, 0, 0))) < 0.01 and v(BRIDE_CAM, servo_oreille(s)) < 0.01
+        y, z = s * BOSS_CAM[0][0], BOSS_CAM[0][1]
+        assert v(cyl_x(y, z, XI - WEBCAM[1] - 5, XI - 0.6, 3.0), BRIDE_CAM + COQUE) < 0.01, 'une vis de la bride ne tombe pas dans son insert'
     # 5. le cou : rien ne se touche de −40 à +40°
     dz = C.X_BLOC1 + C.EP_PLATEAU; tout = (COQUE + DOS).translate((0, 0, dz)); fixes = C.BATI + C.BERCEAU + C.BRIDE + C.SERVO
     pire = max(v(C.hocher(tout, float(a)), fixes) for a in np.arange(-C.NOD_MAX, C.NOD_MAX + 0.1, 5.0)); assert pire < 0.05, f'le crâne touche le cou ({pire:.1f} mm³)'
@@ -179,7 +201,7 @@ if __name__ == '__main__':
     aire, ou = porte_a_faux(COQUE); r['porte_a_faux_coque_mm2'] = round(aire, 1); r['plus_grands_porte_a_faux'] = ou
     # attendu : les 2 ponts de 12,4 mm au-dessus des logements de servo (≈ 150 mm²) et le haut des petits trous ronds couchés (≈ 140 mm²)
     assert aire < 320, f'trop de porte-à-faux dans la coque : {aire:.0f} mm² vers {ou}'
-    for nom, m, n in (('tete_coque', COQUE, 1), ('tete_dos', DOS, 1), ('tete_oeil_coupelle', COUPELLE, 2), ('tete_oeil_pupille', PUPILLE, 2)):
+    for nom, m, n in (('tete_coque', COQUE, 1), ('tete_dos', DOS, 1), ('tete_oeil_coupelle', COUPELLE, 2), ('tete_oeil_pupille', PUPILLE, 2), ('tete_bride_webcam', BRIDE_CAM, 1)):
         t = mesh(m); assert t.is_watertight, nom; t.export(OUT / f'{nom}.stl')
         r['pieces'][nom] = {'nombre': n, 'volume_cm3': round(m.volume() / 1000, 1), 'grammes_plein': round(m.volume() * DENSITE), 'taille': [round(float(x), 1) for x in t.extents]}
     imprime = sum(p['grammes_plein'] * p['nombre'] for p in r['pieces'].values())
