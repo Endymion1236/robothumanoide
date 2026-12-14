@@ -9,7 +9,11 @@ import matplotlib.pyplot as plt
 from matplotlib.backends.backend_pdf import PdfPages
 import plan_montage_epaule_outils as PM
 import generer_cou as C
+sys.path.insert(0, os.path.join(ICI, '..', 'socle'))
+import plan_montage as PS                     # le plan du socle tournant : ses dessins sont repris ici pour l'étage « tourner »
 E, F, S = C.E, C.F, C.S
+COUL_SOCLE = {'base': '#c9a35a', 'palier': '#8d6e63', 'entretoise': '#d77fb0', 'roulement': '#8f9ba6', 'plateau': '#7fb069', 'servo': '#3a3a3a'}
+PS.C.update(COUL_SOCLE)                        # mêmes dessins que le plan du socle, avec des couleurs qui ne servent à aucune pièce du cou
 COUL = {'bati': '#2f9fae', 'berceau': '#5b8bd6', 'bride': '#9b6fd0', 'servo': '#3a3a3a', 'fbas': '#f0a030', 'fhaut': '#e0602a', 'plateau': '#e8c020', 'socle': '#7fb069'}
 GRIS, GRIS_SERVO, LAITON, NOIR = PM.GRIS, PM.GRIS_SERVO, PM.LAITON, PM.NOIR
 T = lambda m, d: m.translate(d)
@@ -66,25 +70,53 @@ def etape(titre, il_faut, faire, attention=None, leg=()):
         'Remets le 12 V. Dans FD : donne-lui le n° 7 (il fera « tourner »). Ferme FD. Coupe le 12 V, colle une étiquette « 7 ».',
         'Même chose avec le deuxième : n° 8 (il fera « hocher »), étiquette « 8 ».',
         'Servo n° 8 seul sur la carte : lance bras\\tester_cou_hocher.bat. Il propose de régler les butées : réponds o. Tape c (centre), puis q.',
-        'Coupe le 12 V. Ne tourne plus le palonnier du n° 8 à la main jusqu\'à la fin du montage.'],
+        'Coupe le 12 V. Servo n° 7 seul sur la carte : bras\\tester_cou_tourner.bat, butées (o), c (centre), q. Coupe le 12 V.',
+        'Ne tourne plus les palonniers à la main jusqu\'à la fin du montage.'],
        'Jamais brancher ni débrancher un servo sous tension. Le cou est en 12 V, comme les bras : pas sur la carte de la main.',
        [(COUL['servo'], 'servo STS3215')])
 def e1(fig):
     ax, = PM.panneaux(fig, 1); PM.dessiner(ax, [(C.SERVO, COUL['servo'])], vue=(20, -50), marge=0.9)
     PM.etiquette(ax, (0, 16, 0), 'palonnier : sur la face\nd\'en face, cachée ici\n(côté de la moitié HAUTE)', (170, 60)); PM.etiquette(ax, (0, -19, 0), 'petit cylindre du dessous :\ndisque libre (moitié BASSE)', (-150, 70))
 
-@etape('L\'étage « tourner » : un socle de bras de plus', ['les 4 pièces du socle (base, palier, entretoise, plateau)', 'tes 2 derniers roulements 6807', 'le servo n° 7', 'le plan 01_bras_socle.pdf'],
-       ['Monte ce socle exactement comme celui d\'un bras : suis le plan PLANS\\01_bras_socle.pdf, avec le servo n° 7.',
-        'Vis du moyeu sur le disque du servo : des M3 (celles du sachet du servo), pas des M2,5.',
-        'Lance bras\\tester_cou_tourner.bat : règle les butées, puis commande e (plateau aligné à la main, bien parallèle à la base).',
-        'Pose 4 inserts M3 dans le plateau, aux mêmes 4 trous que pour le bâti d\'une épaule.'],
-       'Si les trous du moyeu ne tombent pas en face de ceux du disque : servo NON alimenté, tourne le disque à la main pour les amener en face, visse, puis refais la commande e.',
-       [(COUL['socle'], 'plateau du socle'), ('#9a9a9a', 'base et palier')])
-def e2(fig):
-    ax, = PM.panneaux(fig, 1)
-    PM.dessiner(ax, SOCLE + [(insert_z(x, y, Z_PIED - C.EP_PIED + 16), LAITON) for x, y in C.TROUS_PIED], vue=(28, -55), marge=0.75)
-    for x, y in C.TROUS_PIED: PM.guide(ax, (x, y, Z_PIED - C.EP_PIED + 16), (x, y, Z_PIED - C.EP_PIED))
-    PM.etiquette(ax, (C.TROUS_PIED[0][0], C.TROUS_PIED[0][1], Z_PIED + 12), '4 inserts M3\ndans le plateau', (150, 70))
+LEG_SOCLE = {k: (COUL_SOCLE[k], n) for k, n in [('base', 'base du socle'), ('palier', 'palier'), ('entretoise', 'entretoise'), ('roulement', 'roulement 6807'), ('plateau', 'plateau du socle'), ('servo', 'servo n° 7')]}
+
+@etape('Socle tournant : ses 8 inserts', ['la base du socle', 'le plateau du socle', '8 inserts M3, fer à 230 °C'],
+       ['Base : 4 inserts en haut des 4 poteaux.',
+        'Plateau : 4 inserts dans les 4 trous des coins, par la face PLATE (celle sans moyeu), au ras.',
+        'Insert bien droit, sans dépasser.'],
+       'Les 4 inserts du plateau recevront les vis du pied du bâti du cou (étape 11).', [LEG_SOCLE['base'], LEG_SOCLE['plateau']])
+def s1(fig): PS.e2(fig)
+
+@etape('Socle tournant : le servo n° 7 dans la base', ['la base du socle', 'le servo n° 7 (butées réglées, au centre)'],
+       ['Le servo se pose DEBOUT dans son logement, palonnier en haut.',
+        'Le palonnier va du côté où le mur de la base est plus bas (il déborde un peu du servo).',
+        'Le câble sort par la fenêtre carrée, sur le côté. Branche-le AVANT de poser le servo si la prise est dure à atteindre.',
+        'Le servo doit être bien à plat au fond.'],
+       'Ne tourne pas le palonnier : il doit rester au centre.', [LEG_SOCLE['base'], LEG_SOCLE['servo']])
+def s2(fig): PS.e3(fig)
+
+@etape('Socle tournant : les 2 roulements dans le palier', ['le palier', 'tes 2 derniers roulements 6807', 'l\'entretoise'],
+       ['Dans le tube du palier, dans cet ordre : un roulement poussé jusqu\'au fond, l\'entretoise, le 2e roulement.',
+        'Ils entrent en appuyant à la main, bien à plat.', 'Le 2e roulement arrive au ras du haut du tube.'],
+       'Trop serré : un peu de papier de verre dans le tube. Trop lâche : dis-le-moi avant d\'aller plus loin.',
+       [LEG_SOCLE['palier'], LEG_SOCLE['roulement'], LEG_SOCLE['entretoise']])
+def s3(fig): PS.e4(fig)
+
+@etape('Socle tournant : le palier sur la base', ['la base avec son servo', 'le palier garni', '4 vis M3 × 10'],
+       ['Pose le palier sur les 4 poteaux : son tube vient au-dessus du palonnier.', '4 vis M3 × 10 dans les inserts des poteaux, serrées en croix.',
+        'Le palier appuie sur le dessus du servo : c\'est lui qui le tient (0,5 mm de serrage).'],
+       'Normal qu\'il reste un petit jour sur les poteaux avant de serrer.', [LEG_SOCLE['palier'], LEG_SOCLE['roulement']])
+def s4(fig): PS.e5(fig)
+
+@etape('Socle tournant : le plateau', ['le plateau du socle (avec ses 4 inserts)', '4 petites vis M3 du sachet du servo (5,3 mm)', 'un tournevis long, un foret de 3 mm', 'bras\\tester_cou_tourner.bat'],
+       ['Regarde le fond du creux du moyeu : les 4 petits trous doivent être nets. Sinon repasse-les au foret de 3 mm, À LA MAIN, plateau hors du socle.',
+        'Le palonnier RESTE sur le servo. Descends le moyeu dans les 2 roulements, jusqu\'à ce qu\'il se pose sur le palonnier.',
+        'Oriente le plateau : côtés parallèles à ceux de la base (dessin B).',
+        '4 vis M3 par le CREUX du moyeu : elles traversent le fond et se vissent dans le palonnier. Serre à tour de rôle.',
+        'Tourne le plateau à la main, 12 V coupé : pas de point dur, il ne penche pas. Puis tester_cou_tourner.bat, commande e (plateau aligné à la main, parallèle à la base).'],
+       'Si les trous du moyeu ne tombent pas en face de ceux du palonnier : 12 V coupé, tourne le palonnier à la main pour les amener en face, visse, puis fais la commande e. Jamais de vis M2,5 ici : elles ne prennent pas.',
+       [LEG_SOCLE['plateau']])
+def s5(fig): PS.e6(fig)
 
 @etape('Les 16 inserts', ['le berceau à inserts', 'les 2 moitiés de la fourche', 'le plateau de tête', '16 inserts M3, fer à 230 °C'],
        ['Berceau : 4 inserts dans son socle, par la face PLATE (celle qui ira contre le mur), et 2 en haut des deux colonnes (pour la bride).',
@@ -159,7 +191,7 @@ def e6(fig):
     for x, z in COLONNES: PM.guide(a2, (x, Y_BRIDE + 40, z), (x, Y_COL, z))
     PM.etiquette(a2, (0, Y_BRIDE + 22, -25), 'bride', (120, -40))
 
-@etape('Le plateau de tête, puis le cou sur son socle', ['le plateau de tête', '4 vis M3 × 10 (têtes noyées)', 'le socle « tourner » (étape 2)', '4 vis M3 × 12'],
+@etape('Le plateau de tête, puis le cou sur son socle', ['le plateau de tête', '4 vis M3 × 10 (têtes noyées)', 'le socle tournant (étapes 2 à 6)', '4 vis M3 × 12'],
        ['Pose le plateau de tête sur le bout de la fourche, les 2 encoches de part et d\'autre de la fourche. Si les 4 trous du milieu ne tombent pas pile sur les inserts, tourne le plateau d\'un demi-tour.',
         '4 vis M3 × 10 dans les 4 trous du milieu : elles se vissent dans les inserts du bout des deux moitiés. Têtes au ras ou en dessous du plateau.',
         'Pose le bâti sur le plateau du socle : ses 4 trous ne tombent en face des 4 inserts que dans UN seul sens.',
@@ -203,17 +235,30 @@ def page_pieces(pdf):
                                           ('Fourche, moitié HAUTE  (cou_fourche_haut.stl)', C.F_HAUT, COUL['fhaut'], (22, 40)),
                                           ('Plateau de tête  (cou_plateau_tete.stl)', C.PLATEAU, COUL['plateau'], (35, -55))]):
         ax = fig.add_subplot(2, 3, k + 1, projection='3d'); PM.dessiner(ax, [(m, c)], vue=vue, marge=0.78); ax.set_title(f'{nom}  × 1', fontsize=11.5, weight='bold', color=c)
-    fig.text(0.03, 0.025, 'En plus : un SOCLE DE BRAS complet (socle/sortie : base, palier, entretoise, plateau) + 2 roulements 6807 · 2 servos STS3215 12 V (n° 7 tourner, n° 8 hocher) · une carte de servos.\n'
-             'Visserie : 16 inserts M3 (+ 4 dans le plateau du socle) · 10 vis M3 × 10 (4 berceau, 2 bride, 4 plateau de tête) · 4 vis M3 × 12 (bâti sur le socle) · 2 vis M3 × 30 (fourche) ·\n'
+    fig.text(0.03, 0.025, 'En plus : le SOCLE TOURNANT (page suivante) · 2 servos STS3215 12 V (n° 7 tourner, n° 8 hocher) · une carte de servos.\n'
+             'Visserie du haut du cou : 16 inserts M3 · 10 vis M3 × 10 (4 berceau, 2 bride, 4 plateau de tête) · 4 vis M3 × 12 (bâti sur le socle) · 2 vis M3 × 30 (fourche) ·\n'
              '8 petites vis M3 des sachets des servos (4 par disque) · le disque libre du sachet.  Impression : tout à plat ou sur le pied, SANS support.\n'
              'PROTOTYPE : ces pièces n\'ont jamais été montées. Dans les étapes : EN COULEUR = ce que tu poses · GRIS = déjà monté · pointillés rouges = où va la vis.', fontsize=12.5)
     fig.subplots_adjust(left=0.01, right=0.99, top=0.92, bottom=0.14, hspace=0.15, wspace=0.02)
     fig.savefig(C.OUT / 'plan_montage_cou_00.png', dpi=90); pdf.savefig(fig); plt.close(fig)
 
+def page_pieces_socle(pdf):
+    fig = plt.figure(figsize=(16.5, 11.7)); fig.patch.set_facecolor('white')
+    fig.suptitle('Cou de Câlin : les pièces du SOCLE TOURNANT (l\'étage « tourner »), les mêmes que sous un bras', fontsize=19, weight='bold', y=0.985)
+    for k, (nom, m, c, q, vue) in enumerate([('Base  (socle/sortie/socle_base.stl)', S.BASE, 'base', '× 1', (28, -60)), ('Palier  (socle_palier.stl)', S.PALIER, 'palier', '× 1', (28, -60)),
+                                             ('Plateau, moyeu dessous  (socle_plateau.stl)', S.PLATEAU, 'plateau', '× 1', (-25, -60)), ('Entretoise  (socle_entretoise.stl)', S.ENTRETOISE, 'entretoise', '× 1', (30, -60)),
+                                             ('Roulement 6807  (47 × 35 × 6,8)', PS.R1, 'roulement', '× 2', (30, -60)), ('Servo STS3215 n° 7', S.SERVO, 'servo', '× 1', (25, -60))]):
+        ax = fig.add_subplot(2, 3, k + 1, projection='3d'); PM.dessiner(ax, [(m, COUL_SOCLE[c])], vue=vue, marge=0.72); ax.set_title(f'{nom}  {q}', fontsize=12.5, weight='bold', color=COUL_SOCLE[c])
+    fig.text(0.03, 0.03, 'Visserie du socle : 8 inserts M3 (4 dans la base, 4 dans le plateau) · 4 vis M3 × 10 (palier) · 4 petites vis M3 de 5,3 mm du sachet du servo (plateau sur le palonnier).\n'
+             'Ce sont les 4 mêmes pièces que le socle d\'un bras : à imprimer une 3e fois. Les 2 roulements 6807 sont tes 2 derniers.\n'
+             'Montage : étapes 2 à 6. Le socle se visse ensuite sur la planche (4 vis à bois, comme ceux des bras) ou se serre sur la table.', fontsize=13)
+    fig.subplots_adjust(left=0.01, right=0.99, top=0.92, bottom=0.12, hspace=0.15, wspace=0.02)
+    fig.savefig(C.OUT / 'plan_montage_cou_00b.png', dpi=90); pdf.savefig(fig); plt.close(fig)
+
 if __name__ == '__main__':
     print(controle())
     with PdfPages(C.OUT / 'plan_montage_cou.pdf') as pdf:
-        page_pieces(pdf)
+        page_pieces(pdf); page_pieces_socle(pdf)
         for n, (titre, il_faut, faire, attention, leg, f) in enumerate(ETAPES, 1):
             fig = plt.figure(figsize=(16.5, 11.7)); fig.patch.set_facecolor('white'); f(fig)
             PM.mise_en_page(fig, n, len(ETAPES), titre, il_faut, faire, attention, leg)

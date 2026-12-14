@@ -71,19 +71,19 @@ def e5(fig):
     for x, y in S.POTEAUX: PM.guide(ax, (x, y, S.Z_HAUT + dz + 12), (x, y, ZT))
     PM.etiquette(ax, (S.POTEAUX[2][0], S.POTEAUX[2][1], S.Z_HAUT + dz + 25), '4 vis M3 × 10', (90, 40))
 
-@etape('Le plateau', ['le plateau (avec ses inserts)', '4 vis M2,5 × 5 (fournies avec le servo)', 'un tournevis long, un foret de 2,5 à 3 mm'],
+@etape('Le plateau', ['le plateau (avec ses inserts)', '4 petites vis M3 de 5,3 mm (fournies avec le servo)', 'un tournevis long, un foret de 3 mm'],
        ['Si le fond du moyeu est fermé par une fine peau : perce les 4 petits trous au foret, à la main, par le bout du moyeu.',
         'Le palonnier RESTE sur le servo, avec sa vis centrale. Descends le moyeu dans les 2 roulements, jusqu\'à ce qu\'il se pose sur le palonnier.',
         'Oriente le plateau : côtés parallèles à ceux de la base (dessin B). Le bras pointera du côté où le moyeu est le plus près du bord.',
-        '4 vis M2,5 × 5 par le CREUX du moyeu (têtes dans le creux, jamais côté servo) : elles traversent le fond et se vissent dans le palonnier. Tournevis long, serrage à tour de rôle.'],
+        '4 vis M3 par le CREUX du moyeu (têtes dans le creux, jamais côté servo) : elles traversent le fond et se vissent dans le palonnier. Tournevis long, serrage à tour de rôle.'],
        'Le moyeu doit entrer à la main, sans jeu. S\'il force, ponce-le légèrement.', [(C['plateau'], 'plateau')])
 def e6(fig):
-    a1, a2 = PM.panneaux(fig, 2, ['A. Le moyeu descend dans les roulements, 4 vis M2,5 par le creux', 'B. Vu de dessus : plateau aligné sur la base'])
+    a1, a2 = PM.panneaux(fig, 2, ['A. Le moyeu descend dans les roulements, 4 vis M3 par le creux', 'B. Vu de dessus : plateau aligné sur la base'])
     dz = 45; demi = S.box(-200, -200, -10, 200, 0, 300)
     pcs = [(S.BASE - demi, GRIS), (S.SERVO, GRIS_SERVO), (S.PALIER - demi, GRIS), (S.ROULEMENTS - demi, C['roulement']), (S.ENTRETOISE - demi, GRIS), (T(S.PLATEAU - demi, dz), C['plateau'])]
-    pcs += [(vis(x, y, ZP + dz + 12, 6, 2.5), NOIR) for x, y in VIS_PAL]
+    pcs += [(vis(x, y, ZP + dz + 12, 5.3, 3.0), NOIR) for x, y in VIS_PAL]
     PM.dessiner(a1, pcs, vue=(14, -80), marge=0.62, cadre=(-100, 60, -10, 70, 0, 150))
-    PM.guide(a1, (0, 0, ZP + dz + 12), (0, 0, S.Z_PAL + dz + 4)); PM.etiquette(a1, (0, 0, ZP + dz + 22), '4 vis M2,5', (130, -30)); PM.etiquette(a1, (0, 0, S.Z_PAL + 2), 'palonnier', (-120, -30))
+    PM.guide(a1, (0, 0, ZP + dz + 12), (0, 0, S.Z_PAL + dz + 4)); PM.etiquette(a1, (0, 0, ZP + dz + 22), '4 vis M3 du servo', (130, -30)); PM.etiquette(a1, (0, 0, S.Z_PAL + 2), 'palonnier', (-120, -30))
     PM.etiquette(a1, (0, 0, S.Z_PAL + dz + 15), 'moyeu', (-110, 30))
     PM.dessiner(a2, [(S.BASE, GRIS), (S.PALIER, GRIS), (S.PLATEAU, C['plateau'])], vue=(90, -90), marge=0.62, cadre=(-100, 60, -70, 70, 0, 80)); a2.set_proj_type('ortho')
     PM.etiquette(a2, (34 - AX, 0, ZP), 'le bras pointera\nde ce côté →', (60, 60), C['plateau'])
@@ -118,7 +118,7 @@ def page_pieces(pdf):
     for k, (nom, m, c, q, vue) in enumerate([('Base', S.BASE, C['base'], '× 1', (28, -60)), ('Palier', S.PALIER, C['palier'], '× 1', (28, -60)), ('Plateau (moyeu dessous)', S.PLATEAU, C['plateau'], '× 1', (-25, -60)),
                                              ('Entretoise', S.ENTRETOISE, C['entretoise'], '× 1', (30, -60)), ('Roulement 6807', R1, C['roulement'], '× 2', (30, -60)), ('Servo n° 1', S.SERVO, C['servo'], '× 1', (25, -60))]):
         ax = fig.add_subplot(2, 3, k + 1, projection='3d'); PM.dessiner(ax, [(m, c)], vue=vue, marge=0.72); ax.set_title(f'{nom}  {q}', fontsize=14, weight='bold', color=c)
-    fig.text(0.03, 0.03, 'Visserie : 8 inserts M3 · 4 vis M3 × 10 (palier) · 4 vis M3 × 12 (pied du bâti) · 4 vis M2,5 du palonnier · un serre-joint.\n'
+    fig.text(0.03, 0.03, 'Visserie : 8 inserts M3 · 4 vis M3 × 10 (palier) · 4 vis M3 × 12 (pied du bâti) · 4 vis M3 de 5,3 mm du palonnier (celles du sachet du servo, PAS des M2,5) · un serre-joint.\n'
              'Dans les étapes : EN COULEUR = ce que tu poses maintenant · GRIS = déjà monté · pointillés rouges = où va la vis.', fontsize=13)
     fig.subplots_adjust(left=0.01, right=0.99, top=0.92, bottom=0.1, hspace=0.15, wspace=0.02)
     fig.savefig(S.OUT / 'plan_montage_00.png', dpi=90); pdf.savefig(fig); plt.close(fig)
