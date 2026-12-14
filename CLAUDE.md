@@ -1801,3 +1801,4 @@ Dit ensuite par Nicolas : **il a imprimé les pièces de la 1re page du plan du 
 MF90 : confirmé par Nicolas, **22,1 = hauteur du boîtier SEUL** (sans le bossage de l'axe).
 MF90, suite (Nicolas, 14/12/2026) : **pattes 32 mm de bout en bout, épaisseur 2,5 mm**. Restent : hauteur sous les pattes, trous des pattes, cote totale pattes → dessus du palonnier monté, axe → bout, palonniers, vis, câble, poids.
 MF90, suite (Nicolas, 14/12/2026) : **dessous des pattes à 15,4 mm du dessous du boîtier** ; « ) 2 » → compris **trous des pattes Ø 2** (à confirmer). Distance d'un bord extérieur à l'autre des deux trous : pas encore donnée.
+MF90 (Nicolas, 14/12/2026) : **les trous des pattes sont FENDUS, ouverts jusqu'au bout de la patte** (pas de bord extérieur à mesurer). Demandé à la place : distance entre les bords INTÉRIEURS des deux trous (côté boîtier) ; entraxe = cette valeur + 2. Au dessin : ne pas compter sur un trou fermé, vis + rondelle ou servo tenu par la forme.
