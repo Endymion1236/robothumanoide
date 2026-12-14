@@ -78,3 +78,23 @@ bride ; l'arrière du corps est supposé plat sur ± 10 mm autour du milieu (vu 
 
 Poids : 286 g de pièces imprimées (calcul, plein) + webcam 88 g + 4 servos 48 g = 422 g, avant museau, oreilles, LED, ESP32,
 câbles et tissu. Le cou était calculé pour 500 g (14 % du couple) : la tête complète dépassera sans doute 500 g.
+
+## Museau, mâchoire et oreilles (14/12/2026) : PROTOTYPES, jamais imprimés
+
+`python generer_museau_oreilles.py` (contrôles par le calcul, puis les STL) ; aperçu : `python apercu_museau_oreilles.py` → `sortie/apercu_museau_oreilles.png`.
+
+| Pièce | Nombre | Impression (sans support) | Rôle |
+|---|---|---|---|
+| `tete_museau.stl` | 1 | debout, la face qui touche le crâne sur le plateau | arche de 56 × 24 mm, longue de 68 mm ; porte le micro-servo de la mâchoire sur une cloison |
+| `tete_machoire.stl` | 1 | sur son fond | deux joues ; la droite se visse sur la croix du servo, la gauche tourne sur une vis M3 |
+| `tete_oreille.stl` | 2 | sur son disque | se visse sur la croix du micro-servo d'oreille |
+
+Visserie : 3 inserts M3 dans la face du crâne + 3 vis M3 × 8 ; 2 vis Ø 1,6 du sachet (servo sur la cloison) ; 2 vis Ø 1,6 (joue sur la croix) ;
+1 vis M3 × 12 + écrou frein (pivot) ; 2 vis Ø 1,6 par oreille.
+
+Contrôlé par le calcul : vis du museau en face des inserts de la coque, passage du câble, entrée du servo par le flanc droit du museau,
+mâchoire libre de 0 à 22° (butée conseillée : 20°, le menton descend de 16 mm), oreilles libres sur un tour, rien devant les yeux.
+
+**Non mesuré, contourné par des fentes** : largeur des bras de la croix du MF90 (7 mm supposés au plus), place de ses trous, tête des vis Ø 1,6.
+La coque a changé avec ce museau (3 inserts au lieu de 4 trous) : imprimer la `tete_coque.stl` de cette date.
+Reste à dessiner : support de la carte ESP32 (77,2 × 62,7 × 19,1 mm ; ses 4 trous ne sont pas mesurés), dômes des yeux.
