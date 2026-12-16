@@ -12,7 +12,7 @@ Repères : chaque bras a le sien (origine sur l'axe de SON socle, X à droite vu
 regler_table (camera/table.json pour le bras 1, camera/table_bras2.json pour le bras 2). Les 4 marqueurs sont les mêmes : on en
 déduit où est un bras par rapport à l'autre, sans rien mesurer entre les deux bras (décision du 12/12/2026).
 PROTOTYPE : essayé avec de faux bras (sans servos ni caméra) seulement."""
-import json, math, queue, socket, threading
+import json, math, queue, socket, threading, time
 
 ADRESSE = ('127.0.0.1', 50707)
 ECART_TABLES = 15.0              # mm : au-delà, les deux regler_table ne décrivent pas les mêmes marqueurs (l'un des deux est faux)
@@ -67,6 +67,9 @@ def ordre_des_bras(case_xy, socles):
     return sorted(socles, key=lambda n: math.hypot(case_xy[0] - socles[n][0], case_xy[1] - socles[n][1]))
 
 # ---------- quelle carte de servos est celle de quel bras ----------
+SERVOS_CONNUS = (1, 2, 3, 4, 5, 6, 11, 12, 13, 14, 15, 16)
+PRESENTS = {}        # port -> numéros des servos qui répondent sur une carte où le socle cherché est muet
+
 def etat_des_cartes(ident):
     """Pour chaque port qui ressemble à une carte de servos : (port, état), état = 'repond', 'muette' (port ouvert, le servo
     `ident` ne répond pas) ou 'occupee' (port déjà pris par un autre programme). Rien ne bouge : simple « es-tu là ? »."""
@@ -81,7 +84,13 @@ def etat_des_cartes(ident):
         except Exception: etats.append((p.device, 'occupee')); continue
         etat = 'muette'
         try:
-            if ph.setBaudRate(1_000_000) and sms_sts(ph).ping(ident)[1] == COMM_SUCCESS: etat = 'repond'
+            if ph.setBaudRate(1_000_000):
+                bus = sms_sts(ph)
+                for _ in range(3):                       # 16/12/2026 : par un hub, le premier « es-tu là ? » peut se perdre
+                    if bus.ping(ident)[1] == COMM_SUCCESS: etat = 'repond'; break
+                    time.sleep(0.05)
+                if etat == 'muette':                     # qui d'autre répond sur cette carte ? (12 V coupé, ou carte de l'autre bras)
+                    PRESENTS[p.device] = [i for i in SERVOS_CONNUS if i != ident and bus.ping(i)[1] == COMM_SUCCESS]
         except Exception: pass
         finally: ph.closePort()
         etats.append((p.device, etat))
@@ -96,8 +105,13 @@ def message_aucune_carte(ident_socle, nom, etats):
     if not etats:
         return (f'Windows ne voit AUCUNE carte de servos : ce n\'est pas le 12 V, c\'est l\'USB (hub, câble). Branche la carte du '
                 f'{nom} directement sur une prise du PC, sans le hub, et relance.')
-    vu = ', '.join(f'{port} ({"déjà ouverte par un autre programme" if e == "occupee" else "ouverte, mais le servo ne répond pas"})'
-                   for port, e in etats)
+    def dit(port, e):
+        if e == 'occupee': return 'déjà ouverte par un autre programme'
+        la = PRESENTS.get(port)
+        if la is None: return 'ouverte, mais le servo ne répond pas'
+        if not la: return 'ouverte, AUCUN servo n\'y répond : 12 V absent sur cette carte, ou cavalier jaune pas sur B'
+        return 'ouverte, servos n° ' + ', '.join(map(str, la)) + ' présents, mais pas le n° ' + str(ident_socle)
+    vu = ', '.join(f'{port} ({dit(port, e)})' for port, e in etats)
     suite = []
     if all(e == 'occupee' for _, e in etats):
         # 16/12/2026 : à deux bras, la carte de l'AUTRE bras est tenue par son programme, c'est normal. Si c'est la seule vue, celle de ce bras manque.
