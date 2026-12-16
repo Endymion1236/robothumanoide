@@ -99,6 +99,12 @@ def message_aucune_carte(ident_socle, nom, etats):
     vu = ', '.join(f'{port} ({"déjà ouverte par un autre programme" if e == "occupee" else "ouverte, mais le servo ne répond pas"})'
                    for port, e in etats)
     suite = []
+    if all(e == 'occupee' for _, e in etats):
+        # 16/12/2026 : à deux bras, la carte de l'AUTRE bras est tenue par son programme, c'est normal. Si c'est la seule vue, celle de ce bras manque.
+        return (f'Aucune carte ne répond pour le {nom} (servo n° {ident_socle}). Windows ne voit que {vu} : si c\'est la carte de '
+                f'l\'autre bras, tenue par sa fenêtre, c\'est normal, ne la ferme pas. La carte du {nom}, elle, n\'est PAS vue par '
+                f'Windows : c\'est son USB (câble mal enfoncé ou câble de charge seule, prise du hub, bloc secteur du hub). Change sa '
+                f'prise ou son câble, puis relance. Si aucune autre fenêtre de bras n\'est ouverte : ferme FD et les fenêtres noires.')
     if any(e == 'occupee' for _, e in etats): suite.append('ferme les autres fenêtres noires et FD')
     if any(e == 'muette' for _, e in etats):
         suite.append(f'vérifie le 12 V du {nom} et le câble du servo n° {ident_socle} sur sa carte ; si le 12 V est bon, '
