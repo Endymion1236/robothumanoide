@@ -83,11 +83,21 @@ class Bus:
             raise ErreurServo(f'{quoi} : pas de réponse ({self.p.getTxRxResult(res)})')
         return True
 
+    def _relire(self, lecture, quoi):
+        """Une LECTURE perdue est redemandée 2 fois (0,03 s d'écart) avant de déclarer le servo muet : relire ne fait rien
+        bouger. Le 16/12/2026, par le hub USB, le bras 1 a refusé un coup sur une seule réponse perdue (« position : pas de
+        réponse »). Les ordres (écritures) ne sont pas répétés ici."""
+        for essai in range(3):
+            v, res, err = lecture()
+            if res == COMM_SUCCESS: break
+            if essai < 2: time.sleep(0.03)
+        self._ok(res, err, quoi); return v
+
     def lire1(self, ident, adresse, quoi):
-        v, res, err = self.p.read1ByteTxRx(ident, adresse); self._ok(res, err, quoi); return v
+        return self._relire(lambda: self.p.read1ByteTxRx(ident, adresse), quoi)
 
     def lire2(self, ident, adresse, quoi):
-        v, res, err = self.p.read2ByteTxRx(ident, adresse); self._ok(res, err, quoi); return v
+        return self._relire(lambda: self.p.read2ByteTxRx(ident, adresse), quoi)
 
     def ecrire1(self, ident, adresse, valeur, quoi):
         res, err = self.p.write1ByteTxRx(ident, adresse, valeur); self._ok(res, err, quoi)
@@ -103,7 +113,7 @@ class Bus:
         return [i for i in ids if self.present(i)]
 
     def etat(self, ident):
-        pos, res, err = self.p.ReadPos(ident); self._ok(res, err, 'position')
+        pos = self._relire(lambda: self.p.ReadPos(ident), 'position')
         return {
             'position': pos,
             'butee_min': self.lire2(ident, SMS_STS_MIN_ANGLE_LIMIT_L, 'butée min'),
