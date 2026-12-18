@@ -71,7 +71,7 @@ def simple(texte):
     return re.sub(r'\s+', ' ', re.sub(r"[^a-z0-9' ]", ' ', t.replace('’', "'"))).strip()
 
 APPEL = re.compile(r"\b(?:c|k)(?:a|aa)l(?:in|ins|ine|ain|un|lin|ein|vin)\b")       # « Câlin » tel qu'il est transcrit : calin, kalin, caline, calain…
-SUITE = 20.0                                                            # s après une réponse de Câlin pendant lesquelles on lui répond sans redire son nom
+SUITE = 30.0                                                            # s après une réponse de Câlin pendant lesquelles on lui répond sans redire son nom
 def appele(texte):
     """Le mot d'appel (demande de Nicolas, 18/12/2026) : la CONVERSATION ne part que si la phrase contient « Câlin »."""
     return bool(APPEL.search(simple(texte)))
@@ -135,7 +135,9 @@ class Bavard:
             del self.ordres[:]; self.dire('ARRÊT demandé à la voix : le bras reste tenu.'); self.parler(M.phrase('arret')); return
         if c == ('touche', 'j') and not self.en_jeu and re.search(r"\b(?:vas y|tu peux jouer|tu peux y aller|a toi de jouer|a toi de commencer)\b", simple(texte)): c = ('touche', 'c')         # « vas-y », « tu peux jouer » sans partie en cours : Câlin commence (Nicolas, 18/12/2026) ; PAS « c'est fait » : ses mains sont peut-être encore sur la table
         if c: self.ordres.append(c); return
-        if not appele(texte) and time.time() - self.dernier_echange > SUITE:   # ni commande, ni « Câlin » : ce n'est pas pour lui
+        # Ni commande, ni « Câlin ». PENDANT une partie on lui parle sans redire son nom (Nicolas, 18/12/2026 : « dire Câlin à chaque
+        # phrase, c'est fatigant ») : c'est la consigne donnée à Claude qui écarte ce qui ne lui est pas adressé. Hors partie, le nom reste demandé.
+        if not appele(texte) and not self.en_jeu and time.time() - self.dernier_echange > SUITE:
             self.dire('   (pas de « Câlin » dans la phrase : je ne réponds pas)'); return
         if self.claude is None:
             try: self.claude = CV.client_claude()
@@ -207,7 +209,7 @@ def ecouter(j, a):
             oreille.seuil = max(oreille.seuil / 3 * 1.6, 0.02); oreille.decoupeur = E.Decoupeur(oreille.seuil)
             print(f'Micro bruyant : seuil ramené à {oreille.seuil:.3f} (réglable : --seuil 0.06 ; autre micro : --micro N)')
         j.micro = {'volume': 0.0, 'seuil': oreille.seuil, 'parle': False, 'etat': 'ecoute'}
-        j.dire('Je t\'écoute : « nouvelle partie », « je joue en case 5 », « j\'ai joué », « stop »… Pour discuter, commence par mon nom : « Câlin, … ».')
+        j.dire('Je t\'écoute : « nouvelle partie », « je joue en case 5 », « j\'ai joué », « stop »… Pour discuter : « Câlin, … » ; pendant une partie, pas besoin de mon nom.')
         while True:
             bloc = oreille.file.get()
             par = getattr(j, 'parole', None)
