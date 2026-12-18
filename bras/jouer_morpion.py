@@ -456,6 +456,7 @@ def creer_joueur(a, p, reglage, classe=None):
     t.decale_lacher = a.decale; t.decale_prise = a.decale_prise; t.appui = a.appui; TR.MACHOIRE_FIXE = a.machoire_fixe
     t.hauteur_adverse = float(getattr(a, 'hauteur_adverse', O.HAUTEUR_OBJETS) or O.HAUTEUR_OBJETS)
     p.c.reglages['vitesse'] = int(max(150.0, min(600.0, float(getattr(a, 'vitesse', 300.0) or 300.0))))   # réglage VITESSE (18/12/2026) : grands mouvements seulement ; pince et gestes fins inchangés
+    print(f"Vitesse des grands mouvements : {p.c.reglages['vitesse']} (réglage VITESSE ; 300 = vitesse d'origine).")
     return t
 
 def lancer_ecoute(t, a):
