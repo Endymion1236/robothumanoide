@@ -39,6 +39,8 @@ REGLAGES = [
                            'Plateau commun aux deux bras avec des cases de 90 : mets aussi PLATEAU_Y=240. Puis refais la visée (touche A).']),
     ('RESERVE_LOIN', 'reserve_loin', 0.0, ['Morpion : les ronds de réserve (où attendent les pions de Câlin) sont tenus ce nombre de mm PLUS LOIN du plateau (0 à 60).',
                                          'Réserve trop proche des cases -> essaie 20, puis 30. Trop grand : il reste moins de ronds (le programme dit combien). À deux bras : celui du bras 2 vaut pour les deux.']),
+    ('VITESSE', 'vitesse', 300.0, ['Morpion : vitesse des grands mouvements du bras (150 à 600). 300 = comme avant.',
+                                  'Pour aller plus vite : 400, puis 500, un palier à la fois. Les pions arrivent moins juste ou glissent, le bras tremble à l\'arrivée -> reviens au palier d\'avant.']),
     ('DECALE_PRISE', 'decale_prise', 0.0, ['Retouche de la visée de prise, en mm vers la droite (négatif = vers la gauche). Laisse 0 en temps normal.']),
 ]
 
