@@ -163,7 +163,8 @@ class Joueur(TR.Trieur):
                 # Pas de pion sur un rond bleu, ou la case est entourée de pièces que la pince toucherait (plateau presque
                 # plein, gros objets : partie de Nicolas du 28/11/2026, « il me dit qu'il n'a plus de pion » alors qu'il en
                 # restait deux). Dans ce cas Câlin demande de l'aide au lieu de prétendre que sa réserve est vide.
-                self.parler_et_dire(M.phrase('plus_de_pion' if not reserve else 'aide_prise' if self.blocage == 'prise' else 'aide', c=M.nom_case(case)))
+                self.dire('   ' + self.raison_du_refus(case, reserve))
+                self.parler_et_dire(M.phrase('aide_loin' if self.blocage == 'loin' else 'plus_de_pion' if not reserve else 'aide_prise' if self.blocage == 'prise' else 'aide', c=M.nom_case(case)))
                 self.dire('Quand c\'est fait, appuie sur J.'); return
             o, visee, ip, q, iq, leve, ouv = plan
             pr = p.preparer(*visee, ip)
@@ -207,6 +208,15 @@ class Joueur(TR.Trieur):
                                        (r['x0'] - m, r['x0'] + r['largeur'] + m, r['y0'] + 5, r['y0'] + r['profondeur'] + m))   # jamais devant les marqueurs du bas : c'est la planche des bras (12/12/2026)
         return self._spots
 
+    def raison_du_refus(self, case, reserve):
+        """Une ligne pour la fenêtre noire : ce qui a manqué au coup refusé (à copier à Claude)."""
+        w = getattr(self, 'pourquoi', None) or {'prises': set(), 'poses': set(), 'genes': set()}
+        deg = lambda e: ', '.join(f'{abs(v):.0f}°' for v in sorted(e, key=abs)) or 'aucune'
+        if self.blocage == 'loin': return f'Case {M.nom_case(case)} refusée : trop LOIN pour ce bras (aucune inclinaison de pince ne l\'atteint).'
+        if not reserve: return f'Case {M.nom_case(case)} refusée : aucun de mes pions vu sur un rond bleu.'
+        return (f'Case {M.nom_case(case)} refusée : pose possible pince à {deg(w["poses"])} ; pion de réserve prenable à {deg(w["prises"])}'
+                + (f' ; gêné par : {", ".join(sorted(w["genes"]))}' if w['genes'] else ' ; les inclinaisons de prise et de pose ne se rejoignent pas (15° d\'écart au plus)') + '.')
+
     def plan_du_coup(self, reserve, objets, cible):
         """Quel pion de la réserve prendre, et comment : (pion, visée, inclinaison de prise, point de pose, inclinaison de pose,
         levée) ou None. La pince doit poser avec l'inclinaison de la prise (à 15° près, le pion étant alors lâché 13 mm plus
@@ -216,6 +226,11 @@ class Joueur(TR.Trieur):
             try: return G.prise_et_approche(*pt, h, incl, leve)
             except G.HorsDePortee: return None
         self.blocage = 'prise'                                                   # ce qui manque quand aucun coup n'est possible : attraper un pion, ou le poser
+        # Pourquoi un coup est refusé (Nicolas, 18/12/2026, bras 2 seul sur le plateau commun : « trop serré » dit pour une case
+        # simplement trop LOIN) : on note ce qui a manqué, pour le dire juste et l'écrire dans la fenêtre noire.
+        self.pourquoi = {'prises': set(), 'poses': set(), 'genes': set()}
+        self.pourquoi['poses'] = {iq for iq in (-90.0, -75.0, -60.0, -45.0, -30.0, -15.0, 0.0) if possible(q, iq) or possible(q, iq, TR.LEVE_PENCHE)}
+        if not self.pourquoi['poses']: self.blocage = 'loin'; return None      # la case est hors de portée, même plateau vide
         for o in reserve:
             visee = TR.a_droite(C.corriger_prise(o['X'], o['Y'], self.corrections), getattr(self, 'decale_prise', 0.0) + TR.cote_prise(OUV_LARGE)); obs = self.obstacles(objets, o)
             for ip in inclinaisons_de_prise(self.hauteur):
@@ -225,6 +240,7 @@ class Joueur(TR.Trieur):
                 ouv = next((w for w in (OUV_LARGE, OUV_PION) if not OB.geste_libre(socle, [TR.REPOS, pr[1], pr[0]], obs, h, w)), None)   # la plus large qui ne touche aucun voisin
                 if ouv is None: continue
                 self.blocage = 'pose'                                            # au moins un pion est attrapable
+                self.pourquoi['prises'].add(ip)
                 for iq, leve in ((ip, 0.0), (ip, LEVE_HAUT), (ip - TR.ECART_INCL, TR.LEVE_PENCHE), (ip + TR.ECART_INCL, TR.LEVE_PENCHE)):
                     if not -90.0 <= iq <= 0.0: continue
                     po = possible(q, iq, leve)
@@ -237,7 +253,8 @@ class Joueur(TR.Trieur):
                     # Le bras allongé FLÉCHIT : en vrai la pince passe plus bas que par le calcul. Partie de Nicolas du 02/12/2026 : pose
                     # en case 2, le dessous des mâchoires heurte la pièce de la case 5, que le calcul voyait 28 mm plus bas. On
                     # demande donc FLECHE mm de plus au-dessus de chaque pièce ; si ça ne passe pas, le pion est lâché LEVE_HAUT plus haut.
-                    if OB.geste_libre(socle2, [TR.REPOS, po[1], po[0]], [dict(ob, hauteur=ob['hauteur'] + FLECHE) for ob in obs], h, 0.0, tenu): continue   # le bras ou le pion tenu toucherait une pièce du plateau
+                    gene = OB.geste_libre(socle2, [TR.REPOS, po[1], po[0]], [dict(ob, hauteur=ob['hauteur'] + FLECHE) for ob in obs], h, 0.0, tenu)
+                    if gene: self.pourquoi['genes'].add(gene.get('nom', '?')); continue   # le bras ou le pion tenu toucherait une pièce du plateau
                     meilleurs.append((leve > 0, abs(ip), math.hypot(o['X'] - cible[0], o['Y'] - cible[1]), id(o), (o, visee, ip, q, iq, leve, ouv)))
         return min(meilleurs)[-1] if meilleurs else None
 
