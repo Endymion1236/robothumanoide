@@ -24,6 +24,7 @@ def est_petit(o):
     return e < SEUIL_ETROIT if e is not None else o['largeur'] < SEUIL_PION
 LIGNES = [(0, 1, 2), (3, 4, 5), (6, 7, 8), (0, 3, 6), (1, 4, 7), (2, 5, 8), (0, 4, 8), (2, 4, 6)]
 VIDE, CALIN, NICOLAS = '', 'C', 'N'
+VIRTUELS = set()                              # cases jouées À LA VOIX, sans pion posé (voix_morpion.py) : la caméra n'y voit rien, et c'est normal
 
 def centre_case(k, centre=None):
     """Le centre de la case k (0 à 8 ; 0 = au fond à gauche) sur la table. Sans `centre`, c'est CENTRE lu AU MOMENT DE L'APPEL :
@@ -85,6 +86,9 @@ def lire_plateau(objets, centre=None, spots=(), connue=None):
             qui = (connue[k] or NICOLAS) if connue is not None else (CALIN if petit else NICOLAS)
             g[k] = '?' if g[k] else qui
         elif hors and (any(math.hypot(o['X'] - x, o['Y'] - y) <= RAYON_RESERVE for x, y in spots) if spots else petit): reserve.append(o)
+    if connue is not None:
+        for k in VIRTUELS:                                                     # coup annoncé à la voix : la case est prise, même vide à l'image
+            if not g[k] and connue[k]: g[k] = connue[k]
     return g, reserve
 
 def coup_de_nicolas(avant, vu):

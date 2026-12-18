@@ -8,7 +8,7 @@ une erreur, le bras 2 ne bouge plus tant que R (les deux bras au repos) n'a pas 
 Touches : celles du morpion habituel ; ESPACE arrête AUSSI le bras 1 ; R ramène les deux bras au repos ; A n'apprend que la
 visée du BRAS 2 (celle du bras 1 s'apprend seul, morpion_pions.bat, bras 2 hors tension).
 PROTOTYPE : essayé avec de faux bras et une fausse caméra seulement."""
-import json, math, sys
+import json, math, sys, time
 from pathlib import Path
 import cv2
 import jouer_morpion as J, morpion as M, deux_bras as D, viser_camera as VC
@@ -67,6 +67,7 @@ class JoueurADeux(J.Joueur):
         if not (r1 or r2): self.dire('Il me faut des pions sur les ronds bleus (bras 2) et verts (bras 1) : chaque bras ne prend que les siens.'); return
         if not (r1 and r2): self.dire(f'Attention : aucun pion sur les ronds {"verts (bras 1)" if not r1 else "bleus (bras 2)"} : ce bras-là ne pourra pas jouer.')
         self.grille, self.en_jeu, self.stable, self.averti = [M.VIDE] * 9, True, None, None; self.coup_prevu = None
+        M.VIRTUELS.clear(); self.debut_tour, self.hesite_dit = time.time(), False
         self.dire(f'Nouvelle partie à deux bras, niveau {self.niveau}.')
         if calin_commence: self.parler_et_dire(M.phrase('debut_calin')); self.tour = M.CALIN; self.lancer_coup()
         else: self.parler_et_dire(M.phrase('debut_nicolas')); self.tour = M.NICOLAS
@@ -157,6 +158,7 @@ def main():
     hors2 = set(J.verifier_plateau(p.c.hauteur, t.corrections)); hors1 = set(rep.get('hors', []))
     if hors2 & hors1: t.dire(f'ATTENTION : cases {", ".join(sorted(hors2 & hors1))} hors de portée des DEUX bras : rapproche le plateau (PLATEAU_Y).')
     if not a.muet: t.parole = J.CV.Parole(a.voix_pc)
+    J.lancer_ecoute(t, a)
     cv2.namedWindow('Calin joue au morpion (deux bras)')
     t.dire('Table VIDE, les deux bras au repos : F. Puis des petits pions sur les ronds bleus ET verts, et N.' if t.fond is None else 'Petits pions sur les ronds bleus et verts, puis N.')
     try:

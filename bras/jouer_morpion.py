@@ -20,6 +20,7 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent / 'camera'))
 import cv2, numpy as np
 import table as T, voir_table as V, objets as O
+import voix_morpion as VM
 import trier as TR, morpion as M, correction as C, geometrie as G, obstacles as OB, aller_point as A, consigne_vocale as CV
 from servos import ErreurServo
 from viser_camera import sans_accents, FLECHES
@@ -37,12 +38,13 @@ FLECHE = 25.0                                 # mm : ce dont le bras allongé pa
 LEVE_HAUT = 15.0                              # mm : pion lâché d'autant plus haut quand la pince passerait trop bas au-dessus d'une pièce
 AIDE = 'F = fond (table VIDE) | N = nouvelle partie | C = Calin commence | J = j ai joue | A = apprendre la visee (1 pion seul) | 1 2 3 = niveau | R repos | ESPACE = ARRET | Q quitter'
 
-class Joueur(TR.Trieur):
+class Joueur(VM.Bavard, TR.Trieur):
     def __init__(self, pointeur, reglage, hauteur=O.HAUTEUR_OBJETS, attendre=False, niveau='normal'):
         super().__init__(pointeur, reglage, hauteur, attendre)
         self.bacs = {}                                   # pas de bac ici : on ne filtre aucune zone de la table
         self.grille, self.en_jeu, self.tour, self.niveau = [M.VIDE] * 9, False, None, niveau
         self.stable, self.depuis, self.averti = None, 0.0, None
+        self.init_voix()
 
     # ---- ce que la caméra voit ----
     def voir(self, image):
@@ -65,6 +67,7 @@ class Joueur(TR.Trieur):
         if any(g): self.dire('Il reste des pions sur le plateau : vide les 9 cases, puis N.'); return
         if not reserve: self.dire('Il me faut au moins un pion sur un rond bleu (ma réserve) : je ne prends que ceux-là, les autres sont trop loin pour ma pince.'); return
         self.grille, self.en_jeu, self.stable, self.averti = [M.VIDE] * 9, True, None, None; self.coup_prevu = None
+        M.VIRTUELS.clear(); self.debut_tour, self.hesite_dit = time.time(), False
         self.dire(f'Nouvelle partie, niveau {self.niveau}.')
         if calin_commence: self.parler_et_dire(M.phrase('debut_calin')); self.tour = M.CALIN; self.lancer_coup()
         else: self.parler_et_dire(M.phrase('debut_nicolas')); self.tour = M.NICOLAS
@@ -80,7 +83,7 @@ class Joueur(TR.Trieur):
         # Une case jouée dont la pièce n'est plus vue seule (collée à sa voisine, elle forme un « trop gros » que la caméra écarte)
         # reste un obstacle : le bras ne doit pas passer dedans parce que la caméra ne la compte plus.
         for k in range(9):
-            if not self.grille[k]: continue
+            if not self.grille[k] or k in M.VIRTUELS: continue                 # coup dit à la voix : il n'y a pas de pièce à éviter
             x, y = C.corriger(*M.centre_case(k), self.corrections)
             if all(math.hypot(o['X'] - x, o['Y'] - y) > 30 for o in obs):
                 obs.append({'X': x, 'Y': y, 'rayon': 26.0 if self.grille[k] == M.NICOLAS else 16.0, 'hauteur': haut if self.grille[k] == M.NICOLAS else self.hauteur, 'nom': f'case {M.nom_case(k)}'})
@@ -88,6 +91,7 @@ class Joueur(TR.Trieur):
 
     def surveiller(self, forcer=False):
         """Appelé à chaque image : quand c'est à Nicolas, on attend que le plateau ne bouge plus (1,2 s) puis on cherche son coup."""
+        self.vie_vocale()                                                     # ordres entendus au micro, petite taquinerie si le joueur hésite
         if not self.en_jeu or self.tour != M.NICOLAS or self.occupe or not self.au_repos or not self.vus: return
         vu, _ = M.lire_plateau(self.objets, connue=self.grille)
         gene = self.taches_genantes(vu)
@@ -107,8 +111,15 @@ class Joueur(TR.Trieur):
         if case is None:
             if forcer: self.dire('Je ne vois pas de nouveau pion dans une case (à moins de 3 cm de son centre).')
             return
-        self.grille[case] = M.NICOLAS; self.dire(f'Tu as joué en case {M.nom_case(case)}.   {M.dessin(self.grille)}')
+        self.coup_du_joueur(case)
+
+    def coup_du_joueur(self, case, comment=''):
+        """Le joueur a joué en `case` (pion vu par la caméra, ou coup dit à la voix) : Câlin réagit, puis joue."""
+        avant = self.grille[:]
+        self.grille[case] = M.NICOLAS; self.dire(f'Tu as joué en case {M.nom_case(case)}{" (" + comment + ")" if comment else ""}.   {M.dessin(self.grille)}')
         if self.fin_de_partie(): return
+        mot = self.reaction_au_coup(avant, case)
+        if mot: self.parler_et_dire(mot)
         self.tour = M.CALIN; self.lancer_coup()
 
     def taches_genantes(self, vu):
@@ -129,7 +140,7 @@ class Joueur(TR.Trieur):
         w = M.gagnant(self.grille)
         if not w: return False
         self.en_jeu = False
-        self.parler_et_dire(M.phrase('nul') if w == 'nul' else M.phrase('perdu') if w == M.NICOLAS else 'Merci pour la partie !')
+        self.parler_et_dire((M.phrase('nul') if w == 'nul' else M.phrase('perdu') if w == M.NICOLAS else M.phrase('gagne_calin')) + self.bilan(w))
         self.dire('Partie finie. Vide le plateau, remets mes pions dans ma réserve, puis N.')
         return True
 
@@ -196,7 +207,7 @@ class Joueur(TR.Trieur):
         """Mon pion est en `case` (posé par moi, ou par Nicolas à ma demande) : on note, et c'est à Nicolas."""
         self.grille[case] = M.CALIN; self.coup_prevu = None; self.dire(f'   {M.dessin(self.grille)}')
         if self.fin_de_partie(): return
-        self.tour, self.stable = M.NICOLAS, None
+        self.tour, self.stable = M.NICOLAS, None; self.debut_tour, self.hesite_dit = time.time(), False
         reste = M.lire_plateau(self.objets, spots=self.spots())[1]
         self.parler_et_dire(M.phrase('a_toi') + ('' if reste else ' Et remets-moi un pion sur un rond bleu, s\'il te plaît.'))
 
@@ -313,6 +324,9 @@ class Joueur(TR.Trieur):
                 else f'N = nouvelle partie (niveau {self.niveau})' if not self.en_jeu else '...')
         V.ecrire(image, sans_accents(etat), (10, 40), (0, 200, 255) if self.occupe or self.fond is None else (120, 255, 120))
         V.ecrire(image, AIDE, (10, haut - 14), (255, 255, 255), 0.5)
+        m = getattr(self, 'micro', None)
+        if m:                                                                 # le micro : Câlin m'entend-il ?
+            V.ecrire(image, 'micro : ' + ('JE T ENTENDS' if m['parle'] else m['etat']), (image.shape[1] - 330, 40), (80, 220, 80) if m['parle'] else (220, 220, 220), 0.55)
         for n, m in enumerate(reversed(self.messages[-3:])):
             V.ecrire(image, sans_accents(m)[:110], (10, haut - 14 - (n + 1) * pas), (0, 230, 255) if n == 0 else (190, 190, 190), 0.55)
 
@@ -403,6 +417,12 @@ def options(argv=None):
     ap.add_argument('--appui', type=float, default=12.0, help='avant de lâcher, la pince descend encore de ce nombre de mm au plus pour appuyer l\'objet sur la table (0 = aucun appui)')
     ap.add_argument('--muet', action='store_true', help='Câlin écrit ses phrases sans les dire')
     ap.add_argument('--voix-pc', action='store_true', help='voix de Windows au lieu d\'ElevenLabs')
+    ap.add_argument('--voix', action='store_true', help='écouter le micro : « nouvelle partie », « je joue en case 5 », « stop », ou bavarder')
+    ap.add_argument('--clavier', action='store_true', help='taper les phrases dans la fenêtre noire au lieu de les dire')
+    ap.add_argument('--micro', type=int, default=None, help='numéro du micro (tete\\lister_micros.bat) ; sans rien : celui du PC')
+    ap.add_argument('--seuil', type=float, default=None, help='volume à partir duquel une phrase commence')
+    ap.add_argument('--ecoute', default='auto', choices=['auto', 'whisper'], help='auto = ElevenLabs si la clé est là (rapide), whisper = tout sur le PC')
+    ap.add_argument('--modele', default='small', help='modèle Whisper')
     ap.add_argument('--port', default=None, help='port COM de la carte de servos (sinon : la première trouvée)'); a = ap.parse_args(argv)
     if a.reglages:                                                           # les valeurs du fichier remplacent celles par défaut
         import reglages as RG
@@ -430,6 +450,10 @@ def creer_joueur(a, p, reglage, classe=None):
     t.hauteur_adverse = float(getattr(a, 'hauteur_adverse', O.HAUTEUR_OBJETS) or O.HAUTEUR_OBJETS)
     return t
 
+def lancer_ecoute(t, a):
+    """Avec --voix (micro) ou --clavier (phrases tapées) : le fil qui écoute, à côté de la fenêtre."""
+    if getattr(a, 'voix', False) or getattr(a, 'clavier', False): threading.Thread(target=VM.ecouter, args=(t, a), daemon=True).start()
+
 def main():
     a = appliquer_reglages(options())
     reglage = T.charger()
@@ -443,6 +467,7 @@ def main():
     servies = [len(cases_servies(sp, p.c.hauteur, t.corrections, a.hauteur)) for sp in t.spots()]
     t.dire(f'Pions de {a.hauteur:.0f} mm de haut' + (' (prise au contact, pince raide)' if a.hauteur < TR.OBJET_BAS else '') + f' ; depuis mes {len(servies)} ronds bleus, j\'atteins au moins {min(servies)} cases sur 9.')
     if not a.muet: t.parole = CV.Parole(a.voix_pc)
+    lancer_ecoute(t, a)
     hors = verifier_plateau(p.c.hauteur, t.corrections)
     if hors: t.dire(f'ATTENTION : les cases {", ".join(hors)} sont hors de portée de la pince (correction de visée comprise). Refais la visée (touche A de trier).')
     cv2.namedWindow('Calin joue au morpion')
