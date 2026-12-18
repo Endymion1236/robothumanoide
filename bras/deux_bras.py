@@ -176,3 +176,27 @@ def joindre_assistant(adresse=ADRESSE, delai=3.0):
     try: s = socket.create_connection(adresse, timeout=delai)
     except OSError: raise RuntimeError('le programme du bras 1 ne répond pas : lance d\'abord bras1_assistant.bat et attends « J\'attends le bras 2 ».')
     s.settimeout(None); return Liaison(s)
+
+
+def joindre_ou_lancer(adresse=ADRESSE, attente=60.0, commande=None, dire=print):
+    """UN SEUL lanceur pour les deux bras (demande de Nicolas, 18/12/2026) : si le programme du bras 1 ne tourne pas encore,
+    on l'ouvre nous-mêmes dans une DEUXIÈME fenêtre noire, puis on attend qu'il soit prêt. Il reste un programme à part (ses
+    réglages, sa visée, sa carte) : seule la manœuvre change. commande : pour les essais."""
+    import subprocess, sys, time
+    from pathlib import Path
+    try: return joindre_assistant(adresse, 1.0)
+    except RuntimeError: pass
+    ici = Path(__file__).resolve().parent
+    dire('J\'ouvre le programme du bras 1 dans une deuxième fenêtre (laisse-la ouverte)...')
+    if commande: proc = subprocess.Popen(commande, cwd=ici)
+    elif sys.platform == 'win32':                              # fenêtre à part, qui reste ouverte si le programme s'arrête (pour lire son message)
+        proc = subprocess.Popen(f'cmd /c ""{sys.executable}" bras1_assistant.py & pause"', cwd=ici, creationflags=subprocess.CREATE_NEW_CONSOLE)
+    else: proc = subprocess.Popen([sys.executable, 'bras1_assistant.py'], cwd=ici)
+    fin = time.time() + attente
+    while time.time() < fin:
+        try: return joindre_assistant(adresse, 1.0)
+        except RuntimeError: pass
+        if proc.poll() is not None: break
+        time.sleep(1.0)
+    raise RuntimeError('le programme du bras 1 n\'a pas démarré : lis le message dans SA fenêtre (12 V du bras 1 ? carte USB ? '
+                       'regler_table du bras 1 ?), ferme-la, puis relance.')
