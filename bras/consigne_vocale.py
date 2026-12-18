@@ -200,8 +200,13 @@ class Parole:
         import queue, threading
         self.file, self.en_cours, self.vient_de_parler, self.voix_pc = queue.Queue(), False, False, voix_pc
         threading.Thread(target=self._fil, daemon=True).start()
+    REDITE = 20.0                # s : la même phrase n'est pas redite avant ce délai (elle reste écrite dans la fenêtre)
     def dire(self, texte):
-        if texte and texte.strip(): self.en_cours = True; self.file.put(texte.strip())
+        import time
+        t = (texte or '').strip()
+        if not t or (t == getattr(self, 'derniere', None) and time.time() - self.quand < self.REDITE): return
+        self.derniere, self.quand = t, time.time()
+        self.en_cours = True; self.file.put(t)
     def _fil(self):
         import types
         voix = None

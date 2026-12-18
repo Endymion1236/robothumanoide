@@ -109,17 +109,25 @@ def dessin(g):
 PHRASES = {
     'debut_nicolas': ['À toi l\'honneur ! Pose ton pion, je regarde.', 'Tu commences. Je te préviens, je me suis entraîné toute la nuit.', 'Vas-y, je ne triche pas : je n\'ai qu\'un bras.'],
     'debut_calin': ['Je commence ! Prépare-toi.', 'À moi de jouer le premier. Ne bouge pas tes pions, je les compte.'],
-    'coup': ['Je joue en case {c}.', 'Hop, case {c}.', 'Case {c}. Doucement, ma pince, doucement…', 'Je pose mon pion en {c}. Un pas de côté, comme en dressage.'],
-    'bloque': ['Pas si vite ! Je bloque en {c}.', 'Je t\'ai vu venir : case {c}.', 'Refus devant l\'obstacle : je ferme la case {c}.'],
+    'coup': ['Je joue en case {c}.', 'Hop, case {c}.', 'Case {c}. Doucement, ma pince, doucement…', 'Je pose mon pion en {c}. Un pas de côté, comme en dressage.', 'Mon pion va en case {c}.', 'Je choisis la case {c}.', 'Case {c} pour moi.'],
+    'bloque': ['Pas si vite ! Je bloque en {c}.', 'Je t\'ai vu venir : case {c}.', 'Refus devant l\'obstacle : je ferme la case {c}.', 'Non non, la case {c} est pour moi.'],
     'gagne': ['Et de trois ! J\'ai gagné, case {c}.', 'Case {c}, et c\'est gagné ! Sans faute au tour d\'honneur.'],
-    'perdu': ['Bravo, tu as gagné ! Je demande une revanche.', 'Bien joué ! Mes servos s\'inclinent.', 'Gagné pour toi. Je vais dire que c\'était la faute de ma pince.'],
-    'nul': ['Match nul ! On est aussi têtus l\'un que l\'autre.', 'Égalité. Comme deux poneys devant la même carotte.'],
-    'a_toi': ['À toi.', 'À ton tour.', 'C\'est à toi de jouer.'],
-    'rate': ['Oups, je l\'ai mal posé. Tu peux remettre mon pion en case {c} ?', 'Raté ! Mon pion devrait être en case {c} : un coup de main ?'],
-    'aide': ['Je n\'arrive pas à poser en case {c} sans bousculer un voisin. Tu peux y mettre un de mes pions pour moi ?', 'La case {c} est trop entourée pour ma pince. Un coup de main ? Pose-y un de mes pions, s\'il te plaît.', 'Case {c} : trop serré pour moi, je ne suis qu\'un bras ! Tu poses mon pion ?'],
+    'perdu': ['Bravo, tu as gagné ! Je demande une revanche.', 'Bien joué ! Mes servos s\'inclinent.', 'Gagné pour toi. Je vais dire que c\'était la faute de ma pince.', "Tu m'as eu ! Bravo."],
+    'nul': ['Match nul ! On est aussi têtus l\'un que l\'autre.', 'Égalité. Comme deux poneys devant la même carotte.', 'Personne ne gagne. On remet ça ?'],
+    'a_toi': ['À toi.', 'À ton tour.', 'C\'est à toi de jouer.', "Je t'écoute… enfin, je te regarde.", 'À toi, prends ton temps.', 'Ton tour !'],
+    'rate': ['Oups, je l\'ai mal posé. Tu peux remettre mon pion en case {c} ?', 'Raté ! Mon pion devrait être en case {c} : un coup de main ?', 'Mon pion a glissé. Tu le remets en case {c} pour moi ?'],
+    'aide': ['Je n\'arrive pas à poser en case {c} sans bousculer un voisin. Tu peux y mettre un de mes pions pour moi ?', 'La case {c} est trop entourée pour ma pince. Un coup de main ? Pose-y un de mes pions, s\'il te plaît.', 'Case {c} : trop serré pour moi, je ne suis qu\'un bras ! Tu poses mon pion ?', "Je n'y arrive pas en case {c}. Tu veux bien poser mon pion ?"],
     'aide_prise': ['Je n\'arrive pas à attraper mon pion : il est trop près d\'un autre. Remets mes pions bien au centre des ronds bleus, ou pose-en un pour moi en case {c}.', 'Mes pions de réserve se gênent, ma pince ne passe pas. Recentre-les sur les ronds bleus, ou joue pour moi en case {c}.'],
-    'merci_aide': ['Merci ! Mon pion est en case {c}.', 'Merci pour le coup de main, case {c} !'],
+    'merci_aide': ['Merci ! Mon pion est en case {c}.', 'Merci pour le coup de main, case {c} !', 'Parfait, case {c}. Merci !'],
     'plus_de_pion': ['Je n\'ai pas de pion à prendre : pose-m\'en un petit sur un rond bleu.', 'Ma réserve est vide ! Un petit pion sur un rond bleu, et je joue.'],
-    'triche': ['Hé ! {raison}.', 'Minute : {raison}.'],
+    'triche': ['Hé ! {raison}.', 'Minute : {raison}.', 'Attends : {raison}.', 'Oh là : {raison}.'],
 }
-def phrase(quoi, hasard=random, **mots): return hasard.choice(PHRASES[quoi]).format(**mots)
+DEJA_DITES = {}
+def phrase(quoi, hasard=random, **mots):
+    """Une phrase au hasard, mais jamais une de celles dites récemment pour la même occasion : toutes les tournures y passent
+    avant qu'une revienne (Nicolas, 18/12/2026 : « la voix répète beaucoup les mêmes phrases »)."""
+    choix = PHRASES[quoi]; dites = DEJA_DITES.setdefault(quoi, [])
+    libres = [k for k in range(len(choix)) if k not in dites] or [k for k in range(len(choix)) if k != (dites[-1] if dites else None)] or [0]
+    if len(dites) >= len(choix) - 1: del dites[:]
+    k = hasard.choice(libres); dites.append(k)
+    return choix[k].format(**mots)
