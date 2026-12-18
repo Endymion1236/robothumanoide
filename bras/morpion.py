@@ -67,7 +67,7 @@ def choisir_coup(g, niveau='normal', hasard=random):
     meilleur = max(notes.values())
     return hasard.choice([k for k, v in notes.items() if v == meilleur])
 
-RAYON_RESERVE = 35.0                          # un objet à moins de 35 mm d'un rond bleu est un pion de Câlin, quelle que soit sa largeur vue
+RAYON_RESERVE = 50.0                          # un objet à moins de 50 mm d'un rond de réserve est un pion de Câlin, quelle que soit sa largeur vue (35 avant le 18/12/2026 : Nicolas posait ses pions « à côté » des ronds et Câlin ne les prenait pas ; les ronds sont à 110 mm au moins les uns des autres, donc jamais deux ronds pour un pion)
 def lire_plateau(objets, centre=None, spots=(), connue=None):
     """Ce que la caméra voit : (grille de 9 cases, réserve). Un objet à moins de 30 mm du centre d'une case est un pion posé.
     À qui est-il ? Pendant une partie (`connue` = la grille que Câlin a en tête), on ne se fie plus à la largeur vue : une case
