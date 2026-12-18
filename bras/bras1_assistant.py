@@ -46,10 +46,10 @@ class Assistant(J.Joueur):
         except ErreurServo: pass
         self.au_repos = True
         self.liaison.envoyer(q='regarde')
-        self.objets = self.attendre('objets', 30)['objets']
+        self.objets = self.attendre_reponse('objets', 30)['objets']
         return list(self.objets)
 
-    def attendre(self, cle, delai):
+    def attendre_reponse(self, cle, delai):       # PAS « attendre » : Poste garde déjà un réglage de ce nom (vrai / faux)
         while True:
             m = self.liaison.recevoir(delai)
             if m is None: raise ErreurServo('le programme du bras 2 s\'est arrêté : le bras 1 reste tenu')
