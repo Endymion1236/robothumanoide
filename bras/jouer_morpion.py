@@ -34,6 +34,8 @@ RESERVE = ((28.0, 370), (46.0, 360), (-28.0, 370), (-46.0, 360))
 LARGEUR_PION = 28.0                           # diamètre des pions de Câlin
 OUV_LARGE = 85.0                              # ouverture préférée pour prendre un pion (comme au tri) quand aucun voisin ne gêne
 OUV_PION = 68.0                               # ouverture de la pince pour prendre un pion de Ø 28 (40 mm de marge)
+PRES_DU_TRANSIT = 60.0                        # mm : le pion déplacé est celui vu à moins de ça du point de transit
+LIBRE_AU_TRANSIT = 90.0                       # mm : rien d'autre à moins de ça du point de transit (pince ouverte)
 FLECHE = 25.0                                 # mm : ce dont le bras allongé passe plus bas que par le calcul (il fléchit) ; marge ajoutée au-dessus des pièces à la pose
 LEVE_HAUT = 15.0                              # mm : pion lâché d'autant plus haut quand la pince passerait trop bas au-dessus d'une pièce
 AIDE = 'F = fond (table VIDE) | N = nouvelle partie | C = Calin commence | J = j ai joue | A = apprendre la visee (1 pion seul) | 1 2 3 = niveau | R repos | ESPACE = ARRET | Q quitter'
@@ -168,14 +170,27 @@ class Joueur(VM.Bavard, TR.Trieur):
             bloque = any(M.gagnant(self.grille[:k] + [M.NICOLAS] + self.grille[k + 1:]) == M.NICOLAS for k in [case])
             gagne = M.gagnant(self.grille[:case] + [M.CALIN] + self.grille[case + 1:]) == M.CALIN
             self.parler_et_dire(M.phrase('gagne' if gagne else 'bloque' if bloque else 'coup', c=M.nom_case(case)))
-        cible = M.centre_case(case)
-        for essai in range(2):
+        cible = M.centre_case(case); essais = 0; deplace = None
+        while essais < 2:
             p.repos(); self.redresser(); objets = self.regarder()
             # Nicolas a posé le pion pour moi (je le lui avais demandé) : le coup est joué.
             if M.lire_plateau(objets, connue=self.grille)[0][case]:
                 self.parler_et_dire(M.phrase('merci_aide', c=M.nom_case(case))); return self.apres_mon_coup(case)
             _, reserve = M.lire_plateau(objets, spots=self.spots())
+            if deplace:                                                          # je viens de déplacer mon pion : c'est lui que je reprends
+                pres = sorted((math.hypot(o['X'] - deplace[0], o['Y'] - deplace[1]), id(o), o) for o in objets)
+                if pres and pres[0][0] <= PRES_DU_TRANSIT: reserve = [pres[0][2]]
             plan = self.plan_du_coup(reserve, objets, cible)
+            if plan is None and deplace is None and reserve:
+                # Remède de fond demandé par Nicolas (18/12/2026, coup GAGNANT refusé en case 7 : « les inclinaisons de prise et de
+                # pose ne se rejoignent pas ») : le pion est d'abord posé plus près ou plus loin, là où la pince le reprendra avec
+                # l'inclinaison que demande la case.
+                garde = (self.blocage, self.pourquoi); rp = self.plan_de_reprise(reserve, objets, cible); self.blocage, self.pourquoi = garde
+                if rp:
+                    self.dire(f'   Je déplace d\'abord mon pion en X {rp[3][0]:+.0f}, Y {rp[3][1]:+.0f} pour le reprendre sous un autre angle.')
+                    if self.deplacer_pion(rp, objets): deplace = rp[3]
+                    else: essais += 1
+                    continue
             if plan is None:
                 # Pas de pion sur un rond bleu, ou la case est entourée de pièces que la pince toucherait (plateau presque
                 # plein, gros objets : partie de Nicolas du 28/11/2026, « il me dit qu'il n'a plus de pion » alors qu'il en
@@ -191,7 +206,7 @@ class Joueur(VM.Bavard, TR.Trieur):
             if self.hauteur < TR.OBJET_BAS: p.descendre_au_contact(*visee)        # pion bas : les mâchoires descendent jusqu'à sentir la table
             tenu, largeur = self.serrer(); self.etape(p.monter(), 'la remontée')
             if tenu: break
-            self.ouvrir_a(OUV_PION); self.dire('   Prise ratée : je recommence avec un autre regard.')
+            self.ouvrir_a(OUV_PION); self.dire('   Prise ratée : je recommence avec un autre regard.'); essais += 1
         else:
             p.repos(); raise ErreurServo('je n\'arrive pas à prendre mon pion : refais l\'apprentissage de la visée (touche A de trier), puis J.')
         self.tenu = (ip, G.hauteur_prise(ip), self.hauteur, max(largeur, 20.0) / 2 + 2)
@@ -215,6 +230,72 @@ class Joueur(VM.Bavard, TR.Trieur):
         self.tour, self.stable = M.NICOLAS, None; self.debut_tour, self.hesite_dit = time.time(), False
         reste = M.lire_plateau(self.objets, spots=self.spots())[1]
         self.parler_et_dire(M.phrase('a_toi') + ('' if reste else ' Et remets-moi un pion sur un rond bleu, s\'il te plaît.'))
+
+    def vue(self):
+        """Le rectangle que la caméra regarde (mm), sans la planche des bras."""
+        r = self.reglage; m = O.MARGE
+        return (r['x0'] - m, r['x0'] + r['largeur'] + m, r['y0'] + 5, r['y0'] + r['profondeur'] + m)
+
+    def plan_de_reprise(self, reserve, objets, cible):
+        """Quand aucun pion ne peut aller DIRECTEMENT dans la case : (pion, visée, inclinaison de prise, point de transit, ouverture)
+        ou None. Le point de transit est un endroit libre, hors des cases, des marqueurs et de la planche, où ce pion peut être
+        posé avec l'inclinaison de sa prise et d'où `plan_du_coup` sait ensuite le mener dans la case. Cherché sur la ligne
+        socle → pion et un peu de chaque côté (l'inclinaison de la pince dépend surtout de la distance au socle)."""
+        h = self.p.c.hauteur; vue = self.vue(); cases = [M.centre_case(k) for k in range(9)]
+        marqueurs = list(T.coins_table(self.reglage).values()); essais = []
+        def possible(pt, incl, leve=0.0):
+            try: return G.prise_et_approche(*pt, h, incl, leve)
+            except G.HorsDePortee: return None
+        for o in reserve:
+            visee = TR.a_droite(C.corriger_prise(o['X'], o['Y'], self.corrections), getattr(self, 'decale_prise', 0.0) + TR.cote_prise(OUV_LARGE)); obs = self.obstacles(objets, o)
+            d0 = math.hypot(o['X'], o['Y']); a0 = math.atan2(o['X'], o['Y']); autres = [x for x in objets if x is not o]
+            for ip in inclinaisons_de_prise(self.hauteur):
+                pr = possible(visee, ip)
+                if not pr: continue
+                ouv = next((w for w in (OUV_LARGE, OUV_PION) if not OB.geste_libre(pr[0]['socle'], [TR.REPOS, pr[1], pr[0]], obs, h, w)), None)
+                if ouv is None: continue
+                tenu = (ip, G.hauteur_prise(ip), self.hauteur, 16.0)
+                for da in (0.0, 12.0, -12.0, 24.0, -24.0):
+                    for d in range(180, 441, 20):
+                        if abs(d - d0) < 40 and not da: continue                  # presque au même endroit : l'inclinaison ne changerait pas
+                        a = a0 + math.radians(da); t = (round(d * math.sin(a)), round(d * math.cos(a)))
+                        if not (vue[0] + 25 <= t[0] <= vue[1] - 25 and vue[2] + 25 <= t[1] <= vue[3] - 25): continue
+                        if any(math.hypot(t[0] - x, t[1] - y) < LOIN_MARQUEUR_RESERVE for x, y in marqueurs): continue
+                        if any(math.hypot(t[0] - x, t[1] - y) < M.CASE / 2 + 40.0 for x, y in cases): continue     # jamais dans une case : il serait lu comme un coup
+                        if any(math.hypot(t[0] - x['X'], t[1] - x['Y']) < LIBRE_AU_TRANSIT for x in autres): continue
+                        qt = TR.a_droite(C.corriger(*t, self.corrections), TR.cote_pose(LARGEUR_PION)); haut = [dict(ob, hauteur=ob['hauteur'] + FLECHE) for ob in obs]
+                        # posé à l'inclinaison de la prise, ou à 15° près (pion alors lâché un peu plus haut, comme pour une case)
+                        pose = next(((iq, leve) for iq, leve in ((ip, 0.0), (ip - TR.ECART_INCL, TR.LEVE_PENCHE), (ip + TR.ECART_INCL, TR.LEVE_PENCHE)) if -90.0 <= iq <= 0.0
+                                     for po in [possible(qt, iq, leve)] if po and not OB.geste_libre(po[0]['socle'], [TR.REPOS, po[1], po[0]], haut, h, 0.0, tenu)), None)
+                        if pose is None: continue
+                        faux = dict(o, X=float(t[0]), Y=float(t[1]))
+                        if self.plan_du_coup([faux], autres + [faux], cible) is None: continue
+                        essais.append((pose[1] > 0, abs(d - d0) + 3 * abs(da), abs(ip), id(o), (o, visee, ip, (float(t[0]), float(t[1])), ouv, qt, *pose)))
+        return min(essais)[-1] if essais else None
+
+    def deplacer_pion(self, rp, objets):
+        """Prend le pion de la réserve et le pose au point de transit. Vrai si c'est fait (bras revenu au repos)."""
+        o, visee, ip, t, ouv, qt, iq, leve = rp; p = self.p
+        pr = p.preparer(*visee, ip)
+        if not pr: return False
+        self.au_repos = False
+        self.ouvrir_a(ouv); p.aller(*pr); self.etape(p.prise is pr[0], 'l\'approche'); self.etape(p.descendre(), 'la descente')
+        if self.hauteur < TR.OBJET_BAS: p.descendre_au_contact(*visee)
+        tenu, largeur = self.serrer(); self.etape(p.monter(), 'la remontée')
+        if not tenu: self.ouvrir_a(OUV_PION); self.dire('   Prise ratée.'); return False
+        self.tenu = (ip, G.hauteur_prise(ip), self.hauteur, max(largeur, 20.0) / 2 + 2)
+        pose = p.preparer(*qt, iq, leve)
+        if not pose: raise ErreurServo('pose impossible (pion en main : le bras reste tenu)')
+        p.aller(*pose); self.etape(p.prise is pose[0], 'le transport'); self.etape(p.descendre(), 'la pose')
+        larg = max(largeur, 20.0)
+        self.lacher_doucement(larg, self.marge_de_lacher(pose[0]['socle'], pose[0], self.obstacles(objets, o), larg), appuyer=not leve); self.tenu = None; time.sleep(0.3)
+        self.etape(p.monter(), 'la remontée'); p.repos(); return True
+
+    def peut_reprendre(self, reserve, objets, cible):
+        """Vrai si le coup devient possible en déplaçant d'abord un pion (sans toucher à la raison notée pour le refus direct)."""
+        garde = (getattr(self, 'blocage', None), getattr(self, 'pourquoi', None))
+        try: return bool(reserve) and self.plan_de_reprise(reserve, objets, cible) is not None
+        finally: self.blocage, self.pourquoi = garde
 
     def spots(self):
         """Les deux emplacements de la réserve (calculés une fois) : de chaque côté du plateau, à la distance d'où un pion peut

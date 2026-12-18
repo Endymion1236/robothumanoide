@@ -86,8 +86,18 @@ class JoueurADeux(J.Joueur):
         if M.lire_plateau(objets, connue=self.grille)[0][case]:
             self.parler_et_dire(M.phrase('merci_aide', c=M.nom_case(case))); return self.apres_mon_coup(case)
         cible = M.centre_case(case); reserves = 0; loin = []
-        for bras in D.ordre_des_bras(cible, self.socles()):
-            if bras == 'bras 2':
+        # Deux tours : d'abord le bras qui peut poser DIRECTEMENT ; sinon celui qui y arrive en déplaçant d'abord son pion
+        # (reprise sous un autre angle, demande de Nicolas du 18/12/2026). Les raisons de refus ne sont écrites qu'au 1er tour.
+        for bras in [*D.ordre_des_bras(cible, self.socles()), *('reprise ' + b for b in D.ordre_des_bras(cible, self.socles()))]:
+            if bras == 'reprise bras 2':
+                reserve = M.lire_plateau(objets, spots=self.spots())[1]
+                if self.peut_reprendre(reserve, objets, cible):
+                    self.dire(f'   Le bras 2 (à gauche) joue en case {M.nom_case(case)}, en reprenant son pion.'); return J.Joueur.jouer_un_coup(self)
+            elif bras == 'reprise bras 1':
+                r = self.demander_bras1('peux', 60, q='peux', case=case, grille=self.grille, objets=self.vers1(objets), reprise=True)
+                if r['peux']:
+                    self.dire(f'   Le bras 1 (à droite) joue en case {M.nom_case(case)}, en reprenant son pion.'); return self.faire_jouer_bras1(case)
+            elif bras == 'bras 2':
                 reserve = M.lire_plateau(objets, spots=self.spots())[1]; reserves += len(reserve)
                 if self.plan_du_coup(reserve, objets, cible) is not None:
                     self.dire(f'   Le bras 2 (à gauche) joue en case {M.nom_case(case)}.'); return J.Joueur.jouer_un_coup(self)
