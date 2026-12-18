@@ -68,6 +68,12 @@ def simple(texte):
     t = unicodedata.normalize('NFD', (texte or '').lower()); t = ''.join(c for c in t if unicodedata.category(c) != 'Mn')
     return re.sub(r'\s+', ' ', re.sub(r"[^a-z0-9' ]", ' ', t.replace('’', "'"))).strip()
 
+APPEL = re.compile(r"\b(?:c|k)(?:a|aa)l(?:in|ins|ine|ain|un|lin|ein)\b")       # « Câlin » tel qu'il est transcrit : calin, kalin, caline, calain…
+SUITE = 20.0                                                            # s après une réponse de Câlin pendant lesquelles on lui répond sans redire son nom
+def appele(texte):
+    """Le mot d'appel (demande de Nicolas, 18/12/2026) : la CONVERSATION ne part que si la phrase contient « Câlin »."""
+    return bool(APPEL.search(simple(texte)))
+
 def numero(mot):
     return int(mot) if mot.isdigit() and 1 <= int(mot) <= 9 else NOMBRES.get(mot)
 
@@ -77,7 +83,7 @@ def comprendre(texte):
     if CV.est_stop(texte): return ('stop',)
     t = simple(texte)
     if not t: return None
-    m = re.search(r"\b(?:je m'appelle|moi c'est|mon prenom c'est|mon prenom est) ([a-z]{2,20})\b", t)
+    m = re.search(r"\b(?:je m'appelle|mon prenom c'est|mon prenom est) ([a-z]{2,20})\b", t)     # pas « moi c'est… » : « moi c'est Rikiki » parlait d'un poney
     if m: return ('prenom', m.group(1).capitalize())
     m = re.search(r'\bcase (?:numero )?(\w+)\b', t) or re.search(r'\bje (?:joue|vais|me mets|pose|prends)(?: (?:en|le|la|au|a la|sur la|sur le))? (?:numero )?(\w+)\b', t) or re.fullmatch(r'(?:le |la |en )?(\w+)', t)
     if m and numero(m.group(1)): return ('case', numero(m.group(1)) - 1)
@@ -114,7 +120,7 @@ class Bavard:
     """Ce que le joueur de morpion gagne avec la voix. À mélanger à la classe Joueur (voir jouer_morpion.py)."""
     def init_voix(self):
         self.ordres, self.score, self.prenom = [], {M.CALIN: 0, M.NICOLAS: 0, 'nul': 0}, None
-        self.claude, self.historique, self.hesite_dit, self.micro = None, [], False, None
+        self.claude, self.historique, self.hesite_dit, self.micro = None, [], False, None; self.dernier_echange = 0.0
         M.VIRTUELS.clear()
 
     # ---- ce qu'on lui dit (appelé par le fil de l'écoute) ----
@@ -125,6 +131,8 @@ class Bavard:
             if self.occupe: self.p.c.arret.set()
             del self.ordres[:]; self.dire('ARRÊT demandé à la voix : le bras reste tenu.'); self.parler(M.phrase('arret')); return
         if c: self.ordres.append(c); return
+        if not appele(texte) and time.time() - self.dernier_echange > SUITE:   # ni commande, ni « Câlin » : ce n'est pas pour lui
+            self.dire('   (pas de « Câlin » dans la phrase : je ne réponds pas)'); return
         if self.claude is None:
             try: self.claude = CV.client_claude()
             except Exception as err: self.claude = False; self.dire(f'   (pas de conversation : {err})')
@@ -132,7 +140,7 @@ class Bavard:
         try:
             t1 = time.time(); rep = converser(self.claude, texte, etat_en_clair(self), self.historique); self.dire(f'   (réponse trouvée en {time.time() - t1:.1f} s)')
         except Exception as err: self.dire(f'   (conversation indisponible : {type(err).__name__} : {err})'); self.parler_et_dire(M.phrase('pas_compris')); return
-        if rep['reponse']: self.parler_et_dire(rep['reponse']); self.historique.append((texte, rep['reponse']))
+        if rep['reponse']: self.parler_et_dire(rep['reponse']); self.historique.append((texte, rep['reponse'])); self.dernier_echange = time.time()
         elif rep['action'] == 'rien': self.dire('   (ce n\'était pas pour moi : je ne réponds pas)')
         a = rep['action']
         if a.startswith('case_'): self.ordres.append(('case', int(a[5:]) - 1, True))
@@ -195,7 +203,7 @@ def ecouter(j, a):
             oreille.seuil = max(oreille.seuil / 3 * 1.6, 0.02); oreille.decoupeur = E.Decoupeur(oreille.seuil)
             print(f'Micro bruyant : seuil ramené à {oreille.seuil:.3f} (réglable : --seuil 0.06 ; autre micro : --micro N)')
         j.micro = {'volume': 0.0, 'seuil': oreille.seuil, 'parle': False, 'etat': 'ecoute'}
-        j.dire('Je t\'écoute : « nouvelle partie », « je joue en case 5 », « j\'ai joué », « stop »… ou parle-moi, tout simplement.')
+        j.dire('Je t\'écoute : « nouvelle partie », « je joue en case 5 », « j\'ai joué », « stop »… Pour discuter, commence par mon nom : « Câlin, … ».')
         while True:
             bloc = oreille.file.get()
             par = getattr(j, 'parole', None)

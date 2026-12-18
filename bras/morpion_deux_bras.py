@@ -33,7 +33,7 @@ class JoueurADeux(J.Joueur):
 
     def connecter(self, liaison):
         self.liaison = liaison
-        rep = self.demander_bras1('pret', 90, q='bonjour', centre=list(D.point(self.t21, *M.CENTRE)), case=M.CASE,
+        rep = self.demander_bras1('pret', 90, q='bonjour', centre=list(D.point(self.t21, *M.CENTRE)), case=M.CASE, reserve=J.RESERVE_LOIN,
                                   eviter=[list(D.point(self.t21, *s)) for s in self.spots()], autre_socle=list(D.point(self.t21, 0.0, 0.0)),
                                   port=getattr(self, 'port', None))
         if not rep['pret']: raise ErreurServo(f'bras 1 : {rep.get("message")}')
