@@ -74,7 +74,8 @@ class Assistant(J.Joueur):
         self.grille, objets = list(m['grille']), m['objets']
         _, reserve = M.lire_plateau(objets, spots=self.spots())
         plan = self.plan_du_coup(reserve, objets, M.centre_case(m['case']))
-        return {'peux': plan is not None, 'blocage': getattr(self, 'blocage', None), 'reserve': len(reserve)}
+        return {'peux': plan is not None, 'blocage': getattr(self, 'blocage', None), 'reserve': len(reserve),
+                'raison': None if plan is not None else self.raison_du_refus(m['case'], reserve)}
 
     def jouer(self, m):
         self.grille, self.coup_prevu, self.fait = list(m['grille']), m['case'], False
