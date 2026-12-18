@@ -16,7 +16,7 @@ Il se sert des corrections de visée apprises dans viser_camera (flèches + C).
 
 Comment il voit : il compare l'image à la photo du fond (camera/objets.py) ; il ne regarde que bras au repos, car le bras lui-même
 changerait l'image. Il corrige le « penché » des objets hauts (60 mm par défaut, --hauteur pour changer)."""
-import argparse, math, sys, threading, time
+import argparse, json, math, sys, threading, time
 from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent / 'camera'))
 import cv2, numpy as np
@@ -89,6 +89,7 @@ def points_du_bac(bac, pas=15.0):
     pts = [(bac['X'] + i * pas, bac['Y'] + j * pas) for i in range(-nx, nx + 1) for j in range(-ny, ny + 1)]
     return sorted(pts, key=lambda q: math.hypot(*q))
 
+CAMERA_BOUGEE = 8.0                           # points (pixels) : glissement des marqueurs dans l'image au-delà duquel on prévient
 FICHIER_FOND = Path(__file__).resolve().parent.parent / 'camera' / 'fond_table.png'
 AIDE = 'F = fond (table VIDE) | A = apprendre la visee (1 objet) | T = TRIER (taille) | 1 = un seul objet | O ouvrir | R repos | ESPACE = ARRET | P photo | Q quitter'
 
@@ -186,7 +187,20 @@ class Trieur(Poste):
         self.deposes = {z: [] for z in ZONES}; self.tenu = None; self.objets_tri, self.objet_pris = [], None; self.rap = None
         self.bacs = charger_bacs()
         for z, b in self.bacs.items(): self.dire(f'Les {PLURIEL[z]} vont dans le bac (X {b["X"]:+.0f}, Y {b["Y"]:.0f}, bord à {b["bord"]:.0f} mm).')
-        if FICHIER_FOND.exists(): self.fond = cv2.imread(str(FICHIER_FOND)); self.dire('Photo du fond reprise du dernier essai (F pour la refaire si la caméra a bougé).')
+        self.h_fond = None                                              # repérage des marqueurs au moment de la photo du fond
+        if FICHIER_FOND.exists():
+            self.fond = cv2.imread(str(FICHIER_FOND)); self.dire('Photo du fond reprise du dernier essai (F pour la refaire si la caméra a bougé).')
+            try: self.h_fond = np.array(json.loads(FICHIER_FOND.with_suffix('.json').read_text(encoding='utf-8'))['h'], dtype=float)
+            except Exception: self.h_fond = None                        # ancien fond, sans repérage : comme avant
+
+    def camera_bougee(self):
+        """La caméra a-t-elle glissé depuis la photo du fond ? On le dit une fois (et de nouveau si elle bouge encore) : le
+        programme s'adapte, mais une photo du fond refaite table vide reste plus sûre."""
+        d = O.deplacement_camera(self.h, getattr(self, 'h_fond', None), self.reglage)
+        if d < CAMERA_BOUGEE: self._bouge_dit = 0.0; return
+        if abs(d - getattr(self, '_bouge_dit', 0.0)) < CAMERA_BOUGEE: return
+        self._bouge_dit = d
+        self.dire(f'Ma caméra a bougé depuis la photo du fond (les marqueurs ont glissé de {d:.0f} points). Je m\'adapte ; si je vois de faux pions, table vide puis F.')
 
     def dire(self, texte):
         super().dire(texte)
@@ -208,7 +222,8 @@ class Trieur(Poste):
         self.image = image.copy()
         centres, contours = super().voir(image)
         if self.fond is not None and self.vus and self.h is not None and self.au_repos and self.fond.shape == image.shape:
-            self.objets = [o for o in O.trouver(image, self.fond, self.h, self.reglage, self.hauteur)
+            self.camera_bougee()
+            self.objets = [o for o in O.trouver(image, self.fond, self.h, self.reglage, self.hauteur, h_fond=getattr(self, "h_fond", None))
                            if not dans_un_bac(o['X'], o['Y'], self.bacs)
                            and not any(abs(math.degrees(math.atan2(o['X'], o['Y'])) - a) < SECTEUR for z, a in ZONES.items() if z not in self.bacs)
                            and math.hypot(o['X'], o['Y']) >= PRES_DU_SOCLE]
@@ -232,6 +247,9 @@ class Trieur(Poste):
         if self.occupe or not self.au_repos: self.dire('Bras au repos d\'abord (R), table vide.'); return
         if self.image is None or not self.vus: self.dire('Il faut voir les 4 marqueurs pour prendre le fond.'); return
         self.fond = self.image.copy(); cv2.imwrite(str(FICHIER_FOND), self.fond); self.objets = []; self.formes = []
+        self.h_fond = np.array(self.h, dtype=float); self._bouge_dit = 0.0
+        try: FICHIER_FOND.with_suffix('.json').write_text(json.dumps({'h': self.h_fond.tolist()}), encoding='utf-8')
+        except OSError: pass
         self.deposes = {z: [] for z in ZONES}                                     # table vide : plus rien de posé dans les zones
         self.dire('Fond enregistré, zones vidées. Pose maintenant les objets sur la table.')
 
@@ -727,7 +745,7 @@ class Trieur(Poste):
     def controle_photo(self, e):
         """Regarde sur la photo d'après si l'objet a quitté sa place et s'il est bien DEBOUT là où il a été posé : on compare sa forme
         vue d'en haut à celle du départ (un objet couché paraît bien plus long). Tout est vu, zones de dépôt comprises."""
-        try: tous = O.trouver(self.image, self.fond, self.h, self.reglage, self.hauteur)
+        try: tous = O.trouver(self.image, self.fond, self.h, self.reglage, self.hauteur, h_fond=getattr(self, "h_fond", None))
         except Exception: return
         pres = lambda x, y, r: min(tous, key=lambda o: math.hypot(o['X'] - x, o['Y'] - y), default=None) if any(math.hypot(o['X'] - x, o['Y'] - y) < r for o in tous) else None
         if e.get('résultat') == 'trié' and 'posé en X' in e and 'lâché dans le bac' not in str(e.get('remarque', '')):
