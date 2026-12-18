@@ -107,7 +107,12 @@ class Joueur(VM.Bavard, TR.Trieur):
         if souci:
             if souci != self.averti: self.averti = souci; self.parler_et_dire(M.phrase('triche', raison=souci))
             return
-        if self.averti: self.averti = None; self.parler_et_dire('C\'est bon, merci ! À toi de jouer.'); return      # le souci est réglé : on le dit, sinon Nicolas croit que rien n\'est reconnu
+        if self.averti:
+            # Le souci est réglé. Ne PAS dire « à toi de jouer » : le plus souvent c'était la main du joueur, qui vient justement de
+            # poser son pion (Nicolas, 18/12/2026 : « il me dit de jouer alors que j'ai déjà joué »). On lit le coup tout de suite.
+            etait, self.averti = self.averti, None
+            if etait == 'ombre': self.dire('Plateau dégagé : je lis ton coup.')
+            elif case is None: self.parler_et_dire('C\'est bon, merci !')
         if case is None:
             if forcer: self.dire('Je ne vois pas de nouveau pion dans une case (à moins de 3 cm de son centre).')
             return
