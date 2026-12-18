@@ -60,7 +60,7 @@ class Assistant(J.Joueur):
 
     # ---- les ordres ----
     def bonjour(self, m):
-        M.CENTRE = tuple(m['centre']); J.regler_case(m['case'])
+        M.CENTRE = tuple(m['centre']); J.regler_case(m['case'], m.get('reserve', 0.0))
         self.eviter, self.autre_socle, self._spots = [tuple(p) for p in m['eviter']], tuple(m['autre_socle']), None
         if m.get('port') and m['port'] == getattr(self, 'port', None):
             return {'pret': False, 'message': f'les deux programmes ont pris la même carte ({self.port})'}
