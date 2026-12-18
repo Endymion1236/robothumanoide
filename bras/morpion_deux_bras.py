@@ -96,7 +96,7 @@ class JoueurADeux(J.Joueur):
                 r = self.demander_bras1('peux', 30, q='peux', case=case, grille=self.grille, objets=self.vers1(objets)); reserves += r['reserve']
                 if r['peux']:
                     self.dire(f'   Le bras 1 (à droite) joue en case {M.nom_case(case)}.'); return self.faire_jouer_bras1(case)
-                self.dire('   bras 1 · ' + str(r.get('raison') or 'coup refusé (raison non donnée)')); loin.append(r.get('blocage') == 'loin')
+                self.dire('   bras 1 · ' + str(r.get('raison') or 'coup refusé (raison non donnée)').replace('rond bleu', 'rond vert')); loin.append(r.get('blocage') == 'loin')
         self.parler_et_dire(M.phrase('plus_de_pion' if not reserves else 'aide_loin' if loin and all(loin) else 'aide', c=M.nom_case(case))); self.dire('Quand c\'est fait, appuie sur J.')
 
     def faire_jouer_bras1(self, case):
