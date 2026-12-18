@@ -136,7 +136,7 @@ def main():
     if not reglage: print('Les marqueurs ne sont pas repérés par rapport au socle du BRAS 2 : lance d\'abord regler_table_bras2.bat'); return 1
     try: reglage1 = json.loads(FICHIER_TABLE_BRAS1.read_text(encoding='utf-8'))
     except Exception: print('Les marqueurs ne sont pas repérés par rapport au socle du BRAS 1 : lance camera\\regler_table.bat (bras 1).'); return 1
-    try: liaison = D.joindre_assistant()
+    try: liaison = D.joindre_ou_lancer()                                    # le programme du bras 1 est ouvert tout seul s'il ne tourne pas
     except RuntimeError as err: print('Impossible de commencer :', err); return 1
     try: port = a.port or D.port_du_bras(11, 'bras 2')
     except RuntimeError as err: print('Impossible de commencer :', err); liaison.fermer(); return 1

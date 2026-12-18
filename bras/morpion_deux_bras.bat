@@ -1,5 +1,5 @@
 @echo off
-rem MORPION A DEUX BRAS, programme du BRAS 2 (camera, partie, choix du bras) : lancer bras1_assistant.bat AVANT.
+rem MORPION A DEUX BRAS, programme du BRAS 2 (camera, partie, choix du bras) : il ouvre TOUT SEUL le programme du bras 1 dans une 2e fenetre (plus besoin de bras1_assistant.bat).
 rem Reglages du bras 2 dans mes_reglages_bras2.txt (PLATEAU_X=225, PLATEAU_Y=230). Niveau : morpion_deux_bras.bat --niveau facile
 cd /d "%~dp0"
 if exist ..\tete\.venv\Scripts\python.exe (
