@@ -61,18 +61,18 @@ class Assistant(J.Joueur):
     # ---- les ordres ----
     def bonjour(self, m):
         M.CENTRE = tuple(m['centre']); J.regler_case(m['case'], m.get('reserve', 0.0))
-        self.eviter, self.autre_socle, self._spots = [tuple(p) for p in m['eviter']], tuple(m['autre_socle']), None
+        self.eviter, self.autre_socle, self._spots = [tuple(p) for p in m['eviter']], tuple(m['autre_socle']), None; self._zones = None
         if m.get('port') and m['port'] == getattr(self, 'port', None):
             return {'pret': False, 'message': f'les deux programmes ont pris la même carte ({self.port})'}
         try: self.p.repos(); self.redresser()
         except ErreurServo as err: return {'pret': False, 'message': f'bras 1 pas au repos : {err}'}
         servies = [len(J.cases_servies(sp, self.p.c.hauteur, self.corrections, self.hauteur)) for sp in self.spots()]
-        return {'pret': True, 'spots': [list(s) for s in self.spots()], 'servies': servies,
+        return {'pret': True, 'spots': [list(s) for s in self.spots()], 'zones': [[list(c) for c in z] for z in self.zones()], 'servies': servies,
                 'hors': J.verifier_plateau(self.p.c.hauteur, self.corrections), 'port': getattr(self, 'port', None)}
 
     def peux(self, m):
         self.grille, objets = list(m['grille']), m['objets']
-        _, reserve = M.lire_plateau(objets, spots=self.spots())
+        _, reserve = M.lire_plateau(objets, spots=self.spots(), zones=self.zones())
         plan = self.plan_du_coup(reserve, objets, M.centre_case(m['case']))
         if plan is None and m.get('reprise') and self.peut_reprendre(reserve, objets, M.centre_case(m['case'])): plan = True   # possible en déplaçant d'abord le pion
         return {'peux': plan is not None, 'blocage': getattr(self, 'blocage', None), 'reserve': len(reserve),

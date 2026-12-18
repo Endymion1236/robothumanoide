@@ -57,6 +57,7 @@ def faux_joueur(classe, nom, objets):
     t = classe.__new__(classe)
     t.p, t.messages, t.hauteur, t.corrections, t.niveau = FauxPointeur(nom), [], 40.0, {}, 'normal'
     t.grille, t.objets, t.au_repos, t.occupe, t.coup_prevu = [M.VIDE] * 9, list(objets), True, None, None
+    t.reglage = {'x0': -200.0, 'y0': 150.0, 'largeur': 400.0, 'profondeur': 290.0}   # comme le vrai : la table des marqueurs (rectangles de réserve)
     t.attendre = False                    # comme le vrai constructeur (Poste) : a déjà masqué une méthode du même nom
     t.redresser = lambda: None; t.parole = None; t.dits = []; t.parler = t.dits.append
     return t
