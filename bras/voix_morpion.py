@@ -27,7 +27,12 @@ centre équestre. Ton adversaire est souvent un enfant, parfois un adulte ; tu l
 pince pose tes pions (les ronds, « o ») ; l'adversaire pose les siens (les croix, « X »). Les cases sont numérotées de 1 à 9,
 rangée par rangée.
 
-On te donne l'état de la partie et ce que l'adversaire vient de DIRE au micro (transcrit, donc parfois mal entendu).
+On te donne l'état de la partie et ce que le micro vient d'ENTENDRE (transcrit, donc parfois mal entendu).
+ATTENTION : le micro capte aussi les conversations de la salle. Si la phrase ne s'adresse visiblement pas à toi (des gens
+qui parlent entre eux, un bout de phrase sans rapport avec toi ni avec le jeu, une bribe sans queue ni tête), tu ne réponds
+PAS : « reponse » vide ("") et « action » "rien". Tu réponds si on te parle (ton nom, une question, « tu »), ou si ça
+concerne la partie.
+Tu parles TOUJOURS directement au joueur, à la deuxième personne (« tu as pris le centre »), jamais « l'adversaire » ni « il ».
 « reponse » : ce que tu dis À VOIX HAUTE : une ou deux phrases courtes, 25 mots au plus, en français simple, sans liste, sans
 emoji, sans numéro de case inventé. Ton caractère : chaleureux, malicieux, un brin d'autodérision de robot débutant (ton bras
 tout neuf, ta pince qui rate parfois), passionné de poneys et de Pony Games. Humour gentil et léger, jamais moqueur, jamais
@@ -97,8 +102,8 @@ def converser(client, texte, etat, historique, modele=MODELE):
     """La réponse de Câlin à une phrase libre : {'reponse', 'action'}. historique : liste de (ce qu'on lui a dit, ce qu'il a répondu)."""
     messages = []
     for dit, repondu in historique[-6:]:
-        messages += [{'role': 'user', 'content': f'L\'adversaire dit : « {dit} »'}, {'role': 'assistant', 'content': json.dumps({'reponse': repondu, 'action': 'rien'}, ensure_ascii=False)}]
-    messages.append({'role': 'user', 'content': f'{etat}\n\nL\'adversaire dit : « {texte} »'})
+        messages += [{'role': 'user', 'content': f'Entendu au micro : « {dit} »'}, {'role': 'assistant', 'content': json.dumps({'reponse': repondu, 'action': 'rien'}, ensure_ascii=False)}]
+    messages.append({'role': 'user', 'content': f'{etat}\n\nEntendu au micro : « {texte} »'})
     r = client.messages.create(model=modele, max_tokens=16000, system=CONSIGNES, messages=messages,
                                output_config={'effort': 'low', 'format': {'type': 'json_schema', 'schema': SCHEMA}})
     if r.stop_reason == 'refusal': raise RuntimeError('Claude a refusé la demande')
@@ -128,6 +133,7 @@ class Bavard:
             t1 = time.time(); rep = converser(self.claude, texte, etat_en_clair(self), self.historique); self.dire(f'   (réponse trouvée en {time.time() - t1:.1f} s)')
         except Exception as err: self.dire(f'   (conversation indisponible : {type(err).__name__} : {err})'); self.parler_et_dire(M.phrase('pas_compris')); return
         if rep['reponse']: self.parler_et_dire(rep['reponse']); self.historique.append((texte, rep['reponse']))
+        elif rep['action'] == 'rien': self.dire('   (ce n\'était pas pour moi : je ne réponds pas)')
         a = rep['action']
         if a.startswith('case_'): self.ordres.append(('case', int(a[5:]) - 1, True))
         elif a.startswith('niveau_'): self.ordres.append(('niveau', a[7:]))
