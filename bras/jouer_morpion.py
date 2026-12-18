@@ -49,7 +49,8 @@ class Joueur(TR.Trieur):
         self.image = image.copy()
         centres, contours = TR.Poste.voir(self, image)
         if self.fond is not None and self.vus and self.h is not None and self.au_repos and self.fond.shape == image.shape:
-            self.objets = [o for o in O.trouver(image, self.fond, self.h, self.reglage, self.hauteur) if math.hypot(o['X'], o['Y']) >= TR.PRES_DU_SOCLE]
+            self.camera_bougee()
+            self.objets = [o for o in O.trouver(image, self.fond, self.h, self.reglage, self.hauteur, h_fond=getattr(self, "h_fond", None)) if math.hypot(o['X'], o['Y']) >= TR.PRES_DU_SOCLE]
             if self.demande.is_set(): self.demande.clear(); self.reponse.set()
         return centres, contours
 

@@ -96,12 +96,15 @@ def forme_au_pied(pts, decalage):
     travers = float(np.ptp(pts @ e)) - abs(decalage[0] * e[0] + decalage[1] * e[1])
     return max(w, 1.0), max(travers, w, 1.0), float(d)
 
-def trouver(image, fond, h, reglage, hauteur=HAUTEUR_OBJETS, exclure=()):
+def trouver(image, fond, h, reglage, hauteur=HAUTEUR_OBJETS, exclure=(), h_fond=None):
     """Les objets sur la table. image et fond : images de la caméra (le fond = table vide). exclure : cercles (X, Y, rayon) à
     ignorer (zones de dépôt). Renvoie une liste de dicts : X, Y (pied de l'objet, mm), largeur et longueur vues (mm), aire,
     allonge (longueur / largeur), contour (mm, pour dessiner), et la forme au pied : etroit, long (mm), axe_court (sens, en degrés,
     dans lequel l'objet est le plus étroit) et allonge_vraie (long / etroit)."""
-    vue, vfond = redresser(image, h, reglage), redresser(fond, h, reglage)
+    # Le fond est redressé avec le repérage des marqueurs du moment où il a été PHOTOGRAPHIÉ (h_fond) : si la caméra a bougé
+    # depuis (Nicolas, 18/12/2026 : pied poussé en posant ses pions), la table du fond reste superposée à celle de l'image.
+    # Avant, le fond était redressé avec le repérage du moment : tout bord de marqueur ou de planche devenait un faux pion.
+    vue, vfond = redresser(image, h, reglage), redresser(fond, h if h_fond is None else h_fond, reglage)
     m = masque(vue, vfond)
     x0, y0, x1, y1 = cadre(reglage)
     for X, Y in T.coins_table(reglage).values():                                # les marqueurs eux-mêmes ne sont jamais des objets
@@ -131,3 +134,14 @@ def trouver(image, fond, h, reglage, hauteur=HAUTEUR_OBJETS, exclure=()):
                        'etroit': etroit, 'long': long2, 'axe_court': axe, 'allonge_vraie': long2 / max(etroit, 1.0)})
     trouver.lumiere = lumiere                                                   # ce qui a été écarté : le programme prévient
     return sorted(objets, key=lambda o: -o['Y'])
+
+
+def deplacement_camera(h, h_fond, reglage):
+    """De combien de points (pixels) les 4 marqueurs ont glissé dans l'image depuis la photo du fond : 0 si la caméra n'a pas
+    bougé. h et h_fond : repérages image → table d'aujourd'hui et de la photo du fond."""
+    if h is None or h_fond is None: return 0.0
+    pire = 0.0
+    for X, Y in T.coins_table(reglage).values():
+        a, b = T.vers_image(h, X, Y), T.vers_image(h_fond, X, Y)
+        pire = max(pire, ((a[0] - b[0]) ** 2 + (a[1] - b[1]) ** 2) ** 0.5)
+    return pire
