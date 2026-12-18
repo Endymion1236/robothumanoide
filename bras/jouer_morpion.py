@@ -65,9 +65,9 @@ class Joueur(VM.Bavard, TR.Trieur):
     def nouvelle_partie(self, calin_commence):
         if self.occupe: self.dire('Le bras est occupé : attends, ou ESPACE.'); return
         if self.fond is None: self.dire('Il faut d\'abord la photo du fond : table VIDE (sans pion), bras au repos, touche F.'); return
-        g, reserve = M.lire_plateau(self.objets, spots=self.spots())
+        g, reserve = M.lire_plateau(self.objets, spots=self.spots(), zones=self.zones())
         if any(g): self.dire('Il reste des pions sur le plateau : vide les 9 cases, puis N.'); return
-        if not reserve: self.dire('Il me faut au moins un pion sur un rond bleu (ma réserve) : je ne prends que ceux-là, les autres sont trop loin pour ma pince.'); return
+        if not reserve: self.dire('Il me faut au moins un pion dans mon rectangle bleu (ma réserve) : je ne prends que ceux-là, les autres sont trop loin pour ma pince.'); return
         self.grille, self.en_jeu, self.stable, self.averti = [M.VIDE] * 9, True, None, None; self.coup_prevu = None
         M.VIRTUELS.clear(); self.debut_tour, self.hesite_dit = time.time(), False
         self.dire(f'Nouvelle partie, niveau {self.niveau}.')
@@ -176,7 +176,7 @@ class Joueur(VM.Bavard, TR.Trieur):
             # Nicolas a posé le pion pour moi (je le lui avais demandé) : le coup est joué.
             if M.lire_plateau(objets, connue=self.grille)[0][case]:
                 self.parler_et_dire(M.phrase('merci_aide', c=M.nom_case(case))); return self.apres_mon_coup(case)
-            _, reserve = M.lire_plateau(objets, spots=self.spots())
+            _, reserve = M.lire_plateau(objets, spots=self.spots(), zones=self.zones())
             if deplace:                                                          # je viens de déplacer mon pion : c'est lui que je reprends
                 pres = sorted((math.hypot(o['X'] - deplace[0], o['Y'] - deplace[1]), id(o), o) for o in objets)
                 if pres and pres[0][0] <= PRES_DU_TRANSIT: reserve = [pres[0][2]]
@@ -228,8 +228,8 @@ class Joueur(VM.Bavard, TR.Trieur):
         self.grille[case] = M.CALIN; self.coup_prevu = None; self.dire(f'   {M.dessin(self.grille)}')
         if self.fin_de_partie(): return
         self.tour, self.stable = M.NICOLAS, None; self.debut_tour, self.hesite_dit = time.time(), False
-        reste = M.lire_plateau(self.objets, spots=self.spots())[1]
-        self.parler_et_dire(M.phrase('a_toi') + ('' if reste else ' Et remets-moi un pion sur un rond bleu, s\'il te plaît.'))
+        reste = M.lire_plateau(self.objets, spots=self.spots(), zones=self.zones())[1]
+        self.parler_et_dire(M.phrase('a_toi') + ('' if reste else ' Et remets-moi un pion dans mon rectangle bleu, s\'il te plaît.'))
 
     def vue(self):
         """Le rectangle que la caméra regarde (mm), sans la planche des bras."""
@@ -306,12 +306,21 @@ class Joueur(VM.Bavard, TR.Trieur):
                                        (r['x0'] - m, r['x0'] + r['largeur'] + m, r['y0'] + 5, r['y0'] + r['profondeur'] + m))   # jamais devant les marqueurs du bas : c'est la planche des bras (12/12/2026)
         return self._spots
 
+    def zones(self):
+        """Les rectangles de réserve (calculés une fois) : tout pion posé dedans est à Câlin."""
+        if getattr(self, '_zones', None) is None or getattr(self, '_zones_de', None) is not self.spots():
+            r = self.reglage; m = O.MARGE
+            self._zones = zones_reserve(self.spots(), list(T.coins_table(r).values()),
+                                        (r['x0'] - m, r['x0'] + r['largeur'] + m, r['y0'] + 5, r['y0'] + r['profondeur'] + m), self.p.c.hauteur, self.corrections)
+            self._zones_de = self.spots()
+        return self._zones
+
     def raison_du_refus(self, case, reserve):
         """Une ligne pour la fenêtre noire : ce qui a manqué au coup refusé (à copier à Claude)."""
         w = getattr(self, 'pourquoi', None) or {'prises': set(), 'poses': set(), 'genes': set()}
         deg = lambda e: ', '.join(f'{abs(v):.0f}°' for v in sorted(e, key=abs)) or 'aucune'
         if getattr(self, 'blocage', None) == 'loin': return f'Case {M.nom_case(case)} refusée : trop LOIN pour ce bras (aucune inclinaison de pince ne l\'atteint).'
-        if not reserve: return f'Case {M.nom_case(case)} refusée : aucun de mes pions vu sur un rond bleu.'
+        if not reserve: return f'Case {M.nom_case(case)} refusée : aucun de mes pions vu dans mon rectangle bleu.'
         return (f'Case {M.nom_case(case)} refusée : pose possible pince à {deg(w["poses"])} ; pion de réserve prenable à {deg(w["prises"])}'
                 + (f' ; gêné par : {", ".join(sorted(w["genes"]))}' if w['genes'] else ' ; les inclinaisons de prise et de pose ne se rejoignent pas (15° d\'écart au plus)') + '.')
 
@@ -396,8 +405,13 @@ class Joueur(VM.Bavard, TR.Trieur):
                 V.ecrire(image, M.nom_case(k), pt(x - 28, y + 28), (200, 200, 200), 0.45)
                 if v == M.CALIN: cv2.circle(image, pt(x, y), 22, (0, 200, 0), 3)
                 elif v == M.NICOLAS: cv2.drawMarker(image, pt(x, y), (0, 0, 255), cv2.MARKER_TILTED_CROSS, 44, 3)
+            for z in self.zones():                                               # les rectangles de réserve : tout pion posé dedans est à Câlin
+                coins = [pt(x, y) for x, y in z]
+                for q1, q2 in zip(coins, [*coins[1:], coins[0]]): cv2.line(image, q1, q2, bleu, 2)
+                V.ecrire(image, 'pions de Calin', (min(q[0] for q in coins) + 6, min(q[1] for q in coins) + 16), (255, 200, 80), 0.45)
             for x, y in self.spots():
-                cv2.circle(image, pt(x, y), 26, bleu, 2); V.ecrire(image, 'pion de Calin', pt(x - 40, y - 34), (255, 200, 80), 0.45)
+                if self.zones(): cv2.circle(image, pt(x, y), 4, bleu, -1)        # les anciens ronds : simples repères (points de la visée, touche A)
+                else: cv2.circle(image, pt(x, y), 26, bleu, 2); V.ecrire(image, 'pion de Calin', pt(x - 40, y - 34), (255, 200, 80), 0.45)
             for X, Y, _ in (getattr(O.trouver, 'lumiere', None) or []):              # ce que la caméra voit mais ne compte pas comme un objet
                 q = pt(X, Y); cv2.circle(image, q, 8, (80, 80, 255), 2); V.ecrire(image, 'trop gros : pas un pion', (q[0] + 10, q[1] + 6), (80, 80, 255), 0.45)
             for o in self.objets:                                                # chaque pièce vue : à qui elle est, et la mesure qui le décide
@@ -483,6 +497,45 @@ def emplacements(h_epaule, corrections, hauteur_pion=O.HAUTEUR_OBJETS, marqueurs
         n = max(notes)
         if not n[0] and decale: continue   # plateau décalé : pas de rond plutôt qu'un rond sur une case ou hors de vue
         out.append(G.point_dans_direction(n[4], n[5]))             # rien de permis : le point le plus éloigné des marqueurs
+    return out
+
+ZONE_AUTOUR = 45.0                            # le rectangle de réserve déborde de 45 mm de côté autour des ronds calculés
+ZONE_EN_LONG = 70.0                           # 70 mm dans le sens de la profondeur (de la place pour 3 pions l'un derrière l'autre)
+ZONE_MARQUEUR = 60.0                          # et reste à 60 mm au moins du centre d'un marqueur (un pion posé là le cacherait)
+def zones_reserve(spots, marqueurs=(), vue=None, h_epaule=None, corrections=None):
+    """Les RECTANGLES de réserve (demande de Nicolas, 18/12/2026 : « deux rectangles sur les côtés dans lesquels on met les
+    pions, ce sera moins pénible que les petits cercles »). Un rectangle par côté du plateau où il y a des ronds : il entoure ces
+    ronds avec 45 mm de marge, puis il est rogné pour ne toucher ni le plateau, ni un marqueur, ni le bord de la vue, ni un
+    endroit que la pince n'atteint pas. Chaque rectangle : ses 4 coins, dans l'ordre du tour."""
+    cx, cy = M.CENTRE; bord = 1.5 * M.CASE + 30.0 + RESERVE_LOIN / 2; out = []
+    def atteint(x, y):
+        if h_epaule is None: return True
+        try: G.choisir_inclinaison(*C.corriger(x, y, corrections or {}), h_epaule); return True
+        except G.HorsDePortee: return False
+    for cote in (-1, 1):
+        pts = [s for s in spots if (s[0] - cx) * cote > 0]
+        if not pts: continue
+        x0, x1 = min(x for x, _ in pts) - ZONE_AUTOUR, max(x for x, _ in pts) + ZONE_AUTOUR
+        y0, y1 = min(y for _, y in pts) - ZONE_EN_LONG, max(y for _, y in pts) + ZONE_EN_LONG
+        if cote < 0: x1 = min(x1, cx - bord)                                  # jamais sur le plateau
+        else: x0 = max(x0, cx + bord)
+        if vue is not None: x0, x1, y0, y1 = max(x0, vue[0] + 25), min(x1, vue[1] - 25), max(y0, vue[2] + 25), min(y1, vue[3] - 25)
+        for mx, my in marqueurs:                                               # un marqueur trop près : on recule le côté qui coûte le moins
+            if max(x0 - mx, mx - x1, 0.0) < ZONE_MARQUEUR and max(y0 - my, my - y1, 0.0) < ZONE_MARQUEUR and math.hypot(max(x0 - mx, mx - x1, 0.0), max(y0 - my, my - y1, 0.0)) < ZONE_MARQUEUR:
+                choix = [(x0, x1, my + ZONE_MARQUEUR, y1), (x0, x1, y0, my - ZONE_MARQUEUR), (mx + ZONE_MARQUEUR, x1, y0, y1), (x0, mx - ZONE_MARQUEUR, y0, y1)]
+                x0, x1, y0, y1 = max(choix, key=lambda c: max(0.0, min(c[1], x1) - max(c[0], x0)) * max(0.0, min(c[3], y1) - max(c[2], y0)))
+        for _ in range(40):                                                    # un coin hors de portée : on rogne de 10 mm, sans passer sous les ronds
+            loin = [(x, y) for x in (x0, x1) for y in (y0, y1) if not atteint(x, y)]
+            if not loin: break
+            x, y = max(loin, key=lambda q: math.hypot(*q)); avant = (x0, x1, y0, y1)
+            if abs(y) >= abs(x):
+                if y == y1 and y1 - 10 >= max(q[1] for q in pts) + 20: y1 -= 10
+                elif y == y0 and y0 + 10 <= min(q[1] for q in pts) - 20: y0 += 10
+            if (x0, x1, y0, y1) == avant:
+                if x == x1 and x1 - 10 >= max(q[0] for q in pts) + 20: x1 -= 10
+                elif x == x0 and x0 + 10 <= min(q[0] for q in pts) - 20: x0 += 10
+            if (x0, x1, y0, y1) == avant: break
+        if x1 - x0 >= 60 and y1 - y0 >= 60: out.append([(x0, y0), (x1, y0), (x1, y1), (x0, y1)])
     return out
 
 def verifier_plateau(h_epaule, corrections):

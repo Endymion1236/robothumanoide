@@ -68,14 +68,20 @@ def choisir_coup(g, niveau='normal', hasard=random):
     return hasard.choice([k for k, v in notes.items() if v == meilleur])
 
 RAYON_RESERVE = 50.0                          # un objet à moins de 50 mm d'un rond de réserve est un pion de Câlin, quelle que soit sa largeur vue (35 avant le 18/12/2026 : Nicolas posait ses pions « à côté » des ronds et Câlin ne les prenait pas ; les ronds sont à 110 mm au moins les uns des autres, donc jamais deux ronds pour un pion)
-def lire_plateau(objets, centre=None, spots=(), connue=None):
+def dans_zone(x, y, zone):
+    """Vrai si le point est dans le quadrilatère `zone` (4 coins dans l'ordre du tour)."""
+    signes = [(bx - ax) * (y - ay) - (by - ay) * (x - ax) for (ax, ay), (bx, by) in zip(zone, [*zone[1:], zone[0]])]
+    return all(v >= 0 for v in signes) or all(v <= 0 for v in signes)
+
+def lire_plateau(objets, centre=None, spots=(), connue=None, zones=()):
     """Ce que la caméra voit : (grille de 9 cases, réserve). Un objet à moins de 30 mm du centre d'une case est un pion posé.
     À qui est-il ? Pendant une partie (`connue` = la grille que Câlin a en tête), on ne se fie plus à la largeur vue : une case
     déjà occupée garde son propriétaire, et un pion apparu dans une case vide est celui de Nicolas (Câlin sait où il a posé les
     siens). Sans partie en cours : petit = Câlin, gros = Nicolas.
     La réserve de Câlin : tout objet posé sur un de ses ronds bleus (`spots`), même si la caméra le voit trop large — sur les
     côtés de la table, loin de la caméra, un petit rond penche et paraît gros (Nicolas, 27/11/2026 : « il a beaucoup de mal à
-    reconnaître les pions sur le côté ») — Rien d'autre : un objet posé ailleurs (ou le fantôme d'un pion resté sur la photo du fond) est ignoré. Sans `spots` : tout PETIT objet hors du plateau. Deux pions dans une case : '?'."""
+    reconnaître les pions sur le côté »), ou n'importe où dans un de ses RECTANGLES de réserve (`zones`, demande de Nicolas du
+    18/12/2026 : « ce sera moins pénible que les petits cercles »). Rien d'autre : un objet posé ailleurs (ou le fantôme d'un pion resté sur la photo du fond) est ignoré. Sans `spots` : tout PETIT objet hors du plateau. Deux pions dans une case : '?'."""
     if centre is None: centre = CENTRE
     g, reserve = [VIDE] * 9, []
     for o in objets:
@@ -85,7 +91,7 @@ def lire_plateau(objets, centre=None, spots=(), connue=None):
         if math.hypot(o['X'] - cx, o['Y'] - cy) <= RAYON_CASE:
             qui = (connue[k] or NICOLAS) if connue is not None else (CALIN if petit else NICOLAS)
             g[k] = '?' if g[k] else qui
-        elif hors and (any(math.hypot(o['X'] - x, o['Y'] - y) <= RAYON_RESERVE for x, y in spots) if spots else petit): reserve.append(o)
+        elif hors and ((any(math.hypot(o['X'] - x, o['Y'] - y) <= RAYON_RESERVE for x, y in spots) or any(dans_zone(o['X'], o['Y'], z) for z in zones)) if (spots or zones) else petit): reserve.append(o)
     if connue is not None:
         for k in VIRTUELS:                                                     # coup annoncé à la voix : la case est prise, même vide à l'image
             if not g[k] and connue[k]: g[k] = connue[k]

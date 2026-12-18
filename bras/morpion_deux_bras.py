@@ -18,7 +18,7 @@ T, V, TR = J.T, J.V, J.TR
 FICHIER_TABLE_BRAS1 = Path(__file__).resolve().parent.parent / 'camera' / 'table.json'
 
 class JoueurADeux(J.Joueur):
-    liaison = None; t12 = None; t21 = None; spots1 = (); bras1_au_repos = True
+    liaison = None; t12 = None; t21 = None; spots1 = (); zones1 = (); bras1_au_repos = True
 
     # ---- les deux repères ----
     def relier(self, reglage_bras1):
@@ -38,6 +38,7 @@ class JoueurADeux(J.Joueur):
                                   port=getattr(self, 'port', None))
         if not rep['pret']: raise ErreurServo(f'bras 1 : {rep.get("message")}')
         self.spots1 = [D.point(self.t12, *s) for s in rep['spots']]
+        self.zones1 = [[D.point(self.t12, *c) for c in z] for z in rep.get('zones', [])]
         return rep
 
     def demander_bras1(self, cle, delai, **ordre):
@@ -62,10 +63,10 @@ class JoueurADeux(J.Joueur):
         """Comme le joueur seul, mais la réserve compte les pions des DEUX bras (ronds bleus et verts)."""
         if self.occupe: self.dire('Un bras est occupé : attends, ou ESPACE.'); return
         if self.fond is None: self.dire('Il faut d\'abord la photo du fond : table VIDE (sans pion), les deux bras au repos, touche F.'); return
-        g, r2 = M.lire_plateau(self.objets, spots=self.spots()); r1 = M.lire_plateau(self.objets, spots=self.spots1)[1]
+        g, r2 = M.lire_plateau(self.objets, spots=self.spots(), zones=self.zones()); r1 = M.lire_plateau(self.objets, spots=self.spots1, zones=self.zones1)[1]
         if any(g): self.dire('Il reste des pions sur le plateau : vide les 9 cases, puis N.'); return
-        if not (r1 or r2): self.dire('Il me faut des pions sur les ronds bleus (bras 2) et verts (bras 1) : chaque bras ne prend que les siens.'); return
-        if not (r1 and r2): self.dire(f'Attention : aucun pion sur les ronds {"verts (bras 1)" if not r1 else "bleus (bras 2)"} : ce bras-là ne pourra pas jouer.')
+        if not (r1 or r2): self.dire('Il me faut des pions dans le rectangle bleu (bras 2) et dans le vert (bras 1) : chaque bras ne prend que les siens.'); return
+        if not (r1 and r2): self.dire(f'Attention : aucun pion dans le rectangle {"vert (bras 1)" if not r1 else "bleu (bras 2)"} : ce bras-là ne pourra pas jouer.')
         self.grille, self.en_jeu, self.stable, self.averti = [M.VIDE] * 9, True, None, None; self.coup_prevu = None
         M.VIRTUELS.clear(); self.debut_tour, self.hesite_dit = time.time(), False
         self.dire(f'Nouvelle partie à deux bras, niveau {self.niveau}.')
@@ -90,7 +91,7 @@ class JoueurADeux(J.Joueur):
         # (reprise sous un autre angle, demande de Nicolas du 18/12/2026). Les raisons de refus ne sont écrites qu'au 1er tour.
         for bras in [*D.ordre_des_bras(cible, self.socles()), *('reprise ' + b for b in D.ordre_des_bras(cible, self.socles()))]:
             if bras == 'reprise bras 2':
-                reserve = M.lire_plateau(objets, spots=self.spots())[1]
+                reserve = M.lire_plateau(objets, spots=self.spots(), zones=self.zones())[1]
                 if self.peut_reprendre(reserve, objets, cible):
                     self.dire(f'   Le bras 2 (à gauche) joue en case {M.nom_case(case)}, en reprenant son pion.'); return J.Joueur.jouer_un_coup(self)
             elif bras == 'reprise bras 1':
@@ -98,7 +99,7 @@ class JoueurADeux(J.Joueur):
                 if r['peux']:
                     self.dire(f'   Le bras 1 (à droite) joue en case {M.nom_case(case)}, en reprenant son pion.'); return self.faire_jouer_bras1(case)
             elif bras == 'bras 2':
-                reserve = M.lire_plateau(objets, spots=self.spots())[1]; reserves += len(reserve)
+                reserve = M.lire_plateau(objets, spots=self.spots(), zones=self.zones())[1]; reserves += len(reserve)
                 if self.plan_du_coup(reserve, objets, cible) is not None:
                     self.dire(f'   Le bras 2 (à gauche) joue en case {M.nom_case(case)}.'); return J.Joueur.jouer_un_coup(self)
                 self.dire('   bras 2 · ' + self.raison_du_refus(case, reserve)); loin.append(getattr(self, 'blocage', None) == 'loin')
@@ -106,7 +107,7 @@ class JoueurADeux(J.Joueur):
                 r = self.demander_bras1('peux', 30, q='peux', case=case, grille=self.grille, objets=self.vers1(objets)); reserves += r['reserve']
                 if r['peux']:
                     self.dire(f'   Le bras 1 (à droite) joue en case {M.nom_case(case)}.'); return self.faire_jouer_bras1(case)
-                self.dire('   bras 1 · ' + str(r.get('raison') or 'coup refusé (raison non donnée)').replace('rond bleu', 'rond vert')); loin.append(r.get('blocage') == 'loin')
+                self.dire('   bras 1 · ' + str(r.get('raison') or 'coup refusé (raison non donnée)').replace('rectangle bleu', 'rectangle vert')); loin.append(r.get('blocage') == 'loin')
         self.parler_et_dire(M.phrase('plus_de_pion' if not reserves else 'aide_loin' if loin and all(loin) else 'aide', c=M.nom_case(case))); self.dire('Quand c\'est fait, appuie sur J.')
 
     def faire_jouer_bras1(self, case):
@@ -137,8 +138,14 @@ class JoueurADeux(J.Joueur):
         super().dessiner(image, centres, contours)
         if self.h is None: return
         vert = (60, 200, 60)
+        for z in self.zones1:
+            coins = [T.vers_image(self.h, x, y) for x, y in z]
+            for q1, q2 in zip(coins, [*coins[1:], coins[0]]): cv2.line(image, q1, q2, vert, 2)
+            V.ecrire(image, 'pions du bras 1', (min(q[0] for q in coins) + 6, min(q[1] for q in coins) + 16), vert, 0.45)
         for x, y in self.spots1:
-            q = T.vers_image(self.h, x, y); cv2.circle(image, q, 26, vert, 2); V.ecrire(image, 'pion (bras 1)', (q[0] - 40, q[1] - 34), vert, 0.45)
+            q = T.vers_image(self.h, x, y)
+            if self.zones1: cv2.circle(image, q, 4, vert, -1)
+            else: cv2.circle(image, q, 26, vert, 2); V.ecrire(image, 'pion (bras 1)', (q[0] - 40, q[1] - 34), vert, 0.45)
 
 def main():
     a = J.appliquer_reglages(J.options())
@@ -172,7 +179,7 @@ def main():
     if not a.muet: t.parole = J.CV.Parole(a.voix_pc)
     J.lancer_ecoute(t, a)
     cv2.namedWindow('Calin joue au morpion (deux bras)')
-    t.dire('Table VIDE, les deux bras au repos : F. Puis des petits pions sur les ronds bleus ET verts, et N.' if t.fond is None else 'Petits pions sur les ronds bleus et verts, puis N.')
+    t.dire('Table VIDE, les deux bras au repos : F. Puis des pions de Câlin dans le rectangle bleu ET dans le vert (espacés de 6 cm au moins), et N.' if t.fond is None else 'Pions de Câlin dans les rectangles bleu et vert, puis N.')
     try:
         while True:
             ok, image = cam.read()
