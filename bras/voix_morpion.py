@@ -42,7 +42,9 @@ demande de répéter. Ne parle pas de sujets qui ne conviennent pas à un enfant
 « action » : presque toujours "rien". Mets une autre valeur SEULEMENT si la phrase demande clairement cette chose :
 nouvelle_partie (rejouer, l'adversaire commence), calin_commence (rejouer, tu commences), jai_joue (il a posé son pion et te
 le signale), repos (ranger ton bras), niveau_facile / niveau_normal / niveau_imbattable, case_N (il annonce qu'il joue en
-case N, de 1 à 9). Dans le doute : "rien", et demande de préciser."""
+case N, de 1 à 9). Dans le doute : "rien", et demande de préciser. Si on te dit de jouer ou de démarrer alors qu'il n'y a
+pas de partie en cours : calin_commence. Dans « reponse », n'annonce JAMAIS toi-même la case que tu vas jouer ni qui commence :
+le programme le dit juste après ; contente-toi d'un mot (« C'est parti ! »)."""
 
 PHRASES = {
     'hesite': ['Prends ton temps… mes servos, eux, s\'endorment un peu.', 'Tu réfléchis ? Moi aussi je fais semblant, parfois.', 'Alors, on hésite ? Le plateau ne mord pas.',
@@ -68,7 +70,7 @@ def simple(texte):
     t = unicodedata.normalize('NFD', (texte or '').lower()); t = ''.join(c for c in t if unicodedata.category(c) != 'Mn')
     return re.sub(r'\s+', ' ', re.sub(r"[^a-z0-9' ]", ' ', t.replace('’', "'"))).strip()
 
-APPEL = re.compile(r"\b(?:c|k)(?:a|aa)l(?:in|ins|ine|ain|un|lin|ein)\b")       # « Câlin » tel qu'il est transcrit : calin, kalin, caline, calain…
+APPEL = re.compile(r"\b(?:c|k)(?:a|aa)l(?:in|ins|ine|ain|un|lin|ein|vin)\b")       # « Câlin » tel qu'il est transcrit : calin, kalin, caline, calain…
 SUITE = 20.0                                                            # s après une réponse de Câlin pendant lesquelles on lui répond sans redire son nom
 def appele(texte):
     """Le mot d'appel (demande de Nicolas, 18/12/2026) : la CONVERSATION ne part que si la phrase contient « Câlin »."""
@@ -92,7 +94,7 @@ def comprendre(texte):
     if m: return ('niveau', {'facile': 'facile', 'normal': 'normal', 'moyen': 'normal'}.get(m.group(1), 'imbattable'))
     if re.search(r"\b(?:tu commences|commence toi|a toi de commencer|c'est toi qui commences?)\b", t): return ('touche', 'c')
     if re.search(r"\b(?:nouvelle partie|on rejoue|rejouer|une autre partie|encore une partie|revanche|on recommence|je commence)\b", t): return ('touche', 'n')
-    if re.search(r"\b(?:j'ai joue|c'est fait|j'ai fini|j'ai pose|a toi de jouer|a ton tour|c'est a toi|vas y)\b", t): return ('touche', 'j')
+    if re.search(r"\b(?:j'ai joue|c'est fait|j'ai fini|j'ai pose|a toi de jouer|a ton tour|c'est a toi|vas y|tu peux jouer|tu peux y aller)\b", t): return ('touche', 'j')
     if re.search(r"\b(?:repos|range ton bras|au repos|repose toi)\b", t): return ('touche', 'r')
     return None
 
@@ -125,11 +127,13 @@ class Bavard:
 
     # ---- ce qu'on lui dit (appelé par le fil de l'écoute) ----
     def entendre(self, texte):
-        self.dire(f'Entendu : « {texte} »')
+        d = getattr(self, 'duree_ecoute', None); self.duree_ecoute = None
+        self.dire(f'Entendu : « {texte} »' + (f'   (transcrit en {d:.1f} s)' if d else ''))
         c = comprendre(texte)
         if c and c[0] == 'stop':                                             # tout de suite, sans attendre l'image suivante
             if self.occupe: self.p.c.arret.set()
             del self.ordres[:]; self.dire('ARRÊT demandé à la voix : le bras reste tenu.'); self.parler(M.phrase('arret')); return
+        if c == ('touche', 'j') and not self.en_jeu and re.search(r"\b(?:vas y|tu peux jouer|tu peux y aller|a toi de jouer|a toi de commencer)\b", simple(texte)): c = ('touche', 'c')         # « vas-y », « tu peux jouer » sans partie en cours : Câlin commence (Nicolas, 18/12/2026) ; PAS « c'est fait » : ses mains sont peut-être encore sur la table
         if c: self.ordres.append(c); return
         if not appele(texte) and time.time() - self.dernier_echange > SUITE:   # ni commande, ni « Câlin » : ce n'est pas pour lui
             self.dire('   (pas de « Câlin » dans la phrase : je ne réponds pas)'); return
@@ -214,7 +218,7 @@ def ecouter(j, a):
             j.micro['volume'] = max(float(np.sqrt(np.mean(bloc ** 2))), j.micro['volume'] * 0.85)
             son = oreille.decoupeur.ajouter(bloc); j.micro['parle'] = oreille.decoupeur.en_cours
             if son is None: continue
-            j.micro['etat'] = 'je transcris'; texte = E.comprendre(oreille.modele, son); j.micro['etat'] = 'ecoute'
+            j.micro['etat'] = 'je transcris'; t0 = time.time(); texte = E.comprendre(oreille.modele, son); j.duree_ecoute = time.time() - t0; j.micro['etat'] = 'ecoute'
             if not E.phrase_valable(texte): continue                          # un bruit, pas une phrase : on ne dit rien (club-house bruyant)
             j.micro['etat'] = 'je reflechis'; j.entendre(texte); j.micro['etat'] = 'ecoute'
             oreille.vider()
