@@ -85,17 +85,19 @@ class JoueurADeux(J.Joueur):
         self.p.repos(); self.redresser(); objets = self.regarder()
         if M.lire_plateau(objets, connue=self.grille)[0][case]:
             self.parler_et_dire(M.phrase('merci_aide', c=M.nom_case(case))); return self.apres_mon_coup(case)
-        cible = M.centre_case(case); reserves = 0
+        cible = M.centre_case(case); reserves = 0; loin = []
         for bras in D.ordre_des_bras(cible, self.socles()):
             if bras == 'bras 2':
                 reserve = M.lire_plateau(objets, spots=self.spots())[1]; reserves += len(reserve)
                 if self.plan_du_coup(reserve, objets, cible) is not None:
                     self.dire(f'   Le bras 2 (à gauche) joue en case {M.nom_case(case)}.'); return J.Joueur.jouer_un_coup(self)
+                self.dire('   bras 2 · ' + self.raison_du_refus(case, reserve)); loin.append(getattr(self, 'blocage', None) == 'loin')
             else:
                 r = self.demander_bras1('peux', 30, q='peux', case=case, grille=self.grille, objets=self.vers1(objets)); reserves += r['reserve']
                 if r['peux']:
                     self.dire(f'   Le bras 1 (à droite) joue en case {M.nom_case(case)}.'); return self.faire_jouer_bras1(case)
-        self.parler_et_dire(M.phrase('plus_de_pion' if not reserves else 'aide', c=M.nom_case(case))); self.dire('Quand c\'est fait, appuie sur J.')
+                self.dire('   bras 1 · ' + str(r.get('raison') or 'coup refusé (raison non donnée)')); loin.append(r.get('blocage') == 'loin')
+        self.parler_et_dire(M.phrase('plus_de_pion' if not reserves else 'aide_loin' if loin and all(loin) else 'aide', c=M.nom_case(case))); self.dire('Quand c\'est fait, appuie sur J.')
 
     def faire_jouer_bras1(self, case):
         self.au_repos = True                                                   # le bras 2 vient d'aller au repos et n'en bougera pas

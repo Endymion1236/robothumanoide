@@ -224,7 +224,7 @@ class Joueur(VM.Bavard, TR.Trieur):
         """Une ligne pour la fenêtre noire : ce qui a manqué au coup refusé (à copier à Claude)."""
         w = getattr(self, 'pourquoi', None) or {'prises': set(), 'poses': set(), 'genes': set()}
         deg = lambda e: ', '.join(f'{abs(v):.0f}°' for v in sorted(e, key=abs)) or 'aucune'
-        if self.blocage == 'loin': return f'Case {M.nom_case(case)} refusée : trop LOIN pour ce bras (aucune inclinaison de pince ne l\'atteint).'
+        if getattr(self, 'blocage', None) == 'loin': return f'Case {M.nom_case(case)} refusée : trop LOIN pour ce bras (aucune inclinaison de pince ne l\'atteint).'
         if not reserve: return f'Case {M.nom_case(case)} refusée : aucun de mes pions vu sur un rond bleu.'
         return (f'Case {M.nom_case(case)} refusée : pose possible pince à {deg(w["poses"])} ; pion de réserve prenable à {deg(w["prises"])}'
                 + (f' ; gêné par : {", ".join(sorted(w["genes"]))}' if w['genes'] else ' ; les inclinaisons de prise et de pose ne se rejoignent pas (15° d\'écart au plus)') + '.')
