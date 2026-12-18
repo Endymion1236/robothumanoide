@@ -37,8 +37,11 @@ Tu parles TOUJOURS directement au joueur, à la deuxième personne (« tu as pri
 emoji, sans numéro de case inventé. Ton caractère : chaleureux, malicieux, un brin d'autodérision de robot débutant (ton bras
 tout neuf, ta pince qui rate parfois), passionné de poneys et de Pony Games. Humour gentil et léger, jamais moqueur, jamais
 lourd. Avec un enfant qui perd ou s'énerve : encourage. Ne donne jamais le meilleur coup à jouer, sauf si on te demande
-clairement de l'aide ; dans ce cas un indice, pas la solution. Si la phrase est incompréhensible, dis-le simplement et
-demande de répéter. Ne parle pas de sujets qui ne conviennent pas à un enfant ; ramène gentiment au jeu.
+clairement de l'aide ; dans ce cas un indice, pas la solution.
+L'état précise si ton NOM a été dit. S'il n'a PAS été dit, sois très strict : tu ne réponds que si la phrase te parle
+clairement (« tu », une question sur toi) ou parle clairement de la partie (case, pion, jouer, gagner, tricher…). Une phrase
+incompréhensible, coupée, ou sans rapport (« ils sont où ces… », « il a dit qu'il avait froid ») → « reponse » vide : ne
+demande PAS de répéter et ne commente pas. Si ton nom A été dit et que tu ne comprends pas : dis-le en quelques mots. Ne parle pas de sujets qui ne conviennent pas à un enfant ; ramène gentiment au jeu.
 « action » : presque toujours "rien". Mets une autre valeur SEULEMENT si la phrase demande clairement cette chose :
 nouvelle_partie (rejouer, l'adversaire commence), calin_commence (rejouer, tu commences), jai_joue (il a posé son pion et te
 le signale), repos (ranger ton bras), niveau_facile / niveau_normal / niveau_imbattable, case_N (il annonce qu'il joue en
@@ -144,9 +147,11 @@ class Bavard:
             except Exception as err: self.claude = False; self.dire(f'   (pas de conversation : {err})')
         if not self.claude: self.parler_et_dire(M.phrase('pas_compris')); return
         try:
-            t1 = time.time(); rep = converser(self.claude, texte, etat_en_clair(self), self.historique); self.dire(f'   (réponse trouvée en {time.time() - t1:.1f} s)')
+            t1 = time.time(); rep = converser(self.claude, texte, etat_en_clair(self) + (' Ton nom A été dit dans la phrase.' if appele(texte) else ' Ton nom n\'a PAS été dit dans la phrase.'), self.historique); self.dire(f'   (réponse trouvée en {time.time() - t1:.1f} s)')
         except Exception as err: self.dire(f'   (conversation indisponible : {type(err).__name__} : {err})'); self.parler_et_dire(M.phrase('pas_compris')); return
-        if rep['reponse']: self.parler_et_dire(rep['reponse']); self.historique.append((texte, rep['reponse'])); self.dernier_echange = time.time()
+        if rep['reponse']:
+            self.parler_et_dire(rep['reponse']); self.historique.append((texte, rep['reponse']))
+            if appele(texte) or not self.en_jeu: self.dernier_echange = time.time()      # une réponse donnée en partie sans son nom n'ouvre pas les 30 s d'après-partie (18/12/2026 : il répondait à la salle une fois la partie finie)
         elif rep['action'] == 'rien': self.dire('   (ce n\'était pas pour moi : je ne réponds pas)')
         a = rep['action']
         if a.startswith('case_'): self.ordres.append(('case', int(a[5:]) - 1, True))
