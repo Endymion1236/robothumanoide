@@ -46,7 +46,26 @@ def charger_modele(taille):
     from faster_whisper import WhisperModel
     print(f'Chargement de la reconnaissance vocale « {taille} » (le premier lancement la télécharge : '
           f'{ {"base": "environ 150 Mo", "small": "environ 480 Mo", "medium": "environ 1,5 Go"}.get(taille, "")})...')
+    # Carte graphique d'abord (Nicolas, 18/12/2026 : la transcription par internet prend 2 à 20 s ; son PC a une RTX 5070).
+    # Jamais essayé sur son PC : au moindre refus (bibliothèques CUDA absentes, carte non reconnue) on retombe sur le processeur.
+    try:
+        _dll_nvidia()
+        m = WhisperModel(taille, device='cuda', compute_type='float16')
+        list(m.transcribe(np.zeros(FREQ, dtype=np.float32), language='fr', beam_size=1)[0])     # l'erreur éventuelle n'arrive qu'à la première phrase
+        print('Reconnaissance vocale sur la CARTE GRAPHIQUE.'); return m
+    except Exception as err:
+        print(f'Reconnaissance vocale sur le PROCESSEUR (carte graphique refusée : {type(err).__name__} : {str(err)[:150]}).')
     return WhisperModel(taille, device='cpu', compute_type='int8')
+
+def _dll_nvidia():
+    """Windows : les bibliothèques CUDA installées par pip (nvidia-cublas-cu12, nvidia-cudnn-cu12) sont dans site-packages/nvidia/*/bin,
+    où rien ne les cherche : on les montre au programme."""
+    import os, glob, sysconfig
+    if os.name != 'nt': return
+    for d in glob.glob(os.path.join(sysconfig.get_paths()['purelib'], 'nvidia', '*', 'bin')):
+        os.environ['PATH'] = d + os.pathsep + os.environ.get('PATH', '')
+        try: os.add_dll_directory(d)
+        except OSError: pass
 
 def comprendre(modele, son):
     """Son (16 kHz, nombres entre -1 et 1) → texte français.
