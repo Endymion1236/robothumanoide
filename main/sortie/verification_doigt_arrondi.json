@@ -1,0 +1,56 @@
+{
+ "rayon des arêtes (mm)": 5.0,
+ "phalanges": [
+  {
+   "fichier": "doigt_phalange_1_arrondie.stl",
+   "volume (cm3)": [
+    4.84,
+    "→",
+    4.35
+   ],
+   "course (°)": [
+    -3,
+    90
+   ],
+   "surplomb à plus de 45° (mm2)": [
+    396.7,
+    "→",
+    396.0
+   ]
+  },
+  {
+   "fichier": "doigt_phalange_2_arrondie.stl",
+   "volume (cm3)": [
+    3.38,
+    "→",
+    3.05
+   ],
+   "course (°)": [
+    -3,
+    90
+   ],
+   "surplomb à plus de 45° (mm2)": [
+    363.1,
+    "→",
+    362.4
+   ]
+  },
+  {
+   "fichier": "doigt_phalange_3_arrondie.stl",
+   "volume (cm3)": [
+    2.58,
+    "→",
+    2.14
+   ],
+   "course (°)": [
+    -3,
+    90
+   ],
+   "surplomb à plus de 45° (mm2)": [
+    223.9,
+    "→",
+    223.6
+   ]
+  }
+ ]
+}
