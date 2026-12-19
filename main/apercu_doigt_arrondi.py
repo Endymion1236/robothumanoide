@@ -3,7 +3,7 @@
 
 Principe : on ne fait qu'ENLEVER de la matière au doigt validé (10/12/2026 : 100 cycles), jamais en ajouter : chaque phalange
 est recoupée par une enveloppe arrondie. Charnières, axes, canaux, gorge profonde, tranchée, puits et butée « tendu » ne changent
-pas. Section de l'enveloppe : les 4 arêtes longues arrondies au rayon de 4 mm, l'arrondi s'arrêtant à 45° sur les flancs (petit
+pas. Section de l'enveloppe : les 4 arêtes longues arrondies au rayon de 5 mm, l'arrondi s'arrêtant à 45° sur les flancs (petit
 pan incliné) pour que la pièce s'imprime toujours couchée sur le flanc, sans support. Bout du doigt : dôme (sphère de 7 mm).
 Pas de « pulpe » en relief sous les phalanges : pliées à 85°, les dessous se rejoignent, il n'y a pas la place."""
 import sys, os, math
@@ -12,7 +12,7 @@ import matplotlib; matplotlib.use('Agg'); import matplotlib.pyplot as plt
 import manifold3d as mf
 import generer_doigt as D, plan_montage_epaule_outils as PM
 
-R_ARETE = 4.0                                   # rayon des arêtes longues
+R_ARETE = 5.0                                   # rayon des arêtes longues
 def profil(n=8):
     """Section (y, z) : carré de 14 × 14 aux coins arrondis, l'arc coupé à 45° côté flanc (imprimable sans support)."""
     h, c = D.LARGEUR / 2, D.LARGEUR / 2 - R_ARETE; pts = []
