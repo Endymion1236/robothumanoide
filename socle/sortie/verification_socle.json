@@ -55,6 +55,16 @@
     37.9
    ],
    "masse_g_environ": 127
+  },
+  "socle_plateau_m3": {
+   "fermee": true,
+   "blocs": 1,
+   "encombrement_mm": [
+    129.0,
+    110.0,
+    37.9
+   ],
+   "masse_g_environ": 126
   }
  },
  "contacts_mm3": {

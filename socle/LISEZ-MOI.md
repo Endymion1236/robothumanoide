@@ -44,7 +44,7 @@ La vis à bois entre par-dessous, dans un puits de 9 mm, et traverse les 10 dern
 | Base | `socle_base.stl` | 86 g, 110 × 104 × 40 mm |
 | Palier | `socle_palier.stl` | 32 g |
 | Entretoise des roulements | `socle_entretoise.stl` | 4 g |
-| Plateau + moyeu (imprimé retourné, plaque sur le plateau de l'imprimante) | `socle_plateau.stl` | 124 g, 129 × 110 × 38 mm |
+| Plateau + moyeu (imprimé retourné, plaque sur le plateau de l'imprimante) | **`socle_plateau_m3.stl`** (depuis le 22/12/2026) | 126 g, 129 × 110 × 38 mm |
 
 Le fond du moyeu s'imprime en pont de 19 mm **sans support** : une peau pleine de 0,4 mm ferme les 5 trous du côté du creux
 (sans elle, le pont n'a rien où s'accrocher autour des trous : alerte de PrusaSlicer du 18/11/2026). Après l'impression,
@@ -55,7 +55,7 @@ peut rester fermé (il ne sert qu'à dégager la vis centrale du palonnier).
 1. `socle_essai_moyeu.stl` (bague de 12 mm de haut, 5 g) : elle doit entrer à la main dans un roulement 6807, sans jeu sensible.
 2. `socle_palier.stl` : les 2 roulements doivent y entrer en appuyant, sans forcer ni flotter.
 3. `socle_base.stl` : le servo doit s'y poser à plat, palonnier libre.
-4. `socle_entretoise.stl`, puis `socle_plateau.stl` (le plus gros) seulement si 1 et 2 sont bons ; sinon donner l'écart
+4. `socle_entretoise.stl`, puis `socle_plateau_m3.stl` (le plus gros) seulement si 1 et 2 sont bons ; sinon donner l'écart
    constaté, les diamètres seront corrigés.
 Avant le montage : le servo du socle porte le n° 1, donc le coude doit d'abord passer au n° 3.
 
@@ -95,3 +95,15 @@ rotation du plateau (le bras ne reviendrait plus « en face »).
 
 À corriger si le plateau est réimprimé : trou central traversant pour la vis du palonnier (hauteur de sa tête jamais
 mesurée : le logement de 2,1 mm était une supposition), petits trous agrandis.
+
+## Plateau M3 (22/12/2026) — à utiliser pour tout NOUVEAU socle (3e socle : le cou)
+
+Les vis du palonnier du STS3215 sont des **M3 de 5,3 mm** (confirmé le 07/12/2026), pas des M2,5. Sur les bras 1 et 2, les trous
+de 2,9 mm du moyeu tombaient mal et ont dû être agrandis à la main. `socle_plateau_m3.stl` corrige :
+- 4 trous **en haricot de ±15°**, largeur 3,4 mm, sur le cercle **mesuré** de Ø 13,6 : on tourne le plateau jusqu'à voir les
+  4 trous filetés du disque au fond des haricots, sans repercer ;
+- creux du moyeu Ø 20 (19 avant) : une tête de vis M3 (Ø 5,5 à 5,7) touchait presque la paroi ;
+- on le reconnaît aux 4 trous allongés (en arc) au fond du moyeu.
+Contrôlé par le calcul : vis Ø 3 libres d'un bout à l'autre des haricots, têtes Ø 5,7 libres, 3,4 mm de matière entre deux
+haricots, rien ne touche sur ±90°. Prototype, jamais imprimé. L'ancien `socle_plateau.stl` reste pour mémoire (bras 1 et 2).
+Diamètre réel de la tête des vis M3 fournies : jamais mesuré (5,7 supposé au plus).

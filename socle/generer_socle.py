@@ -98,7 +98,29 @@ def plateau():
     for x, y in TROUS_PIED: m -= cyl(x - ax, y - ay, Z_PLATEAU - 0.1, Z_PLATEAU + EP_PLATEAU + 0.1, INSERT, 24)   # 4 inserts M3 : le bâti se visse dessus
     return m
 
+# ---- Plateau M3 (22/12/2026) : les vis du palonnier sont des M3 (confirmé le 07/12/2026), pas des M2,5. ----
+# Trous en HARICOT de ±15° (Ø 3,4) : on rattrape l'angle du disque sur sa cannelure sans repercer (demande du 03/12/2026).
+# Cercle des trous MESURÉ : Ø 13,6 (02/12/2026). Creux du moyeu porté à Ø 20 : une tête de vis M3 (Ø 5,5 à 5,7) au rayon
+# 6,8 arrive à 9,65 du centre ; avec l'ancien creux de 19 (rayon 9,5) elle touchait la paroi.
+CERCLE_TROUS_M3, M3_JEU, HARICOT, MOYEU_DI_M3 = 13.6, 3.4, 15.0, 20.0
+def haricot(r, a0, z0, z1, d, de=-HARICOT, a=HARICOT):
+    pts = [cyl(r * math.cos(math.radians(a0 + t)), r * math.sin(math.radians(a0 + t)), z0, z1, d, 24) for t in np.linspace(de, a, 13)]
+    return mf.Manifold.batch_hull([pts[0], pts[1]]) + sum((mf.Manifold.batch_hull([pts[i], pts[i + 1]]) for i in range(1, 12)), mf.Manifold())
+
+def plateau_m3():
+    """Même plateau, mais 4 trous M3 en haricot de ±15° et creux de Ø 20 pour les têtes de vis M3."""
+    ax, ay = AXE_DANS_PIED
+    m = arrondi(PIED_X0 - ax, PIED_Y0 - ay, PIED_X1 - ax, PIED_Y1 - ay, PIED_R, Z_PLATEAU, Z_PLATEAU + EP_PLATEAU)
+    m += cyl(0, 0, Z_PAL + PATIN, Z_PLATEAU, MOYEU_DE, 128) + cyl(0, 0, Z_PAL, Z_PAL + PATIN, 18.0)
+    m -= cyl(0, 0, Z_PAL + PATIN + VOILE, Z_PLATEAU + EP_PLATEAU + 0.1, MOYEU_DI_M3, 96)
+    for k in range(4):
+        m -= haricot(CERCLE_TROUS_M3 / 2, 45 + 90 * k, Z_PAL - 0.1, Z_PAL + PATIN + VOILE - PEAU, M3_JEU)
+    m -= cyl(0, 0, Z_PAL - 0.1, Z_PAL + PATIN + VOILE - PEAU, 7.0, 32)
+    for x, y in TROUS_PIED: m -= cyl(x - ax, y - ay, Z_PLATEAU - 0.1, Z_PLATEAU + EP_PLATEAU + 0.1, INSERT, 24)
+    return m
+
 SERVO, BASE, PALIER, ENTRETOISE, ROULEMENTS, PLATEAU = servo_ref(), base(), palier(), entretoise(), roulements(), plateau()
+PLATEAU_M3 = plateau_m3()
 def tourner(m, deg): return m.rotate((0, 0, deg))
 
 if __name__ == '__main__':
@@ -114,7 +136,8 @@ if __name__ == '__main__':
     r['contacts_mm3']['palier / servo (appui voulu, sans pénétration)'] = round((PALIER ^ SERVO).volume(), 2)
     pire = 0.0
     for deg in range(-90, 91, 15):
-        pl = tourner(PLATEAU, deg)
+      for P in (PLATEAU, PLATEAU_M3):
+        pl = tourner(P, deg)
         for nom, f in (('base', BASE), ('palier', PALIER), ('entretoise', ENTRETOISE), ('roulements', ROULEMENTS), ('servo', SERVO)):
             v = (pl ^ f).volume(); pire = max(pire, v); assert v < 0.01, (deg, nom, v)
     r['contacts_mm3']['plateau tourné de -90 à +90° contre tout le reste'] = round(pire, 2)
@@ -125,7 +148,7 @@ if __name__ == '__main__':
                 'jour plaque du palier / poteaux avant serrage (mm)': SERRAGE, 'jour plateau / tube (mm)': Z_PLATEAU - Z_TUBE}
     # 3. export, pièces orientées pour l'impression
     R180 = tm.transformations.rotation_matrix(math.pi, (1, 0, 0))
-    for nom, m, R in (('socle_base', BASE, None), ('socle_palier', PALIER, None), ('socle_entretoise', ENTRETOISE, None), ('socle_plateau', PLATEAU, R180)):
+    for nom, m, R in (('socle_base', BASE, None), ('socle_palier', PALIER, None), ('socle_entretoise', ENTRETOISE, None), ('socle_plateau', PLATEAU, R180), ('socle_plateau_m3', PLATEAU_M3, R180)):
         t = mesh(m)
         if R is not None: t.apply_transform(R)
         t.apply_translation(-t.bounds[0]); t.export(OUT / f'{nom}.stl')
