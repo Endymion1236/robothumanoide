@@ -246,7 +246,7 @@ def page_pieces_socle(pdf):
     fig = plt.figure(figsize=(16.5, 11.7)); fig.patch.set_facecolor('white')
     fig.suptitle('Cou de Câlin : les pièces du SOCLE TOURNANT (l\'étage « tourner »), les mêmes que sous un bras', fontsize=19, weight='bold', y=0.985)
     for k, (nom, m, c, q, vue) in enumerate([('Base  (socle/sortie/socle_base.stl)', S.BASE, 'base', '× 1', (28, -60)), ('Palier  (socle_palier.stl)', S.PALIER, 'palier', '× 1', (28, -60)),
-                                             ('Plateau, moyeu dessous  (socle_plateau.stl)', S.PLATEAU, 'plateau', '× 1', (-25, -60)), ('Entretoise  (socle_entretoise.stl)', S.ENTRETOISE, 'entretoise', '× 1', (30, -60)),
+                                             ('Plateau, moyeu dessous  (socle_plateau_m3.stl)', S.PLATEAU_M3, 'plateau', '× 1', (-25, -60)), ('Entretoise  (socle_entretoise.stl)', S.ENTRETOISE, 'entretoise', '× 1', (30, -60)),
                                              ('Roulement 6807  (47 × 35 × 6,8)', PS.R1, 'roulement', '× 2', (30, -60)), ('Servo STS3215 n° 7', S.SERVO, 'servo', '× 1', (25, -60))]):
         ax = fig.add_subplot(2, 3, k + 1, projection='3d'); PM.dessiner(ax, [(m, COUL_SOCLE[c])], vue=vue, marge=0.72); ax.set_title(f'{nom}  {q}', fontsize=12.5, weight='bold', color=COUL_SOCLE[c])
     fig.text(0.03, 0.03, 'Visserie du socle : 8 inserts M3 (4 dans la base, 4 dans le plateau) · 4 vis M3 × 10 (palier) · 4 petites vis M3 de 5,3 mm du sachet du servo (plateau sur le palonnier).\n'
