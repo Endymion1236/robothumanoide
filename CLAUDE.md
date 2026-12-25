@@ -1880,3 +1880,7 @@ demandé le 03/12 : **`socle/sortie/socle_plateau_m3.stl`** (`plateau_m3()` de `
 (3,4 mm de large, cercle mesuré Ø 13,6), creux du moyeu Ø 20 pour les têtes M3. Base, palier, entretoise inchangés. Calcul seulement
 (vis et têtes Ø 5,7 libres, rien ne touche sur ±90°), jamais imprimé ; tête des vis M3 fournies jamais mesurée. Plan du cou et
 `PLANS/08_cou.pdf` nomment le nouveau fichier. Imprimante utilisée (MK4S réparée ?) : pas dite.
+**25/12/2026, Nicolas : son imprimante est une Prusa MK4 (PAS une MK4S, corrige les notes du 18/12), et elle REMARCHE** (cause et
+réparation du ventilateur d'impression à 0 tr/min : pas dites). Plateau de 250 × 210 × 220 mm d'après la fiche (pas mesuré) : socle,
+bâti du cou, crâne « cheval » (156 × 120 × 150) y entrent. Question du même jour sur une buse de 0,6 : gain estimé de 35 à 50 % sur
+les grosses pièces (pas mesuré), garder la 0,4 pour phalanges et poulies ; à trancher en comparant les temps dans PrusaSlicer.
