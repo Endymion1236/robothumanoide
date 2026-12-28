@@ -1952,3 +1952,10 @@ Fenêtre noire : A = autoriser 10 min, B = bloquer, ESPACE = arrêt (même borne
 l'autre hors tension. Le navigateur demande UNE FOIS l'accès au réseau local : accepter. Pas essayé : vrais bras, demande dite au
 micro. « Stop » à la voix passe par internet et le micro est coupé quand Câlin parle : ne jamais compter dessus seul ; bouton
 d'arrêt d'urgence sur le 12 V à prévoir. Suite prévue : morpion et tri à la voix, main (gestes de `piloter_main`), cou.
+**Décision de Nicolas (28/12/2026) : il n'y aura plus de borne d'accueil au club, LE ROBOT SERA LA BORNE.** Aujourd'hui
+`tete/lancer_calin_visage.bat` (`parler.py`) ne connaît pas le club (consigne : « Tu ne connais ni les tarifs, ni le planning… »),
+seul `lancer_calin_accueil.bat` (page `/borne` du site) les connaît. Piste proposée, rien de codé : `parler.py` reste le cerveau
+du robot (bras, cou, caméra, morpion) et, pour une question sur le club, appelle la route existante du site `api/borne`
+(lecture seule : `chercher_creneaux`, tarifs, sécurité, `bornePromptSysteme`) avec le compte de la borne (identifiants sur le PC,
+jamais dans le dépôt) ; le savoir du club reste écrit une seule fois, sur le site. Garder la borne actuelle en service tant que
+le robot n'est pas à l'accueil. À reprendre aussi de la borne : laisser un message (`laisser_message`), tableau du jour.
