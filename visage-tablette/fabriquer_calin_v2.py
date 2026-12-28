@@ -76,6 +76,43 @@ def adoucir(act):
     for fc in fcurves(act):
         for k in fc.keyframe_points: k.interpolation = 'BEZIER'; k.easing = 'AUTO'
 
+OUVERTURE_PAUPIERE = 135.0   # degrés dont la paupière tourne vers le haut, grande ouverte
+FERMETURE_EN_PLUS = 18.0     # degrés de plus vers le bas, fermée : le bord couvre tout le bas du globe
+
+def tourner_paupieres(rig):
+    """La v1 animait ses paupières par l'échelle Y de l'os (0,03 = ouverte, 1 = fermée) : écrasée contre
+    le front, la paupière sortait de la peau en plaque au-dessus de l'œil, mi-close comme ouverte
+    (« clignement dans le haut de l'œil », Nicolas, 28/12/2026 ; déjà vrai, plus petit, sur la v1).
+    Chaque clé d'échelle de TOUTES les animations devient une rotation autour du centre du globe
+    (`calin_yeux.pivoter_paupieres`) : même instant, même fermeture, échelle laissée à 1."""
+    n = 0
+    for act in bpy.data.actions:
+        for cb in act.layers[0].strips[0].channelbags if act.layers else []:
+            for c in 'GD':
+                os_ = f'pose.bones["paupiere.{c}"]'
+                y = cb.fcurves.find(os_ + '.scale', index=1)
+                if y is None: continue
+                cles = [(k.co[0], k.co[1]) for k in y.keyframe_points]
+                for i in range(3):
+                    f = cb.fcurves.find(os_ + '.scale', index=i)
+                    if f is not None: cb.fcurves.remove(f)
+                for i in range(4):
+                    f = cb.fcurves.find(os_ + '.rotation_quaternion', index=i)
+                    if f is not None: cb.fcurves.remove(f)
+                rot = [cb.fcurves.new(os_ + '.rotation_quaternion', index=i, group_name='paupiere.' + c) for i in range(4)]
+                for f in rot: f.keyframe_points.add(len(cles))
+                for j, (t, h) in enumerate(cles):
+                    fermeture = min(1.0, max(0.0, (h - 0.03) / 0.97))
+                    q = Euler((math.radians(-OUVERTURE_PAUPIERE * (1 - fermeture) + FERMETURE_EN_PLUS * fermeture), 0, 0)).to_quaternion()
+                    for i, f in enumerate(rot):
+                        k = f.keyframe_points[j]; k.co = (t, q[i]); k.interpolation = 'BEZIER'
+                        k.handle_left_type = k.handle_right_type = 'AUTO_CLAMPED'
+                for f in rot: f.update()
+                n += 1
+    for c in 'GD':
+        pb = rig.pose.bones['paupiere.' + c]; pb.rotation_mode = 'QUATERNION'; pb.scale = (1, 1, 1)
+    return n
+
 def faire_animations(rig, tete):
     rep = {}
     # actions de la v1 complétées : formes du visage et regard (jamais `bouche` : la borne la pilote)
@@ -108,6 +145,7 @@ def faire_animations(rig, tete):
                                 (1.6, dict(sourcils_bas=1, bouche_M=1, triste=0.5), 22, 6), (2.0, {}, 0, 0)):
         a.formes(t, **v); a.os('tete', t, x=-cou_x, z=tete_z); a.os('cou', t)
         a.yeux(t, -18 if v else 0, -6 if v else 0)
+        a.paupieres(t, 0.35 if v else 0.0)   # sans clé, les paupières restaient fermées (repos du squelette)
     rep['boude'] = a.fin()
     a = Anim('content_de_lui', rig, tete)
     for t, v, f, tx, ty in ((0, {}, 0, 0, 0), (0.35, dict(sourire=0.9, sourcils_haut=0.5), 0.45, 12, -10),
@@ -157,8 +195,10 @@ def main():
     rapport = {'visage': V.faire_formes_visage(tete, bvh)}
     V.faire_sourcils(tete, bvh)
     rapport['yeux'] = Y.faire_yeux(rig, tete)
-    Y.agrandir_paupieres()
+    Y.agrandir_paupieres(rapport['yeux'])
+    Y.pivoter_paupieres(rig, rapport['yeux'])
     rapport['animations'] = sorted(faire_animations(rig, tete))
+    rapport['paupieres_tournees'] = tourner_paupieres(rig)
     rapport['camera'] = faire_camera(tete)
     exporter()
     rapport['octets'] = os.path.getsize(SORTIE)

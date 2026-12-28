@@ -17,6 +17,9 @@ ELLIPSES = {
 }
 IRIS_ANGLE = 38.0      # demi-angle de l'iris sur le globe (degrés)
 PUPILLE_ANGLE = 18.0
+BAS_EN_PLUS = 0.3      # la paupière fermée descend plus bas que l'élargissement général (fente sous l'œil)
+JEU_BORD = 0.0015      # jeu laissé entre le bord du trou et le globe (m)
+SUITE_BORD = (0.6, 0.3)  # part du déplacement suivie par les rangées de peau voisines
 VERS_AVANT = 0.45      # 0 = regard le long de la normale de l'œil peint, 1 = droit devant (-Y)
 
 def repere_oeil(me, cote):
@@ -133,6 +136,25 @@ def faire_yeux(rig, tete):
                              ecart_interieur=[round(float((d_int - Rg).min()), 4), round(float((d_int - Rg).max()), 4)],
                              bord_au_globe=[round(float((d_bord - Rg).min()), 4), round(float((d_bord - Rg).max()), 4)],
                              faces_enlevees=len(faces))
+        # 2 bis) la peau serre le globe : là où le bord du trou est loin du globe (jusqu'à 15 mm en bas),
+        # on voyait l'intérieur de la tête (« du marron dans le blanc », Nicolas, 28/12/2026). Le bord est
+        # ramené vers le centre à JEU_BORD du globe, les deux rangées de peau voisines suivent en partie.
+        rapport[cote]['bord_au_globe_avant_serrage'] = rapport[cote].pop('bord_au_globe')
+        depl = {}
+        for v in bord:
+            d = v.co - c; L = d.length
+            if L > Rg + JEU_BORD: depl[v] = d.normalized() * (Rg + JEU_BORD - L)
+        rangee = set(depl)
+        for k in SUITE_BORD:
+            suivante = {}
+            for v in rangee:
+                for e in v.link_edges:
+                    w = e.other_vert(v)
+                    if w in dedans or w in depl or w in suivante: continue
+                    suivante[w] = depl[v] * k
+            depl.update(suivante); rangee = set(suivante)
+        for v, dv in depl.items(): v.co = v.co + dv
+        rapport[cote]['bord_au_globe'] = round(float(max((v.co - c).length for v in bord) - Rg), 4)
         bmesh.ops.delete(bm, geom=faces, context='FACES_ONLY')
         # 3) regard au repos : entre la normale de l'œil et le droit devant
         regard = (n * (1-VERS_AVANT) + Vector((0, -1, 0)) * VERS_AVANT).normalized()
@@ -172,7 +194,7 @@ def faire_yeux(rig, tete):
     mod = ob.modifiers.new('Armature', 'ARMATURE'); mod.object = rig
     return rapport
 
-def agrandir_paupieres(largeur=1.10, hauteur=1.30, descente=0.007, avance=0.002):
+def agrandir_paupieres(yeux, largeur=1.10, hauteur=1.30, descente=0.007, avance=0.002, jeu=0.001, aplatir=0.05, ouverture=1.40):
     """Les paupières de la v1 (fermées au repos du squelette) étaient taillées pour l'œil peint :
     fermées, elles laissaient voir un liseré du nouveau globe (clignotement blanc, essai de Nicolas
     du 28/12/2026 sur « réflexion »). On les agrandit autour de leur centre, on les descend un peu
@@ -187,5 +209,46 @@ def agrandir_paupieres(largeur=1.10, hauteur=1.30, descente=0.007, avance=0.002)
         d[:, 0] *= largeur; d[:, 2] *= hauteur   # peu en largeur : ouverte, la paupière reste une fine visière
         n = np.array([0.66*s, -0.75, 0.0]); n /= np.linalg.norm(n)
         co[m] = c + d + np.array([0, 0, -descente]) + n*avance
+        # coque resserrée sur le globe : la paupière de la v1 était une coque bien plus grosse que l'œil
+        # (75 à 105 mm du centre pour un globe de 69-72). Ouverte ou mi-close, aplatie contre le front,
+        # elle sortait de la peau en plaque au-dessus de l'œil (« clignement dans le haut de l'œil »,
+        # Nicolas, 28/12/2026 ; déjà là, plus petit, sur la v1). Chaque sommet garde sa direction vue du
+        # centre du globe ; sa distance devient globe + `jeu`, plus `aplatir` × son écart d'origine.
+        info = yeux['G' if s == 1 else 'D']
+        cg = np.array(info['centre']); rg = float(info['R_globe'])
+        dv = co[m] - cg; r = np.linalg.norm(dv, axis=1); u = dv / r[:, None]
+        # coque élargie tout autour de son axe (angles × `ouverture`) : fermée, elle couvre le trou
+        # jusqu'au bord, en haut comme en bas (liseré blanc du globe sinon)
+        axe = u.mean(0); axe /= np.linalg.norm(axe)
+        cos = np.clip(u @ axe, -1, 1); th = np.arccos(cos)
+        perp = u - cos[:, None] * axe; pn = np.linalg.norm(perp, axis=1); pn[pn < 1e-9] = 1
+        bas = np.clip(-(perp[:, 2] / pn), 0, 1)          # 1 = vers le bas de l'œil
+        th2 = np.minimum(th * (ouverture + bas * BAS_EN_PLUS), np.radians(88))
+        u = np.cos(th2)[:, None] * axe + np.sin(th2)[:, None] * perp / pn[:, None]
+        co[m] = cg + u * (rg + jeu + (r - r.min()) * aplatir)[:, None]
     me.vertices.foreach_set('co', co.astype(np.float32).ravel())
     me.update()
+    for mat in me.materials:
+        mat.use_backface_culling = False   # coque étirée : vue des deux faces, pas de trou si une face se retourne
+
+
+def pivoter_paupieres(rig, yeux):
+    """L'os de chaque paupière passe au CENTRE du globe, axe X = gauche-droite du visage : la paupière
+    (coque collée au globe) se ferme en TOURNANT autour de l'œil, comme une vraie, au lieu d'être
+    écrasée de haut en bas (voir `fabriquer_calin_v2.tourner_paupieres`). Le maillage, fermé au repos
+    du squelette, ne bouge pas."""
+    import numpy as np
+    co = np.array([v.co[:] for v in bpy.data.objects['Paupieres'].data.vertices])
+    avant = {}
+    for cote, s in (('G', 1), ('D', -1)):
+        c = np.array(yeux[cote]['centre']); d = co[co[:, 0]*s > 0] - c
+        d /= np.linalg.norm(d, axis=1)[:, None]; a = d.mean(0); a[2] = 0
+        avant[cote] = Vector(a).normalized()      # face de la paupière, à l'horizontale
+    bpy.context.view_layer.objects.active = rig
+    bpy.ops.object.mode_set(mode='EDIT')
+    for cote in ('G', 'D'):
+        b = rig.data.edit_bones['paupiere.' + cote]
+        c = Vector(yeux[cote]['centre'])
+        b.head = c; b.tail = c + Vector((0, 0, 0.03))
+        b.align_roll(avant[cote])   # axe Z de l'os vers l'avant de l'œil : X = axe gauche-droite DE L'ŒIL
+    bpy.ops.object.mode_set(mode='OBJECT')
