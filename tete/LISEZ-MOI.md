@@ -245,3 +245,24 @@ la fenêtre noire écrit « Je vois : … » chaque fois que ça change. **Touch
 | `'py' n'est pas reconnu` | Python n'est pas installé, ou la case « Add to PATH » n'était pas cochée : réinstaller Python |
 | `Webcam 0 introuvable` | fermer Teams, Zoom ou l'appareil photo de Windows ; essayer `--camera 1` ; Paramètres Windows → Confidentialité → Caméra : autoriser les applications de bureau |
 | Image très lente (moins de 5 images/s) | normal sur un vieux portable ; ça reste utilisable |
+
+## Câlin renseigne sur le club (le robot remplace la borne)
+
+Décision de Nicolas (28/12/2026) : plus de borne d'accueil, **le robot sera la borne**. `parler.py` (donc
+`lancer_calin_visage.bat`) et `robot.py` passent par le **site du club**, aux mêmes portes que la borne
+(`tete/club.py`) :
+
+| On demande à Câlin | Ce qu'il fait |
+|---|---|
+| « Combien coûte un stage ? », « Il reste de la place samedi ? », « À partir de quel âge ? » | il pose la question au site, qui répond avec le planning et les tarifs à jour |
+| « Je voudrais laisser un message » | il demande le nom, le message, un téléphone (facultatif), **relit et attend « oui »**, puis l'envoie à l'équipe (enregistré + email, comme la borne) |
+| « Je suis Léa, quel poney je monte ? » | il cherche Léa au tableau du jour : cours, heure, moniteur, poney (affiché aussi à l'écran du visage) |
+| « Quels cours aujourd'hui ? » | les cours de la journée, **sans les noms des enfants** |
+
+**À faire une fois sur le PC** : ajouter au fichier des clés (`C:\Users\nicol\cles_robot.txt`) les trois lignes
+`CALIN_BORNE_EMAIL`, `CALIN_BORNE_MOT_DE_PASSE`, `FIREBASE_WEB_KEY` (modèle dans `cles_exemple.txt`).
+Le compte : celui de la borne, **un compte ordinaire avec mot de passe, jamais le compte d'administration**,
+déclaré dans le site : Paramètres → Borne d'accueil. Au lancement, la fenêtre noire dit
+« Club branché … N cours au tableau du jour » ou pourquoi ça ne marche pas.
+
+Essais : `python test_club.py` (faux site, sans réseau). Jamais essayé sur le vrai site depuis la session.

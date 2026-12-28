@@ -10,3 +10,10 @@
 
 ANTHROPIC_API_KEY=colle-ta-cle-ici
 ELEVENLABS_API_KEY=colle-ta-cle-ici
+
+# Accès au site du club (le robot remplace la borne d'accueil) : le compte de la borne.
+# Ce sont l'adresse et le mot de passe avec lesquels la tablette de la borne se connecte.
+# FIREBASE_WEB_KEY : clé « web » du site, publique (Claude te la donne) ; ne mettre que ce qui est demandé.
+CALIN_BORNE_EMAIL=colle-ta-cle-ici
+CALIN_BORNE_MOT_DE_PASSE=colle-ta-cle-ici
+FIREBASE_WEB_KEY=colle-ta-cle-ici
