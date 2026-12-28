@@ -1884,3 +1884,12 @@ demandé le 03/12 : **`socle/sortie/socle_plateau_m3.stl`** (`plateau_m3()` de `
 réparation du ventilateur d'impression à 0 tr/min : pas dites). Plateau de 250 × 210 × 220 mm d'après la fiche (pas mesuré) : socle,
 bâti du cou, crâne « cheval » (156 × 120 × 150) y entrent. Question du même jour sur une buse de 0,6 : gain estimé de 35 à 50 % sur
 les grosses pièces (pas mesuré), garder la 0,4 pour phalanges et poulies ; à trancher en comparant les temps dans PrusaSlicer.
+**Tête = TABLETTE ? (piste de Nicolas, 28/12/2026, pas décidée)** : une tablette 8 pouces en paysage sur le plateau de tête du cou
+(tourner + hocher gardés), visage animé de Câlin affiché par Wi-Fi, webcam UGREEN posée dessus pour le suivi, oreilles MF90 plus
+tard (ESP32 au pied du cou). Conseillé : Lenovo Legion Tab Gen 3 8,8" (350 g d'après les fiches, ≈ 460-530 € relevés) si la 3D
+saccade sur une tablette d'entrée de gamme (Galaxy Tab A11, 335 g, ≈ 210 €) ; à tester d'abord sur `/borne/apercu-3d`. Modèle
+choisi, mesures et poids : pas encore. Câblage d'ensemble proposé (hub alimenté sur la planche, un bloc par usage, un fusible par
+carte, une boucle de câble par articulation) : rien de câblé. **Personnage 3D v2 demandé** (« refaire le personnage ») : le
+`calin.glb` du club (19 815 triangles, 7 os, une forme clé `bouche`, 9 animations) a les yeux PEINTS (pas de regard qui suit) et
+des expressions trop proches ; cahier des charges pour la session Blender du PC : `visage-tablette/CAHIER-CALIN-3D-V2.md` (globes
+`oeil.G/D`, 9 formes clés, 12 animations, caméra `camera_tablette`), rendu de la v1 : `visage-tablette/sortie/calin_v1_poses.png`.
