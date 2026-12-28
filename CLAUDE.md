@@ -1904,3 +1904,6 @@ caméra `camera_tablette`. Planche : `sortie/calin_v2_poses.png` (`planche_calin
 planche, à juger par Nicolas : regard un peu « endormi » (paupière haute basse), sourire et tristesse discrets vus de face, un liseré
 blanc du globe au bord du trou quand l'œil tourne fort. `public/borne/calin.glb` du club N'EST PAS remplacé. Attention si un jour il
 l'est : la borne prend la première caméra du fichier (`camera_tablette`, 16/10).
+**Câlin 3D v2 VALIDÉ par Nicolas tel quel (28/12/2026, « ça me va comme ça »)**, défauts connus compris (regard un peu endormi,
+sourire discret de face, liseré du globe à fond de regard). Toujours pas copié dans `public/borne/calin.glb` du club : à faire
+seulement sur sa demande, en vérifiant le cadrage de la borne (elle prendrait la caméra `camera_tablette`, 16/10).
