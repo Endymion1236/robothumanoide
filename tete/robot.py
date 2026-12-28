@@ -225,8 +225,15 @@ def main():
             return None if ok else 'Je ne connaissais pas ce visage.'
         return None
 
-    cerveau = Cerveau(cles['ANTHROPIC_API_KEY'], MODELES_IA[a.ia], PERSONNALITE_ROBOT + '\n\n' + memoire.texte(),
-                      outils=OUTILS, sur_outil=sur_outil)
+    import club as C
+    le_club, etat_club = C.brancher(cles); print(etat_club)
+    def sur_outil_tout(nom, entree):
+        if nom in ('renseignement_club', 'laisser_message', 'tableau_du_jour'):
+            return C.executer(le_club, nom, entree, C.historique_depuis(cerveau.messages[:-1]))
+        return sur_outil(nom, entree)
+    cerveau = Cerveau(cles['ANTHROPIC_API_KEY'], MODELES_IA[a.ia],
+                      C.personnalite_avec_club(PERSONNALITE_ROBOT, le_club is not None) + '\n\n' + memoire.texte(),
+                      outils=OUTILS + (C.OUTILS_CLUB if le_club else []), sur_outil=sur_outil_tout)
     bouche = Bouche(creer_voix(a, cles))
     oreille = None if a.clavier else creer_oreille(a, cles)
 

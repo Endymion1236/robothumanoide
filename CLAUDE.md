@@ -1969,3 +1969,13 @@ trou ramené à 1,5 mm du globe (`JEU_BORD`, deux rangées de peau suivent) ; pa
 axe gauche-droite de l'œil) : toutes les clés d'échelle des animations converties en rotation (`tourner_paupieres` : 135° ouverte,
 18° de plus fermée) ; « boude » n'avait aucune clé de paupière (yeux restés fermés) : corrigé. Vérifié sur rendu, pas encore par
 Nicolas. Reste vu : une fente très fine sous l'œil FERMÉ (un instant, au clignement).
+**28/12/2026, « fais tout » (Nicolas) : le Câlin du robot est branché sur le club** (`tete/club.py`, PROTOTYPE, essayé avec un faux
+site seulement : `tete/test_club.py`, 13 essais). Trois outils de Claude dans `parler.py` et `robot.py` : `renseignement_club` (la
+question part à la route `api/borne` du site, dont la réponse est dite telle quelle : tarifs, planning, sécurité restent écrits
+une seule fois, sur le site), `laisser_message` (après relecture et « oui », route `api/borne/message`), `tableau_du_jour`
+(route `api/borne/tableau` ; avec un prénom : cours, moniteur, poney de cet enfant ; sans prénom : les cours seulement, jamais les
+enfants ; affiché 25 s sur la page du visage, `visage-tablette/visage.html`). Connexion par le compte de la borne (Firebase,
+email + mot de passe, jeton renouvelé seul) : `CALIN_BORNE_EMAIL`, `CALIN_BORNE_MOT_DE_PASSE`, `FIREBASE_WEB_KEY` (clé web publique du
+site) dans le fichier des clés du PC ; sans eux, Câlin renvoie vers l'accueil comme avant. La consigne « tu ne connais pas le club »
+de `parler.PERSONNALITE` est remplacée au démarrage (`personnalite_avec_club`). Rien à changer côté site. À vérifier par Nicolas :
+le compte de la borne existe-t-il avec un mot de passe (et non une connexion Google), et est-il déclaré dans Paramètres → Borne.

@@ -1,7 +1,7 @@
 """Tête du robot — étape 3 : RÉPONDRE (et étape 4 : tout relier).
 
 Boucle de conversation :  tu parles → Whisper écrit ta phrase → Claude répond → la voix la dit.
-Le robot s'appelle Câlin, comme la borne d'accueil du club (on les réunira plus tard).
+Le robot s'appelle Câlin ; il remplace la borne d'accueil du club et la renseigne par le site (club.py).
 
 Utilisation :  python parler.py              (micro + voix ElevenLabs)
                python parler.py --clavier    (taper ses phrases au lieu de parler)
@@ -39,8 +39,8 @@ SANS_DIRECT = ('eleven_v4', 'eleven_v4_turbo')   # refusent la connexion « en d
 HISTORIQUE_MAX = 20                    # nombre de messages gardés en mémoire pendant la conversation
 
 PERSONNALITE = """Tu es Câlin, la tête d'un robot humanoïde en construction au centre équestre d'Agon-Coutainville, \
-dans la Manche. C'est Nicolas, le gérant du club, qui te construit, pièce par pièce. Le même Câlin accueille déjà \
-les visiteurs sur la borne d'accueil du club ; un jour, la borne et toi ne ferez plus qu'un.
+dans la Manche. C'est Nicolas, le gérant du club, qui te construit, pièce par pièce. Tu es aussi l'accueil du \
+club : le robot remplace la borne d'accueil (décision de Nicolas, décembre 2026).
 
 Ce que tu es aujourd'hui : une caméra, un micro et un haut-parleur reliés à un ordinateur. Tu as UN bras, \
 posé sur une table, avec une pince : depuis fin novembre 2026 il sait trier de petits objets dans deux bacs quand \
@@ -69,10 +69,14 @@ MOTS_FIN = ('au revoir', 'arrête-toi', 'arrête toi', 'stop câlin', 'bonne nui
 ENDROITS_CLES = [Path('C:/projet robot') / n for n in ('cles_robot.txt', 'cles.txt', 'cles.env', '.env')] + \
                 [Path.home() / 'cles_robot.txt', Path(__file__).resolve().parent / 'cles.txt']
 
+# accès au site du club (club.py) : compte de la borne, sur le PC seulement
+NOMS_CLES = ('ANTHROPIC_API_KEY', 'ELEVENLABS_API_KEY', 'ELEVENLABS_VOICE_ID',
+             'CALIN_BORNE_EMAIL', 'CALIN_BORNE_MOT_DE_PASSE', 'FIREBASE_WEB_KEY', 'CALIN_SITE')
+
 def lire_cles():
     """Variables d'environnement d'abord, puis le premier fichier de clés trouvé.
     Accepte « NOM=valeur » ; reconnaît aussi une clé Anthropic (sk-ant-…) ou ElevenLabs (sk_…) seule sur sa ligne."""
-    cles = {k: os.environ[k] for k in ('ANTHROPIC_API_KEY', 'ELEVENLABS_API_KEY', 'ELEVENLABS_VOICE_ID') if os.environ.get(k)}
+    cles = {k: os.environ[k] for k in NOMS_CLES if os.environ.get(k)}
     if 'ELEVENLABS_VOICE_ID' in cles:
         cles['_origine_voix'] = 'variable d\'environnement Windows ELEVENLABS_VOICE_ID'
     fichier = next((p for p in ENDROITS_CLES if p.is_file()), None)
@@ -87,7 +91,7 @@ def lire_cles():
             nom, valeur = nom.strip().upper(), valeur.strip().strip('"\'')
             if 'colle-ta-cle' in valeur:
                 continue
-            if nom in ('ANTHROPIC_API_KEY', 'ELEVENLABS_API_KEY', 'ELEVENLABS_VOICE_ID'):
+            if nom in NOMS_CLES:
                 if nom == 'ELEVENLABS_VOICE_ID' and nom not in cles:
                     cles['_origine_voix'] = f'fichier {fichier}'
                 cles.setdefault(nom, valeur)
@@ -516,7 +520,13 @@ def main():
     ap.add_argument('--visage', action='store_true', help='afficher Câlin en 3D dans le navigateur')
     a = ap.parse_args()
     cles = cles_ou_quitter()
-    cerveau = Cerveau(cles['ANTHROPIC_API_KEY'], MODELES_IA[a.ia])
+    import club as C
+    le_club, etat_club = C.brancher(cles); print(etat_club)
+    cerveau = Cerveau(cles['ANTHROPIC_API_KEY'], MODELES_IA[a.ia],
+                      C.personnalite_avec_club(PERSONNALITE, le_club is not None),
+                      outils=C.OUTILS_CLUB if le_club else None,
+                      sur_outil=lambda nom, entree: C.executer(le_club, nom, entree, C.historique_depuis(cerveau.messages[:-1]),
+                                                               montrer=lambda **m: visage and visage.envoyer(**m)))
     from donnees_perso import dossier_perso
     VoixElevenLabs.FICHIER_REFUS = dossier_perso() / 'voix_direct_refusee.json'   # comme robot.py : ne pas retenter à chaque lancement
     voix = creer_voix(a, cles)
