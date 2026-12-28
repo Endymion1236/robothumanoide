@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="fr"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Essai de Câlin v2</title>
+<meta name="claude:search" content="Page d'essai d'un personnage 3D de poney en peluche, Câlin, affiché comme sur une tablette. On lance ses animations, on règle ses expressions du visage avec des curseurs, on le fait parler et ses yeux suivent le doigt ou la souris. Visionneuse 3D interactive, bac à sable d'animation.">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#f3efe6,#1d1712);--ink:light-dark(#2a1a10,#f3e6d8);--pan:light-dark(#fffaf2,#2a211a);--acc:#c4501f;--line:light-dark(#e3d6c3,#4a3a2c)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.45 "Nunito",system-ui,sans-serif;overflow-x:clip}
+main{display:grid;grid-template-columns:minmax(0,1fr) 330px;min-height:100vh}
+#scene{position:relative;background:#f3efe6;min-height:60vh}
+#scene canvas{display:block;width:100%;height:100%;touch-action:none}
+#etat{position:absolute;left:12px;top:10px;font-size:14px;color:#5a4030;background:#fffaf2cc;padding:4px 10px;border-radius:20px}
+aside{background:var(--pan);border-left:1px solid var(--line);padding:14px 16px;overflow-y:auto;max-height:100vh}
+h1{font-size:26px;line-height:1.1;margin:0 0 4px}
+h2{font-size:15px;margin:18px 0 8px}
+p.note{font-size:13px;margin:0;opacity:.75}
+.grille{display:flex;flex-wrap:wrap;gap:6px}
+button{font:inherit;font-size:15px;min-height:44px;padding:0 12px;border-radius:12px;border:1px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer}
+button.on{background:var(--acc);color:#fff;border-color:var(--acc)}
+button:focus-visible,input:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+label.cur{display:grid;grid-template-columns:8.5em minmax(0,1fr) 2.6em;align-items:center;gap:8px;font-size:14px;min-height:36px}
+input[type=range]{width:100%;accent-color:var(--acc)}
+label.fichier span{display:inline-flex;align-items:center;min-height:44px;padding:0 12px;border-radius:12px;border:1px solid var(--line);background:var(--bg);cursor:pointer;font-size:15px}
+label.fichier:focus-within span{outline:3px solid var(--acc)}
+label.case{display:flex;gap:8px;align-items:center;min-height:44px}
+@media(max-width:800px){main{grid-template-columns:1fr;grid-template-rows:62vh auto}aside{border-left:0;border-top:1px solid var(--line);max-height:none}}
+</style></head><body>
+<main>
+<div id="scene"><div id="etat">Chargement de Câlin…</div></div>
+<aside>
+<h1>Essai de Câlin v2</h1>
+<p class="note">Prototype. Vue « camera_tablette », rendue par three.js comme sur la tablette.</p>
+<h2>Animations</h2><div class="grille" id="anims"></div>
+<h2>Voix</h2>
+<div class="grille"><button id="parler">Voix simulée</button>
+<label class="fichier"><input type="file" id="son" accept="audio/*" hidden><span>Faire parler avec un fichier son</span></label></div>
+<p class="note" id="sonEtat">Un MP3 fait avec ElevenLabs (ou n'importe quel enregistrement) : la bouche suit le volume, comme sur la borne.</p>
+<h2>Regard</h2>
+<label class="case"><input type="checkbox" id="suivre" checked> Les yeux suivent le doigt ou la souris</label>
+<h2>Expressions (s'ajoutent à l'animation)</h2><div id="formes"></div>
+<div class="grille" style="margin-top:8px"><button id="zero">Tout remettre à zéro</button></div>
+</aside>
+</main>
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"}}</script>
+<script type="module">
+import * as THREE from 'three';
+import {GLTFLoader} from 'three/addons/loaders/GLTFLoader.js';
+{
+const $=i=>document.getElementById(i), etat=$('etat'), hote=$('scene');
+const NOMS={repos:'Repos',ecoute:'Écoute',reflexion:'Réflexion',parle:'Parle',joie:'Joie',rire:'Rire',etonne:'Étonné',desole:'Désolé',clin:'Clin d’œil',boude:'Boude',content_de_lui:'Content de lui',dodo:'Dodo'};
+const BOUCLES=['repos','ecoute','reflexion','parle','dodo'];
+const FORMES=[['sourire','Sourire'],['triste','Triste'],['bouche_O','Bouche en « o »'],['bouche_M','Lèvres serrées'],['sourcils_haut','Sourcils levés'],['sourcils_bas','Sourcils froncés'],['sourcils_triste','Sourcils tristes'],['naseaux','Naseaux']];
+const reglage={};FORMES.forEach(([k])=>reglage[k]=0);
+$('formes').innerHTML=FORMES.map(([k,n])=>`<label class="cur">${n}<input type="range" id="f_${k}" min="0" max="100" value="0"><span id="v_${k}">0</span></label>`).join('');
+FORMES.forEach(([k])=>$('f_'+k).addEventListener('input',e=>{reglage[k]=e.target.value/100;$('v_'+k).textContent=e.target.value}));
+$('zero').onclick=()=>FORMES.forEach(([k])=>{reglage[k]=0;$('f_'+k).value=0;$('v_'+k).textContent='0'});
+
+const r=new THREE.WebGLRenderer({antialias:true});r.setPixelRatio(Math.min(devicePixelRatio,2));r.setClearColor(0xf3efe6);hote.appendChild(r.domElement);
+r.outputColorSpace=THREE.SRGBColorSpace;
+const sc=new THREE.Scene();sc.add(new THREE.HemisphereLight(0xffffff,0x887766,2.2));
+const lum=new THREE.DirectionalLight(0xffffff,2);lum.position.set(1,2,3);sc.add(lum);
+let cam=new THREE.PerspectiveCamera(28,1.6,0.05,50);cam.position.set(0,0.6,2.1);
+
+const lecteur=new GLTFLoader();
+lecteur.load('calin_v2.glb',g=>{
+  sc.add(g.scene);
+  const c=g.cameras.find(c=>c.name==='camera_tablette');if(c)cam=c;
+  const mix=new THREE.AnimationMixer(g.scene);
+  const clips=new Map(g.animations.map(a=>[a.name,a]));
+  const maillages=[];g.scene.traverse(o=>{if(o.isMesh&&o.morphTargetDictionary)maillages.push(o)});
+  const yeux=['oeilG','oeilD'].map(n=>g.scene.getObjectByName(n)).filter(Boolean);
+  const repos=yeux.map(o=>o.quaternion.clone());
+  const ordre=['repos','ecoute','reflexion','parle','joie','rire','etonne','desole','clin','boude','content_de_lui','dodo'].filter(n=>clips.has(n));
+  $('anims').innerHTML=ordre.map(n=>`<button data-a="${n}">${NOMS[n]||n}</button>`).join('');
+  let courante=null,nomCourant='',boucle='repos';
+  function jouer(n){
+    const a=mix.clipAction(clips.get(n));
+    if(BOUCLES.includes(n)){boucle=n;a.reset().setLoop(THREE.LoopRepeat,Infinity)}
+    else{a.reset().setLoop(THREE.LoopOnce,1);a.clampWhenFinished=true}
+    a.fadeIn(0.25).play();if(courante&&courante!==a)courante.fadeOut(0.25);
+    courante=a;nomCourant=n;
+    document.querySelectorAll('#anims button').forEach(b=>b.classList.toggle('on',b.dataset.a===n));
+    etat.textContent=(NOMS[n]||n)+(BOUCLES.includes(n)?' (en boucle)':'');
+  }
+  mix.addEventListener('finished',e=>{if(e.action===courante)jouer(boucle==='parle'&&!parle?'repos':boucle)});
+  $('anims').addEventListener('click',e=>{const b=e.target.closest('button');if(b)jouer(b.dataset.a)});
+  let parle=false,bouche=0,cible=0,prochain=0;
+  $('parler').onclick=()=>{arreterSon();parle=!parle;$('parler').classList.toggle('on',parle);$('parler').textContent=parle?'Arrêter':'Voix simulée';jouer(parle?'parle':'repos')};
+  // vrai son : amplitude lue par un analyseur, comme la borne (setBouche 0..1)
+  let ctx=null,analyseur=null,source=null,tampon=null;
+  function arreterSon(){if(source){source.onended=null;try{source.stop()}catch(e){}source=null}analyseur=null}
+  $('son').addEventListener('change',async e=>{const f=e.target.files[0];if(!f)return;
+    try{ctx=ctx||new AudioContext();await ctx.resume();
+      const buf=await ctx.decodeAudioData(await f.arrayBuffer());
+      arreterSon();parle=false;$('parler').classList.remove('on');$('parler').textContent='Voix simulée';
+      analyseur=ctx.createAnalyser();analyseur.fftSize=1024;tampon=new Float32Array(analyseur.fftSize);
+      source=ctx.createBufferSource();source.buffer=buf;source.connect(analyseur);analyseur.connect(ctx.destination);
+      source.onended=()=>{analyseur=null;source=null;jouer('repos');$('sonEtat').textContent='Fini. Tu peux choisir un autre fichier.'};
+      source.start();jouer('parle');$('sonEtat').textContent='Câlin dit : '+f.name;
+    }catch(err){$('sonEtat').textContent='Ce fichier n’a pas pu être lu ('+err.message+').'}
+    e.target.value='';});
+  // regard
+  let vise={x:0,y:0},regard={x:0,y:0};
+  hote.addEventListener('pointermove',e=>{const b=hote.getBoundingClientRect();vise={x:((e.clientX-b.left)/b.width-0.5)*2,y:((e.clientY-b.top)/b.height-0.45)*2}});
+  hote.addEventListener('pointerleave',()=>vise={x:0,y:0});
+  const W=new THREE.Quaternion(),P=new THREE.Quaternion(),Q=new THREE.Quaternion(),E=new THREE.Euler();
+  function tourner(){
+    if(!$('suivre').checked){regard.x*=0.9;regard.y*=0.9}
+    else{regard.x+=(Math.max(-1,Math.min(1,vise.x))-regard.x)*0.15;regard.y+=(Math.max(-1,Math.min(1,vise.y))-regard.y)*0.15}
+    yeux.forEach(o=>{o.updateMatrixWorld(true);o.getWorldQuaternion(W);
+      // regard.y > 0 = bas de l'écran ; regard.x > 0 = droite de l'écran
+      Q.setFromEuler(E.set(regard.y*20*Math.PI/180,regard.x*30*Math.PI/180,0,'YXZ'));
+      o.parent.getWorldQuaternion(P).invert();o.quaternion.copy(P.multiply(Q.multiply(W)));});
+  }
+  function taille(){const b=hote.getBoundingClientRect();r.setSize(b.width,b.height,false);r.domElement.style.width=b.width+'px';r.domElement.style.height=b.height+'px';
+    cam.aspect=b.width/b.height;
+    // garder toute la tête : si l'écran est plus étroit que 16/10, on élargit le champ
+    if(cam.isPerspectiveCamera){cam.fov=cam.userData.fov0??(cam.userData.fov0=cam.fov);if(cam.aspect<1.6)cam.fov=2*Math.atan(Math.tan(cam.userData.fov0*Math.PI/360)*1.6/cam.aspect)*180/Math.PI;cam.updateProjectionMatrix()}}
+  new ResizeObserver(taille).observe(hote);taille();
+  const horloge=new THREE.Clock();
+  jouer('repos');
+  r.setAnimationLoop(()=>{
+    const dt=Math.min(horloge.getDelta(),0.1),t=horloge.elapsedTime;
+    yeux.forEach((o,i)=>o.quaternion.copy(repos[i]));
+    mix.update(dt);
+    // formes : le curseur s'ajoute à ce que fait l'animation
+    for(const m of maillages){const d=m.morphTargetDictionary,inf=m.morphTargetInfluences;
+      for(const [k] of FORMES){const i=d[k];if(i!==undefined)inf[i]=Math.min(1,inf[i]+reglage[k])}}
+    // bouche : comme la borne (amplitude de la voix simulée)
+    if(parle&&t>prochain){cible=Math.random()<0.2?0:0.3+Math.random()*0.7;prochain=t+0.07+Math.random()*0.12}
+    if(!parle)cible=0;
+    if(analyseur){analyseur.getFloatTimeDomainData(tampon);let q=0;for(const v of tampon)q+=v*v;cible=Math.min(1,Math.sqrt(q/tampon.length)*6)}
+    bouche+=(cible-bouche)*(cible>bouche?0.6:0.25);
+    for(const m of maillages){const i=m.morphTargetDictionary.bouche;if(i!==undefined)m.morphTargetInfluences[i]=bouche}
+    tourner();
+    r.render(sc,cam);
+  });
+},x=>{if(x.total)etat.textContent='Chargement de Câlin… '+Math.round(x.loaded/x.total*100)+' %';else etat.textContent='Chargement… '+(x.loaded/1e6).toFixed(1)+' Mo'},
+e=>{etat.textContent='Câlin n’a pas pu être chargé : '+e.message});
+}
+</script>
+</body></html>

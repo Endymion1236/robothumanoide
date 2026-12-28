@@ -1907,3 +1907,10 @@ l'est : la borne prend la première caméra du fichier (`camera_tablette`, 16/10
 **Câlin 3D v2 VALIDÉ par Nicolas tel quel (28/12/2026, « ça me va comme ça »)**, défauts connus compris (regard un peu endormi,
 sourire discret de face, liseré du globe à fond de regard). Toujours pas copié dans `public/borne/calin.glb` du club : à faire
 seulement sur sa demande, en vérifiant le cadrage de la borne (elle prendrait la caméra `camera_tablette`, 16/10).
+**28/12/2026, Câlin v2 essayé par Nicolas sur son PC (page d'essai privée sur claude.ai, `visage-tablette/essai/index.html`, à côté
+d'une copie de `calin_v2.glb`) : « fluide »** ; défaut vu : clignotement blanc sur un œil pendant « réflexion ». Cause : fermées pendant
+un clignement, les paupières de la v1 (faites pour l'œil peint) laissaient voir un liseré du nouveau globe. Corrigé :
+`calin_yeux.agrandir_paupieres` (×1,10 en largeur, ×1,30 en hauteur, 7 mm plus bas, 2 mm en avant), vérifié sur rendu, pas encore par
+Nicolas. La page d'essai sait aussi faire parler Câlin avec un FICHIER SON (MP3 ElevenLabs ou autre) : la bouche suit le volume,
+comme sur la borne. La voix ne change rien au visage : n'importe quel modèle ElevenLabs convient (le « v4 » cité par Nicolas : nom
+non vérifié). Une page claude.ai ne peut pas appeler ElevenLabs elle-même (réseau bloqué, et la clé doit rester sur le PC).

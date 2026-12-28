@@ -171,3 +171,21 @@ def faire_yeux(rig, tete):
         vg = ob.vertex_groups.new(name='oeil.' + cote); vg.add(l, 1.0, 'REPLACE')
     mod = ob.modifiers.new('Armature', 'ARMATURE'); mod.object = rig
     return rapport
+
+def agrandir_paupieres(largeur=1.10, hauteur=1.30, descente=0.007, avance=0.002):
+    """Les paupières de la v1 (fermées au repos du squelette) étaient taillées pour l'œil peint :
+    fermées, elles laissaient voir un liseré du nouveau globe (clignotement blanc, essai de Nicolas
+    du 28/12/2026 sur « réflexion »). On les agrandit autour de leur centre, on les descend un peu
+    et on les avance vers l'extérieur."""
+    import numpy as np
+    ob = bpy.data.objects['Paupieres']; me = ob.data
+    co = np.array([v.co[:] for v in me.vertices])
+    for s in (1, -1):
+        m = co[:, 0]*s > 0
+        c = co[m].mean(0)
+        d = co[m] - c
+        d[:, 0] *= largeur; d[:, 2] *= hauteur   # peu en largeur : ouverte, la paupière reste une fine visière
+        n = np.array([0.66*s, -0.75, 0.0]); n /= np.linalg.norm(n)
+        co[m] = c + d + np.array([0, 0, -descente]) + n*avance
+    me.vertices.foreach_set('co', co.astype(np.float32).ravel())
+    me.update()
