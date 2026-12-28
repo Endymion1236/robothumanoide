@@ -8,6 +8,7 @@ Utilisation :  python parler.py              (micro + voix ElevenLabs)
                python parler.py --muet       (réponses écrites seulement, sans voix)
                python parler.py --voix-pc    (voix de Windows, gratuite, au lieu d'ElevenLabs)
                python parler.py --ia opus    (IA plus puissante, plus lente)
+               python parler.py --visage     (Câlin en 3D dans le navigateur, la bouche suit la voix : visage.py)
 Dire « au revoir » ou Ctrl + C pour arrêter.
 
 Clés : fichier texte hors du projet (voir cles_exemple.txt), lignes ANTHROPIC_API_KEY=... et
@@ -16,6 +17,14 @@ ELEVENLABS_API_KEY=... ; facultatif : ELEVENLABS_VOICE_ID=... pour choisir une a
 import argparse, base64, itertools, os, queue, re, sys, threading, time
 from pathlib import Path
 import numpy as np
+
+# Avast (PC de Nicolas, 28/12/2026) contrôle les connexions sécurisées avec son propre certificat, connu de Windows mais pas
+# de Python : ElevenLabs et Claude étaient refusés (CERTIFICATE_VERIFY_FAILED). On vérifie donc avec les certificats de Windows.
+try:
+    import truststore
+    truststore.inject_into_ssl()
+except ImportError:
+    pass
 
 # --- Réglages -------------------------------------------------------------------------------
 MODELES_IA = {'sonnet': 'claude-sonnet-5-5',   # par défaut (choix de Nicolas, 11/11/2026) : rapide, celui de la borne
@@ -217,7 +226,12 @@ class VoixElevenLabs:
         self.client, self.voix, self.modele = ElevenLabs(api_key=cle), voix, modele or MODELE_VOIX
         self.sur_premier_son = None     # appelé quand le son sort vraiment du haut-parleur
         self.dernier_texte = ''
+        self.visage = None              # visage 3D (visage.py) à prévenir du son qui sort
         self.options_en_plus = True     # contexte d'intonation + langue ; retirées si le modèle les refuse
+
+    def _ouvrir_sortie(self, sd):
+        sortie = sd.RawOutputStream(samplerate=self.FREQ, channels=1, dtype='int16', latency='high')
+        return self.visage.suivre(sortie, self.FREQ) if self.visage else sortie
 
     def dire(self, texte):
         import sounddevice as sd
@@ -248,7 +262,7 @@ class VoixElevenLabs:
                     recu += morceau
                     if len(recu) < seuil:
                         continue
-                    sortie = sd.RawOutputStream(samplerate=self.FREQ, channels=1, dtype='int16', latency='high')
+                    sortie = self._ouvrir_sortie(sd)
                     sortie.start(); morceau, recu = recu, b''
                     if self.sur_premier_son:
                         self.sur_premier_son()
@@ -256,7 +270,7 @@ class VoixElevenLabs:
                 n = len(donnees) - len(donnees) % 2       # échantillons de 2 octets entiers
                 sortie.write(donnees[:n]); reste = donnees[n:]
             if sortie is None and recu:                   # phrase courte : tout est arrivé avant le seuil
-                sortie = sd.RawOutputStream(samplerate=self.FREQ, channels=1, dtype='int16', latency='high')
+                sortie = self._ouvrir_sortie(sd)
                 sortie.start(); sortie.write(recu[:len(recu) - len(recu) % 2])
                 if self.sur_premier_son:
                     self.sur_premier_son()
@@ -294,7 +308,7 @@ class VoixElevenLabs:
                     recu += morceau
                     if len(recu) < seuil:
                         continue
-                    sortie = sd.RawOutputStream(samplerate=self.FREQ, channels=1, dtype='int16', latency='high')
+                    sortie = self._ouvrir_sortie(sd)
                     sortie.start(); morceau, recu = recu, b''
                     if self.sur_premier_son:
                         self.sur_premier_son()
@@ -302,7 +316,7 @@ class VoixElevenLabs:
                 n = len(donnees) - len(donnees) % 2
                 sortie.write(donnees[:n]); reste = donnees[n:]
             if sortie is None and recu:
-                sortie = sd.RawOutputStream(samplerate=self.FREQ, channels=1, dtype='int16', latency='high')
+                sortie = self._ouvrir_sortie(sd)
                 sortie.start(); sortie.write(recu[:len(recu) - len(recu) % 2])
                 if self.sur_premier_son:
                     self.sur_premier_son()
@@ -443,7 +457,7 @@ def options_communes(ap):
     ap.add_argument('--modele', default='small', choices=['base', 'small', 'medium'], help='modèle Whisper (avec --ecoute whisper)')
     ap.add_argument('--ia', default='sonnet', choices=list(MODELES_IA), help='sonnet (défaut, rapide) ou opus (plus puissant)')
 
-VERSION = 'n° 12 du 11/11/2026'   # À AUGMENTER à chaque modification : Nicolas voit ainsi quelle version tourne
+VERSION = 'n° 13 du 28/12/2026'   # À AUGMENTER à chaque modification : Nicolas voit ainsi quelle version tourne
 
 def cles_ou_quitter():
     print(f'Câlin — version du {VERSION} — programme : {Path(__file__).resolve().parent}')
@@ -485,39 +499,77 @@ def afficher_durees(d_ecoute, cerveau, bouche, d_total):
         morceaux.append(f'voix : {bouche.mode_dernier_tour}')
     print('   (' + ' · '.join(morceaux) + ')')
 
+# Petite mimique du visage 3D à la fin d'une réponse, d'après ses mots (idée reprise de la borne du club).
+MIMIQUES = (('clin', re.compile(r'au revoir|à bientôt', re.I)),
+            ('desole', re.compile(r'désolé|malheureusement', re.I)),
+            ('joie', re.compile(r'bienvenue|avec plaisir|super|génial|bravo', re.I)))
+
+def expression(texte):
+    return next((nom for nom, motif in MIMIQUES if motif.search(texte or '')), None)
+
 # --- Boucle -----------------------------------------------------------------------------------
 def main():
     ap = argparse.ArgumentParser(description='Tête du robot : conversation à voix haute')
     options_communes(ap)
+    ap.add_argument('--visage', action='store_true', help='afficher Câlin en 3D dans le navigateur')
     a = ap.parse_args()
     cles = cles_ou_quitter()
     cerveau = Cerveau(cles['ANTHROPIC_API_KEY'], MODELES_IA[a.ia])
-    bouche = Bouche(creer_voix(a, cles))
+    from donnees_perso import dossier_perso
+    VoixElevenLabs.FICHIER_REFUS = dossier_perso() / 'voix_direct_refusee.json'   # comme robot.py : ne pas retenter à chaque lancement
+    voix = creer_voix(a, cles)
+    bouche = Bouche(voix)
     oreille = None if a.clavier else creer_oreille(a, cles)
+    visage = None
+    if a.visage:
+        from visage import Visage
+        visage = Visage()
+        if isinstance(voix, VoixElevenLabs):
+            voix.visage = visage
+        if not visage.attendre_page():
+            print('   (la page du visage ne s\'est pas ouverte : ouvrir l\'adresse ci-dessus dans le navigateur)')
+
+    def montrer(**message):
+        if visage:
+            visage.envoyer(**message)
+
+    def debut_parole():
+        """Voix de Windows : son volume n'est pas connu, la bouche bouge toute seule."""
+        if isinstance(voix, VoixPC):
+            montrer(etat='parle', simulee=True)
 
     def tour(texte_dit):
-        bouche.dire(texte_dit); bouche.finir()
+        debut_parole()
+        bouche.dire(texte_dit); bouche.finir(); montrer(fin=True)
         if oreille:
             oreille.vider()             # oublie ce que le micro a capté pendant que Câlin parlait
 
+    fin_mimique = 0
     tour('Bonjour, je suis Câlin. Je vous écoute !')
     try:
         while True:
             d_ecoute = None
             if oreille:
-                print('🎤 Je vous écoute…')
+                print('🎤 Je vous écoute…'); montrer(etat='ecoute')
                 phrase = oreille.phrase(); d_ecoute = oreille.duree_comprehension; print(f'Vous : {phrase}')
             else:
                 phrase = input('Vous : ').strip()
                 if not phrase:
                     continue
             t = time.time(); bouche.debut_tour()
-            bouche.repondre_en_direct(cerveau, phrase)
-            bouche.finir()
+            montrer(etat='reflexion')
+            texte = bouche.repondre_en_direct(cerveau, phrase)
+            debut_parole()
+            bouche.finir(); montrer(fin=True)
+            if (e := expression(texte)):
+                montrer(expression=e)
+                fin_mimique = time.time() + 2.5
             afficher_durees(d_ecoute, cerveau, bouche, time.time() - t)
             if oreille:
                 oreille.vider()
             if any(m in phrase.lower() for m in MOTS_FIN):
+                if visage:
+                    time.sleep(max(0, fin_mimique - time.time()))      # laisse voir le clin d'œil d'au revoir
                 break
     except (KeyboardInterrupt, EOFError):
         print('\nArrêt.')

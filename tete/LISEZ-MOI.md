@@ -63,6 +63,11 @@ courtes, adapté aux enfants, uniquement en français). Il sait qu'il est un rob
 club, qu'il ne peut encore rien attraper, et renvoie vers l'accueil pour les tarifs et le planning.
 On réunira la borne et le robot plus tard.
 
+**Avec le visage de Câlin en 3D : double-cliquer `lancer_calin_visage.bat`** (28/12/2026). La même conversation, et Câlin
+s'ouvre dans le navigateur (F11 : plein écran) : il écoute, réfléchit, parle, la bouche suit le volume de la voix. Le son sort
+du PC. Fichiers : `visage.py` (petit serveur, ouvert à ce PC seulement) et `../visage-tablette/visage.html`. Bouche trop ou pas
+assez ouverte : `GAIN` dans `visage.py`. Pas encore prévu pour une tablette.
+
 **Double-cliquer `lancer_conversation.bat`.** Il charge l'écoute, mesure le bruit de fond (rester
 silencieux 2 secondes), dit bonjour, puis : **tu parles → il écrit ta phrase → Claude répond → la voix
 la dit**. Pendant qu'il parle, il n'écoute pas (sinon il s'entendrait). **« Au revoir »** ou
