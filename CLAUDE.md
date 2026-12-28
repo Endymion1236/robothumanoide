@@ -1938,3 +1938,8 @@ sur `/borne/apercu-3d` : états, expressions et cadrage bons (caméra du fichier
 de `public/borne/calin.glb` sur le site ; pas encore essayé avec la vraie voix sur la tablette. La conversation ElevenLabs du PC
 (`lancer_calin_visage.bat`) reste disponible à part. **Même jour, Nicolas confie les fusions GitHub à Claude** (« tu peux gérer les
 fusions ») : sans outil GitHub sur ce PC, branche poussée puis fusion en un seul commit et envoi sur `main` avec git.
+**28/12/2026, 18 h 37 : Câlin v2 EN LIGNE sur la borne du club** (accord de Nicolas ; fichier servi vérifié). `tete/lancer_calin_accueil.bat`
+ouvre la borne en plein écran sur le PC du robot (Edge, profil à part dans `calin_donnees/navigateur_accueil`) : la page s'ouvre ;
+connexion, micro et conversation PAS essayés. **Demande de Nicolas : « la parole en direct sur le robot », reliée aux commandes des bras.**
+Piste, rien de codé : un outil « geste » de plus dans la session vocale de la borne, seulement sur le PC du robot, transmis à un
+programme local qui n'accepte qu'une liste fermée de gestes, un à la fois, avec arrêt immédiat. À décider avec lui : quels gestes, qui commande.

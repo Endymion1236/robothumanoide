@@ -68,6 +68,10 @@ s'ouvre dans le navigateur (F11 : plein écran) : il écoute, réfléchit, parle
 du PC. Fichiers : `visage.py` (petit serveur, ouvert à ce PC seulement) et `../visage-tablette/visage.html`. Bouche trop ou pas
 assez ouverte : `GAIN` dans `visage.py`. Pas encore prévu pour une tablette.
 
+**Câlin robot d'accueil, réponse immédiate : double-cliquer `lancer_calin_accueil.bat`** (28/12/2026). Il ouvre la borne du site du
+club en plein écran (voix OpenAI, planning, tarifs). La première fois : se connecter avec le compte de la borne et autoriser le micro.
+Alt + F4 pour quitter. Il ne commande pas encore les bras.
+
 **Double-cliquer `lancer_conversation.bat`.** Il charge l'écoute, mesure le bruit de fond (rester
 silencieux 2 secondes), dit bonjour, puis : **tu parles → il écrit ta phrase → Claude répond → la voix
 la dit**. Pendant qu'il parle, il n'écoute pas (sinon il s'entendrait). **« Au revoir »** ou
