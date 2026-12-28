@@ -1959,3 +1959,13 @@ du robot (bras, cou, caméra, morpion) et, pour une question sur le club, appell
 (lecture seule : `chercher_creneaux`, tarifs, sécurité, `bornePromptSysteme`) avec le compte de la borne (identifiants sur le PC,
 jamais dans le dépôt) ; le savoir du club reste écrit une seule fois, sur le site. Garder la borne actuelle en service tant que
 le robot n'est pas à l'accueil. À reprendre aussi de la borne : laisser un message (`laisser_message`), tableau du jour.
+**28/12/2026, yeux de Câlin v2 corrigés (retour de Nicolas sur la page d'essai : « l'œil droit a toujours un clignement dans son
+haut gauche, et du marron dans le blanc en bas »).** Causes trouvées sur rendu (three.js, comme la tablette) : (1) la paupière de
+la v1 ne descendait pas, elle était ÉCRASÉE vers le haut (échelle de l'os) ; mi-close ou ouverte, la coque, bien plus grosse que
+l'œil, ressortait du front en plaque au-dessus de l'œil (déjà là sur la v1, plus petit) ; (2) le bord du trou de l'œil était
+jusqu'à 15 mm du globe en bas : on y voyait l'intérieur de la tête. Corrigé (`calin_yeux.py`, `fabriquer_calin_v2.py`) : bord du
+trou ramené à 1,5 mm du globe (`JEU_BORD`, deux rangées de peau suivent) ; paupière refaite en coque collée au globe (1 mm),
+élargie (`ouverture` 1,4, `BAS_EN_PLUS`), qui TOURNE autour du centre de l'œil (os `paupiere.G/D` déplacé au centre du globe,
+axe gauche-droite de l'œil) : toutes les clés d'échelle des animations converties en rotation (`tourner_paupieres` : 135° ouverte,
+18° de plus fermée) ; « boude » n'avait aucune clé de paupière (yeux restés fermés) : corrigé. Vérifié sur rendu, pas encore par
+Nicolas. Reste vu : une fente très fine sous l'œil FERMÉ (un instant, au clignement).
