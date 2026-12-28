@@ -1932,3 +1932,9 @@ d'ElevenLabs (texte mot à mot) est refusé par les deux v4, et plus LENT que l'
 0,9 à 1,8 s contre ≈ 0,2 à 0,6) : ne plus chercher de ce côté. `lancer_calin_visage.bat` utilise donc `--voix-rapide --ia haiku` (option
 `haiku` ajoutée). Voix turbo pas encore jugée par Nicolas. Pour un vrai accueil il manque les infos du club (planning, tarifs : la borne
 les a), et la coupure de parole ; la borne du site utilise OpenAI Realtime (≈ 0,5 s d'après son code), avec une autre voix.
+**28/12/2026, décision de Nicolas pour l'accueil : « une réponse presque immédiate avec une autre voix »** → on garde la voix de la borne
+du site (OpenAI Realtime) et on y met le visage de Câlin v2 (`calin_v2.glb` → `public/borne/calin.glb` du site du club). Essayé en local
+sur `/borne/apercu-3d` : états, expressions et cadrage bons (caméra du fichier), aucun code à changer. Mise en ligne : voir l'historique
+de `public/borne/calin.glb` sur le site ; pas encore essayé avec la vraie voix sur la tablette. La conversation ElevenLabs du PC
+(`lancer_calin_visage.bat`) reste disponible à part. **Même jour, Nicolas confie les fusions GitHub à Claude** (« tu peux gérer les
+fusions ») : sans outil GitHub sur ce PC, branche poussée puis fusion en un seul commit et envoi sur `main` avec git.
