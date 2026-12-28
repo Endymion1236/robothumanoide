@@ -71,6 +71,11 @@ Une copie est sur claude.ai (privée, au nom de Nicolas : « Essai de Câlin v2 
 2. Lancer `python -m http.server` dans `essai/`.
 3. Ouvrir `http://localhost:8000`.
 
+## Fait ensuite sur le PC (28/12/2026)
+
+Conversation avec le visage sur le PC : `tete/lancer_calin_visage.bat` (`tete/visage.py` + `visage.html`), voix `eleven_v4`. Voir la fin de
+`CLAUDE.md`. La liaison PC → page (« server-sent events ») existe donc ; restent la tablette, le son sur la tablette et le regard.
+
 ## Ce qui n'est PAS fait (piste, rien de décidé)
 
 - Le programme de la tablette pour le robot :

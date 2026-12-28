@@ -1914,3 +1914,14 @@ un clignement, les paupières de la v1 (faites pour l'œil peint) laissaient voi
 Nicolas. La page d'essai sait aussi faire parler Câlin avec un FICHIER SON (MP3 ElevenLabs ou autre) : la bouche suit le volume,
 comme sur la borne. La voix ne change rien au visage : n'importe quel modèle ElevenLabs convient (le « v4 » cité par Nicolas : nom
 non vérifié). Une page claude.ai ne peut pas appeler ElevenLabs elle-même (réseau bloqué, et la clé doit rester sur le PC).
+**28/12/2026, Câlin 3D v2 branché sur la conversation ElevenLabs du PC (demande de Nicolas)** : `tete/lancer_calin_visage.bat`
+(`parler.py --visage`, `tete/visage.py`, `visage-tablette/visage.html`). Le PC joue le son et envoie à la page l'état (écoute, réflexion,
+parole), l'ouverture de bouche datée à l'heure où le son s'entend, et une mimique de fin (clin, joie, désolé). Essayé en vrai avec la
+voix ElevenLabs et Claude, phrases TAPÉES, page dans un navigateur piloté ; connexion de l'écoute ElevenLabs vérifiée, **micro pas
+essayé, avis de Nicolas attendu** (synchronisation bouche / son jugée sur les heures du journal seulement). Pas fait : tablette en Wi-Fi
+(serveur limité au PC, son sur la tablette), `robot.py` avec le visage, borne du club (inchangée, voix OpenAI).
+Deux pièges du PC de Nicolas : **Avast contrôle les connexions sécurisées** → Python refusait ElevenLabs et Claude
+(CERTIFICATE_VERIFY_FAILED) ; `parler.py` utilise les certificats de Windows (`truststore`), à faire aussi dans tout nouveau programme
+qui n'importe pas `parler` ; et un gros fichier envoyé d'un bloc par le petit serveur web restait coincé à 99 % → envoi par morceaux.
+Le `calin_v2.glb` de ses Téléchargements (17 h 58) est l'ANCIEN, d'avant la correction des paupières : prendre celui de `visage-tablette/`.
+La voix `eleven_v4` marche phrase par phrase et refuse le mode « en direct » (HTTP 400) : noté dans `calin_donnees/`, plus retenté.

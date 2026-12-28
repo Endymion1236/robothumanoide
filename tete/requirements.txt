@@ -11,3 +11,5 @@ anthropic
 elevenlabs
 websockets
 pyttsx3
+# certificats de Windows (antivirus qui controle les connexions) :
+truststore

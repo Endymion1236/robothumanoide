@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="fr"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Câlin</title>
+<link rel="icon" href="data:,">
+<style>
+html,body{margin:0;height:100%;overflow:hidden;background:#f3efe6}
+#scene,#scene canvas{display:block;width:100vw;height:100vh}
+#etat{position:fixed;left:14px;bottom:12px;font:15px system-ui,sans-serif;color:#5a4030;background:#fffaf2cc;padding:5px 12px;border-radius:20px}
+</style></head><body>
+<div id="scene"></div><div id="etat" role="status">Chargement de Câlin…</div>
+<!-- Page du visage, servie par tete/visage.py. Reçoit : {etat}, {expression}, {bouche:[0..1…], dans: secondes, pas: secondes}, {fin}. -->
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"}}</script>
+<script type="module">
+import * as THREE from 'three';
+import {GLTFLoader} from 'three/addons/loaders/GLTFLoader.js';
+const hote=document.getElementById('scene'),etiquette=document.getElementById('etat');
+const TEXTES={repos:'',ecoute:'Je t’écoute',reflexion:'Je réfléchis…',parle:'',dodo:'',coupe:'Conversation arrêtée'};
+const r=new THREE.WebGLRenderer({antialias:true});
+r.setPixelRatio(Math.min(devicePixelRatio,2));r.setClearColor(0xf3efe6);hote.appendChild(r.domElement);
+const sc=new THREE.Scene();sc.add(new THREE.HemisphereLight(0xffffff,0x887766,2.2));
+const lum=new THREE.DirectionalLight(0xffffff,2);lum.position.set(1,2,3);sc.add(lum);
+
+const montrer=t=>{etiquette.textContent=t;etiquette.hidden=!t};
+let g;
+try{g=await new GLTFLoader().loadAsync('calin_v2.glb')}
+catch(e){montrer('Câlin n’a pas pu être chargé : '+e.message);throw e}
+sc.add(g.scene);
+const cam=g.cameras.find(c=>c.name==='camera_tablette')||g.cameras[0],champ=cam.fov;
+const mix=new THREE.AnimationMixer(g.scene),clips=new Map(g.animations.map(a=>[a.name,a]));
+const maillages=[];g.scene.traverse(o=>{if(o.isMesh&&o.morphTargetDictionary)maillages.push(o)});
+const yeux=['oeilG','oeilD'].map(n=>g.scene.getObjectByName(n)).filter(Boolean),yeuxRepos=yeux.map(o=>o.quaternion.clone());
+
+let courante=null,boucle='repos';
+function jouer(nom,uneFois=false){
+  const clip=clips.get(nom);if(!clip)return;
+  const a=mix.clipAction(clip);if(a===courante&&!uneFois)return;
+  a.reset().setLoop(uneFois?THREE.LoopOnce:THREE.LoopRepeat,uneFois?1:Infinity);a.clampWhenFinished=uneFois;
+  a.fadeIn(0.3).play();if(courante&&courante!==a)courante.fadeOut(0.3);courante=a;
+}
+function etat(nom){boucle=nom==='coupe'?'dodo':nom;montrer(TEXTES[nom]??'');jouer(boucle)}
+mix.addEventListener('finished',e=>{if(e.action===courante)jouer(boucle)});
+
+// Bouche : morceaux de voix datés, lus à l'heure où le PC les fait entendre.
+let voix=[],simulee=false;
+function ouverture(t){
+  if(simulee)return Math.max(0,Math.sin(t*11)*0.5+Math.sin(t*3.7)*0.35+0.2);
+  while(voix.length&&t>=voix[0].debut+voix[0].v.length*voix[0].pas)voix.shift();
+  const m=voix[0];return m&&t>=m.debut?m.v[Math.floor((t-m.debut)/m.pas)]:0;
+}
+const heure=()=>performance.now()/1000;
+const lien=new EventSource('evenements');
+lien.onmessage=e=>{const m=JSON.parse(e.data);
+  if(m.etat){simulee=!!m.simulee;etat(m.etat)}
+  if(m.bouche){voix.push({debut:heure()+m.dans,pas:m.pas,v:m.bouche});if(boucle!=='parle')setTimeout(()=>{if(voix.length)etat('parle')},m.dans*1000)}
+  if(m.fin){voix=[];simulee=false;etat('repos')}
+  if(m.expression)jouer(m.expression,true)};
+lien.onerror=()=>{voix=[];simulee=false;etat('coupe')};          // le navigateur se reconnecte tout seul
+
+// Regard : suit la souris ou le doigt, puis revient de face.
+let vise={x:0,y:0},vu=-9;const regard={x:0,y:0};
+addEventListener('pointermove',e=>{vise={x:(e.clientX/innerWidth-0.5)*2,y:(e.clientY/innerHeight-0.45)*2};vu=heure()});
+const W=new THREE.Quaternion(),P=new THREE.Quaternion(),Q=new THREE.Quaternion(),E=new THREE.Euler(),borne=v=>Math.max(-1,Math.min(1,v));
+function regarder(t){
+  const c=t-vu<3?vise:{x:0,y:0};regard.x+=(borne(c.x)-regard.x)*0.12;regard.y+=(borne(c.y)-regard.y)*0.12;
+  for(const o of yeux){o.updateMatrixWorld(true);o.getWorldQuaternion(W);
+    Q.setFromEuler(E.set(regard.y*20*Math.PI/180,regard.x*30*Math.PI/180,0,'YXZ'));
+    o.parent.getWorldQuaternion(P).invert();o.quaternion.copy(P.multiply(Q.multiply(W)))}
+}
+function taille(){r.setSize(innerWidth,innerHeight);cam.aspect=innerWidth/innerHeight;
+  cam.fov=cam.aspect<1.6?2*Math.atan(Math.tan(champ*Math.PI/360)*1.6/cam.aspect)*180/Math.PI:champ;cam.updateProjectionMatrix()}
+addEventListener('resize',taille);taille();
+jouer('repos');montrer('');
+const horloge=new THREE.Clock();let bouche=0;
+r.setAnimationLoop(()=>{
+  const t=heure();yeux.forEach((o,i)=>o.quaternion.copy(yeuxRepos[i]));      // avant mix.update, sinon les rotations s'additionnent
+  mix.update(Math.min(horloge.getDelta(),0.1));
+  const cible=ouverture(t);bouche+=(cible-bouche)*(cible>bouche?0.6:0.25);
+  for(const m of maillages){const i=m.morphTargetDictionary.bouche;if(i!==undefined)m.morphTargetInfluences[i]=bouche}
+  regarder(t);r.render(sc,cam);
+  window.calin={bouche,boucle,animation:courante?.getClip().name};          // pour les essais
+});
+</script></body></html>
