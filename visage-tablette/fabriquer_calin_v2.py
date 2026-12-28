@@ -157,6 +157,7 @@ def main():
     rapport = {'visage': V.faire_formes_visage(tete, bvh)}
     V.faire_sourcils(tete, bvh)
     rapport['yeux'] = Y.faire_yeux(rig, tete)
+    Y.agrandir_paupieres()
     rapport['animations'] = sorted(faire_animations(rig, tete))
     rapport['camera'] = faire_camera(tete)
     exporter()
