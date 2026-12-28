@@ -1893,3 +1893,4 @@ carte, une boucle de câble par articulation) : rien de câblé. **Personnage 3D
 `calin.glb` du club (19 815 triangles, 7 os, une forme clé `bouche`, 9 animations) a les yeux PEINTS (pas de regard qui suit) et
 des expressions trop proches ; cahier des charges pour la session Blender du PC : `visage-tablette/CAHIER-CALIN-3D-V2.md` (globes
 `oeil.G/D`, 9 formes clés, 12 animations, caméra `camera_tablette`), rendu de la v1 : `visage-tablette/sortie/calin_v1_poses.png`.
+**Cahier des charges de Câlin 3D v2 VALIDÉ par Nicolas (28/12/2026)** : à transmettre tel quel à la session Blender de son PC ; fichier attendu `visage-tablette/calin_v2.glb`, planche des poses à lui montrer avant toute mise en ligne sur la borne.
