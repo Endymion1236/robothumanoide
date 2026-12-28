@@ -1925,3 +1925,10 @@ Deux pièges du PC de Nicolas : **Avast contrôle les connexions sécurisées** 
 qui n'importe pas `parler` ; et un gros fichier envoyé d'un bloc par le petit serveur web restait coincé à 99 % → envoi par morceaux.
 Le `calin_v2.glb` de ses Téléchargements (17 h 58) est l'ANCIEN, d'avant la correction des paupières : prendre celui de `visage-tablette/`.
 La voix `eleven_v4` marche phrase par phrase et refuse le mode « en direct » (HTTP 400) : noté dans `calin_donnees/`, plus retenté.
+**28/12/2026, Nicolas : « si je m'en sers comme robot d'accueil il me faut une voix en direct ».** Mesuré sur son PC (6 questions, sans
+micro, sortie son factice), délai entre la phrase comprise et le 1er son, médiane : `eleven_v4` + Sonnet 3,5 s ; `eleven_v4_turbo` + Sonnet
+2,4 s ; **`eleven_v4_turbo` + Haiku 1,7 s** (1,4 à 2,1). S'y ajoutent la fin de phrase (0,5 s de silence) et la transcription. Le mode « en direct »
+d'ElevenLabs (texte mot à mot) est refusé par les deux v4, et plus LENT que l'envoi par phrases avec les voix qui l'acceptent (1er son
+0,9 à 1,8 s contre ≈ 0,2 à 0,6) : ne plus chercher de ce côté. `lancer_calin_visage.bat` utilise donc `--voix-rapide --ia haiku` (option
+`haiku` ajoutée). Voix turbo pas encore jugée par Nicolas. Pour un vrai accueil il manque les infos du club (planning, tarifs : la borne
+les a), et la coupure de parole ; la borne du site utilise OpenAI Realtime (≈ 0,5 s d'après son code), avec une autre voix.
