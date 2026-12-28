@@ -1894,3 +1894,13 @@ carte, une boucle de câble par articulation) : rien de câblé. **Personnage 3D
 des expressions trop proches ; cahier des charges pour la session Blender du PC : `visage-tablette/CAHIER-CALIN-3D-V2.md` (globes
 `oeil.G/D`, 9 formes clés, 12 animations, caméra `camera_tablette`), rendu de la v1 : `visage-tablette/sortie/calin_v1_poses.png`.
 **Cahier des charges de Câlin 3D v2 VALIDÉ par Nicolas (28/12/2026)** : à transmettre tel quel à la session Blender de son PC ; fichier attendu `visage-tablette/calin_v2.glb`, planche des poses à lui montrer avant toute mise en ligne sur la borne.
+**28/12/2026 : Câlin 3D v2 fabriqué dans la session cloud (PROTOTYPE, pas encore validé par Nicolas)** : `visage-tablette/calin_v2.glb`
+(2,8 Mo, 22 729 triangles, sans compression), refait par programme à partir de la v1 du club (`visage-tablette/source/calin_v1.glb`) :
+`fabriquer_calin_v2.py` (Blender 5.3 en module Python, `pip install bpy`), `calin_yeux.py` (œil peint découpé, globe texturé derrière
+le trou, os `oeil.G` / `oeil.D` au centre du globe), `calin_visage.py` (formes clés bouche_O, bouche_M, sourire, triste, sourcils_haut /
+_bas / _triste, naseaux ; sourcils foncés en relief ajoutés à la tête), 12 animations (repos, ecoute, reflexion, parle, joie, rire, etonne,
+desole, clin, boude, content_de_lui, dodo ; à 24 images/s comme la v1 ; aucune n'anime `bouche`, que la borne pilote avec la voix),
+caméra `camera_tablette`. Planche : `sortie/calin_v2_poses.png` (`planche_calin_v2.js`, three.js comme la tablette). Défauts vus sur la
+planche, à juger par Nicolas : regard un peu « endormi » (paupière haute basse), sourire et tristesse discrets vus de face, un liseré
+blanc du globe au bord du trou quand l'œil tourne fort. `public/borne/calin.glb` du club N'EST PAS remplacé. Attention si un jour il
+l'est : la borne prend la première caméra du fichier (`camera_tablette`, 16/10).
