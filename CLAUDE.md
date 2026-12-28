@@ -1943,3 +1943,12 @@ ouvre la borne en plein écran sur le PC du robot (Edge, profil à part dans `ca
 connexion, micro et conversation PAS essayés. **Demande de Nicolas : « la parole en direct sur le robot », reliée aux commandes des bras.**
 Piste, rien de codé : un outil « geste » de plus dans la session vocale de la borne, seulement sur le PC du robot, transmis à un
 programme local qui n'accepte qu'une liste fermée de gestes, un à la fois, avec arrêt immédiat. À décider avec lui : quels gestes, qui commande.
+**28/12/2026, choix « A » de Nicolas : les gestes à la voix sont bloqués tant que le club ne les a pas autorisés.** Écrit (PROTOTYPE, 6 servos
+simulés seulement, `bras/test_gestes_accueil.py`, bras 1 et bras 2 ; liaison essayée depuis le vrai site vers un bras simulé) :
+`bras/gestes_accueil.py` + lanceurs `tete/lancer_calin_accueil_bras1.bat` / `_bras2.bat`. La borne ouverte avec `?robot=1` a un outil
+vocal de plus (`src/lib/borne-robot.ts` du site) qui envoie le geste à ce programme, sur le même PC (127.0.0.1:8771). Liste fermée :
+repos, coucou (bras en haut, poignet ±30°), montrer devant / gauche / droite DU VISITEUR (45° côté libre, 20° côté de l'autre bras), stop.
+Fenêtre noire : A = autoriser 10 min, B = bloquer, ESPACE = arrêt (même borne devant), Q = quitter (bras laissé TENU). UN bras à la fois,
+l'autre hors tension. Le navigateur demande UNE FOIS l'accès au réseau local : accepter. Pas essayé : vrais bras, demande dite au
+micro. « Stop » à la voix passe par internet et le micro est coupé quand Câlin parle : ne jamais compter dessus seul ; bouton
+d'arrêt d'urgence sur le 12 V à prévoir. Suite prévue : morpion et tri à la voix, main (gestes de `piloter_main`), cou.

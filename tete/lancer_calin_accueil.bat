@@ -8,4 +8,4 @@ if not exist "%NAV%" (
   pause
   exit /b 1
 )
-start "" "%NAV%" --user-data-dir="C:\projet robot\calin_donnees\navigateur_accueil" --no-first-run --start-fullscreen --app=https://www.centreequestreagon.com/borne
+start "" "%NAV%" --user-data-dir="C:\projet robot\calin_donnees\navigateur_accueil" --no-first-run --start-fullscreen --app="https://www.centreequestreagon.com/borne%~1"

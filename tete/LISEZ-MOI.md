@@ -70,7 +70,10 @@ assez ouverte : `GAIN` dans `visage.py`. Pas encore prévu pour une tablette.
 
 **Câlin robot d'accueil, réponse immédiate : double-cliquer `lancer_calin_accueil.bat`** (28/12/2026). Il ouvre la borne du site du
 club en plein écran (voix OpenAI, planning, tarifs). La première fois : se connecter avec le compte de la borne et autoriser le micro.
-Alt + F4 pour quitter. Il ne commande pas encore les bras.
+Alt + F4 pour quitter.
+**Avec les gestes d'un bras : `lancer_calin_accueil_bras1.bat` ou `lancer_calin_accueil_bras2.bat`** (prototype). Une fenêtre noire s'ouvre
+en plus : A = autoriser les gestes 10 minutes, B = bloquer, ESPACE = ARRÊT, Q = quitter. L'autre bras hors tension, 50 cm libres autour.
+Gestes : « fais coucou », « montre à gauche / à droite / devant », « repos », « stop ». Voir `../bras/gestes_accueil.py`.
 
 **Double-cliquer `lancer_conversation.bat`.** Il charge l'écoute, mesure le bruit de fond (rester
 silencieux 2 secondes), dit bonjour, puis : **tu parles → il écrit ta phrase → Claude répond → la voix
