@@ -28,11 +28,13 @@ except ImportError:
 
 # --- Réglages -------------------------------------------------------------------------------
 MODELES_IA = {'sonnet': 'claude-sonnet-5-5',   # par défaut (choix de Nicolas, 11/11/2026) : rapide, celui de la borne
-              'opus': 'claude-opus-5-5'}       # plus puissant, plus lent et plus cher (--ia opus)
+              'opus': 'claude-opus-5-5',       # plus puissant, plus lent et plus cher (--ia opus)
+              'haiku': 'claude-haiku-5-5'}     # le plus rapide, réponses un peu plus simples (--ia haiku)
 EFFORT = 'low'                         # conversation simple : réflexion courte, réponse plus rapide
 VOIX_ELEVENLABS = 'QynjFzqBt96iEuetB1Tq'   # voix de Câlin, choisie par Nicolas (11/11/2026) ; remplaçable dans le fichier des clés
 MODELE_VOIX = 'eleven_v4'                 # ElevenLabs v4, choix de Nicolas (11/11/2026)
-MODELE_VOIX_RAPIDE = 'eleven_v4_turbo'    # v4 rapide, prévue pour la conversation (--voix-rapide)
+MODELE_VOIX_RAPIDE = 'eleven_v4_turbo'    # v4 rapide, prévue pour la conversation (--voix-rapide) : 1er son en 0,25 s au lieu de 0,9 (mesuré le 28/12/2026)
+SANS_DIRECT = ('eleven_v4', 'eleven_v4_turbo')   # refusent la connexion « en direct » (HTTP 400), qui n'est de toute façon pas plus rapide
 # Autres : 'eleven_multilingual_v2' (naturel, éprouvé), 'eleven_flash_v2_5' (très rapide, jugé mauvais)
 HISTORIQUE_MAX = 20                    # nombre de messages gardés en mémoire pendant la conversation
 
@@ -284,7 +286,7 @@ class VoixElevenLabs:
     def direct_refuse(self):
         import json
         f = VoixElevenLabs.FICHIER_REFUS
-        return bool(f and f.is_file() and self.modele in json.loads(f.read_text(encoding='utf-8')))
+        return self.modele in SANS_DIRECT or bool(f and f.is_file() and self.modele in json.loads(f.read_text(encoding='utf-8')))
 
     def noter_refus_direct(self, raison):
         import json
@@ -403,7 +405,7 @@ class Bouche:
         Repli : si la voix en direct n'est pas possible, réponse dite phrase par phrase comme avant."""
         if self.direct_possible and self.voix is not None and getattr(self.voix, 'direct_refuse', False):
             self.direct_possible = False
-            print(f'   (voix en direct non tentée : le modèle {self.voix.modele} l\'a déjà refusée)')
+            print(f'   (voix en direct non tentée : le modèle {self.voix.modele} la refuse)')
         if not (self.voix and hasattr(self.voix, 'dire_en_direct') and self.direct_possible):
             self.mode_dernier_tour = 'phrases'
             return cerveau.repondre(phrase, sur_phrase=self.dire, **options)
@@ -455,7 +457,7 @@ def options_communes(ap):
                     help='transcription : direct (Scribe en direct, défaut), elevenlabs (Scribe phrase par phrase) '
                          'ou whisper (sur le PC, gratuit)')
     ap.add_argument('--modele', default='small', choices=['base', 'small', 'medium'], help='modèle Whisper (avec --ecoute whisper)')
-    ap.add_argument('--ia', default='sonnet', choices=list(MODELES_IA), help='sonnet (défaut, rapide) ou opus (plus puissant)')
+    ap.add_argument('--ia', default='sonnet', choices=list(MODELES_IA), help='sonnet (défaut), haiku (le plus rapide) ou opus (plus puissant)')
 
 VERSION = 'n° 13 du 28/12/2026'   # À AUGMENTER à chaque modification : Nicolas voit ainsi quelle version tourne
 
