@@ -1,0 +1,42 @@
+<!doctype html><html><body style="margin:0;background:#f3efe6">
+<!-- Planche de contrôle de calin_v2.glb, rendue par three.js comme sur la tablette / la borne.
+     Ouverte par planche_calin_v2.js (Playwright). -->
+<script type="importmap">{"imports":{"three":"./three/build/three.module.js","three/addons/":"./three/examples/jsm/"}}</script>
+<script type="module">
+import * as THREE from 'three';
+import {GLTFLoader} from 'three/addons/loaders/GLTFLoader.js';
+const T=300, r=new THREE.WebGLRenderer({antialias:true,preserveDrawingBuffer:true});
+r.setSize(T,T);r.setClearColor(0xf3efe6);document.body.appendChild(r.domElement);
+const sc=new THREE.Scene();sc.add(new THREE.HemisphereLight(0xffffff,0x887766,2.2));
+const d=new THREE.DirectionalLight(0xffffff,2);d.position.set(1,2,3);sc.add(d);
+const cam=new THREE.PerspectiveCamera(30,1,0.01,100);
+const g=await new GLTFLoader().loadAsync('calin_v2.glb');sc.add(g.scene);
+const mix=new THREE.AnimationMixer(g.scene);
+const meshes=[];g.scene.traverse(o=>{if(o.morphTargetDictionary)meshes.push(o)});
+const yeux=['oeilG','oeilD'].map(n=>g.scene.getObjectByName(n));
+let tris=0;g.scene.traverse(o=>{if(o.isMesh){const ge=o.geometry;tris+=(ge.index?ge.index.count:ge.attributes.position.count)/3}});
+function formes(v){for(const m of meshes){m.morphTargetInfluences.fill(0);for(const [k,x] of Object.entries(v)){const i=m.morphTargetDictionary[k];if(i!==undefined)m.morphTargetInfluences[i]=x}}}
+const repos=yeux.map(o=>o&&o.quaternion.clone());
+function regard(cote,haut){ // degrés : cote > 0 = vers la droite de l'image, haut > 0 = vers le haut
+  yeux.forEach((o,i)=>{if(!o)return;o.quaternion.copy(repos[i]);o.updateMatrixWorld(true);
+    const W=o.getWorldQuaternion(new THREE.Quaternion());
+    const q=new THREE.Quaternion().setFromEuler(new THREE.Euler(-haut*Math.PI/180,cote*Math.PI/180,0,'YXZ'));
+    const P=o.parent.getWorldQuaternion(new THREE.Quaternion()).invert();
+    o.quaternion.copy(P.multiply(q.multiply(W)));});}
+function vue(angle=0,haut=0.62,dist=1.75){cam.aspect=1;cam.updateProjectionMatrix();
+  cam.position.set(dist*Math.sin(angle),haut,0.3+dist*Math.cos(angle));cam.lookAt(0,haut-0.02,0.3);}
+window.tuile=(o)=>{mix.stopAllAction();mix.setTime(0);formes({});
+  g.scene.traverse(x=>{if(x.isBone&&x.userData.q0)x.quaternion.copy(x.userData.q0)});
+  if(!o.anim)o={...o,anim:'repos',t:0.3}; // la tablette joue toujours une animation : paupières ouvertes
+  if(o.anim){const cl=g.animations.find(a=>a.name===o.anim);const a=mix.clipAction(cl);a.play();mix.setTime(cl.duration*(o.t??0.5));}
+  if(o.formes)formes(o.formes);
+  if(o.bouche!==undefined)for(const m of meshes){const i=m.morphTargetDictionary.bouche;if(i!==undefined)m.morphTargetInfluences[i]=o.bouche}
+  if(o.regard)regard(...o.regard);
+  if(o.tablette){const c=g.cameras.find(c=>c.name==='camera_tablette');r.setSize(480,300);c.aspect=1.6;c.updateProjectionMatrix();r.render(sc,c);
+    const u=r.domElement.toDataURL('image/png');r.setSize(T,T);return u}
+  vue(o.angle||0,o.haut,o.dist);r.render(sc,cam);return r.domElement.toDataURL('image/png');};
+g.scene.traverse(x=>{if(x.isBone)x.userData.q0=x.quaternion.clone()});
+window.pret=JSON.stringify({animations:g.animations.map(a=>[a.name,+a.duration.toFixed(2)]),
+  formes:meshes.map(m=>Object.keys(m.morphTargetDictionary)),triangles:tris,yeux:yeux.map(o=>!!o),
+  cameras:g.cameras.map(c=>c.name)});
+</script></body></html>
