@@ -1983,3 +1983,11 @@ le compte de la borne existe-t-il avec un mot de passe (et non une connexion Goo
 pour le robot (adresse + mot de passe, créé par « Créer un compte » du site, adresse confirmée), ajouté à la liste de Paramètres →
 Borne d'accueil (elle accepte plusieurs comptes ; `src/lib/borne-acces.ts` du site). Rien à changer côté site. `brancher` dit
 maintenant la cause probable d'un refus (Google / mot de passe, ou compte pas déclaré : HTTP 403). Création du compte : pas encore faite.
+**29/12/2026, aide aux devoirs pour Ambre et Eliot SEULEMENT, sur la tablette du robot (demande de Nicolas)** : `tete/devoirs.py` +
+`lancer_devoirs.bat` (PROTOTYPE ; essayé en tapant avec un faux cerveau, `tete/test_devoirs.py` ; jamais avec la vraie voix, la
+caméra ni une tablette). Câlin guide sans donner la réponse (consignes `devoirs.consignes`), modes « comprendre » / « réciter »,
+photo du cahier à la demande (`VEUT_MONTRER`), Sonnet avec réflexion « medium » (calculs justes avant la vitesse). Prénoms et
+classes dans `calin_donnees/devoirs_enfants.txt` sur le PC, jamais dans le dépôt ; rien de gardé après la séance. Mode tablette de
+`visage.py` (`Visage(tablette=True)`, aussi `parler.py --tablette`) : serveur ouvert au Wi-Fi (0.0.0.0), adresse affichée, page
+pas ouverte sur le PC, attente de 120 s ; le son reste sur l'enceinte du PC. La tablette charge three.js depuis internet
+(jsdelivr). Classes d'Ambre et d'Eliot : pas encore dites. Modèle de tablette : pas encore choisi.
