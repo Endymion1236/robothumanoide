@@ -272,3 +272,19 @@ borne se connecte par Google : un programme ne peut pas s'en servir). Jamais le 
 « Club branché … N cours au tableau du jour » ou pourquoi ça ne marche pas.
 
 Essais : `python test_club.py` (faux site, sans réseau). Jamais essayé sur le vrai site depuis la session.
+
+## Câlin aide aux devoirs (Ambre et Eliot)
+
+`lancer_devoirs.bat` (`devoirs.py`) : le programme tourne sur le PC du robot (micro, enceinte, caméra), le **visage s'affiche
+sur la tablette du robot** par le Wi-Fi (ouvrir sur la tablette l'adresse écrite dans la fenêtre noire ; la 1re fois, Windows
+demande d'autoriser Python sur le réseau : « réseaux privés »). `--sur-pc` pour l'afficher sur le PC.
+
+- Câlin **guide sans donner la réponse** : questions, indices, méthode sur un autre exemple, vérification de la réponse.
+- Deux modes : « aide-moi à comprendre » et « fais-moi réciter » (tables, poésie, leçon, mots de dictée).
+- « Regarde », « mon cahier », « l'exercice » : la caméra prend l'exercice en photo et Câlin le lit.
+- Prénoms et classes : fichier `calin_donnees\devoirs_enfants.txt` sur le PC (créé au 1er lancement), une ligne
+  `Prénom = classe`. Jamais dans le projet. Rien n'est gardé après la séance.
+- Part sur internet : le texte et, quand l'enfant la demande, la photo du cahier (Claude) ; la voix (ElevenLabs), sauf avec
+  `--ecoute whisper`.
+
+Essais : `python test_devoirs.py` (sans micro ni clé). Jamais essayé avec la vraie voix, la caméra ni la tablette.

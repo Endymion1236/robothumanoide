@@ -3,8 +3,10 @@
 Lancé par « parler.py --visage » (lancer_calin_visage.bat). Un petit serveur web, ouvert à CE PC seulement (127.0.0.1),
 donne la page visage-tablette/visage.html et lui envoie au fur et à mesure ce que fait Câlin (écoute, réflexion, parole) et
 l'ouverture de sa bouche. Le son, lui, sort toujours du PC (parler.py) : la page ne reçoit ni le son, ni les phrases, ni les clés.
+Mode TABLETTE (option --tablette) : le serveur s'ouvre aussi au Wi-Fi de la maison, et la tablette du robot affiche le visage à
+l'adresse écrite au lancement (http://<adresse du PC>:8765/). Le son reste sur l'enceinte du PC.
 """
-import json, queue, threading, time, webbrowser
+import json, queue, socket, threading, time, webbrowser
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 import numpy as np
@@ -39,8 +41,19 @@ class SortieSuivie:
             self.visage.envoyer(bouche=ouvertures(pcm, self.freq), dans=round(debut - maintenant, 3), pas=PAS)
         self.sortie.write(pcm)
 
+def adresse_wifi():
+    """Adresse du PC sur le réseau de la maison (celle que la tablette doit taper), ou None."""
+    try:
+        with socket.socket(socket.AF_INET, socket.SOCK_DGRAM) as s:
+            s.connect(('192.168.1.1', 9))          # aucun paquet n'est envoyé : sert seulement à choisir la carte réseau
+            ip = s.getsockname()[0]
+        return None if ip.startswith('127.') else ip
+    except OSError:
+        return None
+
 class Visage:
-    def __init__(self, port=PORT, ouvrir=True):
+    def __init__(self, port=PORT, ouvrir=True, tablette=False):
+        """tablette=True : ouvert au Wi-Fi, la page n'est pas ouverte sur le PC (c'est la tablette qui l'affiche)."""
         self.clients, self.verrou, self.dernier_etat = [], threading.Lock(), 'repos'
         visage = self
         class Reponse(BaseHTTPRequestHandler):
@@ -61,12 +74,21 @@ class Visage:
         class Serveur(ThreadingHTTPServer):
             daemon_threads = True
             allow_reuse_address = False                    # sous Windows, True laisserait deux programmes sur le même port
-        try: self.serveur = Serveur(('127.0.0.1', port), Reponse)
-        except OSError: self.serveur = Serveur(('127.0.0.1', 0), Reponse)      # port déjà pris : Windows en choisit un autre
-        self.adresse = f'http://127.0.0.1:{self.serveur.server_address[1]}/'
+        hote = '0.0.0.0' if tablette else '127.0.0.1'
+        try: self.serveur = Serveur((hote, port), Reponse)
+        except OSError: self.serveur = Serveur((hote, 0), Reponse)            # port déjà pris : Windows en choisit un autre
+        port = self.serveur.server_address[1]
+        self.adresse = f'http://127.0.0.1:{port}/'
+        self.tablette = tablette
         threading.Thread(target=self.serveur.serve_forever, daemon=True).start()
-        print('Visage de Câlin :', self.adresse, ' (F11 : plein écran)')
-        if ouvrir: webbrowser.open(self.adresse)
+        if tablette:
+            ip = adresse_wifi()
+            print('Visage de Câlin pour la TABLETTE : sur la tablette (même Wi-Fi), ouvrir dans le navigateur')
+            print(f'      http://{ip or "<adresse du PC>"}:{port}/' + ('' if ip else '   (adresse du PC : commande ipconfig)'))
+            print('   Si Windows demande d\'autoriser Python sur le réseau : cocher « réseaux privés » et accepter.')
+        else:
+            print('Visage de Câlin :', self.adresse, ' (F11 : plein écran)')
+            if ouvrir: webbrowser.open(self.adresse)
 
     def _servir(self, h):
         """Liaison permanente avec une page ouverte (« server-sent events »)."""
@@ -89,8 +111,10 @@ class Visage:
             if 'etat' in message: self.dernier_etat = message['etat']
             for f in self.clients: f.put(message)
 
-    def attendre_page(self, delai=15):
+    def attendre_page(self, delai=None):
         """Attend que la page soit ouverte, pour que Câlin ne dise pas bonjour avant d'avoir un visage."""
+        if delai is None:
+            delai = 120 if self.tablette else 15         # le temps d'allumer la tablette et d'ouvrir la page
         t = time.time()
         while not self.clients and time.time() - t < delai: time.sleep(0.1)
         return bool(self.clients)

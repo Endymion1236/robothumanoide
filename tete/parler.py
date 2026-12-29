@@ -518,6 +518,7 @@ def main():
     ap = argparse.ArgumentParser(description='Tête du robot : conversation à voix haute')
     options_communes(ap)
     ap.add_argument('--visage', action='store_true', help='afficher Câlin en 3D dans le navigateur')
+    ap.add_argument('--tablette', action='store_true', help='visage affiché par la tablette du robot (Wi-Fi), pas sur le PC')
     a = ap.parse_args()
     cles = cles_ou_quitter()
     import club as C
@@ -533,9 +534,9 @@ def main():
     bouche = Bouche(voix)
     oreille = None if a.clavier else creer_oreille(a, cles)
     visage = None
-    if a.visage:
+    if a.visage or a.tablette:
         from visage import Visage
-        visage = Visage()
+        visage = Visage(tablette=a.tablette)
         if isinstance(voix, VoixElevenLabs):
             voix.visage = visage
         if not visage.attendre_page():
