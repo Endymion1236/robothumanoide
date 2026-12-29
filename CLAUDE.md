@@ -1979,3 +1979,7 @@ email + mot de passe, jeton renouvelé seul) : `CALIN_BORNE_EMAIL`, `CALIN_BORNE
 site) dans le fichier des clés du PC ; sans eux, Câlin renvoie vers l'accueil comme avant. La consigne « tu ne connais pas le club »
 de `parler.PERSONNALITE` est remplacée au démarrage (`personnalite_avec_club`). Rien à changer côté site. À vérifier par Nicolas :
 le compte de la borne existe-t-il avec un mot de passe (et non une connexion Google), et est-il déclaré dans Paramètres → Borne.
+**Dit par Nicolas (29/12/2026) : le compte de la borne se connecte par GOOGLE** → inutilisable par `club.py`. Retenu : un compte À PART
+pour le robot (adresse + mot de passe, créé par « Créer un compte » du site, adresse confirmée), ajouté à la liste de Paramètres →
+Borne d'accueil (elle accepte plusieurs comptes ; `src/lib/borne-acces.ts` du site). Rien à changer côté site. `brancher` dit
+maintenant la cause probable d'un refus (Google / mot de passe, ou compte pas déclaré : HTTP 403). Création du compte : pas encore faite.
