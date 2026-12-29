@@ -261,8 +261,14 @@ Décision de Nicolas (28/12/2026) : plus de borne d'accueil, **le robot sera la 
 
 **À faire une fois sur le PC** : ajouter au fichier des clés (`C:\Users\nicol\cles_robot.txt`) les trois lignes
 `CALIN_BORNE_EMAIL`, `CALIN_BORNE_MOT_DE_PASSE`, `FIREBASE_WEB_KEY` (modèle dans `cles_exemple.txt`).
-Le compte : celui de la borne, **un compte ordinaire avec mot de passe, jamais le compte d'administration**,
-déclaré dans le site : Paramètres → Borne d'accueil. Au lancement, la fenêtre noire dit
+Le compte : **un compte À PART pour le robot, avec adresse + mot de passe** (le compte de la tablette de la
+borne se connecte par Google : un programme ne peut pas s'en servir). Jamais le compte d'administration.
+1. Sur le site, se déconnecter, puis « Créer un compte » avec une adresse dédiée (par exemple
+   `ceagon50+robot@gmail.com` : les messages arrivent dans la boîte ceagon50) et un mot de passe nouveau ;
+   cliquer le lien de confirmation reçu par email.
+2. Dans le site, en administrateur : Paramètres → Borne d'accueil → ajouter cette adresse (« Ajouter » ;
+   le compte de la tablette reste dans la liste, plusieurs comptes sont permis).
+3. Mettre cette adresse et ce mot de passe dans le fichier des clés. Au lancement, la fenêtre noire dit
 « Club branché … N cours au tableau du jour » ou pourquoi ça ne marche pas.
 
 Essais : `python test_club.py` (faux site, sans réseau). Jamais essayé sur le vrai site depuis la session.

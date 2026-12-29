@@ -277,4 +277,10 @@ def brancher(cles):
         n = len(club.verifier().get('cartes') or [])
         return club, f'Club branché sur {club.site} (compte de la borne) : {n} cours au tableau du jour.'
     except ClubIndisponible as e:
-        return club, f'Club : accès en échec au démarrage ({e}). Câlin réessaiera à chaque question.'
+        conseil = ''
+        if any(m in str(e) for m in ('INVALID_LOGIN_CREDENTIALS', 'INVALID_PASSWORD', 'EMAIL_NOT_FOUND', 'refusée')):
+            conseil = (' Adresse ou mot de passe refusé. Un compte qui se connecte par Google n\'a pas de mot de passe :'
+                       ' il faut un compte du robot créé avec adresse + mot de passe (voir tete/LISEZ-MOI.md).')
+        elif 'HTTP 403' in str(e):
+            conseil = ' Le compte se connecte, mais le site le refuse : l\'ajouter dans Paramètres → Borne d\'accueil.'
+        return club, f'Club : accès en échec au démarrage ({e}).{conseil} Câlin réessaiera à chaque question.'
