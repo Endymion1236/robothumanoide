@@ -22,6 +22,7 @@ import parler
 from parler import Cerveau, Bouche, VoixElevenLabs, VoixPC, creer_voix, creer_oreille, options_communes, \
     cles_ou_quitter, afficher_durees, MODELES_IA, expression
 from donnees_perso import dossier_perso
+import schemas as S
 
 FICHIER_ENFANTS = 'devoirs_enfants.txt'
 MODELE_FICHIER = """# Enfants qui font leurs devoirs avec Câlin : une ligne par enfant, « Prénom = classe ».
@@ -84,7 +85,13 @@ sans listes, sans emojis, sans mise en forme. Les nombres et les calculs s'écri
 - Ne pose pas de questions personnelles. Si l'enfant semble triste, inquiet ou parle de quelque chose de grave, \
 réponds avec douceur et propose d'en parler à papa ou maman.
 - Reste sur les devoirs ; une petite pause blague est permise si l'enfant la demande, puis on reprend.
-- Après un long moment de travail, propose une petite pause."""
+- Après un long moment de travail, propose une petite pause.
+
+Schémas sur la tablette (outil montrer_schema) : quand un dessin aide à comprendre, montre-le. Fractions (parts \
+coloriées), opération posée (pour qu'il la fasse lui-même, sans le résultat), droite graduée (placer ou lire un nombre), \
+tableau de numération (grands nombres, décimaux), et pour le reste un dessin simple (angle droit, figure, phrase avec \
+le sujet en couleur…). Dis d'abord en une phrase ce qu'il doit regarder (« Regarde la tablette : … »), puis montre le \
+schéma. Un schéma ne montre JAMAIS la réponse. Efface-le (type effacer) quand on passe à autre chose."""
 
 # --- Caméra : garde la dernière image, la photo part seulement quand l'enfant la demande ------------
 class Camera(threading.Thread):
@@ -199,7 +206,21 @@ def main():
             prenom = 'toi'
     classe = enfants.get(prenom, '')
     print(f'Séance de devoirs avec {prenom} ({classe or "classe inconnue"}).')
-    cerveau = Cerveau(cles['ANTHROPIC_API_KEY'], MODELES_IA[a.ia], consignes(prenom, classe))
+    def sur_outil(nom, entree):
+        if nom != 'montrer_schema':
+            return None
+        try:
+            svg = S.faire_schema(entree.get('type'), entree.get('donnees', ''), entree.get('svg', ''))
+        except S.SchemaRefuse as e:
+            print(f'   (schéma refusé : {e})')
+            return 'Oups, je n\'arrive pas à dessiner ça.'
+        if not visage:
+            return None if svg is None else 'Je n\'ai pas d\'écran pour te montrer le dessin.'
+        montrer(schema=None if svg is None else {'titre': entree.get('titre', ''), 'svg': svg})
+        print(f"   (schéma {entree.get('type')} : {entree.get('donnees') or entree.get('titre') or ''})")
+        return None
+    cerveau = Cerveau(cles['ANTHROPIC_API_KEY'], MODELES_IA[a.ia], consignes(prenom, classe),
+                      outils=[S.OUTIL_SCHEMA], sur_outil=sur_outil)
     dire(f'Super, {prenom} ! On fait quoi : je t\'aide à comprendre un exercice, ou je te fais réciter ?'
          + (' Tu peux aussi me montrer ton cahier.' if camera else ''))
 

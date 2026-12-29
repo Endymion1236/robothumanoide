@@ -5,13 +5,19 @@
 <link rel="icon" href="data:,">
 <style>
 html,body{margin:0;height:100%;overflow:hidden;background:#f3efe6}
-#scene,#scene canvas{display:block;width:100vw;height:100vh}
+#scene{position:fixed;right:0;bottom:0;width:100vw;height:100vh;transition:width .5s,height .5s}
+#scene canvas{display:block;width:100%;height:100%}
+body.avec-schema #scene{width:32vw;height:46vh}
+#schema{position:fixed;left:2vw;top:3vh;width:64vw;height:94vh;display:none;flex-direction:column;background:#fffaf2;border-radius:22px;box-shadow:0 6px 24px #0002;padding:14px 18px;box-sizing:border-box}
+body.avec-schema #schema{display:flex}
+#schema h2{margin:0 0 8px;font:600 26px system-ui,sans-serif;color:#5a4030}
+#schema img{flex:1;min-height:0;width:100%;object-fit:contain}
 #tableau{position:fixed;right:16px;top:16px;max-width:min(46vw,520px);font:17px system-ui,sans-serif;color:#3b2a1e;background:#fffaf2ee;border-radius:16px;padding:12px 16px;box-shadow:0 4px 18px #0002;display:none}
 #tableau h2{margin:0 0 8px;font-size:19px}#tableau div{padding:6px 0;border-top:1px solid #e7dccb}#tableau b{display:inline-block;min-width:4.2em}
 #etat{position:fixed;left:14px;bottom:12px;font:15px system-ui,sans-serif;color:#5a4030;background:#fffaf2cc;padding:5px 12px;border-radius:20px}
 </style></head><body>
-<div id="scene"></div><div id="tableau" aria-live="polite"></div><div id="etat" role="status">Chargement de Câlin…</div>
-<!-- Page du visage, servie par tete/visage.py. Reçoit : {etat}, {expression}, {bouche:[0..1…], dans: secondes, pas: secondes}, {fin}, {tableau:{titre, lignes:[{heure, titre, detail}]}} (affiché 25 s). -->
+<div id="scene"></div><div id="schema" aria-live="polite"><h2></h2><img alt="schéma de Câlin"></div><div id="tableau" aria-live="polite"></div><div id="etat" role="status">Chargement de Câlin…</div>
+<!-- Page du visage, servie par tete/visage.py. Reçoit : {etat}, {expression}, {bouche:[0..1…], dans: secondes, pas: secondes}, {fin}, {tableau:{titre, lignes:[{heure, titre, detail}]}} (affiché 25 s), {schema:{titre, svg}} ou {schema:null} (schéma des devoirs, visage dans le coin). -->
 <script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"}}</script>
 <script type="module">
 import * as THREE from 'three';
@@ -57,7 +63,14 @@ lien.onmessage=e=>{const m=JSON.parse(e.data);
   if(m.bouche){voix.push({debut:heure()+m.dans,pas:m.pas,v:m.bouche});if(boucle!=='parle')setTimeout(()=>{if(voix.length)etat('parle')},m.dans*1000)}
   if(m.fin){voix=[];simulee=false;etat('repos')}
   if(m.expression)jouer(m.expression,true);
-  if(m.tableau)montrerTableau(m.tableau)};
+  if(m.tableau)montrerTableau(m.tableau);
+  if('schema' in m)montrerSchema(m.schema)};
+const boiteSchema=document.getElementById('schema');
+function montrerSchema(sch){         // le SVG est affiché comme une image : aucun script ne peut s'y exécuter
+  if(!sch||!sch.svg){document.body.classList.remove('avec-schema');return}
+  boiteSchema.querySelector('h2').textContent=sch.titre||'';
+  boiteSchema.querySelector('img').src='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(sch.svg);
+  document.body.classList.add('avec-schema')}
 const panneau=document.getElementById('tableau');let finTableau=null;
 const echap=t=>String(t??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 function montrerTableau(t){panneau.innerHTML='<h2>'+echap(t.titre)+'</h2>'+(t.lignes||[]).map(l=>
@@ -75,9 +88,9 @@ function regarder(t){
     Q.setFromEuler(E.set(regard.y*20*Math.PI/180,regard.x*30*Math.PI/180,0,'YXZ'));
     o.parent.getWorldQuaternion(P).invert();o.quaternion.copy(P.multiply(Q.multiply(W)))}
 }
-function taille(){r.setSize(innerWidth,innerHeight);cam.aspect=innerWidth/innerHeight;
+function taille(){const L=hote.clientWidth||innerWidth,H=hote.clientHeight||innerHeight;r.setSize(L,H,false);cam.aspect=L/H;
   cam.fov=cam.aspect<1.6?2*Math.atan(Math.tan(champ*Math.PI/360)*1.6/cam.aspect)*180/Math.PI:champ;cam.updateProjectionMatrix()}
-addEventListener('resize',taille);taille();
+addEventListener('resize',taille);new ResizeObserver(taille).observe(hote);taille();
 jouer('repos');montrer('');
 const horloge=new THREE.Clock();let bouche=0;
 r.setAnimationLoop(()=>{

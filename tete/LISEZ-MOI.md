@@ -287,4 +287,9 @@ demande d'autoriser Python sur le réseau : « réseaux privés »). `--sur-pc` 
 - Part sur internet : le texte et, quand l'enfant la demande, la photo du cahier (Claude) ; la voix (ElevenLabs), sauf avec
   `--ecoute whisper`.
 
-Essais : `python test_devoirs.py` (sans micro ni clé). Jamais essayé avec la vraie voix, la caméra ni la tablette.
+- **Schémas sur la tablette** (`schemas.py`) : quand un dessin aide, le visage de Câlin se range dans le coin et la
+  tablette montre un schéma : fraction (parts coloriées), opération posée SANS le résultat (cases à remplir), droite graduée
+  avec des points A, B…, tableau de numération ; pour le reste (géométrie, grammaire…), Claude fait un dessin simple.
+  « Efface » ou un nouveau sujet : le schéma s'en va.
+
+Essais : `python test_devoirs.py` et `python test_schemas.py` (sans micro ni clé). Jamais essayé avec la vraie voix, la caméra ni la tablette.

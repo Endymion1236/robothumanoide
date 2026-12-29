@@ -205,7 +205,8 @@ class Cerveau:
                 a_dire = self.sur_outil(bloc.name, entree)
             except Exception as e:
                 a_dire = None; print(f'   (outil {bloc.name} en échec : {e})')
-            notes.append(f'[{bloc.name} : {", ".join(entree.values())}]')
+            # note courte dans l'historique (un dessin SVG de plusieurs milliers de caractères n'y a pas sa place)
+            notes.append(f'[{bloc.name} : {", ".join(v if len(v) <= 80 else v[:60] + "…" for v in entree.values())}]')
             if a_dire:
                 if self.sur_morceau_outil:
                     self.sur_morceau_outil(' ' + a_dire)

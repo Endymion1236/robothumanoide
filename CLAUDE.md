@@ -1991,3 +1991,9 @@ classes dans `calin_donnees/devoirs_enfants.txt` sur le PC, jamais dans le dép�
 `visage.py` (`Visage(tablette=True)`, aussi `parler.py --tablette`) : serveur ouvert au Wi-Fi (0.0.0.0), adresse affichée, page
 pas ouverte sur le PC, attente de 120 s ; le son reste sur l'enceinte du PC. La tablette charge three.js depuis internet
 (jsdelivr). Classes d'Ambre et d'Eliot : pas encore dites. Modèle de tablette : pas encore choisi.
+**29/12/2026, Ambre et Eliot sont en CM1** (dit par Nicolas ; à écrire par lui dans `calin_donnees/devoirs_enfants.txt`, pas dans le
+dépôt). **Schémas des devoirs sur la tablette** (sa demande) : `tete/schemas.py` (pur, `test_schemas.py`) + outil `montrer_schema` de
+`devoirs.py` ; la page du visage (`visage.html`, message `{schema:{titre, svg}}` ou `{schema:null}`) met le schéma à gauche et Câlin
+dans le coin en bas à droite. Dessinés par le programme : fraction, opération posée sans résultat, droite graduée, tableau de
+numération ; sinon SVG de Claude (type `dessin`), filtré (ni script, ni lien, ni image) et affiché en `<img>`. Rendu vérifié en
+capture (Playwright) ; jamais vu avec la vraie IA ni sur une tablette.
