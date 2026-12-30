@@ -2013,3 +2013,12 @@ seulement avec l'accord de Nicolas.
 `buste/AVIS_CLAUDE_SALUT_V4.md`.** Mesuré dans la simulation : la paume y est tournée vers le ROBOT (rotation à corriger : −54° depuis le
 repos au lieu de 126°), le salut se fait vers l'avant et la flexion fait un battement avant-arrière, la main est sur le bras droit alors
 que la vraie main est sur le bras GAUCHE (bras 2). Épaule et socle du bras sur un buste : rien de dessiné.
+**30/12/2026, étude de portée du buste V4** (`bras/etude_buste.py`, image `buste/sortie/portee_buste.png` par `buste/apercu_portee_buste.py` ;
+calcul seulement, modèle exact du bras, pince V5, pion de 40, cases de 90, buste = boîte 200 × 150). Meilleur montage trouvé : module
+socle + bâti d'épaule actuel **RETOURNÉ** sous une barre (course de l'épaule −90° à +30° : bras pendant et salut possibles sans
+redessiner le bâti), **épaules à 345 mm de la table, 350 mm l'une de l'autre, au ras de la face avant du buste, bras gauche EN MIROIR
+du droit** → 9 cases sur 9, plateau centré à 225 mm devant les épaules, 2 192 cm² saisissables (2 232 aujourd'hui sur la planche).
+Bras identiques : le gauche frotte le buste (7 à 8 cases) ; épaules au milieu de la profondeur : le buste gêne (6 cases au mieux) ;
+épaules à 250 mm : presque rien. Points NON vérifiés : retourné, le bras PEND sur les 4 vis M3 du moyeu et le servo du socle (les
+roulements ne le portent plus de la même façon) ; barre du haut à ≈ 525 mm (179 mm d'empilement sous l'épaule), plus haute que les
+400 mm de l'ossature V4 ; trajets entre deux points, tête et stabilité pas calculés.
