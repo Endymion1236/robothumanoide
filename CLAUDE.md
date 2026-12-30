@@ -1997,3 +1997,8 @@ dépôt). **Schémas des devoirs sur la tablette** (sa demande) : `tete/schemas.
 dans le coin en bas à droite. Dessinés par le programme : fraction, opération posée sans résultat, droite graduée, tableau de
 numération ; sinon SVG de Claude (type `dessin`), filtré (ni script, ni lien, ni image) et affiché en `<img>`. Rendu vérifié en
 capture (Playwright) ; jamais vu avec la vraie IA ni sur une tablette.
+**29/12/2026, premier essai réel des devoirs (Ambre, poésie) : « beaucoup trop long à répondre »** avec Sonnet en réflexion « medium »
+(et transcription en direct d'ElevenLabs indisponible ce soir-là : handshake expiré, phrase par phrase). Par défaut maintenant :
+**Haiku, réflexion « low »** (≈ 1,7 s mesurés le 28/12 avec `eleven_v4_turbo`) ; `--precis` = Sonnet « medium ». La classe est demandée
+une fois et notée dans `calin_donnees/devoirs_enfants.txt` (`classe_dite`) ; caméra n° 1 introuvable chez Nicolas → essai du n° 0 ensuite.
+Faux cerveau seulement ; vitesse réelle à confirmer par Nicolas.
