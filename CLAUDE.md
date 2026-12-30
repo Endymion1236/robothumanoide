@@ -2009,3 +2009,7 @@ marron sur le globe et un croissant blanc en bas. Corrigé sans Blender : `visag
 repos la rotation « ouverte » de l'animation `repos` (appelé aussi par `fabriquer_calin_v2.py` après l'export). Vérifié sur rendu :
 sans animation, à 30 % et à 50 % de fondu, les yeux restent ouverts. `public/borne/calin.glb` du site a le même défaut : à remplacer
 seulement avec l'accord de Nicolas.
+**30/12/2026, buste V4 de Câlin (simulation faite par Nicolas avec ChatGPT, `Salut.html`, non versée au dépôt) : avis sur le salut dans
+`buste/AVIS_CLAUDE_SALUT_V4.md`.** Mesuré dans la simulation : la paume y est tournée vers le ROBOT (rotation à corriger : −54° depuis le
+repos au lieu de 126°), le salut se fait vers l'avant et la flexion fait un battement avant-arrière, la main est sur le bras droit alors
+que la vraie main est sur le bras GAUCHE (bras 2). Épaule et socle du bras sur un buste : rien de dessiné.
