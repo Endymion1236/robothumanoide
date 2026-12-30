@@ -8,7 +8,7 @@ planche des poses (sortie/calin_v2_poses.png, faite par planche_calin_v2.js).
 import bpy, math, os, sys, json
 from mathutils import Vector, Quaternion, Euler
 ICI = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, ICI)
-import calin_yeux as Y, calin_visage as V
+import calin_yeux as Y, calin_visage as V, glb_paupieres as GP
 
 SOURCE = os.path.join(ICI, 'source', 'calin_v1.glb')
 SORTIE = os.path.join(ICI, 'calin_v2.glb')
@@ -201,6 +201,7 @@ def main():
     rapport['paupieres_tournees'] = tourner_paupieres(rig)
     rapport['camera'] = faire_camera(tete)
     exporter()
+    rapport['paupieres_repos'] = GP.ouvrir_au_repos(SORTIE)  # pose de repos = paupières ouvertes
     rapport['octets'] = os.path.getsize(SORTIE)
     print(json.dumps(rapport, indent=1, default=str))
     if '--blend' in sys.argv:
