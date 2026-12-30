@@ -21,6 +21,12 @@ def qui_fait_ses_devoirs():
     assert D.reconnaitre_enfant('Ambre et Eliot', e) is None        # deux prénoms : on redemande
 
 @essai
+def classe_comprise():
+    for p, c in (('je suis en CM1', 'CM1'), ('en cm un', 'CM1'), ('CE deux', 'CE2'), ('en sixième', '6e'),
+                 ('je suis en 6ème', '6e'), ('je sais pas', '')):
+        assert D.classe_dite(p) == c, (p, D.classe_dite(p))
+
+@essai
 def consignes_qui_guident():
     c = D.consignes('Ambre', 'CE2')
     assert 'Ambre est en CE2' in c and 'JAMAIS directement la réponse' in c and 'réciter' in c

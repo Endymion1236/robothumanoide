@@ -5,7 +5,8 @@ Câlin guide sans faire l'exercice à la place de l'enfant : il pose des questio
 Deux façons de travailler : « aide-moi à comprendre » et « fais-moi réciter » (tables, poésie, mots…).
 Si l'enfant dit « regarde » ou « mon cahier », la caméra prend l'exercice en photo et Câlin le lit.
 
-Utilisation :  lancer_devoirs.bat                  (micro, voix, visage sur la tablette, caméra 1)
+Utilisation :  lancer_devoirs.bat                  (micro, voix, visage sur la tablette, caméra 1 sinon 0)
+               python devoirs.py --precis          (Sonnet qui réfléchit plus : plus sûr, mais plus lent)
                python devoirs.py --sur-pc          (visage dans le navigateur du PC)
                python devoirs.py --clavier --muet  (essai en tapant, sans voix)
                python devoirs.py --sans-camera
@@ -57,6 +58,22 @@ def reconnaitre_enfant(phrase, enfants):
     mots = set(re.findall(r"[a-z]+", sans_accent(phrase)))
     trouves = [p for p in enfants if sans_accent(p) in mots]
     return trouves[0] if len(trouves) == 1 else None
+
+CLASSES = {'cp': 'CP', 'ce1': 'CE1', 'ce2': 'CE2', 'cm1': 'CM1', 'cm2': 'CM2', '6e': '6e', '5e': '5e', '4e': '4e', '3e': '3e'}
+DITES = {'ce un': 'ce1', 'ce deux': 'ce2', 'cm un': 'cm1', 'cm deux': 'cm2', 'c e 1': 'ce1', 'c e 2': 'ce2',
+         'c m 1': 'cm1', 'c m 2': 'cm2', 'sixieme': '6e', 'cinquieme': '5e', 'quatrieme': '4e', 'troisieme': '3e',
+         'cours preparatoire': 'cp', 'c p': 'cp'}
+
+def classe_dite(phrase):
+    """« je suis en CM1 », « cm un », « en sixième » → « CM1 », « 6e »… ou ''."""
+    t = ' ' + re.sub(r'[^a-z0-9]+', ' ', sans_accent(phrase)) + ' '
+    for dit, cle in DITES.items():
+        t = t.replace(f' {dit} ', f' {cle} ')
+    t = re.sub(r' (\d)(?:eme|e|ieme) ', r' \1e ', t)
+    for mot in t.split():
+        if mot in CLASSES:
+            return CLASSES[mot]
+    return ''
 
 def consignes(prenom, classe):
     niveau = f'{prenom} est en {classe}.' if classe else f'Tu ne connais pas encore la classe de {prenom} : demande-la au début.'
@@ -148,9 +165,16 @@ def main():
     ap.add_argument('--sans-visage', action='store_true', help='pas de Câlin 3D')
     ap.add_argument('--sur-pc', action='store_true', help='visage dans le navigateur du PC au lieu de la tablette du robot')
     ap.add_argument('--enfant', help='prénom de l\'enfant (sinon Câlin le demande)')
-    ap.set_defaults(ia='sonnet')
+    ap.add_argument('--precis', action='store_true',
+                    help='Sonnet qui réfléchit plus : calculs plus sûrs, mais 5 à 10 s avant de répondre')
+    ap.set_defaults(ia='haiku')
     a = ap.parse_args()
-    parler.EFFORT = 'medium'          # plus de réflexion que la conversation : les calculs doivent être justes
+    # Par défaut : Haiku, réflexion courte (≈ 2 s avant la 1re phrase). Sonnet « medium » mettait près de 10 s
+    # à répondre à Ambre le 29/12/2026 (« beaucoup trop long ») : seulement avec --precis.
+    if a.precis:
+        a.ia, parler.EFFORT = 'sonnet', 'medium'
+    else:
+        parler.EFFORT = 'low'
     cles = cles_ou_quitter()
     enfants, fichier = charger_enfants()
     print(f'Enfants connus ({fichier}) : ' + (', '.join(f'{p} ({c or "classe ?"})' for p, c in enfants.items()) or 'aucun'))
@@ -170,9 +194,13 @@ def main():
             print('   (aucune page du visage ouverte : Câlin parle quand même)')
     camera = None
     if not a.sans_camera:
-        camera = Camera(a.camera, fenetre=True); camera.start(); camera.pret.wait(15)
-        if camera.erreur or camera.image is None:
-            print(f'Caméra indisponible ({camera.erreur or "pas d image"}) : Câlin ne pourra pas lire le cahier.'); camera = None
+        for numero in dict.fromkeys((a.camera, 0)):          # caméra demandée, sinon celle du PC (n° 0)
+            camera = Camera(numero, fenetre=True); camera.start(); camera.pret.wait(15)
+            if not camera.erreur and camera.image is not None:
+                print(f'Caméra n° {numero} : montre le cahier devant elle.'); break
+            print(f'Caméra n° {numero} indisponible ({camera.erreur or "pas d image"}).'); camera.arret = True; camera = None
+        if not camera:
+            print('Aucune caméra : Câlin ne pourra pas lire le cahier.')
 
     def montrer(**m):
         if visage:
@@ -205,6 +233,15 @@ def main():
         if not prenom and essais >= 3:
             prenom = 'toi'
     classe = enfants.get(prenom, '')
+    if not classe and prenom != 'toi':                      # demandée une fois, puis gardée dans le fichier du PC
+        dire(f'Tu es en quelle classe, {prenom} ?')
+        phrase, _ = entendre('Quelle classe ?')
+        classe = classe_dite(phrase)
+        if classe:
+            enfants[prenom] = classe
+            with open(fichier, 'a', encoding='utf-8') as f:
+                f.write(f'{prenom} = {classe}\n')
+            print(f'   ({prenom} = {classe} noté dans {fichier})')
     print(f'Séance de devoirs avec {prenom} ({classe or "classe inconnue"}).')
     def sur_outil(nom, entree):
         if nom != 'montrer_schema':
