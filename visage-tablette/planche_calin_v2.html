@@ -27,8 +27,8 @@ function vue(angle=0,haut=0.62,dist=1.75){cam.aspect=1;cam.updateProjectionMatri
   cam.position.set(dist*Math.sin(angle),haut,0.3+dist*Math.cos(angle));cam.lookAt(0,haut-0.02,0.3);}
 window.tuile=(o)=>{mix.stopAllAction();mix.setTime(0);formes({});
   g.scene.traverse(x=>{if(x.isBone&&x.userData.q0)x.quaternion.copy(x.userData.q0)});
-  if(!o.anim)o={...o,anim:'repos',t:0.3}; // la tablette joue toujours une animation : paupières ouvertes
-  if(o.anim){const cl=g.animations.find(a=>a.name===o.anim);const a=mix.clipAction(cl);a.play();mix.setTime(cl.duration*(o.t??0.5));}
+  if(!o.anim&&!o.sansAnim)o={...o,anim:'repos',t:0.3}; // la tablette joue toujours une animation : paupières ouvertes
+  if(o.anim){const cl=g.animations.find(a=>a.name===o.anim);const a=mix.clipAction(cl);a.play();if(o.poids!==undefined)a.setEffectiveWeight(o.poids);mix.setTime(cl.duration*(o.t??0.5));}
   if(o.formes)formes(o.formes);
   if(o.bouche!==undefined)for(const m of meshes){const i=m.morphTargetDictionary.bouche;if(i!==undefined)m.morphTargetInfluences[i]=o.bouche}
   if(o.regard)regard(...o.regard);

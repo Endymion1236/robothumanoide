@@ -2002,3 +2002,10 @@ capture (Playwright) ; jamais vu avec la vraie IA ni sur une tablette.
 **Haiku, réflexion « low »** (≈ 1,7 s mesurés le 28/12 avec `eleven_v4_turbo`) ; `--precis` = Sonnet « medium ». La classe est demandée
 une fois et notée dans `calin_donnees/devoirs_enfants.txt` (`classe_dite`) ; caméra n° 1 introuvable chez Nicolas → essai du n° 0 ensuite.
 Faux cerveau seulement ; vitesse réelle à confirmer par Nicolas.
+**30/12/2026, Câlin v2 : yeux « couverts de peau » sur la capture de Nicolas (« ça c'est pas encore parfait »).** Cause trouvée et
+reproduite en rendu : la pose de REPOS des os `paupiere.G/D` du fichier restait celle de la v1 (paupière presque fermée) ; three.js
+y revient dès que les animations ne pèsent pas 100 % (début d'un fondu, expression rejouée, avant la 1re animation), d'où la peau
+marron sur le globe et un croissant blanc en bas. Corrigé sans Blender : `visage-tablette/glb_paupieres.py` recopie dans la pose de
+repos la rotation « ouverte » de l'animation `repos` (appelé aussi par `fabriquer_calin_v2.py` après l'export). Vérifié sur rendu :
+sans animation, à 30 % et à 50 % de fondu, les yeux restent ouverts. `public/borne/calin.glb` du site a le même défaut : à remplacer
+seulement avec l'accord de Nicolas.
